@@ -8845,6 +8845,66 @@
    "now": false,
    "post": "",
    "order": true
+  },
+  {
+   "ko": "피터 바그너 헨켄베르크 슈페트부르군더",
+   "en": "Peter Wagner Oberrotweiler Henkenberg Spätburgunder",
+   "vintage": "2024",
+   "country": "독일",
+   "region": "바덴(Baden)",
+   "grape": "슈페트부르군더(피노 누아)",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true
+  },
+  {
+   "ko": "피터 바그너 슈페트부르군더 알테 레벤",
+   "en": "Peter Wagner Spätburgunder Alte Reben",
+   "vintage": "2024",
+   "country": "독일",
+   "region": "바덴(Baden)",
+   "grape": "슈페트부르군더(피노 누아)",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true
+  },
+  {
+   "ko": "피터 바그너 오버로트바일 슈페트부르군더",
+   "en": "Peter Wagner Oberrotweil Spätburgunder",
+   "vintage": "2024",
+   "country": "독일",
+   "region": "바덴(Baden)",
+   "grape": "슈페트부르군더(피노 누아)",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true
+  },
+  {
+   "ko": "피터 바그너 오버로트바일 샤르도네",
+   "en": "Peter Wagner Oberrotweil Chardonnay",
+   "vintage": "2024",
+   "country": "독일",
+   "region": "바덴(Baden)",
+   "grape": "샤르도네",
+   "style": "화이트",
+   "now": false,
+   "post": "",
+   "order": true
+  },
+  {
+   "ko": "피터 바그너 오버로트바일 바이스부르군더 & 샤르도네",
+   "en": "Peter Wagner Oberrotweil Weissburgunder & Chardonnay",
+   "vintage": "2024",
+   "country": "독일",
+   "region": "바덴(Baden)",
+   "grape": "바이스부르군더(피노 블랑)·샤르도네",
+   "style": "화이트",
+   "now": false,
+   "post": "",
+   "order": true
   }
  ],
  "price_date": "2026-11-24"
