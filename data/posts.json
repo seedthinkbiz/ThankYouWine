@@ -3,6 +3,17 @@
  "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 사이트는 이 목록을 HTML에 미리 넣고, /api/posts(네이버 RSS)로 아직 사이트에 없는 새 글만 덧붙여요.",
  "posts": [
   {
+   "logNo": "tw20261129winehum",
+   "title": "와인 인문학 - 삶을 품격있게 만들다, 11월 27일 강의 후기 | 스티브 잡스부터 카르페 디엠까지, 이야기와 함께 마신 다섯 잔",
+   "path": "posts/wine-humanities-1127-review/",
+   "url": "https://thankyouwine.com/posts/wine-humanities-1127-review/",
+   "naver": "",
+   "date": "2026-11-29",
+   "category": "와인 이야기",
+   "lead": "11월 27일 라임스퀘어에서 열린 박찬준 대표님의 '와인 인문학 - 삶을 품격있게 만들다' 강의 후기예요. 스티브 잡스·에로이카·카르페 디엠 이야기와 함께 마신 조지아 크베브리 와인 등 다섯 잔, 참석자 소감을 정리했어요.",
+   "image": "assets/posts/tw20261129winehum_1.jpg"
+  },
+  {
    "logNo": "tw20261129champagne",
    "title": "스파클링 와인을 다 샴페인이라고 부르면 안 되는 이유 | 크레망·까바·프로세코·젝트와 무엇이 다를까",
    "path": "posts/why-not-all-sparkling-is-champagne/",
@@ -22,7 +33,7 @@
    "date": "2026-11-26",
    "category": "와인 소개",
    "lead": "2026 아시아와인트로피에서 그랑골드를 받은 와인, 줄줄이 메달을 받은 조지아 크베브리 와인, 그리고 메달을 받은 한국 와이너리를 정리했어요. 12월 7일 업계 대상 써밋 안내도 함께 담았어요.",
-   "image": ""
+   "image": "assets/posts/tw20261126awt_1.jpg"
   },
   {
    "logNo": "tw20261125party",
