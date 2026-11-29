@@ -25,7 +25,7 @@ create policy ty_push_subs_admin on public.ty_push_subs for all to authenticated
 
 create or replace function public.ty_push_subscribe(p_endpoint text, p_p256dh text, p_auth text, p_topics text[], p_ua text default '')
 returns timestamptz language plpgsql security definer set search_path = public as $$
-declare t text[]; at timestamptz;
+declare t text[]; v_at timestamptz;
 begin
   select coalesce(array_agg(distinct x), array[]::text[]) into t from unnest(p_topics) x where x in ('sale','new');
   if cardinality(t) = 0 then
@@ -35,8 +35,8 @@ begin
   values (p_endpoint, p_p256dh, p_auth, t, auth.uid(), left(coalesce(p_ua,''), 300))
   on conflict (endpoint) do update set p256dh = excluded.p256dh, auth = excluded.auth, topics = excluded.topics,
     user_id = coalesce(excluded.user_id, ty_push_subs.user_id), ua = excluded.ua, updated_at = now()
-  returning agreed_at into at;
-  return at;
+  returning agreed_at into v_at;
+  return v_at;
 end $$;
 grant execute on function public.ty_push_subscribe(text, text, text, text[], text) to anon, authenticated;
 
