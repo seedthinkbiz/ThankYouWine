@@ -8712,7 +8712,9 @@
    "style": "기타",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "price": 31000,
+   "list_price": 35000
   },
   {
    "ko": "따론지노 블러드 오렌지",
