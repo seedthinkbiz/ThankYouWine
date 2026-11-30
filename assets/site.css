@@ -652,3 +652,4 @@ a.topt{text-decoration:none}
 .aview ul{list-style:none;margin:0;padding:0}.aview li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #f2eeea}
 .aview li>span:last-child{white-space:nowrap}.aview .astar{color:#b8860b;letter-spacing:1px}
 .aorder{margin:8px 0 12px}.aorder .aodate{margin:0 0 2px;display:flex;gap:8px;align-items:baseline}.aorder li{padding:4px 0 4px 10px}
+.wines .morder-h{grid-column:1/-1;list-style:none;margin:14px 0 -4px;padding-bottom:6px;border-bottom:1px solid #e6e1dc;display:flex;gap:8px;align-items:baseline}.wines .morder-h:first-child{margin-top:0}

@@ -123,7 +123,7 @@
     const out=$('[data-me-out]',mp), inn=$('[data-me-in]',mp), form=$('[data-me-form]',mp), msg=$('[data-me-msg]',mp);
     const consent=$('[data-me-consent]',mp), wait=$('[data-me-wait]',mp), box=$('[data-me-wines]',mp), list=$('[data-me-list]',mp);
     const tabs=$('[data-me-tabs]',mp), sum=$('[data-me-sum]',mp);
-    let WINES=[], REV={}, TAB='all';
+    let WINES=[], ORDERS=[], REV={}, TAB='all';
 
     function group(rows){
       const m=new Map();
@@ -141,7 +141,7 @@
       const pic=w&&w.i?`<div class="wimg"><img src="${REL}${esc(w.i)}" alt="" loading="lazy" width="300" height="480"></div>`:`<div class="wimg none" aria-hidden="true">${$('.logo .mark')?$('.logo .mark').outerHTML:''}</div>`;
       const metaLine=[w&&w.s,w&&w.c].filter(Boolean).join(' · ');
       const post=w&&w.p?(w.p.startsWith('http')?`<a class="textlink" href="${esc(w.p)}" target="_blank" rel="noopener">소개 글 →</a>`:`<a class="textlink" href="${REL}${esc(w.p)}">소개 글 →</a>`):'';
-      const bought=g.times>1?`${fmtD(g.last)} 외 ${g.times-1}번 더 샀어요`:`${fmtD(g.last)}에 샀어요`;
+      const bought=g.qty?`${g.qty}병`:(g.times>1?`${fmtD(g.last)} 외 ${g.times-1}번 더 샀어요`:`${fmtD(g.last)}에 샀어요`);
       return `<li class="wine mywine" data-key="${esc(g.key)}">${pic}<div class="wbody">
         ${metaLine?`<div class="wtop"><span class="wstyle">${esc(metaLine)}</span></div>`:''}
         <h3>${w?`<a href="${REL}wines/?w=${esc(g.key)}">${esc(w.k)}</a>`:esc(g.wine)}</h3>
@@ -154,11 +154,14 @@
     }
     function paint(){
       const rated=WINES.filter(g=>REV[g.key]&&REV[g.key].stars).length;
-      sum.textContent=`산 와인 ${WINES.length}종 · 별점 ${rated}개`;
+      sum.textContent=`구매 ${ORDERS.length}건 · 산 와인 ${WINES.length}종 · 별점 ${rated}개`;
       $$('.chip',tabs).forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tab===TAB);
         const n=b.dataset.tab==='todo'?WINES.length-rated:b.dataset.tab==='done'?rated:WINES.length; $('span',b).textContent=n;});
-      const rows=WINES.filter(g=>TAB==='all'||(TAB==='done')===!!(REV[g.key]&&REV[g.key].stars));
-      list.innerHTML=rows.map(card).join('')||`<p class="muted">${TAB==='todo'?'모든 와인에 별점을 남기셨어요. 고마워요!':'아직 별점을 남긴 와인이 없어요.'}</p>`;
+      // 2026-11-30 도하: 손님 화면도 와인별 말고 구매 건별로(날짜마다 그날 산 와인)
+      const ok=k=>TAB==='all'||(TAB==='done')===!!(REV[k]&&REV[k].stars);
+      list.innerHTML=ORDERS.map(o=>{const its=o.items.filter(r=>ok(r.wine_key)); if(!its.length) return '';
+        return `<li class="morder-h"><b>${fmtD(o.date)}</b> <span class="muted small">구매 · ${o.items.reduce((a,r)=>a+(r.qty||1),0)}병</span></li>`+
+          its.map(r=>card({key:r.wine_key,wine:r.wine,times:1,qty:r.qty||1,last:r.date||''})).join('')}).join('')||`<p class="muted">${TAB==='todo'?'모든 와인에 별점을 남기셨어요. 고마워요!':'아직 별점을 남긴 와인이 없어요.'}</p>`;
     }
     async function saveReview(key,patch){
       const cur=REV[key]||{};
@@ -173,7 +176,7 @@
       if(s){ const key=s.dataset.key, n=+s.dataset.star, cur=+((REV[key]||{}).stars||0);
         const v=cur===n?null:n;  // 같은 별을 다시 누르면 지워요
         $$(`[data-key="${CSS.escape(key)}"][data-star]`,list).forEach(b=>{b.classList.toggle('on',v>=+b.dataset.star);b.setAttribute('aria-checked',v===+b.dataset.star)});
-        if(await saveReview(key,{stars:v})) sum.textContent=`산 와인 ${WINES.length}종 · 별점 ${WINES.filter(g=>REV[g.key]&&REV[g.key].stars).length}개`;
+        if(await saveReview(key,{stars:v})) sum.textContent=`구매 ${ORDERS.length}건 · 산 와인 ${WINES.length}종 · 별점 ${WINES.filter(g=>REV[g.key]&&REV[g.key].stars).length}개`;
         return; }
       const a=e.target.closest('[data-again]');
       if(a){ const d=$('#contact'); if(!d) return;
@@ -198,6 +201,8 @@
       if(link){ const {data:pp}=await client.from('ty_prepaid').select('id,date,kind,amount,label').eq('ref',link.ref).order('date',{ascending:true}).limit(500); paintPrepaid(pp||[]); }
       else paintPrepaid([]);
       WINES=group(rows||[]);
+      { const O=new Map(); (rows||[]).forEach(r=>{const k=String(r.id).split(':')[0], o=O.get(k)||{date:r.date||'',items:[]}; o.items.push(r); O.set(k,o)});
+        ORDERS=[...O.values()].sort((a,b)=>b.date.localeCompare(a.date)); }
       wait.hidden=!!link; box.hidden=!link;
       $('[data-me-wait-msg]',mp).textContent=profile&&profile.phone
         ?`${fmtPhone(profile.phone)} 번호로 매장 구매 기록을 확인하고 있어요. 구매 기록이 확인되면 가입이 승인되고, 그때부터 땡큐와인 특가와 산 와인을 볼 수 있어요.`
