@@ -629,7 +629,8 @@
     "r": 4.1,
     "n": 1630,
     "url": "https://www.vivino.com/w/1751861"
-   }
+   },
+   "special": true
   },
   {
    "ko": "바서만 요르단 다이데스하임 리슬링 파인헤르프",
@@ -654,7 +655,8 @@
    "style": "레드",
    "now": true,
    "post": "",
-   "tags": "m d MC P"
+   "tags": "m d MC P",
+   "special": true
   },
   {
    "ko": "벨라 미스텔라 까바 브뤼",
@@ -1589,7 +1591,8 @@
     "r": 4.0,
     "n": 237,
     "url": "https://www.vivino.com/w/11890610"
-   }
+   },
+   "special": true
   },
   {
    "ko": "콘다도 데 오리사 그란 레세르바",
@@ -1818,7 +1821,8 @@
     "r": 4.2,
     "n": 108,
     "url": "https://www.vivino.com/w/9731414"
-   }
+   },
+   "special": true
   },
   {
    "ko": "티키 싱글 빈야드 샤도네이",
@@ -2004,7 +2008,8 @@
     "r": 4.1,
     "n": 60219,
     "url": "https://www.vivino.com/w/19265"
-   }
+   },
+   "special": true
   },
   {
    "ko": "푸카리 피노 누아",
@@ -2472,7 +2477,8 @@
     "r": 3.7,
     "n": 112,
     "url": "https://www.vivino.com/w/1639696"
-   }
+   },
+   "special": true
   },
   {
    "ko": "빔바젠 세미용",
@@ -2489,7 +2495,8 @@
     "r": 3.6,
     "n": 120,
     "url": "https://www.vivino.com/w/1807936"
-   }
+   },
+   "special": true
   },
   {
    "ko": "빔바젠 쉬라즈",
