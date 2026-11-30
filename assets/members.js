@@ -340,18 +340,19 @@
       const open=box.hidden; box.hidden=!open; btn.setAttribute('aria-expanded',open); if(!open||!l) return;
       box.innerHTML='<p class="muted small">불러오는 중…</p>';
       const [{data:rows,error},{data:pp},{data:revs}]=await Promise.all([
-        client.from('ty_purchases').select('date,wine_key,wine,qty').eq('ref',l.ref).order('date',{ascending:false}).limit(2000),
+        client.from('ty_purchases').select('id,date,wine_key,wine,qty').eq('ref',l.ref).order('date',{ascending:false}).limit(2000),
         client.from('ty_prepaid').select('date,kind,amount,label').eq('ref',l.ref).order('date',{ascending:true}).limit(500),
         client.from('ty_reviews').select('wine_key,stars,note').eq('user_id',uid)]);
       if(error){box.innerHTML=`<p class="muted small">불러오지 못했어요: ${esc(error.message)}</p>`;return}
       const R={}; (revs||[]).forEach(r=>R[r.wine_key]=r);
-      const m=new Map(); (rows||[]).forEach(r=>{const g=m.get(r.wine_key)||{key:r.wine_key,wine:r.wine,times:0,qty:0,last:''}; g.times++; g.qty+=r.qty||0; if((r.date||'')>g.last) g.last=r.date||''; m.set(r.wine_key,g)});
-      const ws=[...m.values()].sort((a,b)=>b.last.localeCompare(a.last)), bal=(pp||[]).reduce((a,r)=>a+(r.amount||0),0);
-      const head=`<p class="small"><b>손님 화면 그대로</b> · 산 와인 ${ws.length}종 · 별점 ${ws.filter(g=>R[g.key]&&R[g.key].stars).length}개${(pp||[]).length?` · 선불권 잔액 ${bal.toLocaleString('ko-KR')}원`:''}</p>`;
-      const li=g=>{const w=WI[g.key], r=R[g.key]||{}, nm=w?`<a href="${REL}wines/?w=${esc(g.key)}" target="_blank" rel="noopener">${esc(w.k)}</a>`:esc(g.wine);
-        const b=g.times>1?`${fmtD(g.last)} 외 ${g.times-1}번 더`:fmtD(g.last);
-        return `<li><span>${nm}${r.stars?` <span class="astar">${'★'.repeat(r.stars)}</span>`:''}${r.note?`<br><span class="muted small">“${esc(r.note)}”</span>`:''}</span><span class="muted small">${g.qty||g.times}병 · ${esc(b)}</span></li>`};
-      box.innerHTML=head+(ws.length?`<ul>${ws.map(li).join('')}</ul>`:`<p class="muted small">${l.since?fmtD(l.since)+' 승인 · 아직 기록된 구매가 없어요.':'아직 기록된 구매가 없어요.'}</p>`);
+      // 2026-11-30 도하: 와인별 말고 구매 건(장부 판매 한 건)별로
+      const O=new Map(); (rows||[]).forEach(r=>{const k=String(r.id).split(':')[0], o=O.get(k)||{date:r.date||'',items:[]}; o.items.push(r); O.set(k,o)});
+      const os=[...O.values()].sort((a,b)=>b.date.localeCompare(a.date)), bal=(pp||[]).reduce((a,r)=>a+(r.amount||0),0);
+      const kinds=new Set((rows||[]).map(r=>r.wine_key)).size, bottles=(rows||[]).reduce((a,r)=>a+(r.qty||1),0);
+      const head=`<p class="small"><b>구매 ${os.length}건</b> · 와인 ${kinds}종 ${bottles}병 · 별점 ${[...new Set((rows||[]).map(r=>r.wine_key))].filter(k=>R[k]&&R[k].stars).length}개${(pp||[]).length?` · 선불권 잔액 ${bal.toLocaleString('ko-KR')}원`:''}</p>`;
+      const it=r=>{const w=WI[r.wine_key], v=R[r.wine_key]||{}, nm=w?`<a href="${REL}wines/?w=${esc(r.wine_key)}" target="_blank" rel="noopener">${esc(w.k)}</a>`:esc(r.wine);
+        return `<li><span>${nm}${v.stars?` <span class="astar">${'★'.repeat(v.stars)}</span>`:''}${v.note?`<br><span class="muted small">“${esc(v.note)}”</span>`:''}</span><span class="muted small">${r.qty||1}병</span></li>`};
+      box.innerHTML=head+(os.length?os.map(o=>`<div class="aorder"><p class="aodate"><b>${fmtD(o.date)}</b> <span class="muted small">${o.items.reduce((a,r)=>a+(r.qty||1),0)}병</span></p><ul>${o.items.map(it).join('')}</ul></div>`).join(''):`<p class="muted small">${l.since?fmtD(l.since)+' 승인 · 아직 기록된 구매가 없어요.':'아직 기록된 구매가 없어요.'}</p>`);
     }
     ap.addEventListener('click',async e=>{
       const vb=e.target.closest('[data-view]');
