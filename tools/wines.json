@@ -9716,6 +9716,66 @@
    "list_price": 45900
   },
   {
+   "ko": "볼레 블랑 드 블랑 (무알콜)",
+   "en": "Bolle Blanc de Blancs (Non-Alcoholic)",
+   "vintage": "",
+   "country": "독일",
+   "region": "",
+   "grape": "샤르도네·실바너",
+   "style": "무알콜",
+   "now": false,
+   "post": "",
+   "order": true
+  },
+  {
+   "ko": "볼레 스파클링 로제 (무알콜)",
+   "en": "Bolle Sparkling Rosé (Non-Alcoholic)",
+   "vintage": "",
+   "country": "독일",
+   "region": "",
+   "grape": "샤르도네·피노 누아·실바너",
+   "style": "무알콜",
+   "now": false,
+   "post": "",
+   "order": true
+  },
+  {
+   "ko": "앱솔루트 제로 드라이 (무알콜)",
+   "en": "",
+   "vintage": "",
+   "country": "남아프리카공화국",
+   "region": "",
+   "grape": "소비뇽 블랑",
+   "style": "무알콜",
+   "now": false,
+   "post": "",
+   "order": true
+  },
+  {
+   "ko": "까사엠마 지로 로쏘 (무알콜)",
+   "en": "Casaemma Giro Rosso (Alcohol-Free)",
+   "vintage": "",
+   "country": "이탈리아",
+   "region": "",
+   "grape": "산지오베제",
+   "style": "무알콜",
+   "now": false,
+   "post": "",
+   "order": true
+  },
+  {
+   "ko": "까사엠마 지로 비앙코 (무알콜)",
+   "en": "Casaemma Giro Bianco (Alcohol-Free)",
+   "vintage": "",
+   "country": "이탈리아",
+   "region": "",
+   "grape": "샤르도네·소비뇽 블랑·베르나치아",
+   "style": "무알콜",
+   "now": false,
+   "post": "",
+   "order": true
+  },
+  {
    "ko": "콜론나라 아이스마리 제로 스파클링 (무알콜)",
    "en": "Colonnara Icemary Zero Sparkling (Alcohol-Free)",
    "vintage": "",
