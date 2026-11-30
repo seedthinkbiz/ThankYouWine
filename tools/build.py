@@ -57,6 +57,7 @@ WORDMARK='<span class="wordmark"><span class="en">THANK YOU WINE</span><span cla
 # 검색엔진 소유 확인 태그 (구글 서치콘솔 2026-11-19; 네이버 서치어드바이저는 등록 시 추가)
 VERIFY_META=['<meta name="google-site-verification" content="AcdmXdyKv493Pcbqy103hmzLdd3vwIC6El_rb6pzydE">']
 GOOGLE_VERIFY_FILE='google14be0bc5848b85b8.html'
+CART_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.6 8H6.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.6" r="1.5" fill="currentColor"/><circle cx="17" cy="19.6" r="1.5" fill="currentColor"/></svg>'
 MENU_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 
 PAGES={
@@ -73,12 +74,13 @@ PAGES={
  'privacy':   dict(path='privacy/',   title='개인정보처리방침 · 땡큐와인', desc='땡큐와인 개인정보처리방침'),
  'login':     dict(path='login/',     title='로그인 · 땡큐와인', desc='카카오·구글로 로그인하고 내가 산 와인을 모아 보세요.'),
  'me':        dict(path='me/',        title='내 와인 · 땡큐와인', desc='땡큐와인에서 산 와인을 모아 보고 별점과 한 줄 메모를 남겨요.'),
+ 'cart':      dict(path='cart/',      title='장바구니 · 땡큐와인', desc='담아 둔 와인을 한 번에 주문 요청해요. 확인 연락 후 계좌이체 또는 매장 결제, 매장 픽업이나 퀵으로 받아요.'),
  'admin':     dict(path='admin/',     title='회원 연결 · 땡큐와인', desc='관리자 전용'),
  'app':       dict(path='app/',       title='땡큐와인 앱 받기 · 특가·신규 입고 알림', desc='앱스토어 없이 땡큐와인을 휴대폰 홈 화면에 추가하고, 알림을 켜 두면 특가와 새로 들어온 와인 소식을 먼저 받아요. 무료, 로그인 없이 돼요.'),
  '404':       dict(path='404.html',   title='페이지를 찾을 수 없어요 · 땡큐와인', desc='땡큐와인'),
 }
 
-MEMBER_PAGES=('login','me','admin')   # 검색에 안 나오고 사이트맵·llms.txt 에도 안 넣어요
+MEMBER_PAGES=('login','me','admin','cart')   # 검색에 안 나오고 사이트맵·llms.txt 에도 안 넣어요
 def rel_for(path):
     return '../'*path.count('/')
 
@@ -185,6 +187,7 @@ def header(rel, current):
     return f'''<header class="top">
   <div class="wrap wide">
     <a class="logo" href="{home}" aria-label="땡큐와인 홈">{HEART_SVG}{WORDMARK}</a>
+    <a class="cartbtn" href="{rel}cart/" aria-label="장바구니" data-cart-link{' aria-current="page"' if current=='cart' else ''}>{CART_SVG}<span class="cartn" data-cart-n hidden></span></a>
     <button class="navbtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴">{MENU_SVG}</button>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       {a(rel+'gathering/','모임·행사 와인','gathering')}
@@ -1368,6 +1371,7 @@ def page_privacy(rel):
       <tbody>
         <tr><td>모임·행사 와인 견적</td><td>연락처(이름, 휴대폰 번호 또는 카카오톡 ID), 인원, 날짜, 장소, 자리 성격, 예산, 음식, 요청 내용</td><td>견적 요청 폼 작성 시</td></tr>
         <tr><td>기업·명절 선물 문의</td><td>회사·이름, 연락처(휴대폰 번호 또는 이메일), 수량, 예산, 받는 분, 필요한 날, 세금계산서 필요 여부, 요청 내용</td><td>선물 문의 폼 작성 시</td></tr>
+        <tr id="order"><td>장바구니 주문 요청</td><td>이름, 휴대폰 번호, 주문할 와인·병 수, 받는 방법·결제 방법, 방문 희망 일시, 요청 내용. 로그인한 상태면 회원 계정(이메일)</td><td>장바구니에서 주문 요청을 보낼 때</td></tr>
         <tr><td>멤버 등록</td><td>이름, 연락처(휴대폰 번호 또는 카카오톡 ID), 구매 내역</td><td>멤버 등록 시</td></tr>
         <tr id="member"><td>회원 가입(내 와인)</td><td>이름, 이메일(카카오·구글 계정 정보), 휴대폰 번호, 매장 구매 기록 중 와인 이름·구매 날짜·병 수, 선불권 충전·사용 내역과 잔액(선불권이 있는 경우), 별점·한 줄 메모</td><td>카카오·구글로 가입하고 내 정보를 저장할 때, 관리자가 구매 기록을 연결할 때</td></tr>
         <tr id="push"><td>앱 알림(선택)</td><td>알림 받을 주소(휴대폰·브라우저가 만든 값), 받을 소식 종류(특가·신규 입고), 수신 동의 일시, 기기 종류(브라우저 정보). 로그인한 상태로 켜면 회원 계정과 함께 저장</td><td>앱 알림을 켤 때</td></tr>
@@ -1494,6 +1498,10 @@ def buys_html(w,big=False):
     tags=('<span class="hb">많이 팔린 와인</span>' if b.get('top') else '')+('<span class="hb">다시 찾는 와인</span>' if b.get('again') else '')
     n=f'<span class="wbuy">최근 3개월간 <b>{b["b90"]}</b>병 팔렸어요</span>' if b.get('b90',0)>0 else ''
     return f'<div class="wbuys{" big" if big else ""}">{n}{f"<span class=hbs>{tags}</span>" if tags else ""}</div>'
+def cart_btn(w):
+    """장바구니 담기(2026-11-30 도하). 수입사 단종 와인은 문의만."""
+    if w.get('disc'): return ''
+    return f'<button class="btn sm cartadd" type="button" data-cart-add="{wine_key(w["ko"])}" data-cart-name="{esc(w["ko"])}">담기</button>'
 def wine_card(rel,w):
     where=' '.join(x for x in (w['country'],w['region']) if x)
     meta=' · '.join(x for x in (w['vintage'],where,w['grape']) if x)
@@ -1510,7 +1518,7 @@ def wine_card(rel,w):
             (f'<p class="wmeta">{esc(meta)}</p>' if meta else '')+viv_html(w)+buys_html(w)+
             (f'<div class="wsocial" data-stats="{wine_key(w["ko"])}" hidden></div>' if MEMBERS_OPEN else '')+
             (price_html(w,link=rel+wine_path(w)) if w.get('price') else '')+
-            f'<div class="wacts"><a class="btn line sm" href="#contact" data-contact data-wine="{esc(w["ko"])}" data-ask="{wine_key(w["ko"])}">{"주문 문의" if w.get("price") else "가격 문의"}</a>'+(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기"><svg viewBox="10 8 130 120" aria-hidden="true"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></svg><span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')+f'{post}</div></div></li>')
+            f'<div class="wacts">{cart_btn(w)}<a class="btn line sm" href="#contact" data-contact data-wine="{esc(w["ko"])}" data-ask="{wine_key(w["ko"])}">{"주문 문의" if w.get("price") else "가격 문의"}</a>'+(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기"><svg viewBox="10 8 130 120" aria-hidden="true"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></svg><span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')+f'{post}</div></div></li>')
 # ── 가격 공개 와인 개별 페이지 (2026-11-24 도하: 1개월 내 받은 단가 + 데일리샷 최저가 비교, 마진 30% 이상만) ──
 def viv_html(w):
     """Vivino 평점(2026-11-25 도하: 카드 눌러 들어가면 비비노 평점도 보이게). wines.json vivino={r,n,url}."""
@@ -1586,7 +1594,7 @@ def page_wine(rel,w):
         {price_html(w,cls='wprice big') if w.get('price') else ''}
         <table class="wfacts">{rows}</table>
         <p>{esc(wine_desc(w))} <a class="textlink" href="{rel}shop/#order">픽업·배송 안내 →</a><a class="textlink" style="margin-left:18px" href="{rel}shop/#members">멤버 혜택 →</a></p>
-        <div class="wacts"><a class="btn sm" href="#contact" data-contact data-wine="{esc(w['ko'])}" data-ask="{wine_key(w['ko'])}">{ask}</a><button class="btn line sm wshare" type="button" data-share="{BASE}/{wine_path(w)}" data-title="{esc(w['ko'])}">링크 보내기</button>{(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기"><svg viewBox="10 8 130 120" aria-hidden="true"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></svg><span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')}{post}</div>
+        <div class="wacts">{cart_btn(w)}<a class="btn {'line ' if not w.get('disc') else ''}sm" href="#contact" data-contact data-wine="{esc(w['ko'])}" data-ask="{wine_key(w['ko'])}">{ask}</a><button class="btn line sm wshare" type="button" data-share="{BASE}/{wine_path(w)}" data-title="{esc(w['ko'])}">링크 보내기</button>{(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기"><svg viewBox="10 8 130 120" aria-hidden="true"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></svg><span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')}{post}</div>
         <p class="savenote" data-save-note hidden></p>
         {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 수입사 가격이 바뀌면 달라질 수 있어요.</p>' if w.get('price') else ''}
       </div>
@@ -1821,7 +1829,7 @@ def write_taste_share():
 import hashlib as _hashlib
 def wine_key(ko): return 'w'+_hashlib.md5(ko.encode('utf-8')).hexdigest()[:10]   # tools/ledger_export.py 와 같은 규칙
 def wine_index_json():
-    idx={wine_key(w['ko']):{k:v for k,v in (('k',w['ko']),('i',w.get('img','')),('s',w['style']),('c',w['country']),('p',w.get('post',''))) if v} for w in WINES}
+    idx={wine_key(w['ko']):{k:v for k,v in (('k',w['ko']),('i',w.get('img','')),('s',w['style']),('c',w['country']),('p',w.get('post','')),('l',w.get('list_price') or 0),('n',1 if w['now'] else 0),('u',wine_path(w)),('x',1 if w.get('special') else 0),('d',1 if w.get('disc') else 0)) if v} for w in WINES}
     return json.dumps(idx,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 KAKAO_BTN='<button class="btn social kakao" type="button" data-login-provider="kakao">카카오로 시작하기</button>'
 GOOGLE_BTN='<button class="btn social google" type="button" data-login-provider="google">구글로 시작하기</button>'
@@ -1897,6 +1905,56 @@ def page_me(rel):
         <div class="ctas" style="margin-top:12px"><button class="btn wine" type="submit">저장</button><span class="muted small" data-me-msg aria-live="polite"></span></div>
         <p class="meout"><button class="textlink" type="button" data-logout>로그아웃</button> · <button class="textlink" type="button" data-me-delete>회원 탈퇴</button></p>
       </form>
+    </div>
+  </div>
+  <script type="application/json" id="wine-index">{wine_index_json()}</script>
+</section>"""
+def page_cart(rel):
+    pol=PRIVACY_SNIPPET.format(items='이름, 휴대폰 번호, 주문할 와인·병 수, 받는 방법·결제 방법, 방문 희망 일시, 요청 내용',rel=rel)
+    return f"""
+<section class="sec tight" id="cart">
+  <div class="wrap" data-cart-page>
+    <span class="kicker">장바구니</span>
+    <h1>담아 둔 와인</h1>
+    <p class="lead2">주문 요청을 보내 주시면 재고와 가격을 확인해 카톡이나 문자로 연락드려요. 결제는 그다음에 계좌이체나 매장에서 하시면 돼요.</p>
+    <div class="cartempty" data-cart-empty hidden>
+      <p>아직 담은 와인이 없어요.</p>
+      <div class="ctas"><a class="btn wine" href="{rel}wines/">와인 목록 보기</a><a class="btn line" href="{rel}taste/">와인 심리테스트</a></div>
+    </div>
+    <div class="cartgrid" data-cart-full hidden>
+      <div>
+        <ul class="cartlist" data-cart-list></ul>
+        <div class="cartsum" data-cart-sum></div>
+        <p class="note" data-cart-login hidden><a class="textlink" href="{rel}login/?next=/cart/">로그인</a>하면 승인된 회원은 특가로 합계를 볼 수 있어요.</p>
+      </div>
+      <div class="formbox">
+        <form id="f-order" data-cart-form novalidate="">
+          <h2 class="formh">주문 요청</h2>
+          <div class="row">
+            <label>이름<input id="o-name" type="text" maxlength="40" required autocomplete="name"></label>
+            <label>휴대폰 번호<input id="o-phone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" required autocomplete="tel"></label>
+          </div>
+          <fieldset class="opts"><legend>받는 방법</legend>
+            <label class="check"><input type="radio" name="o-get" value="매장 픽업" checked><span><b>매장에서 받기</b> 성수동 매장으로 오셔서 가져가요.</span></label>
+            <label class="check"><input type="radio" name="o-get" value="퀵 배송"><span><b>퀵으로 받기</b> 매장에서 결제하신 뒤 원하시는 곳으로 보내 드려요. 배송비는 따로 안내드려요.</span></label>
+          </fieldset>
+          <fieldset class="opts"><legend>결제 방법</legend>
+            <label class="check"><input type="radio" name="o-pay" value="미리 계좌이체" checked><span><b>미리 계좌이체</b> 확인 연락 때 계좌를 알려 드려요.</span></label>
+            <label class="check"><input type="radio" name="o-pay" value="매장에서 결제"><span><b>매장에서 결제</b> 오셔서 카드나 현금으로 결제해요.</span></label>
+          </fieldset>
+          <label>방문 희망 날짜·시간<input id="o-when" type="text" maxlength="60" placeholder="예: 12월 5일 금요일 저녁 7시쯤"></label>
+          <label>남기실 말<textarea id="o-note" maxlength="500" placeholder="예: 선물 포장 부탁드려요, 없는 와인은 비슷한 걸로 추천해 주세요"></textarea></label>
+          <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="consent">
+            <label class="check"><input id="o-age" type="checkbox" required><span>[필수] 만 19세 이상이에요.</span></label>
+            <label class="check"><input id="o-privacy" type="checkbox" required><span>[필수] 개인정보 수집·이용에 동의해요.</span></label>
+            {pol}
+          </div>
+          <button class="btn wine" type="submit">주문 요청 보내기</button>
+          <p class="muted small">아직 결제되지 않아요. 땡큐와인은 방문 전 예약이 꼭 필요해서, 확인 연락 때 오실 시간을 같이 정해요. 무료 배송은 없어요.</p>
+        </form>
+        <div class="done" hidden role="status" data-cart-done></div>
+      </div>
     </div>
   </div>
   <script type="application/json" id="wine-index">{wine_index_json()}</script>
@@ -2028,7 +2086,7 @@ def push_admin_html():
         <script src="../assets/push-admin.js?v={ASSET_V}" defer></script>
       </div>"""
 
-BUILDERS={'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
+BUILDERS={'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
 
 PREVIEW=False
 AI_BOTS=['GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','anthropic-ai','Google-Extended','Googlebot','Bingbot','PerplexityBot','Perplexity-User','Yeti','Applebot','Applebot-Extended','DuckAssistBot','meta-externalagent','Amazonbot','CCBot']

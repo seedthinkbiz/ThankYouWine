@@ -54,9 +54,9 @@
     profile={...(profile||{}),...row}; return true;
   }
   const subs=[];
-  let lastId='';
-  async function setUser(u){ user=u; if((u&&u.id)!==lastId){lastId=u&&u.id; await loadProfile();} subs.forEach(f=>f(user)); }
-  const onAuth=f=>{subs.push(f); if(!client) f(null)};
+  let lastId='', authReady=false;
+  async function setUser(u){ user=u; if((u&&u.id)!==lastId){lastId=u&&u.id; await loadProfile();} authReady=true; subs.forEach(f=>f(user)); }
+  const onAuth=f=>{subs.push(f); if(!client) f(null); else if(authReady) f(user)};   // 늦게 붙어도 지금 상태를 바로 받아요
   if(client){
     client.auth.getSession().then(({data})=>setUser(data&&data.session?data.session.user:null));
     client.auth.onAuthStateChange((_e,s)=>{setTimeout(()=>setUser(s?s.user:null),0)});
@@ -103,6 +103,125 @@
 
   /* 사이트 와인 목록(키 → 이름·사진·스타일·나라·소개 글) */
   let WI={}; try{WI=JSON.parse(($('#wine-index')||{}).textContent||'{}')}catch(e){}
+
+  /* ---------- 장바구니 화면 (2026-11-30 도하) ----------
+     담은 와인(이 브라우저 저장) → 주문 요청(/api/submit kind=order) → 도하에게 메일·시트 알림.
+     결제는 여기서 하지 않아요(확인 연락 후 계좌이체 또는 매장 결제). 특가는 승인된 회원 브라우저에서만 ty_prices 로 채워요. */
+  const cp=$('[data-cart-page]');
+  /* site.js(아래쪽에서 읽힘)의 window.TYCart 가 준비된 뒤 시작 */
+  if(cp) document.addEventListener('DOMContentLoaded',()=>{
+    const Cart=window.TYCart; if(!Cart) return;
+    const listEl=$('[data-cart-list]',cp), sumEl=$('[data-cart-sum]',cp), emptyEl=$('[data-cart-empty]',cp), fullEl=$('[data-cart-full]',cp);
+    const loginEl=$('[data-cart-login]',cp), form=$('[data-cart-form]',cp), doneEl=$('[data-cart-done]',cp);
+    const won=n=>Number(n).toLocaleString('ko-KR')+'원';
+    let PRICES=null, MEMBER='';   // MEMBER: ''(로그인 안 함) | 'wait'(승인 대기) | 'ok'
+    const items=()=>Cart?Cart.get():[];
+    function line(it){
+      const w=WI[it.k]||{}, name=w.k||it.name||'와인';
+      const pic=w.i?`<div class="wimg"><img src="${REL}${esc(w.i)}" alt="" loading="lazy" width="300" height="480"></div>`:`<div class="wimg none" aria-hidden="true">${$('.logo .mark')?$('.logo .mark').outerHTML:''}</div>`;
+      const meta=[w.s,w.c].filter(Boolean).join(' · ');
+      const r=PRICES&&PRICES[it.k];
+      let price='';
+      if(r){ const p=+r.price, lp=+r.list_price||+w.l||0;
+        price=(lp>p?`<s class="wlist">${won(lp)}</s> `:'')+`<span class="wsale">특가</span> <b>${won(p)}</b>`+(it.n>1?` <span class="muted small">× ${it.n} = ${won(p*it.n)}</span>`:''); }
+      else if(w.l) price=`<span class="muted">정가 ${won(w.l)}</span>`;
+      else price=`<span class="muted">가격은 확인 후 안내</span>`;
+      const st=w.n?'<span class="wbadge now">지금 매장에</span>':'<span class="wbadge order">입고 확인 필요</span>';
+      return `<li class="cartit" data-k="${esc(it.k)}">${pic}<div class="cbody">
+        <div class="wtop"><span class="wstyle">${esc(meta)}</span>${st}</div>
+        <h3>${w.u?`<a href="${REL}${esc(w.u)}">${esc(name)}</a>`:esc(name)}</h3>
+        <p class="cprice">${price}</p>
+        <div class="cqty"><button type="button" class="qb" data-q="-1" aria-label="한 병 빼기">−</button><span aria-live="polite"><b>${it.n}</b>병</span><button type="button" class="qb" data-q="1" aria-label="한 병 더">+</button>
+          <button type="button" class="textlink crm" data-rm>빼기</button></div>
+      </div></li>`;
+    }
+    function paint(){
+      const v=items(); const n=v.reduce((a,x)=>a+x.n,0);
+      emptyEl.hidden=!!v.length; fullEl.hidden=!v.length;
+      if(!v.length){ return; }
+      listEl.innerHTML=v.map(line).join('');
+      let h=`<div><span>모두</span><b>${v.length}종 · ${n}병</b></div>`;
+      if(MEMBER==='ok'&&PRICES){
+        const priced=v.filter(it=>PRICES[it.k]), rest=v.length-priced.length;
+        const tot=priced.reduce((a,it)=>a+(+PRICES[it.k].price)*it.n,0);
+        if(priced.length) h+=`<div class="big"><span>회원 특가 합계${rest?` (${priced.length}종)`:''}</span><b>${won(tot)}</b></div>`;
+        if(rest) h+=`<p class="muted small">${rest}종은 가격을 확인해서 연락드릴 때 알려 드려요.</p>`;
+        h+=`<p class="muted small">특가는 수입사 가격에 따라 달라질 수 있어요. 확인 연락 때 최종 금액을 알려 드려요.</p>`;
+      } else if(MEMBER==='wait'){
+        h+=`<p class="muted small">가입 승인 대기 중이라 지금은 특가가 안 보여요. 가격은 확인 연락 때 알려 드려요.</p>`;
+      } else {
+        h+=`<p class="muted small">가격은 재고를 확인하고 연락드릴 때 알려 드려요.</p>`;
+      }
+      sumEl.innerHTML=h;
+      if(loginEl) loginEl.hidden=!!MEMBER;
+    }
+    listEl.addEventListener('click',e=>{
+      const li=e.target.closest('[data-k]'); if(!li) return;
+      const k=li.dataset.k, v=items(), it=v.find(x=>x.k===k); if(!it) return;
+      const q=e.target.closest('[data-q]');
+      if(q){ it.n=Math.max(1,Math.min(99,it.n+(+q.dataset.q))); Cart.set(v); paint(); return; }
+      if(e.target.closest('[data-rm]')){ Cart.set(v.filter(x=>x.k!==k)); paint(); }
+    });
+    window.addEventListener('storage',e=>{if(e.key==='ty-cart') paint()});
+    paint();
+
+    onAuth(async u=>{
+      if(!u||!client){ MEMBER=''; PRICES=null; paint(); return; }
+      const {data:link}=await client.from('ty_links').select('ref').eq('user_id',u.id).maybeSingle();
+      if(!link){ MEMBER='wait'; paint(); return; }
+      MEMBER='ok';
+      const keys=[...new Set(items().map(x=>x.k))];
+      if(keys.length){
+        const {data}=await client.from('ty_prices').select('wine_key,price,list_price').in('wine_key',keys);
+        PRICES={}; (data||[]).forEach(r=>PRICES[r.wine_key]=r);
+      } else PRICES={};
+      const nm=$('#o-name',form); if(nm&&!nm.value) nm.value=(profile&&profile.name)||'';
+      const ph=$('#o-phone',form); if(ph&&!ph.value&&profile&&profile.phone) ph.value=fmtPhone(profile.phone);
+      paint();
+    });
+
+    /* 퀵은 매장에서 결제한 와인만(2026-11-29 도하) */
+    const syncPay=()=>{
+      const quick=(($('input[name="o-get"]:checked',form)||{}).value||'')==='퀵 배송';
+      const pre=$('input[name="o-pay"][value="미리 계좌이체"]',form), shop=$('input[name="o-pay"][value="매장에서 결제"]',form);
+      if(quick){ shop.checked=true; pre.disabled=true; pre.closest('label').classList.add('off'); }
+      else { pre.disabled=false; pre.closest('label').classList.remove('off'); }
+    };
+    $$('input[name="o-get"]',form).forEach(r=>r.addEventListener('change',syncPay)); syncPay();
+
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const v=items(); if(!v.length){ paint(); return; }
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      const phone=digits($('#o-phone',form).value);
+      if(phone.length<9){ $('#o-phone',form).setCustomValidity('휴대폰 번호를 확인해 주세요'); form.reportValidity(); $('#o-phone',form).setCustomValidity(''); return; }
+      const btn=$('[type="submit"]',form), old=btn.textContent; btn.disabled=true; btn.textContent='보내는 중…';
+      const val=id=>($('#'+id,form).value||'').trim();
+      const get=$('input[name="o-get"]:checked',form).value, pay=$('input[name="o-pay"]:checked',form).value;
+      const wineLines=v.map(it=>`${(WI[it.k]&&WI[it.k].k)||it.name} × ${it.n}병`).join('\n');
+      const fields={'이름':val('o-name'),'휴대폰':fmtPhone(phone),'와인':wineLines,'병 수':`${v.length}종 ${v.reduce((a,x)=>a+x.n,0)}병`,
+        '받는 방법':get,'결제 방법':pay,'방문 희망':val('o-when'),'남기실 말':val('o-note')};
+      const text='[땡큐와인 주문 요청]\n'+Object.entries(fields).filter(([,x])=>x).map(([k,x])=>`${k}: ${x}`).join('\n');
+      const headers={'content-type':'application/json'};
+      try{ if(client){ const {data}=await client.auth.getSession(); const t=data&&data.session&&data.session.access_token; if(t) headers.authorization='Bearer '+t; } }catch(_){}
+      try{
+        const r=await fetch(REL+'api/submit',{method:'POST',headers,body:JSON.stringify({kind:'order',fields,items:v.map(it=>({k:it.k,n:it.n})),website:($('.hp input',form)||{}).value||'',page:location.pathname})});
+        let j=null; try{j=await r.json()}catch(_){}
+        if(!r.ok||!j||!j.ok) throw new Error((j&&j.reason)||'http-'+r.status);
+        Cart.set([]);
+        form.hidden=true;
+        doneEl.innerHTML=`<b>주문 요청을 받았어요</b><p>재고와 가격을 확인해서 ${esc(fmtPhone(phone))}(으)로 카톡이나 문자로 연락드릴게요. 결제와 방문 시간은 그때 같이 정해요.</p><pre class="donelist"></pre><div class="ctas" style="margin-top:4px"><a class="btn line sm" href="${REL}wines/">와인 더 보기</a></div>`;
+        $('.donelist',doneEl).textContent=wineLines;
+        doneEl.hidden=false; $('.cartgrid > div:first-child',cp).hidden=true; doneEl.scrollIntoView({behavior:'smooth',block:'center'});
+      }catch(err){
+        const PH='010-8078-7493';
+        doneEl.innerHTML=`<b>자동 접수가 잠시 안 돼요</b><p class="small muted">아래 내용을 문자나 카카오톡(${PH})으로 보내 주시면 바로 봐 드릴게요. 담은 와인은 그대로 있어요.</p><pre></pre><div class="ctas"><a class="btn wine sm" href="sms:${PH.replace(/-/g,'')}?body=${encodeURIComponent(text)}">문자로 보내기</a><button class="btn line sm" type="button" data-copy-text="">내용 복사</button><button class="btn line sm" type="button" data-back>돌아가기</button></div>`;
+        $('pre',doneEl).textContent=text; $('[data-copy-text]',doneEl).setAttribute('data-copy-text',text);
+        $('[data-back]',doneEl).onclick=()=>{doneEl.hidden=true;form.hidden=false};
+        form.hidden=true; doneEl.hidden=false;
+      }finally{ btn.disabled=false; btn.textContent=old; }
+    });
+  });
 
   /* ---------- 로그인·가입 ---------- */
   const lp=$('[data-login-page]');
