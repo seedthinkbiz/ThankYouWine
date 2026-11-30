@@ -287,15 +287,15 @@
           <div class="linkrow"><input type="hidden" data-ref value="${esc(hit[0].ref)}"><button class="btn wine sm" type="button" data-adopt>확인하고 보여 주기</button></div>`)).join('');
       h+=waiting.map(p=>{
         const hit=hitsOf(p), sel=hit.length===1?hit[0].ref:'';
-        if(!LEDGER) return card(p,'<p class="muted small">장부 파일을 열면 같은 번호 손님을 찾아 드려요.</p>');
+        if(!LEDGER) return card(p,'<p class="muted small">장부 파일을 열면 같은 번호 손님을 찾아 드려요. 장부와 상관없이 바로 승인할 수도 있어요.</p><div class="linkrow"><button class="btn line sm" type="button" data-new>구매 기록 없이 승인</button></div>');
         const status=hit.length===1?'<span class="okmark">번호 일치 · 기존 손님</span>':hit.length>1?'<span class="muted small">같은 번호 손님이 여럿이에요. 골라 주세요.</span>':p.phone?'<span class="muted small">장부에 같은 번호 없음 · 신규 손님으로 보여요</span>':'<span class="muted small">번호를 아직 안 남겼어요</span>';
         return card(p,`<div class="linkrow">${status}</div>${sel?preview(sel):''}
           <div class="linkrow"><select data-ref aria-label="장부 손님"><option value="">장부 손님 고르기</option>${opts.replace(`value="${esc(sel)}"`,`value="${esc(sel)}" selected`)}</select>
           <button class="btn wine sm" type="button" data-link>${sel?'확인하고 연결':'연결'}</button>
-          ${!hit.length?'<button class="btn line sm" type="button" data-new>신규로 시작 (다음 구매부터)</button>':''}</div>`)}).join('');
+          <button class="btn line sm" type="button" data-new>구매 기록 없이 승인</button></div>`)}).join('');   // 2026-11-30 도하: 구매 내역이 없어도 수동 승인
       pend.innerHTML=h||'<p class="muted">검토할 회원이 없어요.</p>';
       linked.innerHTML=LINKS.length?LINKS.map(l=>{const p=PROFILES.find(x=>x.id===l.user_id)||{}, c=custOf(l.ref);
-        const to=isNew(l.ref)?`신규 · ${fmtD(l.since)}부터 쌓는 중(아직 구매 없음)`:`장부 ${esc(c?c.name:l.ref)}${l.since?` · ${fmtD(l.since)} 이후 구매만`:''}`;
+        const to=isNew(l.ref)?`수동 승인 · ${fmtD(l.since)}부터 쌓는 중(아직 구매 없음)`:`장부 ${esc(c?c.name:l.ref)}${l.since?` · ${fmtD(l.since)} 이후 구매만`:''}`;
         return `<article class="arow" data-uid="${esc(l.user_id)}"><div class="ahead2"><b>${esc(p.name||'')}</b><span class="muted small">${esc(p.phone||'')} → ${to} · ${fmtD(l.linked_at)} 연결</span>
           <button class="btn line sm" type="button" data-unlink>연결 끊기</button></div></article>`}).join(''):'<p class="muted">연결된 회원이 아직 없어요.</p>';
       const cnt=$('[data-admin-count]',ap); if(cnt) cnt.textContent=(newbuy.length+waiting.length)?`검토할 회원 ${newbuy.length+waiting.length}명`:'';
@@ -347,11 +347,11 @@
         return; }
       const nb=e.target.closest('[data-new]');
       if(nb){ const uid=nb.closest('[data-uid]').dataset.uid, p=PROFILES.find(x=>x.id===uid)||{};
-        if(!confirm(`${p.name||''}님은 장부 기록이 없는 신규 손님으로 시작할게요. 오늘(${today()}) 이후 구매부터 쌓여요.`)) return;
+        if(!confirm(`${p.name||''}님을 구매 기록 없이 승인할게요. 바로 특가를 볼 수 있고, 내 와인은 오늘(${today()}) 이후 구매부터 쌓여요.`)) return;
         nb.disabled=true;
         const {error}=await client.from('ty_links').insert({user_id:uid,ref:'new-'+uid.replace(/-/g,'').slice(0,20),since:today()});
         if(error){alert('저장하지 못했어요: '+error.message);nb.disabled=false;return}
-        st.textContent=`${p.name||''}님을 신규로 시작했어요. 장부에 같은 번호로 첫 구매가 생기면 여기 '검토할 회원'에 다시 떠요.`; await load(); return; }
+        st.textContent=`${p.name||''}님을 승인했어요. 장부에 같은 번호로 구매가 생기면 여기 '검토할 회원'에 다시 떠서 구매 기록을 이어 붙일 수 있어요.`; await load(); return; }
       const ab=e.target.closest('[data-adopt]');
       if(ab){ const row=ab.closest('[data-uid]'), uid=row.dataset.uid, ref=$('[data-ref]',row).value, l=LINKS.find(x=>x.user_id===uid)||{};
         ab.disabled=true;
