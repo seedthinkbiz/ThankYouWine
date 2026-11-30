@@ -187,7 +187,9 @@
     "r": 3.7,
     "n": 52,
     "url": "https://www.vivino.com/w/12152443"
-   }
+   },
+   "special": true,
+   "list_price": 59000
   },
   {
    "ko": "도멘 그노 뚜헨 소비뇽 블랑",
