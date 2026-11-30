@@ -1538,7 +1538,7 @@ def price_html(w,cls='wprice',link=None):
     p=w['price']; lp=w.get('list_price') or 0
     head_=f'<s class="wlist">정가 {lp:,}원</s> ' if lp>p else ''
     return (f'<p class="{cls} locked" data-price="{wine_key(w["ko"])}">{head_}'
-            f'<a class="wlock" href="/login/" data-price-login>로그인하면 특가 보기</a></p>')
+            f'<a class="wlock" href="/login/" data-price-login>로그인하고 특가 보기</a></p>')
 
 def price_date():
     fn=os.path.join(HERE,'wines.json')
