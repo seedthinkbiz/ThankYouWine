@@ -9744,6 +9744,34 @@
    "list_price": 76800
   },
   {
+   "ko": "볼레 선물박스 1병 세트 (무알콜)",
+   "en": "Bolle Gift Box 1 Bottle (Non-Alcoholic)",
+   "vintage": "",
+   "country": "독일",
+   "region": "",
+   "grape": "블랑 드 블랑·로제 중 선택",
+   "style": "무알콜",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "list_price": 84500
+  },
+  {
+   "ko": "볼레 선물박스 2병 세트 (무알콜)",
+   "en": "Bolle Gift Box 2 Bottles (Non-Alcoholic)",
+   "vintage": "",
+   "country": "독일",
+   "region": "",
+   "grape": "블랑 드 블랑·로제 중 선택",
+   "style": "무알콜",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "list_price": 163500
+  },
+  {
    "ko": "앱솔루트 제로 드라이 (무알콜)",
    "en": "",
    "vintage": "",
@@ -9753,7 +9781,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 32900
   },
   {
    "ko": "까사엠마 지로 로쏘 (무알콜)",
@@ -9765,7 +9795,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36800
   },
   {
    "ko": "까사엠마 지로 비앙코 (무알콜)",
@@ -9777,7 +9809,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36800
   },
   {
    "ko": "콜론나라 아이스마리 제로 스파클링 (무알콜)",
