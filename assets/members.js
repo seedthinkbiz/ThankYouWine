@@ -74,6 +74,30 @@
     if(client) await client.auth.signOut().catch(()=>{}); location.href=REL||'./';
   });
 
+  /* ---------- 특가: 로그인한 회원에게만 (2026-11-30 도하) ----------
+     HTML 에는 정가와 '로그인하면 특가 보기'만 있어요. 로그인하면 ty_prices(로그인한 사람만 읽기)에서 받아 채워요. */
+  const PR=$$('[data-price]');
+  if(PR.length){
+    const back=()=>REL+'login/?next='+encodeURIComponent(location.pathname+location.search);
+    PR.forEach(el=>{const a=$('[data-price-login]',el); if(a) a.href=back();});
+    let done='';
+    onAuth(async u=>{
+      if(!u||!client||done===u.id) return; done=u.id;
+      const keys=[...new Set(PR.map(el=>el.dataset.price))];
+      const {data,error}=await client.from('ty_prices').select('wine_key,price,list_price').in('wine_key',keys);
+      if(error||!data){console.warn('prices',error&&error.message);return}
+      const m={}; data.forEach(r=>m[r.wine_key]=r);
+      const won=n=>n.toLocaleString('ko-KR')+'원';
+      PR.forEach(el=>{const r=m[el.dataset.price]; if(!r) return;
+        const p=+r.price, lp=+r.list_price||0;
+        let h=lp>p?`<s class="wlist">정가 ${won(lp)}</s> <b class="woff">${Math.floor((lp-p)*100/lp)}%</b> <span class="wsale">특가</span> ${won(p)}`:`<span class="wsale">특가</span> ${won(p)}`;
+        const card=el.closest('.wine[data-page]');
+        if(card&&!el.classList.contains('big')) h=`<a href="${esc(card.dataset.page)}">${h}</a>`;
+        el.innerHTML=h; el.classList.add('open'); el.classList.toggle('locked',false);});
+      $$('[data-price-note]').forEach(n=>n.hidden=false);
+    });
+  }
+
   /* 사이트 와인 목록(키 → 이름·사진·스타일·나라·소개 글) */
   let WI={}; try{WI=JSON.parse(($('#wine-index')||{}).textContent||'{}')}catch(e){}
 

@@ -171,7 +171,7 @@ def head(key, rel, page=None, ld=None, og=None):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="{rel}assets/site.css?v={ASSET_V}">
 <script>window.TYW={cfg}</script>
-{MEMBER_SCRIPTS.format(rel=rel,v=ASSET_V) if (key in MEMBER_PAGES or (MEMBERS_OPEN and key in ('wines','wine'))) else ''}
+{MEMBER_SCRIPTS.format(rel=rel,v=ASSET_V) if (key in MEMBER_PAGES or (MEMBERS_OPEN and key in ('wines','wine','taste'))) else ''}
 {ld_script(lds)}</head>
 <body>
 '''
@@ -1529,14 +1529,14 @@ def wine_slug(w):
 _SLUG_SEEN={}
 def wine_path(w): return 'wines/'+wine_slug(w)+'/'
 def price_html(w,cls='wprice',link=None):
-    """가격 표시: 최대 정가 대비 할인율(2026-11-24 도하: 가격 노출 땐 항상 최대 정가 대비 할인율)."""
+    """특가 자리(2026-11-30 도하: 특가는 로그인한 회원에게만).
+    HTML·구조화 데이터·llms.txt 어디에도 특가 숫자를 넣지 않아요. 정가만 두고, 특가는 로그인한 회원 브라우저가
+    Supabase ty_prices(로그인한 사람만 읽기, docs/supabase-prices.sql)에서 받아 채워요(assets/members.js).
+    보일 때는 늘 '정가 X원 N% Y원'(2026-11-24 도하: 최대 정가 대비 할인율)."""
     p=w['price']; lp=w.get('list_price') or 0
-    inner=f'{p:,}원'
-    if lp>p:
-        pct=int((lp-p)*100/lp)
-        inner=f'<s class="wlist">정가 {lp:,}원</s> <b class="woff">{pct}%</b> {p:,}원'
-    if link: inner=f'<a href="{link}">{inner}</a>'
-    return f'<p class="{cls}">{inner}</p>'
+    head_=f'<s class="wlist">정가 {lp:,}원</s> ' if lp>p else ''
+    return (f'<p class="{cls} locked" data-price="{wine_key(w["ko"])}">{head_}'
+            f'<a class="wlock" href="/login/" data-price-login>로그인하면 특가 보기</a></p>')
 
 def price_date():
     fn=os.path.join(HERE,'wines.json')
@@ -1548,10 +1548,9 @@ def ld_wine(w):
     valid=(price_date()+datetime.timedelta(days=30)).isoformat()
     prod={"@context":"https://schema.org","@type":"Product","@id":url+'#product',"name":w['ko'],"alternateName":w.get('en') or None,"url":url,"image":[img],"category":"와인",
           "description":wine_desc(w),"brand":None,
-          "offers":{"@type":"Offer","url":url,"price":w.get('price'),"priceCurrency":"KRW","priceValidUntil":valid,
-                    "availability":"https://schema.org/InStock" if w['now'] else "https://schema.org/BackOrder","itemCondition":"https://schema.org/NewCondition",
+          "offers":{"@type":"Offer","url":url,"availability":"https://schema.org/InStock" if w['now'] else "https://schema.org/BackOrder","itemCondition":"https://schema.org/NewCondition",
                     "seller":{"@id":ORG_ID},"availableAtOrFrom":{"@id":ORG_ID},"areaServed":{"@type":"City","name":"서울"}}}
-    if not w.get('price'): prod.pop('offers')
+    prod.pop('offers')   # 2026-11-30 도하: 특가는 로그인 회원만 → 구조화 데이터에 가격(Offer) 넣지 않음
     prod={k:v for k,v in prod.items() if v is not None}
     return [prod,ld_breadcrumb([('홈',BASE+'/'),('와인 목록',BASE+'/wines/'),(w['ko'],url)])]
 def wine_desc(w):
@@ -1562,7 +1561,7 @@ def wine_desc(w):
         head_=f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '')
         st2='성수동 땡큐와인 매장에 있어요' if w['now'] else '주문하면 받아 드려요' if w.get('order') else '다시 구해 드릴 수 있는지 알아봐 드려요'
         return head_+f". 가격은 문의해 주세요. {st2}."
-    return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + (f". 정가 {w['list_price']:,}원에서 {int((w['list_price']-w['price'])*100/w['list_price'])}% 할인된 땡큐와인 가격 {w['price']:,}원, {st}." if (w.get('list_price') or 0)>w['price'] else f". 땡큐와인 가격 {w['price']:,}원, {st}.")
+    return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + (f". 정가 {w['list_price']:,}원, 땡큐와인 특가는 로그인하면 보여요. {st}." if (w.get('list_price') or 0)>w['price'] else f". 땡큐와인 특가는 로그인하면 보여요. {st}.")
 def page_wine(rel,w):
     where=' '.join(x for x in (w['country'],w['region']) if x)
     rows=''.join(f'<tr><th>{k}</th><td>{esc(v)}</td></tr>' for k,v in (('빈티지',w.get('vintage')),('나라·지역',where),('품종',w.get('grape')),('스타일',w.get('style'))) if v)
@@ -1587,7 +1586,7 @@ def page_wine(rel,w):
         <p>{esc(wine_desc(w))} <a class="textlink" href="{rel}shop/#order">픽업·배송 안내 →</a><a class="textlink" style="margin-left:18px" href="{rel}shop/#members">멤버 혜택 →</a></p>
         <div class="wacts"><a class="btn sm" href="#contact" data-contact data-wine="{esc(w['ko'])}" data-ask="{wine_key(w['ko'])}">{ask}</a><button class="btn line sm wshare" type="button" data-share="{BASE}/{wine_path(w)}" data-title="{esc(w['ko'])}">링크 보내기</button>{(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기"><svg viewBox="10 8 130 120" aria-hidden="true"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></svg><span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')}{post}</div>
         <p class="savenote" data-save-note hidden></p>
-        {f'<p class="note">가격은 {price_date().month}월 {price_date().day}일 기준이에요. 수입사 가격이 바뀌면 달라질 수 있어요.</p>' if w.get('price') else ''}
+        {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 수입사 가격이 바뀌면 달라질 수 있어요.</p>' if w.get('price') else ''}
       </div>
     </div>
   </div>
@@ -2132,7 +2131,7 @@ def build(preview=False):
         emit(out,html,'post')
     for w in WINES:
         path=wine_path(w); rel=rel_for(path); out=os.path.join(ROOT,path,'index.html')
-        page=dict(path=path,title=(f"{w['ko']} 가격 {w['price']:,}원 · 성수 땡큐와인" if w.get('price') else f"{w['ko']} · 성수 땡큐와인"),desc=short(wine_desc(w),150))
+        page=dict(path=path,title=(f"{w['ko']} 특가 · 성수 땡큐와인" if w.get('price') else f"{w['ko']} · 성수 땡큐와인"),desc=short(wine_desc(w),150))
         html=head('wine',rel,page=page,ld=ld_wine(w),og=dict(image=(BASE+'/'+w['img']) if w.get('img') else None))+header(rel,'wines')+'<main>'+page_wine(rel,w)+'</main>\n'+footer(rel)
         emit(out,html,'wine')
     write_taste_share()
