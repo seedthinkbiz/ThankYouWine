@@ -98,7 +98,9 @@
    "img": "assets/wines/w2b1353ce.jpg",
    "vivino": {
     "r": 3.9
-   }
+   },
+   "special": true,
+   "list_price": 35000
   },
   {
    "ko": "네로페르소 아파시멘토",
@@ -410,7 +412,8 @@
     "r": 4.3,
     "n": 11375,
     "url": "https://www.vivino.com/w/5567158"
-   }
+   },
+   "special": true
   },
   {
    "ko": "메이오미 피노 누아",
@@ -745,7 +748,8 @@
    "img": "assets/wines/w11838321.jpg",
    "tags": "l d SCK",
    "push": 3,
-   "rank": 3
+   "rank": 3,
+   "special": true
   },
   {
    "ko": "부 샤르무아 피노 누아",
@@ -1255,7 +1259,8 @@
     "r": 3.7,
     "n": 224,
     "url": "https://www.vivino.com/w/10051174"
-   }
+   },
+   "special": true
   },
   {
    "ko": "이그나시오 마린 올드 바인 가르나차",
@@ -1275,7 +1280,8 @@
     "r": 3.8,
     "n": 403,
     "url": "https://www.vivino.com/w/7285603"
-   }
+   },
+   "special": true
   },
   {
    "ko": "월터 한셀 뀌베 알리스 샤도네이",
@@ -1698,7 +1704,8 @@
    "post": "posts/tarapaca-gran-reserva-cabernet-sauvignon-2023/",
    "img": "assets/wines/wad82ffa2.jpg",
    "tags": "f d M P",
-   "rank": 34
+   "rank": 34,
+   "special": true
   },
   {
    "ko": "따론지노 오렌지 와인",
@@ -1889,7 +1896,8 @@
     "r": 4.1,
     "n": 1663,
     "url": "https://www.vivino.com/w/6897167"
-   }
+   },
+   "special": true
   },
   {
    "ko": "페어히즈 앵커 리제르바",
@@ -2895,7 +2903,8 @@
     "r": 4.2,
     "n": 14310,
     "url": "https://www.vivino.com/w/5952182"
-   }
+   },
+   "special": true
   },
   {
    "ko": "앙리 르블랑 블랑 드 블랑",
