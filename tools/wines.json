@@ -187,7 +187,9 @@
     "r": 3.7,
     "n": 52,
     "url": "https://www.vivino.com/w/12152443"
-   }
+   },
+   "special": true,
+   "list_price": 59000
   },
   {
    "ko": "도멘 그노 뚜헨 소비뇽 블랑",
@@ -209,7 +211,7 @@
     "url": "https://www.vivino.com/w/1401653"
    },
    "special": true,
-   "list_price": 50000
+   "list_price": 59000
   },
   {
    "ko": "드 보르톨리 노블 원",
