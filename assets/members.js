@@ -75,7 +75,7 @@
   });
 
   /* ---------- 특가: 로그인한 회원에게만 (2026-11-30 도하) ----------
-     HTML 에는 정가와 '로그인하면 특가 보기'만 있어요. 로그인하면 ty_prices(로그인한 사람만 읽기)에서 받아 채워요. */
+     HTML 에는 정가와 '로그인하고 특가 보기'만 있어요. 로그인하면 ty_prices(로그인한 사람만 읽기)에서 받아 채워요. */
   const PR=$$('[data-price]');
   if(PR.length){
     const back=()=>REL+'login/?next='+encodeURIComponent(location.pathname+location.search);
