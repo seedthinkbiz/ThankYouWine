@@ -1475,6 +1475,8 @@ def load_wines():
         p=os.path.join(ROOT,w.get('img') or '')
         if w.get('img') and os.path.isfile(p):
             w['img']+='?v='+_hl.md5(open(p,'rb').read()).hexdigest()[:8]
+    for w in W:   # 2026-11-30 도하: 특가 숫자는 저장소(공개)에 두지 않아요. special=true 면 '특가 있음' 표시만(값은 Supabase ty_prices)
+        if w.get('special'): w['price']=1
     W.sort(key=lambda w:(not w['now'],w.get('rank') or 9999,bool(w.get('disc')),not w.get('order'),not w.get('img'),STYLE_ORDER.index(w['style']) if w['style'] in STYLE_ORDER else 99,w['ko']))
     return W
 # 실제 장부 구매 기록에서 뽑은 숫자(tools/wine_buys.py). 가짜 평점은 만들지 않아요.
