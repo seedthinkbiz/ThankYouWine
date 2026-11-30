@@ -296,8 +296,8 @@
       pend.innerHTML=h||'<p class="muted">검토할 회원이 없어요.</p>';
       linked.innerHTML=LINKS.length?LINKS.map(l=>{const p=PROFILES.find(x=>x.id===l.user_id)||{}, c=custOf(l.ref);
         const to=isNew(l.ref)?`수동 승인 · ${fmtD(l.since)}부터 쌓는 중(아직 구매 없음)`:`장부 ${esc(c?c.name:l.ref)}${l.since?` · ${fmtD(l.since)} 이후 구매만`:''}`;
-        return `<article class="arow" data-uid="${esc(l.user_id)}"><div class="ahead2"><b>${esc(p.name||'')}</b><span class="muted small">${esc(p.phone||'')} → ${to} · ${fmtD(l.linked_at)} 연결</span>
-          <button class="btn line sm" type="button" data-unlink>연결 끊기</button></div></article>`}).join(''):'<p class="muted">연결된 회원이 아직 없어요.</p>';
+        return `<article class="arow" data-uid="${esc(l.user_id)}"><div class="ahead2"><button class="aname" type="button" data-view aria-expanded="false" title="손님이 보는 구매 목록 보기"><b>${esc(p.name||'(이름 없음)')}</b> <span aria-hidden="true">▾</span></button><span class="muted small">${esc(p.phone||'')} → ${to} · ${fmtD(l.linked_at)} 연결</span>
+          <button class="btn line sm" type="button" data-unlink>연결 끊기</button></div><div class="aview" data-view-box hidden></div></article>`}).join(''):'<p class="muted">연결된 회원이 아직 없어요.</p>';
       const cnt=$('[data-admin-count]',ap); if(cnt) cnt.textContent=(newbuy.length+waiting.length)?`검토할 회원 ${newbuy.length+waiting.length}명`:'';
     }
     async function load(){
@@ -334,7 +334,28 @@
         LEDGER=j; fileMsg.textContent=`${f.name} · 손님 ${j.customers.length}명 · ${fmtD(j.made)} 만든 파일 (파일은 이 브라우저 안에서만 읽어요)`; render();
       }catch(e){ LEDGER=null; fileMsg.textContent='장부 파일이 아니에요. ledger_export.py 로 만든 파일을 골라 주세요.'; }
     });
+    // 2026-11-30 도하: 관리자 화면에서 회원 이름을 누르면 그 손님 '내 와인'에 보이는 구매 목록을 그대로 봐요
+    async function showView(row){
+      const box=$('[data-view-box]',row), btn=$('[data-view]',row), uid=row.dataset.uid, l=LINKS.find(x=>x.user_id===uid);
+      const open=box.hidden; box.hidden=!open; btn.setAttribute('aria-expanded',open); if(!open||!l) return;
+      box.innerHTML='<p class="muted small">불러오는 중…</p>';
+      const [{data:rows,error},{data:pp},{data:revs}]=await Promise.all([
+        client.from('ty_purchases').select('date,wine_key,wine,qty').eq('ref',l.ref).order('date',{ascending:false}).limit(2000),
+        client.from('ty_prepaid').select('date,kind,amount,label').eq('ref',l.ref).order('date',{ascending:true}).limit(500),
+        client.from('ty_reviews').select('wine_key,stars,note').eq('user_id',uid)]);
+      if(error){box.innerHTML=`<p class="muted small">불러오지 못했어요: ${esc(error.message)}</p>`;return}
+      const R={}; (revs||[]).forEach(r=>R[r.wine_key]=r);
+      const m=new Map(); (rows||[]).forEach(r=>{const g=m.get(r.wine_key)||{key:r.wine_key,wine:r.wine,times:0,qty:0,last:''}; g.times++; g.qty+=r.qty||0; if((r.date||'')>g.last) g.last=r.date||''; m.set(r.wine_key,g)});
+      const ws=[...m.values()].sort((a,b)=>b.last.localeCompare(a.last)), bal=(pp||[]).reduce((a,r)=>a+(r.amount||0),0);
+      const head=`<p class="small"><b>손님 화면 그대로</b> · 산 와인 ${ws.length}종 · 별점 ${ws.filter(g=>R[g.key]&&R[g.key].stars).length}개${(pp||[]).length?` · 선불권 잔액 ${bal.toLocaleString('ko-KR')}원`:''}</p>`;
+      const li=g=>{const w=WI[g.key], r=R[g.key]||{}, nm=w?`<a href="${REL}wines/?w=${esc(g.key)}" target="_blank" rel="noopener">${esc(w.k)}</a>`:esc(g.wine);
+        const b=g.times>1?`${fmtD(g.last)} 외 ${g.times-1}번 더`:fmtD(g.last);
+        return `<li><span>${nm}${r.stars?` <span class="astar">${'★'.repeat(r.stars)}</span>`:''}${r.note?`<br><span class="muted small">“${esc(r.note)}”</span>`:''}</span><span class="muted small">${g.qty||g.times}병 · ${esc(b)}</span></li>`};
+      box.innerHTML=head+(ws.length?`<ul>${ws.map(li).join('')}</ul>`:`<p class="muted small">${l.since?fmtD(l.since)+' 승인 · 아직 기록된 구매가 없어요.':'아직 기록된 구매가 없어요.'}</p>`);
+    }
     ap.addEventListener('click',async e=>{
+      const vb=e.target.closest('[data-view]');
+      if(vb){ showView(vb.closest('[data-uid]')); return; }
       const lb=e.target.closest('[data-link]');
       if(lb){ const row=lb.closest('[data-uid]'), uid=row.dataset.uid, ref=$('[data-ref]',row).value;
         if(!ref){alert('장부 손님을 골라 주세요.');return}
