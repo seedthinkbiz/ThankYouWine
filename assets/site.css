@@ -647,3 +647,7 @@ a.topt{text-decoration:none}
 .wprice .wlock:hover{background:var(--wine);color:#fff;text-decoration:none}
 .wprice .wsale{display:inline-block;font-size:.72em;font-weight:700;color:#fff;background:var(--wine);border-radius:4px;padding:1px 6px;margin-right:4px;vertical-align:2px}
 .wprice .wlock.wait{border-style:dashed;font-weight:500}
+.aname{background:none;border:0;padding:0;font:inherit;color:#7a1f33;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.aview{margin-top:10px;border-top:1px dashed #e6e1dc;padding-top:8px}
+.aview ul{list-style:none;margin:0;padding:0}.aview li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #f2eeea}
+.aview li>span:last-child{white-space:nowrap}.aview .astar{color:#b8860b;letter-spacing:1px}
