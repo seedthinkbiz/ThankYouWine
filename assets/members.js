@@ -83,6 +83,9 @@
     let done='';
     onAuth(async u=>{
       if(!u||!client||done===u.id) return; done=u.id;
+      /* 2026-11-30 도하: 장부 구매 기록이 확인돼 승인(연결)된 회원만 특가. 아니면 '가입 승인 대기 중' */
+      const {data:link}=await client.from('ty_links').select('ref').eq('user_id',u.id).maybeSingle();
+      if(!link){ PR.forEach(el=>{const a=$('[data-price-login]',el); if(a){a.textContent='가입 승인 대기 중'; a.href=REL+'me/'; a.classList.add('wait');}}); return; }
       const keys=[...new Set(PR.map(el=>el.dataset.price))];
       const {data,error}=await client.from('ty_prices').select('wine_key,price,list_price').in('wine_key',keys);
       if(error||!data){console.warn('prices',error&&error.message);return}
@@ -197,8 +200,8 @@
       WINES=group(rows||[]);
       wait.hidden=!!link; box.hidden=!link;
       $('[data-me-wait-msg]',mp).textContent=profile&&profile.phone
-        ?`${fmtPhone(profile.phone)} 번호로 매장 구매 기록을 찾고 있어요. 확인을 마치면 보통 하루 안에 산 와인이 여기에 모이고, 기록이 없으면 다음 구매부터 쌓여요.`
-        :'휴대폰 번호를 남겨 주시면 매장에서 산 와인을 찾아 연결해 드려요.';
+        ?`${fmtPhone(profile.phone)} 번호로 매장 구매 기록을 확인하고 있어요. 구매 기록이 확인되면 가입이 승인되고, 그때부터 땡큐와인 특가와 산 와인을 볼 수 있어요.`
+        :'휴대폰 번호를 남겨 주시면 매장 구매 기록을 확인한 뒤 가입을 승인해 드려요. 승인되면 땡큐와인 특가를 볼 수 있어요.';
       if(link){ if(!WINES.length) list.innerHTML=link.since
           ?`<p class="muted">${fmtD(link.since)} 가입하셨어요. 이제부터 매장에서 사시는 와인이 여기에 차곡차곡 쌓여요.</p>`
           :'<p class="muted">연결됐어요. 아직 기록된 구매가 없어요.</p>'; else paint(); }
