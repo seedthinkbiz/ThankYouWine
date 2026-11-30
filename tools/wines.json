@@ -9725,7 +9725,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 76800
   },
   {
    "ko": "볼레 스파클링 로제 (무알콜)",
@@ -9737,7 +9739,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 76800
   },
   {
    "ko": "앱솔루트 제로 드라이 (무알콜)",
