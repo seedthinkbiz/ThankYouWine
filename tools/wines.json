@@ -11,7 +11,9 @@
    "grape": "",
    "style": "레드",
    "now": false,
-   "post": "posts/n224276297579/"
+   "post": "posts/n224276297579/",
+   "special": true,
+   "list_price": 61800
   },
   {
    "ko": "1865 셀렉티드 빈야드 까베르네 소비뇽",
@@ -30,7 +32,9 @@
     "r": 3.9,
     "n": 9833,
     "url": "https://www.vivino.com/w/6158938"
-   }
+   },
+   "special": true,
+   "list_price": 47700
   },
   {
    "ko": "1865 셀렉티드 빈야드 소비뇽 블랑 (슈퍼픽션 에디션)",
@@ -41,7 +45,9 @@
    "grape": "소비뇽 블랑",
    "style": "화이트",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 47700
   },
   {
    "ko": "게리 패럴 러시안 리버 밸리 셀렉션 샤도네이",
@@ -59,7 +65,9 @@
     "n": 2070,
     "url": "https://www.vivino.com/w/1992789"
    },
-   "img": "assets/wines/w802b7bcb.jpg"
+   "img": "assets/wines/w802b7bcb.jpg",
+   "special": true,
+   "list_price": 71500
   },
   {
    "ko": "게리 패럴 러시안 리버 밸리 셀렉션 피노 누아",
@@ -70,7 +78,9 @@
    "grape": "피노 누아",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 71500
   },
   {
    "ko": "샤토 타눈다 그랜드 바로사 까베르네 소비뇽",
@@ -197,7 +207,9 @@
     "r": 3.8,
     "n": 1597,
     "url": "https://www.vivino.com/w/1401653"
-   }
+   },
+   "special": true,
+   "list_price": 45200
   },
   {
    "ko": "드 보르톨리 노블 원",
@@ -250,7 +262,9 @@
     "r": 3.9,
     "n": 1338,
     "url": "https://www.vivino.com/w/5575062"
-   }
+   },
+   "special": true,
+   "list_price": 69700
   },
   {
    "ko": "라스 쿠아트로 에스타시오네스 아이렌",
@@ -265,7 +279,9 @@
    "img": "assets/wines/wdba650d2.jpg",
    "tags": "l d SCK P",
    "push": 2,
-   "rank": 1
+   "rank": 1,
+   "special": true,
+   "list_price": 11100
   },
   {
    "ko": "라스 쿠아트로 에스타시오네스 템프라니요",
@@ -276,7 +292,9 @@
    "grape": "템프라니요",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 29400
   },
   {
    "ko": "라인헤센 아이스바인",
@@ -289,7 +307,9 @@
    "now": true,
    "post": "",
    "tags": "m s D G",
-   "push": 1
+   "push": 1,
+   "special": true,
+   "list_price": 67300
   },
   {
    "ko": "도멘 루 프레조 샤토뇌프 뒤 파프 루즈",
@@ -337,7 +357,9 @@
     "r": 3.8,
     "n": 59736,
     "url": "https://www.vivino.com/w/83358"
-   }
+   },
+   "special": true,
+   "list_price": 39700
   },
   {
    "ko": "마리 드메 뀌베 19세기 브뤼",
@@ -366,7 +388,9 @@
    "grape": "소비뇽 블랑",
    "style": "화이트",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 33000
   },
   {
    "ko": "막살레 아파시멘토 프리미티보",
@@ -402,7 +426,9 @@
     "r": 4.1,
     "n": 187446,
     "url": "https://www.vivino.com/w/1136137"
-   }
+   },
+   "special": true,
+   "list_price": 59600
   },
   {
    "ko": "모엣 & 샹동 임페리얼 브뤼 3L",
@@ -416,8 +442,8 @@
    "post": "",
    "img": "assets/wines/w75eb9f97.jpg",
    "tags": "l d SC GP",
-   "price": 648000,
-   "rank": 0.5
+   "rank": 0.5,
+   "special": true
   },
   {
    "ko": "모엣 & 샹동 임페리얼 브뤼",
@@ -431,14 +457,14 @@
    "post": "posts/n224201363630/",
    "img": "assets/wines/wa2899b53.jpg",
    "tags": "l d SC GP",
-   "price": 61900,
    "list_price": 95000,
    "order": true,
    "vivino": {
     "r": 4.1,
     "n": 143988,
     "url": "https://www.vivino.com/w/1122095"
-   }
+   },
+   "special": true
   },
   {
    "ko": "모엣 & 샹동 임페리얼 브뤼 레드 에디션",
@@ -464,7 +490,9 @@
    "style": "스위트",
    "now": false,
    "post": "",
-   "img": "assets/wines/w36ce1e71.jpg"
+   "img": "assets/wines/w36ce1e71.jpg",
+   "special": true,
+   "list_price": 31700
   },
   {
    "ko": "모조 쉬라즈",
@@ -488,7 +516,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "img": "assets/wines/w9ddb6f43.jpg"
+   "img": "assets/wines/w9ddb6f43.jpg",
+   "special": true,
+   "list_price": 45300
   },
   {
    "ko": "미라벤토 모스카토 스푸만테",
@@ -505,7 +535,9 @@
     "r": 3.7,
     "n": 81,
     "url": "https://www.vivino.com/w/8948583"
-   }
+   },
+   "special": true,
+   "list_price": 22100
   },
   {
    "ko": "미라벤토 모스카토 핑크 로제",
@@ -517,7 +549,9 @@
    "style": "스파클링",
    "now": true,
    "post": "",
-   "tags": "l s DCK P"
+   "tags": "l s DCK P",
+   "special": true,
+   "list_price": 22100
   },
   {
    "ko": "미션 에스테이트 게뷔르츠트라미너",
@@ -529,7 +563,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "미션 에스테이트 레이트 하비스트",
@@ -599,7 +635,9 @@
    "grape": "리슬링",
    "style": "화이트",
    "now": false,
-   "post": "posts/n224387865002/"
+   "post": "posts/n224387865002/",
+   "special": true,
+   "list_price": 48200
   },
   {
    "ko": "베로체 로쏘",
@@ -634,7 +672,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "img": "assets/wines/w57c36b14.jpg"
+   "img": "assets/wines/w57c36b14.jpg",
+   "special": true,
+   "list_price": 31800
   },
   {
    "ko": "보 비뉴 히어로 프로프라이어터리 레드",
@@ -687,7 +727,8 @@
     "r": 3.6,
     "n": 1747,
     "url": "https://www.vivino.com/w/1662860"
-   }
+   },
+   "special": true
   },
   {
    "ko": "부 샤르무아 소비뇽 블랑-비오니에",
@@ -713,7 +754,8 @@
    "grape": "피노 누아",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true
   },
   {
    "ko": "도멘 데 꺄트르 세종 부르고뉴 에피뇌이 로제",
@@ -741,7 +783,9 @@
    "grape": "",
    "style": "기타",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 12900
   },
   {
    "ko": "르 쁘띠 베레 블랑 드 블랑 스파클링 (무알콜)",
@@ -753,7 +797,9 @@
    "style": "무알콜",
    "now": false,
    "post": "posts/n224478273504/",
-   "img": "assets/wines/wc5f09dc1.jpg"
+   "img": "assets/wines/wc5f09dc1.jpg",
+   "special": true,
+   "list_price": 36700
   },
   {
    "ko": "르 쁘띠 베레 로제 스파클링 (무알콜)",
@@ -764,7 +810,9 @@
    "grape": "",
    "style": "무알콜",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 33000
   },
   {
    "ko": "르 쁘띠 베레 피노 누아 (무알콜)",
@@ -777,7 +825,9 @@
    "now": true,
    "post": "",
    "tags": "l d MC",
-   "rank": 37
+   "rank": 37,
+   "special": true,
+   "list_price": 31200
   },
   {
    "ko": "르 쁘띠 베레 까베르네 소비뇽 (무알콜)",
@@ -788,7 +838,9 @@
    "grape": "까베르네 소비뇽",
    "style": "무알콜",
    "now": false,
-   "post": "posts/n224201411823/"
+   "post": "posts/n224201411823/",
+   "special": true,
+   "list_price": 31200
   },
   {
    "ko": "르 쁘띠 베레 뮈스까 두 스파클링 (무알콜)",
@@ -805,7 +857,9 @@
     "r": 3.1,
     "n": 57,
     "url": "https://www.vivino.com/w/6681392"
-   }
+   },
+   "special": true,
+   "list_price": 36700
   },
   {
    "ko": "샤또 꺄트르 리유",
@@ -864,7 +918,9 @@
     "r": 3.7,
     "n": 2292,
     "url": "https://www.vivino.com/w/1158568"
-   }
+   },
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "샤또 르 종시에 블라이",
@@ -887,7 +943,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "img": "assets/wines/we5247f96.jpg"
+   "img": "assets/wines/we5247f96.jpg",
+   "special": true,
+   "list_price": 42200
   },
   {
    "ko": "도멘 오뜨 브랑드 메를로",
@@ -906,7 +964,9 @@
     "r": 3.2,
     "n": 424,
     "url": "https://www.vivino.com/w/5590579"
-   }
+   },
+   "special": true,
+   "list_price": 25700
   },
   {
    "ko": "샤또 페이라솔 레드",
@@ -919,7 +979,9 @@
    "now": true,
    "post": "posts/n224460009307/",
    "tags": "m d MC",
-   "push": 1
+   "push": 1,
+   "special": true,
+   "list_price": 122900
   },
   {
    "ko": "샹동 브뤼 야라 밸리",
@@ -931,8 +993,8 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "price": 30900,
-   "list_price": 39600
+   "list_price": 39600,
+   "special": true
   },
   {
    "ko": "세디치 브뤼 스푸만테",
@@ -947,7 +1009,8 @@
    "img": "assets/wines/wb8e6ebd2.jpg",
    "tags": "l d SCK P",
    "push": 2,
-   "rank": 7
+   "rank": 7,
+   "special": true
   },
   {
    "ko": "세라믹 모나스트렐",
@@ -958,7 +1021,9 @@
    "grape": "모나스트렐",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 21100
   },
   {
    "ko": "세븐 데들리 레드",
@@ -977,7 +1042,8 @@
     "r": 3.7,
     "n": 3507,
     "url": "https://www.vivino.com/w/5492434"
-   }
+   },
+   "special": true
   },
   {
    "ko": "쉐 되브르 그로 망상",
@@ -996,7 +1062,9 @@
     "r": 4.1,
     "n": 40,
     "url": "https://www.vivino.com/w/11942128"
-   }
+   },
+   "special": true,
+   "list_price": 95400
   },
   {
    "ko": "쉐 되브르 까베르네 소비뇽",
@@ -1014,7 +1082,9 @@
     "n": 499,
     "url": "https://www.vivino.com/w/10887722"
    },
-   "img": "assets/wines/wbc9ec8be.jpg"
+   "img": "assets/wines/wbc9ec8be.jpg",
+   "special": true,
+   "list_price": 95400
   },
   {
    "ko": "쉐 되브르 소비뇽 블랑",
@@ -1031,7 +1101,9 @@
    "img": "assets/wines/wc97b0a65.jpg",
    "vivino": {
     "r": 4.3
-   }
+   },
+   "special": true,
+   "list_price": 95400
   },
   {
    "ko": "스타즈 브뤼 유기농 빈티지 까바",
@@ -1043,7 +1115,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "img": "assets/wines/w9f363ee7.jpg"
+   "img": "assets/wines/w9f363ee7.jpg",
+   "special": true,
+   "list_price": 23500
   },
   {
    "ko": "아니마 네그라 AN/2",
@@ -1121,7 +1195,9 @@
    "post": "",
    "tags": "f o M G",
    "push": 1,
-   "img": "assets/wines/w397809cb.jpg"
+   "img": "assets/wines/w397809cb.jpg",
+   "special": true,
+   "list_price": 107700
   },
   {
    "ko": "엠포리움 프리미티보 디 만두리아",
@@ -1157,7 +1233,9 @@
     "r": 4.5,
     "n": 37146,
     "url": "https://www.vivino.com/w/7073"
-   }
+   },
+   "special": true,
+   "list_price": 259600
   },
   {
    "ko": "오베하 네그라 까베르네 소비뇽 그란 레세르바",
@@ -1254,7 +1332,9 @@
     "n": 1516,
     "url": "https://www.vivino.com/w/1647178"
    },
-   "img": "assets/wines/w2aba9a69.jpg"
+   "img": "assets/wines/w2aba9a69.jpg",
+   "special": true,
+   "list_price": 64200
   },
   {
    "ko": "콜레프리시오 인앤아웃",
@@ -1291,7 +1371,9 @@
     "r": 3.5,
     "n": 106,
     "url": "https://www.vivino.com/w/1141171"
-   }
+   },
+   "special": true,
+   "list_price": 27500
   },
   {
    "ko": "조나단 세갱 꼬뜨 드 쇼슈아 피노 누아 VV",
@@ -1305,7 +1387,9 @@
    "post": "posts/jonathan-seguin-bourgogne-pinot-noir-vv-2024/",
    "img": "assets/wines/w743b7978.jpg",
    "tags": "l d MSC G",
-   "rank": 21
+   "rank": 21,
+   "special": true,
+   "list_price": 56900
   },
   {
    "ko": "조나단 세갱 쇼슈아 '끌로 드 샤리에르'",
@@ -1319,7 +1403,9 @@
    "post": "",
    "img": "assets/wines/w5e5a16a1.jpg",
    "tags": "l d MSC G",
-   "rank": 36
+   "rank": 36,
+   "special": true,
+   "list_price": 53200
   },
   {
    "ko": "첸토리 모스카토 디 파비아",
@@ -1333,14 +1419,14 @@
    "post": "posts/n224460005174/",
    "img": "assets/wines/w836b918a.jpg",
    "tags": "l s DC",
-   "price": 15800,
    "list_price": 20000,
    "rank": 40,
    "vivino": {
     "r": 4.2,
     "n": 1518,
     "url": "https://www.vivino.com/w/2306754"
-   }
+   },
+   "special": true
   },
   {
    "ko": "카르페 디엠 배드 보이즈",
@@ -1359,7 +1445,9 @@
     "n": 1373,
     "url": "https://www.vivino.com/w/5405144"
    },
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 91700
   },
   {
    "ko": "카르페 디엠 페테아스카 네아그라",
@@ -1377,7 +1465,9 @@
     "n": 440,
     "url": "https://www.vivino.com/w/3648149"
    },
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 55000
   },
   {
    "ko": "카르페 디엠 페테아스카 알바",
@@ -1389,7 +1479,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "카르페 디엠 팜므 파탈",
@@ -1401,7 +1493,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "카르페 디엠 비오리카",
@@ -1413,7 +1507,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "카르페 디엠 팜므 인크레더블",
@@ -1425,7 +1521,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "카르페 디엠 소비뇽 블랑",
@@ -1437,7 +1535,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 51400
   },
   {
    "ko": "카르페 디엠 까베르네 소비뇽",
@@ -1449,7 +1549,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 55000
   },
   {
    "ko": "카르페 디엠 퀴베 19/11",
@@ -1461,7 +1563,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 77100
   },
   {
    "ko": "캄피 데안테라 아레 피아노",
@@ -1620,7 +1724,9 @@
    "now": true,
    "post": "posts/il-corno-minaemoro-2017/",
    "img": "assets/wines/w58d4c4ee.jpg",
-   "tags": "m d MC"
+   "tags": "m d MC",
+   "special": true,
+   "list_price": 54000
   },
   {
    "ko": "테누타 카제누오베 키안티 클라시코 리제르바",
@@ -1667,13 +1773,13 @@
    "now": false,
    "post": "",
    "img": "assets/wines/w9b605264.jpg",
-   "price": 41900,
    "list_price": 59000,
    "vivino": {
     "r": 4.1,
     "n": 46419,
     "url": "https://www.vivino.com/w/3704"
-   }
+   },
+   "special": true
   },
   {
    "ko": "티오 페페 피노",
@@ -1726,7 +1832,9 @@
    "grape": "소비뇽 블랑",
    "style": "화이트",
    "now": false,
-   "post": "posts/n224204484729/"
+   "post": "posts/n224204484729/",
+   "special": true,
+   "list_price": 31400
   },
   {
    "ko": "파르동 에 피스 쥘리에나",
@@ -1794,9 +1902,9 @@
    "post": "posts/n224232788227/",
    "img": "assets/wines/wdea0be5d.jpg",
    "tags": "f d M",
-   "price": 39000,
    "list_price": 52000,
-   "rank": 11
+   "rank": 11,
+   "special": true
   },
   {
    "ko": "폰 비닝 윈윈 리슬링",
@@ -1838,7 +1946,9 @@
    "now": true,
    "post": "posts/n224453586665/",
    "tags": "m s DC",
-   "push": 1
+   "push": 1,
+   "special": true,
+   "list_price": 47700
   },
   {
    "ko": "폴레츠키 토카이 아쑤 5 푸토뇨스 (500ml)",
@@ -1850,7 +1960,9 @@
    "style": "스위트",
    "now": true,
    "post": "posts/n224453586665/",
-   "tags": "m s DC G"
+   "tags": "m s DC G",
+   "special": true,
+   "list_price": 68600
   },
   {
    "ko": "폴레츠키 토카이 아쑤 6 푸토뇨스 (500ml)",
@@ -1863,7 +1975,9 @@
    "now": true,
    "post": "posts/n224453586665/",
    "tags": "m s DC G",
-   "rank": 33
+   "rank": 33,
+   "special": true,
+   "list_price": 98200
   },
   {
    "ko": "프로두토리 델 바르바레스코",
@@ -1909,7 +2023,9 @@
    "grape": "",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 113700
   },
   {
    "ko": "피에르 아르망 마콩 빌라주 블랑",
@@ -1924,7 +2040,9 @@
    "img": "assets/wines/wf5d8e658.jpg",
    "tags": "m d SC",
    "push": 1,
-   "rank": 32
+   "rank": 32,
+   "special": true,
+   "list_price": 54300
   },
   {
    "ko": "하셀그로브 '디 올드 넛' (500ml)",
@@ -1952,7 +2070,9 @@
    "grape": "쉬라즈",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 90300
   },
   {
    "ko": "다렌버그 싱글 빈야드 쉬라즈 '리틀 베니스'",
@@ -1971,7 +2091,9 @@
     "r": 4.1,
     "n": 107,
     "url": "https://www.vivino.com/w/1723559"
-   }
+   },
+   "special": true,
+   "list_price": 84800
   },
   {
    "ko": "도멘 데 떼레 정띠에 부르고뉴 샤르도네",
@@ -1982,7 +2104,9 @@
    "grape": "샤르도네",
    "style": "화이트",
    "now": false,
-   "post": "posts/n224295797954/"
+   "post": "posts/n224295797954/",
+   "special": true,
+   "list_price": 41100
   },
   {
    "ko": "도멘 데 떼레 정띠에 부르고뉴 피노 누아",
@@ -1993,7 +2117,9 @@
    "grape": "피노 누아",
    "style": "레드",
    "now": false,
-   "post": "posts/n224295797954/"
+   "post": "posts/n224295797954/",
+   "special": true,
+   "list_price": 41100
   },
   {
    "ko": "돔 페리뇽",
@@ -2005,7 +2131,9 @@
    "style": "스파클링",
    "now": false,
    "post": "posts/n224126266650/",
-   "img": "assets/wines/w73cd6548.jpg"
+   "img": "assets/wines/w73cd6548.jpg",
+   "special": true,
+   "list_price": 517500
   },
   {
    "ko": "디안데 멘도사 말벡",
@@ -2016,7 +2144,9 @@
    "grape": "말벡",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 16500
   },
   {
    "ko": "라 플로르 말벡",
@@ -2027,7 +2157,9 @@
    "grape": "말벡",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 42600
   },
   {
    "ko": "라 플로르 블렌드",
@@ -2092,7 +2224,9 @@
     "r": 4.1,
     "n": 15917,
     "url": "https://www.vivino.com/w/1182890"
-   }
+   },
+   "special": true,
+   "list_price": 30100
   },
   {
    "ko": "나헤 리슬링 파인헤르브",
@@ -2116,7 +2250,9 @@
    "style": "화이트",
    "now": false,
    "post": "posts/n224479436575/",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 132000
   },
   {
    "ko": "마르케스 데 테나 레세르바",
@@ -2127,7 +2263,9 @@
    "grape": "",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 11100
   },
   {
    "ko": "몬테스 알파 까베르네 소비뇽",
@@ -2175,7 +2313,9 @@
    "style": "화이트",
    "now": false,
    "post": "posts/baron-de-baussac-colombard-sauvignon-2023-224224815779/",
-   "img": "assets/wines/wa52eb757.jpg"
+   "img": "assets/wines/wa52eb757.jpg",
+   "special": true,
+   "list_price": 23200
   },
   {
    "ko": "바롱 드 보삭 메를로",
@@ -2187,7 +2327,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "img": "assets/wines/w4b12925b.jpg"
+   "img": "assets/wines/w4b12925b.jpg",
+   "special": true,
+   "list_price": 18400
   },
   {
    "ko": "발레피치올라 키안티 클라시코 매그넘",
@@ -2199,7 +2341,9 @@
    "style": "레드",
    "now": false,
    "post": "posts/n224338607257/",
-   "img": "assets/wines/w6f528e9c.jpg"
+   "img": "assets/wines/w6f528e9c.jpg",
+   "special": true,
+   "list_price": 99900
   },
   {
    "ko": "버나드 론클라스 셀렉션 브뤼",
@@ -2211,7 +2355,9 @@
    "style": "스파클링",
    "now": true,
    "post": "posts/bernard-lonclas-selection-brut/",
-   "img": "assets/wines/wb9b935d0.jpg"
+   "img": "assets/wines/wb9b935d0.jpg",
+   "special": true,
+   "list_price": 81600
   },
   {
    "ko": "뵈브 클리코 옐로우 라벨",
@@ -2298,7 +2444,9 @@
     "r": 3.7,
     "n": 250,
     "url": "https://www.vivino.com/w/2851473"
-   }
+   },
+   "special": true,
+   "list_price": 63900
   },
   {
    "ko": "빔바젠 샤도네이",
@@ -2354,7 +2502,9 @@
    "grape": "쉬라즈",
    "style": "레드",
    "now": false,
-   "post": "posts/n224267328226/"
+   "post": "posts/n224267328226/",
+   "special": true,
+   "list_price": 33000
   },
   {
    "ko": "샤또 딸보",
@@ -2377,7 +2527,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "img": "assets/wines/w8c669a00.jpg"
+   "img": "assets/wines/w8c669a00.jpg",
+   "special": true,
+   "list_price": 55000
   },
   {
    "ko": "샤또 보빌라쥬 메독 크뤼 부르주아",
@@ -2390,13 +2542,13 @@
    "now": false,
    "post": "posts/n224460008014/",
    "img": "assets/wines/w1f0d998e.jpg",
-   "price": 31000,
    "list_price": 43000,
    "vivino": {
     "r": 3.8,
     "n": 3109,
     "url": "https://www.vivino.com/w/1214321"
-   }
+   },
+   "special": true
   },
   {
    "ko": "샤또 퓌게로",
@@ -2429,7 +2581,9 @@
    "grape": "",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 63300
   },
   {
    "ko": "드 브노쥬 루이 15세 브뤼",
@@ -2470,7 +2624,9 @@
     "r": 3.5,
     "n": 4290,
     "url": "https://www.vivino.com/w/71214"
-   }
+   },
+   "special": true,
+   "list_price": 26500
   },
   {
    "ko": "쿠수마노 샤도네이",
@@ -2493,7 +2649,9 @@
    "grape": "",
    "style": "스파클링",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 604100
   },
   {
    "ko": "클라우디 베이 소비뇽 블랑",
@@ -2506,13 +2664,13 @@
    "now": false,
    "post": "posts/n224453393740/",
    "img": "assets/wines/w907729c0.jpg",
-   "price": 47900,
    "list_price": 59400,
    "vivino": {
     "r": 4.2,
     "n": 95493,
     "url": "https://www.vivino.com/w/18978"
-   }
+   },
+   "special": true
   },
   {
    "ko": "클라우디 베이 펠로루스",
@@ -2525,13 +2683,13 @@
    "now": false,
    "post": "",
    "img": "assets/wines/w019133d4.jpg",
-   "price": 40900,
    "list_price": 58000,
    "vivino": {
     "r": 3.9,
     "n": 3208,
     "url": "https://www.vivino.com/w/18981"
-   }
+   },
+   "special": true
   },
   {
    "ko": "킴 크로포드 소비뇽 블랑",
@@ -2545,7 +2703,9 @@
    "post": "posts/kim-crawford-sauvignon-blanc/",
    "img": "assets/wines/w9b21ad0a.jpg",
    "tags": "l d SKC P",
-   "rank": 31
+   "rank": 31,
+   "special": true,
+   "list_price": 41900
   },
   {
    "ko": "케이머스 나파 밸리 까베르네 소비뇽",
@@ -2557,7 +2717,9 @@
    "style": "레드",
    "now": false,
    "post": "posts/caymus-napa-cabernet-sauvignon/",
-   "img": "assets/wines/w48ff7660.jpg"
+   "img": "assets/wines/w48ff7660.jpg",
+   "special": true,
+   "list_price": 207200
   },
   {
    "ko": "토마스 슈미트 프라이빗 컬렉션 아우스레제",
@@ -2571,7 +2733,8 @@
    "post": "posts/n224450325523/",
    "img": "assets/wines/w1d3e05b4.jpg",
    "tags": "m s DCK G",
-   "rank": 18
+   "rank": 18,
+   "special": true
   },
   {
    "ko": "토타라 말버러 소비뇽 블랑",
@@ -2602,7 +2765,9 @@
     "r": 4.0,
     "n": 36880,
     "url": "https://www.vivino.com/w/6234233"
-   }
+   },
+   "special": true,
+   "list_price": 139700
   },
   {
    "ko": "페라리 로제",
@@ -2613,7 +2778,9 @@
    "grape": "",
    "style": "스파클링",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 82600
   },
   {
    "ko": "포지오 레 볼피 로마 로쏘",
@@ -2625,13 +2792,13 @@
    "style": "레드",
    "now": false,
    "post": "posts/n224473827548/",
-   "price": 37000,
    "list_price": 53000,
    "vivino": {
     "r": 4.0,
     "n": 13386,
     "url": "https://www.vivino.com/w/5778001"
-   }
+   },
+   "special": true
   },
   {
    "ko": "피오 체사레 바롤로",
@@ -2642,7 +2809,9 @@
    "grape": "네비올로",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 183400
   },
   {
    "ko": "도시오 바롤로 부시아",
@@ -2653,7 +2822,9 @@
    "grape": "네비올로",
    "style": "레드",
    "now": false,
-   "post": "posts/n224200143851/"
+   "post": "posts/n224200143851/",
+   "special": true,
+   "list_price": 363100
   },
   {
    "ko": "피타스 퀴베 프레스티지",
@@ -2677,7 +2848,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "img": "assets/wines/w41d575b3.jpg"
+   "img": "assets/wines/w41d575b3.jpg",
+   "special": true,
+   "list_price": 64200
   },
   {
    "ko": "피타스 샤르도네",
@@ -2689,7 +2862,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "img": "assets/wines/wbc2cadab.jpg"
+   "img": "assets/wines/wbc2cadab.jpg",
+   "special": true,
+   "list_price": 55000
   },
   {
    "ko": "찰스 가데 프레스티지 밀레짐",
@@ -2746,14 +2921,14 @@
    "img": "assets/wines/we955fdbe.jpg",
    "tags": "f d M G",
    "push": 3,
-   "price": 399000,
    "list_price": 399000,
    "rank": 17,
    "vivino": {
     "r": 4.6,
     "n": 56406,
     "url": "https://www.vivino.com/w/4086"
-   }
+   },
+   "special": true
   },
   {
    "ko": "인도미타 그란 레세르바 까베르네 소비뇽",
@@ -2797,7 +2972,9 @@
    "grape": "프리미티보",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 55000
   },
   {
    "ko": "카스텔로 로드리고 투리가 나시오날",
@@ -2808,7 +2985,9 @@
    "grape": "투리가 나시오날",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 27500
   },
   {
    "ko": "꼬또 데 이마스 그란 레세르바",
@@ -2820,7 +2999,9 @@
    "style": "레드",
    "now": false,
    "post": "posts/coto-de-imaz-gran-reserva-2020/",
-   "img": "assets/wines/w4b2fa9d8.jpg"
+   "img": "assets/wines/w4b2fa9d8.jpg",
+   "special": true,
+   "list_price": 58700
   },
   {
    "ko": "리오하 보르돈 그란 레세르바",
@@ -2832,7 +3013,9 @@
    "style": "레드",
    "now": false,
    "post": "posts/n224473828396/",
-   "img": "assets/wines/w5b4b808e.jpg"
+   "img": "assets/wines/w5b4b808e.jpg",
+   "special": true,
+   "list_price": 82600
   },
   {
    "ko": "오메나헤 아 돈키호테 로블레",
@@ -2887,7 +3070,9 @@
    "grape": "",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 104400
   },
   {
    "ko": "마셋 제로 무알콜 스파클링 화이트",
@@ -2992,7 +3177,9 @@
    "style": "레드",
    "now": false,
    "post": "posts/textbook-napa-cabernet-sauvignon/",
-   "img": "assets/wines/w78cd239d.jpg"
+   "img": "assets/wines/w78cd239d.jpg",
+   "special": true,
+   "list_price": 91400
   },
   {
    "ko": "베도바 사페라비",
@@ -3249,7 +3436,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "img": "assets/wines/wa09f3e6a.jpg"
+   "img": "assets/wines/wa09f3e6a.jpg",
+   "special": true,
+   "list_price": 27500
   },
   {
    "ko": "해리스 파커 샤도네이",
@@ -3261,7 +3450,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "img": "assets/wines/w928aab6b.jpg"
+   "img": "assets/wines/w928aab6b.jpg",
+   "special": true,
+   "list_price": 55000
   },
   {
    "ko": "해리스 파커 피노 누아",
@@ -3272,7 +3463,9 @@
    "grape": "피노 누아",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 64200
   },
   {
    "ko": "오트레 쉬라",
@@ -3283,7 +3476,9 @@
    "grape": "쉬라",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 77100
   },
   {
    "ko": "오트레 프리미티보",
@@ -3294,7 +3489,9 @@
    "grape": "프리미티보",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 17500
   },
   {
    "ko": "오트레 피아노",
@@ -3316,7 +3513,9 @@
    "grape": "샤르도네",
    "style": "화이트",
    "now": false,
-   "post": ""
+   "post": "",
+   "special": true,
+   "list_price": 62400
   },
   {
    "ko": "1879 S 까베르네 소비뇽 미니 187ml",
@@ -3328,7 +3527,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 6100
   },
   {
    "ko": "1879 SC 샤도네이 미니 187ml",
@@ -3340,7 +3541,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 6100
   },
   {
    "ko": "1879 D 람부르스코 미니 187ml",
@@ -3352,7 +3555,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 8100
   },
   {
    "ko": "1879 G 모스카토 미니 187ml",
@@ -3364,7 +3569,9 @@
    "style": "스위트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 9100
   },
   {
    "ko": "1879 W 까사미엔또 레드",
@@ -3376,7 +3583,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 10700
   },
   {
    "ko": "1879 W 까사미엔또 화이트",
@@ -3388,7 +3597,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 10700
   },
   {
    "ko": "1879 E 까스띠요 델 꼬미다 레드",
@@ -3400,7 +3611,9 @@
    "style": "스위트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 14800
   },
   {
    "ko": "1879 S 까베르네 소비뇽",
@@ -3413,13 +3626,13 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 23000,
    "list_price": 40000,
    "vivino": {
     "r": 3.0,
     "n": 187,
     "url": "https://www.vivino.com/w/4187958"
-   }
+   },
+   "special": true
   },
   {
    "ko": "1879 SC 샤도네이",
@@ -3432,13 +3645,13 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 20000,
    "list_price": 40000,
    "vivino": {
     "r": 3.2,
     "n": 31,
     "url": "https://www.vivino.com/w/7418352"
-   }
+   },
+   "special": true
   },
   {
    "ko": "1879 G 모스카토",
@@ -3451,8 +3664,8 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 32000,
-   "list_price": 45000
+   "list_price": 45000,
+   "special": true
   },
   {
    "ko": "1879 B 샤또 테르 블랑슈",
@@ -3476,7 +3689,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 33300
   },
   {
    "ko": "1879 D 브라케토",
@@ -3500,7 +3715,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 42400
   },
   {
    "ko": "1879 AS 쉬라즈",
@@ -3512,7 +3729,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 48500
   },
   {
    "ko": "1879 A 까베르네 소비뇽 리제르바",
@@ -3524,7 +3743,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 62600
   },
   {
    "ko": "1879 T 발폴리첼라 리파소 (티나찌)",
@@ -3548,7 +3769,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 177500
   },
   {
    "ko": "1879 C 샤또뇌프 뒤 파프 매그넘 1.5L",
@@ -3572,7 +3795,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 10700
   },
   {
    "ko": "까사 델 캄포 화이트",
@@ -3584,7 +3809,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 10700
   },
   {
    "ko": "테라 바이샤 레드",
@@ -3596,7 +3823,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 10700
   },
   {
    "ko": "테라 바이샤 화이트",
@@ -3608,7 +3837,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 10700
   },
   {
    "ko": "까스띠요 델 사비나르 레드",
@@ -3645,8 +3876,8 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 14000,
-   "list_price": 35000
+   "list_price": 35000,
+   "special": true
   },
   {
    "ko": "라 코마르카 레드",
@@ -3658,7 +3889,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 12200
   },
   {
    "ko": "라스 라네라스 세미 스위트 화이트",
@@ -3670,7 +3903,9 @@
    "style": "스위트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 12200
   },
   {
    "ko": "토로 네그로 세미 스위트",
@@ -3683,8 +3918,8 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 14500,
-   "list_price": 35000
+   "list_price": 35000,
+   "special": true
   },
   {
    "ko": "그랑비아 스위트 레드",
@@ -3696,7 +3931,9 @@
    "style": "스위트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 14800
   },
   {
    "ko": "드 루시오 프리잔떼 로제",
@@ -3708,7 +3945,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 15600
   },
   {
    "ko": "드 루시오 프리잔떼 화이트",
@@ -3720,7 +3959,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 15600
   },
   {
    "ko": "핀카 엘 푼탈 템프라니요",
@@ -3732,7 +3973,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 17800
   },
   {
    "ko": "핀카 엘 푼탈 소비뇽 블랑",
@@ -3744,7 +3987,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 17800
   },
   {
    "ko": "엘 미라클 No.1 레드",
@@ -3757,13 +4002,13 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 33000,
    "list_price": 60000,
    "vivino": {
     "r": 3.6,
     "n": 3455,
     "url": "https://www.vivino.com/w/8559285"
-   }
+   },
+   "special": true
   },
   {
    "ko": "엘 미라클 No.3 화이트",
@@ -3775,7 +4020,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36300
   },
   {
    "ko": "언리얼 오가닉 레드",
@@ -3823,7 +4070,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "마셋 리오하 템프라니요",
@@ -3835,7 +4084,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "버메스터 10년 토니 포트",
@@ -3847,7 +4098,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 119200
   },
   {
    "ko": "버메스터 20년 토니 포트",
@@ -3859,7 +4112,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 174200
   },
   {
    "ko": "버메스터 30년 토니 포트",
@@ -3871,7 +4126,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 271400
   },
   {
    "ko": "버메스터 40년 토니 포트",
@@ -3883,7 +4140,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 410700
   },
   {
    "ko": "버메스터 레이트 보틀드 빈티지 포트",
@@ -3895,7 +4154,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 84400
   },
   {
    "ko": "버메스터 루비 포트",
@@ -3907,7 +4168,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "버메스터 소토 보체 리제르바 루비 포트",
@@ -3919,7 +4182,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 67900
   },
   {
    "ko": "버메스터 작키 클럽 리제르바 토니 포트",
@@ -3931,7 +4196,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 80700
   },
   {
    "ko": "버메스터 토니 포트",
@@ -3955,7 +4222,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "파니에 벨루아 브뤼 블랑",
@@ -3967,7 +4236,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 260400
   },
   {
    "ko": "파니에 빈티지 브뤼",
@@ -3979,7 +4250,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 163200
   },
   {
    "ko": "파니에 빈티지 블랑 드 누아",
@@ -3991,7 +4264,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 174200
   },
   {
    "ko": "파니에 클래식 브뤼 로제",
@@ -4003,7 +4278,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 152200
   },
   {
    "ko": "파니에 클래식 브뤼 셀렉션",
@@ -4015,7 +4292,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 130200
   },
   {
    "ko": "파니에 클래식 엑스트라 브뤼",
@@ -4027,7 +4306,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 152200
   },
   {
    "ko": "롤랑 갈라레타 끌로 당 페랑 (프리오랏)",
@@ -4039,7 +4320,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 152200
   },
   {
    "ko": "롤랑 갈라레타 리베라 델 두에로",
@@ -4051,7 +4334,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 78900
   },
   {
    "ko": "롤랑 갈라레타 리오하",
@@ -4063,7 +4348,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 69700
   },
   {
    "ko": "롤랑 갈라레타 루에다",
@@ -4075,7 +4362,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 66000
   },
   {
    "ko": "롤랑 갈라레타 아이코닉",
@@ -4087,7 +4376,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 1294400
   },
   {
    "ko": "롤랑 갈라레타 엘 도세",
@@ -4099,7 +4390,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 143000
   },
   {
    "ko": "에스꼬리후엘라 가스콘 파밀리아 가스콘 말벡",
@@ -4111,7 +4404,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 42200
   },
   {
    "ko": "에스꼬리후엘라 가스콘 파밀리아 가스콘 샤르도네",
@@ -4123,7 +4418,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 42200
   },
   {
    "ko": "에스꼬리후엘라 가스콘 말벡",
@@ -4135,7 +4432,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 51400
   },
   {
    "ko": "에스꼬리후엘라 가스콘 까베르네 소비뇽",
@@ -4147,7 +4446,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 51400
   },
   {
    "ko": "에스꼬리후엘라 가스콘 그랑 리제르바 말벡",
@@ -4159,7 +4460,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 73400
   },
   {
    "ko": "에스꼬리후엘라 가스콘 페퀘냐스 프로두시오네스 말벡",
@@ -4171,7 +4474,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 108200
   },
   {
    "ko": "에스꼬리후엘라 가스콘 페퀘냐스 프로두시오네스 까베르네 소비뇽",
@@ -4183,7 +4488,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 108200
   },
   {
    "ko": "에스꼬리후엘라 가스콘 멕 말벡 까베르네 소비뇽",
@@ -4195,7 +4502,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 168700
   },
   {
    "ko": "에스꼬리후엘라 가스콘 록키 말벡",
@@ -4207,7 +4516,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36700
   },
   {
    "ko": "에스꼬리후엘라 가스콘 서커스 레드 블렌드",
@@ -4219,7 +4530,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31200
   },
   {
    "ko": "에스꼬리후엘라 가스콘 서커스 토론테스",
@@ -4231,7 +4544,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31200
   },
   {
    "ko": "19 크라임스 까베르네 소비뇽",
@@ -4243,7 +4558,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "19 크라임스 레드 블렌드",
@@ -4255,7 +4572,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "19 크라임스 말벡",
@@ -4267,7 +4586,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 45900
   },
   {
    "ko": "19 크라임스 바니쉬드 레드",
@@ -4279,7 +4600,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "19 크라임스 블랑 드 블랑",
@@ -4291,7 +4614,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "19 크라임스 소비뇽 블록",
@@ -4303,7 +4628,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "19 크라임스 쉬라즈",
@@ -4315,7 +4642,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "19 크라임스 업라이징 레드",
@@ -4327,7 +4656,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "19 크라임스 피노 누아",
@@ -4339,7 +4670,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "19 크라임스 하드 샤도네이",
@@ -4351,7 +4684,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "프레이밍햄 F-시리즈 피노 누아",
@@ -4363,7 +4698,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 126500
   },
   {
    "ko": "프레이밍햄 F-시리즈 소비뇽 블랑",
@@ -4375,7 +4712,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 104600
   },
   {
    "ko": "프레이밍햄 피노 누아",
@@ -4387,7 +4726,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 97200
   },
   {
    "ko": "프레이밍햄 클래식 리슬링",
@@ -4399,7 +4740,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 71500
   },
   {
    "ko": "프레이밍햄 소비뇽 블랑",
@@ -4411,7 +4754,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 60500
   },
   {
    "ko": "리본우드 피노 누아",
@@ -4423,7 +4768,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 71500
   },
   {
    "ko": "리본우드 소비뇽 블랑",
@@ -4435,7 +4782,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 45900
   },
   {
    "ko": "아르지올라스 투리가",
@@ -4447,7 +4796,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 388700
   },
   {
    "ko": "아르지올라스 코렘",
@@ -4459,7 +4810,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 205400
   },
   {
    "ko": "아르지올라스 코스테라",
@@ -4471,7 +4824,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 73400
   },
   {
    "ko": "아르지올라스 이셀리스 나스코",
@@ -4483,7 +4838,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 71500
   },
   {
    "ko": "아르지올라스 세네스",
@@ -4495,7 +4852,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 104600
   },
   {
    "ko": "아르지올라스 뻬르데라",
@@ -4507,7 +4866,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 53200
   },
   {
    "ko": "아르지올라스 셀레가스",
@@ -4519,7 +4880,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 51400
   },
   {
    "ko": "아르지올라스 코스타몰리노",
@@ -4531,7 +4894,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 58700
   },
   {
    "ko": "아르지올라스 셀라 로리",
@@ -4543,7 +4908,9 @@
    "style": "로제",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 51400
   },
   {
    "ko": "아르지올라스 이셀리스 모니카",
@@ -4555,7 +4922,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 78900
   },
   {
    "ko": "아르지올라스 이즈 쏠리나스",
@@ -4567,7 +4936,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 97200
   },
   {
    "ko": "제이 로어 싸이프레스 까베르네 소비뇽",
@@ -4579,7 +4950,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 47700
   },
   {
    "ko": "제이 로어 싸이프레스 샤르도네",
@@ -4591,7 +4964,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 47700
   },
   {
    "ko": "제이 로어 와일드 플라워 발디귀에",
@@ -4603,7 +4978,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 66000
   },
   {
    "ko": "제이 로어 베이 미스트 화이트 리슬링",
@@ -4615,7 +4992,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 66000
   },
   {
    "ko": "제이 로어 리버스톤 샤르도네",
@@ -4627,7 +5006,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 73400
   },
   {
    "ko": "제이 로어 로스 오소스 멜롯",
@@ -4639,7 +5020,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 78900
   },
   {
    "ko": "제이 로어 사우스 릿지 쉬라",
@@ -4651,7 +5034,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 78900
   },
   {
    "ko": "제이 로어 세븐 오크 까베르네 소비뇽",
@@ -4663,7 +5048,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 84400
   },
   {
    "ko": "제이 로어 팔콘스 퍼치 피노 누아",
@@ -4675,7 +5062,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 84400
   },
   {
    "ko": "제이 로어 아로요 비스타 샤르도네",
@@ -4687,7 +5076,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 108200
   },
   {
    "ko": "제이 로어 퓨어 파소",
@@ -4699,7 +5090,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 130200
   },
   {
    "ko": "제이 로어 힐탑 까베르네 소비뇽",
@@ -4711,7 +5104,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 165100
   },
   {
    "ko": "제이 로어 뀌베 PAU",
@@ -4723,7 +5118,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 238400
   },
   {
    "ko": "제이 로어 캐롤스 빈야드 까베르네 소비뇽",
@@ -4735,7 +5132,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 302600
   },
   {
    "ko": "마셋 리오하 셀렉시온 크리안자",
@@ -4747,7 +5146,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 53500
   },
   {
    "ko": "세르비올라 레드 1L 팩",
@@ -4771,7 +5172,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 10700
   },
   {
    "ko": "비냐 솔라나 레드 5L 백인박스",
@@ -4831,7 +5234,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 22200
   },
   {
    "ko": "와피 까베르네 소비뇽",
@@ -4843,7 +5248,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 22200
   },
   {
    "ko": "와피 샤도네이",
@@ -4855,7 +5262,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 22200
   },
   {
    "ko": "와피 쉬라",
@@ -4867,7 +5276,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 22200
   },
   {
    "ko": "와피 메를로",
@@ -4891,7 +5302,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 26700
   },
   {
    "ko": "와피 리제르바 메를로 말벡",
@@ -4903,7 +5316,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 26700
   },
   {
    "ko": "피칠레무 레세르바 까베르네 소비뇽",
@@ -4915,7 +5330,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 26700
   },
   {
    "ko": "피칠레무 레세르바 메를로 말벡",
@@ -4927,7 +5344,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 26700
   },
   {
    "ko": "피칠레무 레세르바 소비뇽 블랑",
@@ -4939,7 +5358,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 26700
   },
   {
    "ko": "파눌 레세르바 에스페시알 까베르네 소비뇽",
@@ -4951,7 +5372,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31300
   },
   {
    "ko": "파눌 레세르바 에스페시알 쉬라",
@@ -4963,7 +5386,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31300
   },
   {
    "ko": "파눌 레세르바 에스페시알 샤도네이",
@@ -4975,7 +5400,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31300
   },
   {
    "ko": "파눌 에스칼라타 리미티드 에디션",
@@ -4987,7 +5414,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 48500
   },
   {
    "ko": "피칠레무 아술 프로푼도 리미티드 에디션",
@@ -4999,7 +5428,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 48500
   },
   {
    "ko": "C.E.O 까베르네 소비뇽 스페셜 리저브",
@@ -5011,7 +5442,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 48500
   },
   {
    "ko": "마르치구 엘 까베르네 소비뇽 리제르바",
@@ -5023,7 +5456,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 62600
   },
   {
    "ko": "마르치구 엘 쉬라 리제르바",
@@ -5035,7 +5470,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 62600
   },
   {
    "ko": "마르치구 엠 까베르네 소비뇽 프라이빗 컬렉션",
@@ -5047,7 +5484,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 121000
   },
   {
    "ko": "마르치구 엠 쉬라 프라이빗 컬렉션",
@@ -5072,13 +5511,13 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 25400,
    "list_price": 45000,
    "vivino": {
     "r": 3.3,
     "n": 1721,
     "url": "https://www.vivino.com/w/2098685"
-   }
+   },
+   "special": true
   },
   {
    "ko": "샤또 오 사릭 보르도",
@@ -5090,7 +5529,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31300
   },
   {
    "ko": "레 끌레 드 랑클라브 꼬뜨 뒤 론",
@@ -5115,13 +5556,13 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 38000,
    "list_price": 55000,
    "vivino": {
     "r": 3.8,
     "n": 4145,
     "url": "https://www.vivino.com/w/2360425"
-   }
+   },
+   "special": true
   },
   {
    "ko": "듀오 데 메 레드",
@@ -5157,7 +5598,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 38400
   },
   {
    "ko": "레 무제뜨 샤도네이",
@@ -5169,7 +5612,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 38400
   },
   {
    "ko": "라 레지스탕스 꼬뜨 뒤 론 오가닉",
@@ -5193,7 +5638,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44400
   },
   {
    "ko": "레 모 메를로",
@@ -5205,7 +5652,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44400
   },
   {
    "ko": "모나스띠에 까베르네 소비뇽",
@@ -5217,7 +5666,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 48500
   },
   {
    "ko": "모나스띠에 쉬라즈",
@@ -5229,7 +5680,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 48500
   },
   {
    "ko": "꼬뜨 뒤 론 그랑 끌라시크",
@@ -5253,7 +5706,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 155300
   },
   {
    "ko": "에게르떼 부르고뉴 피노 누아",
@@ -5325,7 +5780,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44400
   },
   {
    "ko": "레아 피노 누아",
@@ -5337,7 +5794,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44400
   },
   {
    "ko": "레아 진판델",
@@ -5349,7 +5808,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44400
   },
   {
    "ko": "레아 샤도네이",
@@ -5361,7 +5822,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44400
   },
   {
    "ko": "까살도모 스푸만테 돌체",
@@ -5373,7 +5836,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31300
   },
   {
    "ko": "토레브루나 끼안티 DOCG",
@@ -5421,7 +5886,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 121000
   },
   {
    "ko": "로스 프리모스 까베르네 소비뇽 (비앙키)",
@@ -5493,7 +5960,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 38400
   },
   {
    "ko": "쿠르타키 무스캇 사모스",
@@ -5553,7 +6022,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 42400
   },
   {
    "ko": "비스타 알레그레 모스까뗄",
@@ -5565,7 +6036,9 @@
    "style": "스위트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31300
   },
   {
    "ko": "아릴로 끼안티 클라시코",
@@ -5577,7 +6050,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 49600
   },
   {
    "ko": "아릴로 끼안티 클라시코 리제르바",
@@ -5589,7 +6064,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 66000
   },
   {
    "ko": "아릴로 끼안티 클라시코 그랑 셀레지오네",
@@ -5601,7 +6078,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 141200
   },
   {
    "ko": "아릴로 캄파치오",
@@ -5613,7 +6092,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 77100
   },
   {
    "ko": "아릴로 콜레지오네 디 캄파치오",
@@ -5625,7 +6106,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 106400
   },
   {
    "ko": "로타리 브루 트렌토독",
@@ -5637,7 +6120,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 64200
   },
   {
    "ko": "라 리오하 알타 핀카 산 마르틴 크리안자",
@@ -5649,7 +6134,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 42200
   },
   {
    "ko": "라 리오하 알타 비냐 알베르디 리제르바",
@@ -5661,7 +6148,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 78900
   },
   {
    "ko": "라 리오하 알타 핀카 마르텔로 리제르바",
@@ -5673,7 +6162,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 106400
   },
   {
    "ko": "라 리오하 알타 비냐 아르단자 리제르바",
@@ -5685,7 +6176,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 128400
   },
   {
    "ko": "라 리오하 알타 비냐 아르단자 리제르바 1500ml",
@@ -5697,7 +6190,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 267700
   },
   {
    "ko": "라 리오하 알타 비냐 아라나 그란 리제르바",
@@ -5709,7 +6204,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 154100
   },
   {
    "ko": "라 리오하 알타 아스터 핀카 엘 오테로 리베라델두에로",
@@ -5721,7 +6218,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 256700
   },
   {
    "ko": "라 리오하 알타 그란 리제르바 904",
@@ -5733,7 +6232,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 298900
   },
   {
    "ko": "라 리오하 알타 비냐 아라나 그란 리제르바 1500ml",
@@ -5745,7 +6246,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 331900
   },
   {
    "ko": "라 리오하 알타 그란 리제르바 904 1500ml",
@@ -5757,7 +6260,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 583000
   },
   {
    "ko": "라 리오하 알타 그란 리제르바 890",
@@ -5769,7 +6274,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 687600
   },
   {
    "ko": "케이머스 진판델",
@@ -5781,7 +6288,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 110000
   },
   {
    "ko": "에센티아 오가닉 비건 프로세코",
@@ -5793,7 +6302,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 64200
   },
   {
    "ko": "팔라딘 프로세코 엑스트라 드라이 밀레지마토",
@@ -5805,7 +6316,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 58700
   },
   {
    "ko": "팔라딘 프로세코 로제 브뤼 밀레지마토",
@@ -5817,7 +6330,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 58700
   },
   {
    "ko": "사이어 시라",
@@ -5829,7 +6344,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 55000
   },
   {
    "ko": "사이어 샤도네이",
@@ -5841,7 +6358,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 55000
   },
   {
    "ko": "블라든 에이트 로우즈 리슬링",
@@ -5853,7 +6372,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 53200
   },
   {
    "ko": "코발리 끼안티 DOCG",
@@ -5865,7 +6386,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 33000
   },
   {
    "ko": "코발리 바르바레스코 DOCG",
@@ -5877,7 +6400,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 100900
   },
   {
    "ko": "코발리 몬페라토 네비올로 DOC",
@@ -5889,7 +6414,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 49600
   },
   {
    "ko": "코발리 바롤로 DOCG",
@@ -5901,7 +6428,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 119200
   },
   {
    "ko": "투썩점퍼 말벡 187ml",
@@ -5913,7 +6442,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 7400
   },
   {
    "ko": "투썩점퍼 피노누아 187ml",
@@ -5949,7 +6480,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 152200
   },
   {
    "ko": "쉘터 샤르도네",
@@ -5961,7 +6494,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 108200
   },
   {
    "ko": "쉘터 슈페트부르군더",
@@ -5973,7 +6508,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 73400
   },
   {
    "ko": "쉘터 피노 누아",
@@ -5985,7 +6522,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 152200
   },
   {
    "ko": "비노쿠스 713 더 레드",
@@ -5997,7 +6536,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 10100
   },
   {
    "ko": "돌제 볼로 크리스마스 에디션",
@@ -6009,7 +6550,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36700
   },
   {
    "ko": "루포 메라빌리아 트레 디 트레 리미티드 에디션",
@@ -6021,7 +6564,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 37800
   },
   {
    "ko": "핀카 몬토테 익스클루시브 셀렉션",
@@ -6033,7 +6578,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36700
   },
   {
    "ko": "핀카 몬토테 크리안자",
@@ -6045,7 +6592,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 45900
   },
   {
    "ko": "핀카 몬토테 레세르바",
@@ -6057,7 +6606,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 64200
   },
   {
    "ko": "메니쿠치 솔호 토스카나",
@@ -6069,7 +6620,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 155900
   },
   {
    "ko": "사첸테 브루넬로 디 몬탈치노",
@@ -6081,7 +6634,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 165100
   },
   {
    "ko": "메니쿠치 키안티 고베르노 알루소 토스카노",
@@ -6093,7 +6648,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 45900
   },
   {
    "ko": "메니쿠치 키안티 클라시코",
@@ -6105,7 +6662,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 71500
   },
   {
    "ko": "메니쿠치 키안티 클라시코 리제르바",
@@ -6117,7 +6676,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 89900
   },
   {
    "ko": "바스티오니 델라 로카 아파씨멘토 풀리아",
@@ -6129,7 +6690,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36700
   },
   {
    "ko": "바스티오니 델라 로카 프리미티보 디 만두리아",
@@ -6141,7 +6704,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 45900
   },
   {
    "ko": "디그니타트 까바 브뤼",
@@ -6153,7 +6718,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 42200
   },
   {
    "ko": "더 핍스 쿼터",
@@ -6165,7 +6732,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "바스티오니 델라 로카 피아노",
@@ -6177,7 +6746,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "크라우디드 하우스 말보로 소비뇽 블랑",
@@ -6189,7 +6760,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 55000
   },
   {
    "ko": "락클린 랜치 샤르도네",
@@ -6201,7 +6774,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 77100
   },
   {
    "ko": "부그리에 퓨어 발레 쇼비뇽 블랑",
@@ -6213,7 +6788,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31200
   },
   {
    "ko": "부그리에 퓨어 발레 피노 누아",
@@ -6225,7 +6802,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31200
   },
   {
    "ko": "도멘 드 라 슈페트 부르고뉴 샤르도네",
@@ -6237,7 +6816,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 130200
   },
   {
    "ko": "도멘 드 라 슈페트 퓔리니 몽라쉐 비에이 비뉴",
@@ -6261,7 +6842,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 99100
   },
   {
    "ko": "도멘 드 라 슈페트 마랑쥐 비에이 비뉴",
@@ -6285,7 +6868,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 139400
   },
   {
    "ko": "도멘 드 라 슈페트 상뜨네 1er '끌로 루쏘'",
@@ -6297,7 +6882,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 170600
   },
   {
    "ko": "도멘 드 라 슈페트 샤샤뉴 몽라쉐 '라 플라티에르'",
@@ -6309,7 +6896,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 201700
   },
   {
    "ko": "도멘 데 베르셰르 부르고뉴 피노누아",
@@ -6321,7 +6910,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 53200
   },
   {
    "ko": "도멘 푸흐레 샤블리",
@@ -6333,7 +6924,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 71500
   },
   {
    "ko": "도멘 푸흐레 샤블리 1er 꼬뜨 드 레셰",
@@ -6345,7 +6938,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 108200
   },
   {
    "ko": "르 포트 알티우스 포투스",
@@ -6357,7 +6952,9 @@
    "style": "기타",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 80700
   },
   {
    "ko": "르 포트 뀌베 블랑슈",
@@ -6369,7 +6966,9 @@
    "style": "기타",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 56900
   },
   {
    "ko": "르 포트 말레페레",
@@ -6381,7 +6980,9 @@
    "style": "기타",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 56900
   },
   {
    "ko": "장 망샤 마콩",
@@ -6393,7 +6994,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 58700
   },
   {
    "ko": "장 망샤 마콩-샤르네-레-마콩",
@@ -6405,7 +7008,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 62400
   },
   {
    "ko": "장 망샤 마콩-샤르네-레-마콩 VV",
@@ -6417,7 +7022,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 99100
   },
   {
    "ko": "프레지덴셜 포트 화이트",
@@ -6429,7 +7036,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 42200
   },
   {
    "ko": "프레지덴셜 포트 타우니",
@@ -6441,7 +7050,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 42200
   },
   {
    "ko": "프레지덴셜 포트 스페셜 타우니 리저브",
@@ -6453,7 +7064,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 62400
   },
   {
    "ko": "비스 알렌테주 로제",
@@ -6465,7 +7078,9 @@
    "style": "로제",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 13200
   },
   {
    "ko": "비스 알렌테주 레드",
@@ -6477,7 +7092,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 15900
   },
   {
    "ko": "비스 알렌테주 화이트",
@@ -6489,7 +7106,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 15900
   },
   {
    "ko": "세스테이라 알렌테주 레드",
@@ -6501,7 +7120,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 15900
   },
   {
    "ko": "데스탈로 비뉴베르드 루레이루",
@@ -6513,7 +7134,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 16500
   },
   {
    "ko": "에스트레모즈 아르길라 아마벨라",
@@ -6525,7 +7148,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 18400
   },
   {
    "ko": "비스 알렌테주 와인메이커 셀렉션 레드",
@@ -6537,7 +7162,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 19200
   },
   {
    "ko": "알리바스 콜헤이타 도루 화이트",
@@ -6549,7 +7176,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 19200
   },
   {
    "ko": "세스테이라 리스보아 레드",
@@ -6561,7 +7190,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 20000
   },
   {
    "ko": "세스테이라 리스보아 화이트",
@@ -6573,7 +7204,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 20000
   },
   {
    "ko": "오파 프라이빗셀렉션 알렌테주 화이트",
@@ -6585,7 +7218,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 20000
   },
   {
    "ko": "바도사 소비뇽블랑 화이트",
@@ -6597,7 +7232,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 21700
   },
   {
    "ko": "세그라도 도루 레드",
@@ -6609,7 +7246,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 21700
   },
   {
    "ko": "몬테카스카스 콜헤이타 바이오 베이라 화이트",
@@ -6621,7 +7260,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 24200
   },
   {
    "ko": "세그라도 포트 토니 파인",
@@ -6633,7 +7274,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 29200
   },
   {
    "ko": "바도사 포트 루비/토니",
@@ -6645,7 +7288,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 29900
   },
   {
    "ko": "세그라도 리제르바 루비 포트",
@@ -6657,7 +7302,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31700
   },
   {
    "ko": "포트테이블 토니/화이트 포트",
@@ -6669,7 +7316,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 32500
   },
   {
    "ko": "에스트레모즈 카베르네소비뇽",
@@ -6681,7 +7330,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 27500
   },
   {
    "ko": "에스트레모즈 알리칸테부셰",
@@ -6693,7 +7344,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 28400
   },
   {
    "ko": "1808 투리가나시오날",
@@ -6705,7 +7358,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 28400
   },
   {
    "ko": "플루트 브뤼 에스판테 바가",
@@ -6717,7 +7372,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 29200
   },
   {
    "ko": "오파 리제르바 아린투 화이트",
@@ -6729,7 +7386,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 30100
   },
   {
    "ko": "카보다로카 리제르바 부셀라스 화이트",
@@ -6741,7 +7400,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 31700
   },
   {
    "ko": "몬테카스카스 리제르바 도루",
@@ -6753,7 +7414,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 32500
   },
   {
    "ko": "몬테카스카스 비냐스벨랴스 알렌테주 레드",
@@ -6765,7 +7428,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36700
   },
   {
    "ko": "1808 소비뇽블랑 화이트",
@@ -6777,7 +7442,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36700
   },
   {
    "ko": "1808 샤도네이 화이트",
@@ -6789,7 +7456,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 37600
   },
   {
    "ko": "세그라도 리제르바 도루 레드",
@@ -6801,7 +7470,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 41700
   },
   {
    "ko": "카보다로카 그랑리제르바 리스보아 레드 카베르네소비뇽",
@@ -6813,7 +7484,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 41700
   },
   {
    "ko": "카보다로카 리스보아 화이트",
@@ -6825,7 +7498,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 28400
   },
   {
    "ko": "빌라 자임 레드",
@@ -6837,7 +7512,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 28400
   },
   {
    "ko": "바도사 도루 레드",
@@ -6849,7 +7526,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 30100
   },
   {
    "ko": "바도사 도루 화이트",
@@ -6861,7 +7540,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 30100
   },
   {
    "ko": "포티 루비 포트",
@@ -6873,7 +7554,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 70100
   },
   {
    "ko": "빌라 자임 화이트",
@@ -6885,7 +7568,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 15900
   },
   {
    "ko": "빌라 저스타 셀렉션 레드/화이트",
@@ -6897,7 +7582,9 @@
    "style": "기타",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 19200
   },
   {
    "ko": "데스탈로 비뉴베르드 화이트/로제 375ml",
@@ -6909,7 +7596,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 9200
   },
   {
    "ko": "몬테카스카스 콜헤이타 알렌테주 레드 375ml",
@@ -6921,7 +7610,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 9200
   },
   {
    "ko": "아차발 페레 핀카 벨라 비스타",
@@ -6933,7 +7624,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 333500
   },
   {
    "ko": "아차발 페레 핀카 알타미라",
@@ -6945,7 +7638,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 329900
   },
   {
    "ko": "아차발 페레 핀카 미라도",
@@ -6957,7 +7652,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 333500
   },
   {
    "ko": "아차발 페레 키메라",
@@ -6969,7 +7666,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 126200
   },
   {
    "ko": "아차발 페레 키메리노",
@@ -6981,7 +7680,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 77600
   },
   {
    "ko": "아차발 페레 멘도자 말벡",
@@ -6993,7 +7694,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 78900
   },
   {
    "ko": "프랑수와 미쿨스키 뫼르소 1C 샤름 비에이비뉴",
@@ -7005,7 +7708,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 1267600
   },
   {
    "ko": "프랑수와 미쿨스키 뫼르소 1C 쥬네브리에",
@@ -7017,7 +7722,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 1109200
   },
   {
    "ko": "프랑수와 미쿨스키 뫼르소 1C 샤름",
@@ -7029,7 +7736,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 837500
   },
   {
    "ko": "프랑수와 미쿨스키 뫼르소",
@@ -7041,7 +7750,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 473000
   },
   {
    "ko": "프랑수와 미쿨스키 볼네 1C 상뜨 뒤 밀리외",
@@ -7053,7 +7764,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 365600
   },
   {
    "ko": "프랑수와 미쿨스키 뽀마르",
@@ -7065,7 +7778,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 245000
   },
   {
    "ko": "프랑수와 미쿨스키 꼬뜨도르 블랑",
@@ -7077,7 +7792,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 221900
   },
   {
    "ko": "프랑수와 미쿨스키 꼬뜨도르 루즈",
@@ -7089,7 +7806,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 203900
   },
   {
    "ko": "프랑수와 미쿨스키 크레망 드 부르고뉴",
@@ -7101,7 +7820,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 113300
   },
   {
    "ko": "브루노 끌레르 샹베르땡 끌로 드 베즈 GC",
@@ -7113,7 +7834,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 2438400
   },
   {
    "ko": "브루노 끌레르 꼬르똥 샤를마뉴 GC",
@@ -7125,7 +7848,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 1140900
   },
   {
    "ko": "브루노 끌레르 모레 생드니 엉라뤼드 베르지",
@@ -7137,7 +7862,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 564300
   },
   {
    "ko": "브루노 끌레르 사비니 레 본 1C 레 자롱",
@@ -7149,7 +7876,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 407600
   },
   {
    "ko": "브루노 끌레르 알록스 꼬르똥",
@@ -7161,7 +7890,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 354600
   },
   {
    "ko": "브루노 끌레르 마르사네 블랑",
@@ -7173,7 +7904,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 224300
   },
   {
    "ko": "메오 까뮤제 꼬르똥 그랑크뤼 페리에르",
@@ -7185,7 +7918,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 1617200
   },
   {
    "ko": "메오 까뮤제 뉘생 조르쥬 1C 오 부도",
@@ -7197,7 +7932,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 973400
   },
   {
    "ko": "메오 까뮤제 끌로 부조 프레르 셀리에 GC",
@@ -7209,7 +7946,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 1721600
   },
   {
    "ko": "피나 케브릴라 그릴로",
@@ -7221,7 +7960,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36000
   },
   {
    "ko": "피나 케브릴라 네로다볼라",
@@ -7233,7 +7974,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36000
   },
   {
    "ko": "몸므쌍 보졸레 블랑",
@@ -7245,7 +7988,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 62700
   },
   {
    "ko": "도시오 바롤로 포사티",
@@ -7257,7 +8002,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 240600
   },
   {
    "ko": "F.X. 피흘러 캘러베르그 리슬링",
@@ -7269,7 +8016,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 560300
   },
   {
    "ko": "F.X. 피흘러 리벤베르그 그뤼너 벨트리너",
@@ -7281,7 +8030,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 383000
   },
   {
    "ko": "F.X. 피흘러 로이벤베르그 리슬링",
@@ -7293,7 +8044,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 332300
   },
   {
    "ko": "F.X. 피흘러 브루크슈탈 리슬링",
@@ -7305,7 +8058,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 191600
   },
   {
    "ko": "F.X. 피흘러 클로스터자츠 그뤼너 벨트리너",
@@ -7317,7 +8072,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 159000
   },
   {
    "ko": "바론 드 레이 꼬또 마요 크리안자",
@@ -7329,7 +8086,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 34900
   },
   {
    "ko": "바론 드 레이 꼬또 마요 그란 레세르바",
@@ -7341,7 +8100,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 95400
   },
   {
    "ko": "페렐라다 하르딘 블랑 카탈루냐",
@@ -7353,7 +8114,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 34900
   },
   {
    "ko": "페렐라다 하르딘 네그레 엠포르다",
@@ -7365,7 +8128,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 34900
   },
   {
    "ko": "페렐라다 페스티벌 까바 브뤼",
@@ -7377,7 +8142,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36700
   },
   {
    "ko": "안드레아 오스터 영 아이콘 리슬링",
@@ -7389,7 +8156,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 25700
   },
   {
    "ko": "안드레아 오스터 영 아이콘 바쿠스",
@@ -7401,7 +8170,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 25700
   },
   {
    "ko": "안드레아 오스터 리슬링 스틸라지 슈페트레제",
@@ -7413,7 +8184,9 @@
    "style": "스위트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 47700
   },
   {
    "ko": "안드레아 오스터 리슬링 스틸라지 알테 레벤",
@@ -7425,7 +8198,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 53200
   },
   {
    "ko": "안드레아 오스터 리슬링 네퍼 프라우엔베르크",
@@ -7437,7 +8212,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 91700
   },
   {
    "ko": "빌라 아노네 비앙코",
@@ -7473,7 +8250,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 54000
   },
   {
    "ko": "빌라 체르나 끼안티 클라시코 리제르바 DOCG",
@@ -7485,7 +8264,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 100700
   },
   {
    "ko": "산타 트리니타 토스카나 비앙코",
@@ -7497,7 +8278,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 20200
   },
   {
    "ko": "산타 트리니타 토스카나 로쏘",
@@ -7509,7 +8292,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 20200
   },
   {
    "ko": "산타 트리니타 끼안티 DOCG",
@@ -7521,7 +8306,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 23900
   },
   {
    "ko": "산타 트리니타 끼안티 리제르바 DOCG",
@@ -7533,7 +8320,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 33000
   },
   {
    "ko": "산타 트리니타 끼안티 클라시코 DOCG",
@@ -7545,7 +8334,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 42200
   },
   {
    "ko": "샤또 로베스 뒤 센",
@@ -7557,7 +8348,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 55000
   },
   {
    "ko": "샤또 로베스 블랑",
@@ -7569,7 +8362,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 55000
   },
   {
    "ko": "프레이 리슬링 카비넷",
@@ -7581,7 +8376,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "프레이 피노누아",
@@ -7593,7 +8390,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 58700
   },
   {
    "ko": "죠셉드라멘 아이스바인",
@@ -7605,7 +8404,9 @@
    "style": "스위트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 88100
   },
   {
    "ko": "바론 드 레이 꼬또 블랑코",
@@ -7617,7 +8418,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 25700
   },
   {
    "ko": "샴페인 가스통 드꼴로",
@@ -7629,7 +8432,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 91700
   },
   {
    "ko": "메종 샹피 본 비에이 비뉴",
@@ -7641,7 +8446,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 165100
   },
   {
    "ko": "프리마 피에트라 소아베",
@@ -7653,7 +8460,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 27500
   },
   {
    "ko": "브라더스 인 암즈 테린지 골드 쉬라즈",
@@ -7665,7 +8474,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36700
   },
   {
    "ko": "라 푸리시마 모나스트렐",
@@ -7677,7 +8488,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 29400
   },
   {
    "ko": "킬리빙빙 스니키",
@@ -7689,7 +8502,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 34900
   },
   {
    "ko": "트라웃 밸리 쇼비뇽 블랑",
@@ -7701,7 +8516,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "라 푸리시마 캄풀러스 엘 모레노 레드",
@@ -7713,7 +8530,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 17100
   },
   {
    "ko": "라 푸리시마 캄풀러스 라 루비아 화이트",
@@ -7725,7 +8544,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 17100
   },
   {
    "ko": "프리마 피에트라 피노 그리지오",
@@ -7737,7 +8558,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 27500
   },
   {
    "ko": "파펫 델 마스 카바 브뤼 나뚜레",
@@ -7749,7 +8572,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "빌라퓨라 피노 그리지오",
@@ -7761,7 +8586,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 29400
   },
   {
    "ko": "카룬도 코나라 레드",
@@ -7773,7 +8600,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 12900
   },
   {
    "ko": "민친버리 쇼비뇽 블랑",
@@ -7785,7 +8614,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 25700
   },
   {
    "ko": "라 푸리시마 시라",
@@ -7797,7 +8628,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 29400
   },
   {
    "ko": "라 푸리시마 아줄러스 레드",
@@ -7809,7 +8642,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 20200
   },
   {
    "ko": "민친버리 카베르네 쇼비뇽",
@@ -7821,7 +8656,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 25700
   },
   {
    "ko": "민친버리 메를로",
@@ -7833,7 +8670,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 25700
   },
   {
    "ko": "민친버리 샤르도네",
@@ -7845,7 +8684,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 25700
   },
   {
    "ko": "테레 소비지 샤르도네",
@@ -7857,7 +8698,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 42200
   },
   {
    "ko": "마르께스 데 콜베르 리제르바",
@@ -7882,8 +8725,8 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 79000,
-   "list_price": 82500
+   "list_price": 82500,
+   "special": true
   },
   {
    "ko": "스코토 패밀리 셀라 샤도네이",
@@ -7897,13 +8740,13 @@
    "post": "",
    "order": true,
    "img": "assets/wines/w7f1fa95b.jpg",
-   "price": 29000,
    "list_price": 44000,
    "vivino": {
     "r": 3.7,
     "n": 277,
     "url": "https://www.vivino.com/w/2432635"
-   }
+   },
+   "special": true
   },
   {
    "ko": "페리에 주에 벨 에포크 로제",
@@ -7916,9 +8759,9 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 589000,
    "list_price": 629000,
-   "img": "assets/wines/w0813b542.jpg"
+   "img": "assets/wines/w0813b542.jpg",
+   "special": true
   },
   {
    "ko": "디디에 아미오 부르고뉴 알리고떼",
@@ -7930,7 +8773,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 61800
   },
   {
    "ko": "디디에 아미오 부르고뉴 오뜨 꼬뜨 드 뉘 샤도네이",
@@ -7942,7 +8787,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 115900
   },
   {
    "ko": "디디에 아미오 꼬또 부르기뇽",
@@ -7954,7 +8801,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 85100
   },
   {
    "ko": "디디에 아미오 부르고뉴 레 몰리시에르 피노 누아",
@@ -7966,7 +8815,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 104400
   },
   {
    "ko": "디디에 아미오 모레 생 드니",
@@ -7978,7 +8829,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 218200
   },
   {
    "ko": "디디에 아미오 모레 생 드니 1er 오 샤름",
@@ -7990,7 +8843,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 391800
   },
   {
    "ko": "디디에 아미오 모레 생 드니 1er 레 슈네브리",
@@ -8002,7 +8857,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 391800
   },
   {
    "ko": "디디에 아미오 제브레 샹베르탱 1er 오 꽁보트",
@@ -8014,7 +8871,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 559800
   },
   {
    "ko": "디디에 아미오 끌로 드 라 로쉬 그랑 크뤼",
@@ -8026,7 +8885,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 654400
   },
   {
    "ko": "디디에 아미오 끌로 드 라 로쉬 그랑 크뤼",
@@ -8038,7 +8899,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 654400
   },
   {
    "ko": "오스틴 호프 까베르네 소비뇽",
@@ -8050,7 +8913,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 170200
   },
   {
    "ko": "트라피체 이스까이 말벡 까베르네 프랑",
@@ -8062,7 +8927,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 96500
   },
   {
    "ko": "파 니엔테 나파 밸리 샤도네이",
@@ -8074,7 +8941,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 216400
   },
   {
    "ko": "더 롱 리틀 독 루즈 (크리스마스 에디션)",
@@ -8086,7 +8955,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 16500
   },
   {
    "ko": "실버 쉽 소비뇽 블랑",
@@ -8099,7 +8970,9 @@
    "now": false,
    "post": "",
    "order": true,
-   "eta": "12월 중순 입고"
+   "eta": "12월 중순 입고",
+   "special": true,
+   "list_price": 23900
   },
   {
    "ko": "일 포지오네 브루넬로 디 몬탈치노",
@@ -8111,7 +8984,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 121000
   },
   {
    "ko": "피에르 미뇽 그랑 빈티지 안네 드 마담",
@@ -8136,7 +9011,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 77100
   },
   {
    "ko": "장 마리 부즈로 부르고뉴 꼬뜨도르 샤르도네",
@@ -8148,7 +9025,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 89900
   },
   {
    "ko": "장 마리 부즈로 뫼르소",
@@ -8160,7 +9039,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 254900
   },
   {
    "ko": "장 마리 부즈로 뫼르소 1er '샴'",
@@ -8172,7 +9053,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 364900
   },
   {
    "ko": "장 마리 부즈로 뫼르소 1er '포뤼조'",
@@ -8184,7 +9067,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 364900
   },
   {
    "ko": "르네 르캥 콜랭 부르고뉴 샤르도네",
@@ -8196,7 +9081,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 87000
   },
   {
    "ko": "르네 르캥 콜랭 샤샤뉴 몽라쉐 1er '레 베제르'",
@@ -8208,7 +9095,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 283000
   },
   {
    "ko": "르네 르캥 콜랭 샤샤뉴 몽라쉐 1er '모르조'",
@@ -8220,7 +9109,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 283000
   },
   {
    "ko": "지아니 돌리아 모스카토 다스티 '회전목마'",
@@ -8233,8 +9124,8 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 39000,
-   "list_price": 49500
+   "list_price": 49500,
+   "special": true
   },
   {
    "ko": "쎄로 아논 크리안자",
@@ -8247,8 +9138,8 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 29900,
-   "list_price": 40300
+   "list_price": 40300,
+   "special": true
   },
   {
    "ko": "쎄로 아논 리제르바",
@@ -8260,7 +9151,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 60500
   },
   {
    "ko": "쎄로 아논 그랑 리제르바",
@@ -8272,7 +9165,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 84400
   },
   {
    "ko": "이스트 인디아 마데이라 파인 미디엄 드라이 3년",
@@ -8284,7 +9179,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 45900
   },
   {
    "ko": "이스트 인디아 마데이라 파인 미디엄 드라이 리저브 5년",
@@ -8296,7 +9193,9 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 64200
   },
   {
    "ko": "슬로 사데 발 솔레이 브뤼 블랑 드 블랑",
@@ -8308,7 +9207,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 22100
   },
   {
    "ko": "까스텔 도르 까바 브뤼",
@@ -8320,7 +9221,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 33000
   },
   {
    "ko": "루도빅 다비드 브뤼 나뚜르",
@@ -8332,7 +9235,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 144900
   },
   {
    "ko": "루도빅 다비드 브뤼 트라디시옹",
@@ -8344,7 +9249,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 144900
   },
   {
    "ko": "루도빅 다비드 블랑 드 누아",
@@ -8356,7 +9263,9 @@
    "style": "스파클링",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 220000
   },
   {
    "ko": "피코 마카리오 로사토 라비뇽",
@@ -8368,7 +9277,9 @@
    "style": "로제",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 53200
   },
   {
    "ko": "까브 드 라우장 오기 블랑",
@@ -8380,7 +9291,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 29400
   },
   {
    "ko": "비스코시티 바킹 헷지 소비뇽 블랑",
@@ -8392,7 +9305,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 34900
   },
   {
    "ko": "빌부아 슈냉 블랑",
@@ -8404,7 +9319,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "빌부아 소비뇽 블랑",
@@ -8416,7 +9333,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "피코 마카리오 에스트로사 비오니에",
@@ -8428,7 +9347,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 53200
   },
   {
    "ko": "마리 앙드레 부르고뉴 샤르도네",
@@ -8440,7 +9361,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 58700
   },
   {
    "ko": "콘트라다 리벨라 가비",
@@ -8452,7 +9375,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 62400
   },
   {
    "ko": "도멘 루페 숄레 부르고뉴 샤르도네",
@@ -8464,7 +9389,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 77100
   },
   {
    "ko": "콘트라다 리벨라 티모라쏘",
@@ -8476,7 +9403,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 82600
   },
   {
    "ko": "보데가스 루이스 마린 엘 고르도 가르나차",
@@ -8488,7 +9417,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 23900
   },
   {
    "ko": "까브 드 라우장 오기 루즈",
@@ -8500,7 +9431,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 29400
   },
   {
    "ko": "보데가 산 발레로 셀러브리티스 까베르네 소비뇽",
@@ -8512,7 +9445,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 34900
   },
   {
    "ko": "마르키 드 사드 15 루베론 루즈",
@@ -8524,7 +9459,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 34900
   },
   {
    "ko": "마르키 드 사드 피에르 부당 마타도르",
@@ -8536,7 +9473,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 45900
   },
   {
    "ko": "콘트라다 리벨라 랑게 네비올로",
@@ -8548,7 +9487,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 49600
   },
   {
    "ko": "까브 드 라우장 라우장 프리미어 루즈",
@@ -8560,7 +9501,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 51400
   },
   {
    "ko": "마리 앙드레 부르고뉴 피노 누아",
@@ -8572,7 +9515,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 58700
   },
   {
    "ko": "마르키 드 사드 크로즈 에르미타주",
@@ -8584,7 +9529,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 60500
   },
   {
    "ko": "샤또 비비앙 오메독 크뤼 부르주아",
@@ -8596,7 +9543,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 64200
   },
   {
    "ko": "콘트라다 리벨라 니짜",
@@ -8608,7 +9557,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 82600
   },
   {
    "ko": "콘트라다 리벨라 바르바레스코",
@@ -8620,7 +9571,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 119200
   },
   {
    "ko": "콘트라다 리벨라 바롤로 리제르바",
@@ -8632,7 +9585,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 155900
   },
   {
    "ko": "도멘 루페 숄레 쥬브레 샹베르탱",
@@ -8644,7 +9599,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 284200
   },
   {
    "ko": "도멘 루페 숄레 뉘 생 조르주 1er 레 크로",
@@ -8656,7 +9613,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 317200
   },
   {
    "ko": "도멘 루페 숄레 본 로마네",
@@ -8668,7 +9627,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 361200
   },
   {
    "ko": "피코 마카리오 바롤로 깐누비",
@@ -8680,7 +9641,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 454700
   },
   {
    "ko": "카시나 로베르토 모스카토 다스티",
@@ -8692,7 +9655,9 @@
    "style": "스위트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 33000
   },
   {
    "ko": "카시나 로베르토 브라케토",
@@ -8704,7 +9669,9 @@
    "style": "스위트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "따론지노 자몽",
@@ -8717,8 +9684,8 @@
    "now": false,
    "post": "",
    "order": true,
-   "price": 31000,
-   "list_price": 35000
+   "list_price": 35000,
+   "special": true
   },
   {
    "ko": "따론지노 블러드 오렌지",
@@ -8730,7 +9697,9 @@
    "style": "기타",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 40400
   },
   {
    "ko": "지올 제로 스파클링 (무알콜)",
@@ -8742,7 +9711,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 45900
   },
   {
    "ko": "콜론나라 아이스마리 제로 스파클링 (무알콜)",
@@ -8754,7 +9725,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 36700
   },
   {
    "ko": "보시오 디아망떼 제로 레드 (무알콜)",
@@ -8766,7 +9739,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 34900
   },
   {
    "ko": "보시오 디아망떼 제로 스파클링 (무알콜)",
@@ -8778,7 +9753,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 34900
   },
   {
    "ko": "빌라 노리아 르 뱅 피노 누아 (무알콜)",
@@ -8790,7 +9767,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "빌라 노리아 르 뱅 샤르도네 (무알콜)",
@@ -8802,7 +9781,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 44100
   },
   {
    "ko": "빌라 노리아 르 뱅 블랑 드 블랑 스파클링 (무알콜)",
@@ -8814,7 +9795,9 @@
    "style": "무알콜",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 45900
   },
   {
    "ko": "샤또 샤스 스플린",
@@ -8826,7 +9809,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 93600
   },
   {
    "ko": "바지수바니 쓰리 크베브리",
@@ -8862,7 +9847,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 231000
   },
   {
    "ko": "피터 바그너 슈페트부르군더 알테 레벤",
@@ -8874,7 +9861,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 135700
   },
   {
    "ko": "피터 바그너 오버로트바일 슈페트부르군더",
@@ -8886,7 +9875,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 110000
   },
   {
    "ko": "피터 바그너 오버로트바일 샤르도네",
@@ -8898,7 +9889,9 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 110000
   },
   {
    "ko": "피터 바그너 오버로트바일 바이스부르군더 & 샤르도네",
@@ -8910,8 +9903,10 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 110000
   }
  ],
- "price_date": "2026-11-24"
+ "price_date": "2026-11-30"
 }
