@@ -12,7 +12,9 @@ create table if not exists public.ty_prices (
 alter table public.ty_prices enable row level security;
 revoke all on public.ty_prices from anon;
 drop policy if exists ty_prices_member_read on public.ty_prices;
-create policy ty_prices_member_read on public.ty_prices for select to authenticated using (true);
+-- 2026-11-30 도하: 장부 구매 기록이 확인돼 관리자가 연결(승인)한 회원(ty_links)만 읽기
+create policy ty_prices_member_read on public.ty_prices for select to authenticated
+  using (exists (select 1 from public.ty_links l where l.user_id = auth.uid()) or public.is_admin());
 drop policy if exists ty_prices_admin on public.ty_prices;
 create policy ty_prices_admin on public.ty_prices for all to authenticated
   using (public.is_admin()) with check (public.is_admin());

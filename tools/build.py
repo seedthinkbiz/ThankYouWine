@@ -1866,7 +1866,7 @@ def page_me(rel):
       <h1 data-me-hello>내 와인</h1>
       <p class="muted small" data-me-sub></p>
       <div class="mewait" data-me-wait hidden>
-        <b>매장 구매 기록과 연결하는 중이에요</b>
+        <b>가입 승인 대기 중이에요</b>
         <p data-me-wait-msg></p>
       </div>
       <div class="prepaid" data-me-prepaid hidden>
