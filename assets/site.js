@@ -43,6 +43,35 @@
   }
 
 
+  /* ---------- 장바구니 (2026-11-30 도하) ----------
+     이 브라우저에만 저장(와인 키·이름·병 수). 가격은 저장하지 않아요. 주문 요청은 장바구니 화면(cart/)에서. */
+  const CART_KEY='ty-cart';
+  const Cart={
+    get(){try{const v=JSON.parse(localStorage.getItem(CART_KEY)||'[]');return Array.isArray(v)?v.filter(x=>x&&x.k&&x.n>0):[]}catch(e){return[]}},
+    set(v){try{localStorage.setItem(CART_KEY,JSON.stringify(v))}catch(e){} Cart.paint(); document.dispatchEvent(new CustomEvent('ty-cart'));},
+    add(k,name,n){const v=Cart.get(); const it=v.find(x=>x.k===k); if(it) it.n=Math.min(99,it.n+(n||1)); else v.push({k,name:String(name||'').slice(0,80),n:n||1}); Cart.set(v);},
+    count(){return Cart.get().reduce((a,x)=>a+x.n,0)},
+    paint(){const n=Cart.count(); $$('[data-cart-n]').forEach(el=>{el.textContent=n>99?'99+':n; el.hidden=!n});
+      $$('[data-cart-link]').forEach(a=>a.setAttribute('aria-label',n?`장바구니 ${n}병`:'장바구니'));},
+  };
+  window.TYCart=Cart;
+  Cart.paint();
+  window.addEventListener('storage',e=>{if(e.key===CART_KEY) Cart.paint()});
+  let toastT=null;
+  function cartToast(name){
+    let t=$('.carttoast'); if(!t){t=document.createElement('div');t.className='carttoast';t.setAttribute('role','status');document.body.appendChild(t);}
+    t.innerHTML=`<span><b>${esc(name)}</b> 담았어요</span><a class="textlink" href="${REL}cart/${PAGE}">장바구니 보기 →</a>`;
+    t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),3200);
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-cart-add]'); if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    Cart.add(b.dataset.cartAdd,b.dataset.cartName,1);
+    const old=b.dataset.label||b.textContent; b.dataset.label=old; b.textContent='담았어요 ✓'; b.classList.add('added');
+    setTimeout(()=>{b.textContent=old;b.classList.remove('added')},1600);
+    cartToast(b.dataset.cartName||'와인');
+  },true);
+
   /* ---------- 와인 목록: 검색·나라·스타일·재고 필터, 가격 문의 때 와인 이름 보여 주기 ---------- */
   const wl=$('#wlist');
   if(wl){
