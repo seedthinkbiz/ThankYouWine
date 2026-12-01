@@ -4171,7 +4171,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 79900
+   "list_price": 79900,
+   "promo": "연말 특가"
   },
   {
    "ko": "버메스터 20년 토니 포트",
@@ -4185,7 +4186,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 125000
+   "list_price": 125000,
+   "promo": "연말 특가"
   },
   {
    "ko": "버메스터 30년 토니 포트",
@@ -4199,7 +4201,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 248900
+   "list_price": 248900,
+   "promo": "연말 특가"
   },
   {
    "ko": "버메스터 40년 토니 포트",
@@ -4213,7 +4216,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 324000
+   "list_price": 324000,
+   "promo": "연말 특가"
   },
   {
    "ko": "버메스터 레이트 보틀드 빈티지 포트",
@@ -4227,7 +4231,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 65000
+   "list_price": 65000,
+   "promo": "연말 특가"
   },
   {
    "ko": "버메스터 루비 포트",
@@ -4241,7 +4246,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 38000
+   "list_price": 38000,
+   "promo": "연말 특가"
   },
   {
    "ko": "버메스터 소토 보체 리제르바 루비 포트",
@@ -4255,7 +4261,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 51000
+   "list_price": 51000,
+   "promo": "연말 특가"
   },
   {
    "ko": "버메스터 작키 클럽 리제르바 토니 포트",
@@ -4269,7 +4276,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 52000
+   "list_price": 52000,
+   "promo": "연말 특가"
   },
   {
    "ko": "버메스터 토니 포트",
@@ -4281,7 +4289,10 @@
    "style": "포트·셰리",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 48000,
+   "promo": "연말 특가"
   },
   {
    "ko": "버메스터 화이트 포트",
@@ -4295,7 +4306,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 39700
+   "list_price": 39700,
+   "promo": "연말 특가"
   },
   {
    "ko": "파니에 벨루아 브뤼 블랑",
@@ -4309,7 +4321,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 260400
+   "list_price": 260400,
+   "promo": "연말 특가"
   },
   {
    "ko": "파니에 빈티지 브뤼",
@@ -4323,7 +4336,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 132000
+   "list_price": 132000,
+   "promo": "연말 특가"
   },
   {
    "ko": "파니에 빈티지 블랑 드 누아",
@@ -4337,7 +4351,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 174200
+   "list_price": 174200,
+   "promo": "연말 특가"
   },
   {
    "ko": "파니에 클래식 브뤼 로제",
@@ -4351,7 +4366,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 116000
+   "list_price": 116000,
+   "promo": "연말 특가"
   },
   {
    "ko": "파니에 클래식 브뤼 셀렉션",
@@ -4365,7 +4381,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 99000
+   "list_price": 99000,
+   "promo": "연말 특가"
   },
   {
    "ko": "파니에 클래식 엑스트라 브뤼",
@@ -4379,7 +4396,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 116000
+   "list_price": 116000,
+   "promo": "연말 특가"
   },
   {
    "ko": "롤랑 갈라레타 끌로 당 페랑 (프리오랏)",
@@ -4393,7 +4411,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 116000
+   "list_price": 116000,
+   "promo": "연말 특가"
   },
   {
    "ko": "롤랑 갈라레타 리베라 델 두에로",
@@ -4407,7 +4426,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 60000
+   "list_price": 60000,
+   "promo": "연말 특가"
   },
   {
    "ko": "롤랑 갈라레타 리오하",
@@ -4421,7 +4441,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 45000
+   "list_price": 45000,
+   "promo": "연말 특가"
   },
   {
    "ko": "롤랑 갈라레타 루에다",
@@ -4435,7 +4456,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 50000
+   "list_price": 50000,
+   "promo": "연말 특가"
   },
   {
    "ko": "롤랑 갈라레타 아이코닉",
@@ -4449,7 +4471,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 800000
+   "list_price": 800000,
+   "promo": "연말 특가"
   },
   {
    "ko": "롤랑 갈라레타 엘 도세",
@@ -4463,7 +4486,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 72000
+   "list_price": 72000,
+   "promo": "연말 특가"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 파밀리아 가스콘 말벡",
@@ -4477,7 +4501,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 32000
+   "list_price": 32000,
+   "promo": "연말 특가"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 파밀리아 가스콘 샤르도네",
@@ -4491,7 +4516,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 32000
+   "list_price": 32000,
+   "promo": "연말 특가"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 말벡",
@@ -4505,7 +4531,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 38000
+   "list_price": 38000,
+   "promo": "연말 특가"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 까베르네 소비뇽",
@@ -4519,7 +4546,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 38000
+   "list_price": 38000,
+   "promo": "연말 특가"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 그랑 리제르바 말벡",
@@ -4533,7 +4561,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 56000
+   "list_price": 56000,
+   "promo": "연말 특가"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 페퀘냐스 프로두시오네스 말벡",
@@ -4547,7 +4576,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 83000
+   "list_price": 83000,
+   "promo": "연말 특가"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 페퀘냐스 프로두시오네스 까베르네 소비뇽",
@@ -4561,7 +4591,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 83000
+   "list_price": 83000,
+   "promo": "연말 특가"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 멕 말벡 까베르네 소비뇽",
@@ -4575,7 +4606,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 129000
+   "list_price": 129000,
+   "promo": "연말 특가"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 록키 말벡",
@@ -4589,7 +4621,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 28000
+   "list_price": 28000,
+   "promo": "연말 특가"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 서커스 레드 블렌드",
@@ -4603,7 +4636,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 21000
+   "list_price": 21000,
+   "promo": "연말 특가"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 서커스 토론테스",
@@ -4617,7 +4651,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 23000
+   "list_price": 23000,
+   "promo": "연말 특가"
   },
   {
    "ko": "19 크라임스 까베르네 소비뇽",
