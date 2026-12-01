@@ -1997,7 +1997,8 @@
    "tags": "m s DC",
    "push": 1,
    "special": true,
-   "list_price": 38200
+   "list_price": 38200,
+   "promo": "연말 특가"
   },
   {
    "ko": "폴레츠키 토카이 아쑤 5 푸토뇨스 (500ml)",
@@ -2011,7 +2012,8 @@
    "post": "posts/n224453586665/",
    "tags": "m s DC G",
    "special": true,
-   "list_price": 75000
+   "list_price": 75000,
+   "promo": "연말 특가"
   },
   {
    "ko": "폴레츠키 토카이 아쑤 6 푸토뇨스 (500ml)",
@@ -2026,7 +2028,8 @@
    "tags": "m s DC G",
    "rank": 33,
    "special": true,
-   "list_price": 108000
+   "list_price": 108000,
+   "promo": "연말 특가"
   },
   {
    "ko": "프로두토리 델 바르바레스코",
@@ -3266,13 +3269,17 @@
   {
    "ko": "샤또 라 포리 메종 뇌브",
    "en": "Château La Faurie Maison Neuve",
-   "vintage": "2019",
+   "vintage": "2020",
    "country": "프랑스",
-   "region": "보르도",
+   "region": "라랑드 드 포므롤",
    "grape": "",
    "style": "레드",
    "now": false,
-   "post": "posts/n224232732223/"
+   "post": "posts/n224232732223/",
+   "order": true,
+   "special": true,
+   "list_price": 86000,
+   "promo": "연말 특가"
   },
   {
    "ko": "루피노 리제르바 두칼레 키안티 클라시코 리제르바",
@@ -10064,6 +10071,51 @@
    "order": true,
    "special": true,
    "list_price": 120000
+  },
+  {
+   "ko": "샤또 드 메종 누브",
+   "en": "Château de Maison Neuve",
+   "vintage": "2019",
+   "country": "프랑스",
+   "region": "몽타뉴 생테밀리옹",
+   "grape": "",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "list_price": 33000,
+   "promo": "연말 특가"
+  },
+  {
+   "ko": "샤또 모리용",
+   "en": "Château Morillon",
+   "vintage": "2022",
+   "country": "프랑스",
+   "region": "생테밀리옹 그랑 크뤼",
+   "grape": "메를로·카베르네 프랑",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "list_price": 72000,
+   "promo": "연말 특가"
+  },
+  {
+   "ko": "샤또 오 뜨로쇼",
+   "en": "Château Haut-Tropchaud",
+   "vintage": "2022",
+   "country": "프랑스",
+   "region": "포므롤",
+   "grape": "",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "list_price": 238000,
+   "promo": "연말 특가"
   }
  ],
  "price_date": "2026-11-30"

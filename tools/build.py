@@ -1481,7 +1481,7 @@ def load_wines():
             w['img']+='?v='+_hl.md5(open(p,'rb').read()).hexdigest()[:8]
     for w in W:   # 2026-11-30 도하: 특가 숫자는 저장소(공개)에 두지 않아요. special=true 면 '특가 있음' 표시만(값은 Supabase ty_prices)
         if w.get('special'): w['price']=1
-    W.sort(key=lambda w:(not w['now'],w.get('rank') or 9999,bool(w.get('disc')),not w.get('order'),not w.get('img'),STYLE_ORDER.index(w['style']) if w['style'] in STYLE_ORDER else 99,w['ko']))
+    W.sort(key=lambda w:(not w['now'],not w.get('promo'),w.get('rank') or 9999,bool(w.get('disc')),not w.get('order'),not w.get('img'),STYLE_ORDER.index(w['style']) if w['style'] in STYLE_ORDER else 99,w['ko']))
     return W
 # 실제 장부 구매 기록에서 뽑은 숫자(tools/wine_buys.py). 가짜 평점은 만들지 않아요.
 def load_buys():
@@ -1498,6 +1498,9 @@ def buys_html(w,big=False):
     tags=('<span class="hb">많이 팔린 와인</span>' if b.get('top') else '')+('<span class="hb">다시 찾는 와인</span>' if b.get('again') else '')
     n=f'<span class="wbuy">최근 3개월간 <b>{b["b90"]}</b>병 팔렸어요</span>' if b.get('b90',0)>0 else ''
     return f'<div class="wbuys{" big" if big else ""}">{n}{f"<span class=hbs>{tags}</span>" if tags else ""}</div>'
+def promo_badge(w):
+    """수입사 행사 딱지(2026-12-01 도하: 수입사 연말 프로모션 → '연말 특가'). wines.json 의 promo 칸."""
+    return f'<span class="wbadge promo">{esc(w["promo"])}</span>' if w.get('promo') else ''
 def cart_btn(w):
     """장바구니 담기(2026-11-30 도하). 수입사 단종 와인은 문의만."""
     if w.get('disc'): return ''
@@ -1545,7 +1548,7 @@ def search_extra(w):
 def wine_card(rel,w):
     where=' '.join(x for x in (w['country'],w['region']) if x)
     meta=' · '.join(x for x in (w['vintage'],where,w['grape']) if x)
-    hay=' '.join([w['ko'],w['en'],w['vintage'],w['country'],w['region'],w['grape'],w['style'],search_extra(w)]).lower()
+    hay=' '.join([w['ko'],w['en'],w['vintage'],w['country'],w['region'],w['grape'],w['style'],w.get('promo',''),search_extra(w)]).lower()
     status=('<span class="wbadge now">지금 매장에</span>' if w['now'] else '<span class="wbadge disc">수입사 단종</span>' if w.get('disc') else f'<span class="wbadge order">{esc(w["eta"])} · 예약 가능</span>' if w.get('eta') else '<span class="wbadge order">주문 가능</span>' if w.get('order') else '<span class="wbadge">재입고 문의</span>')
     purl=w.get('post') or ''
     post=(f'<a class="textlink" href="{purl}" target="_blank" rel="noopener">소개 글 →</a>' if purl.startswith('http')
@@ -1553,7 +1556,7 @@ def wine_card(rel,w):
     pic=(f'<div class="wimg"><img src="{rel}{w["img"]}" alt="{esc(w["ko"])} 바틀" loading="lazy" width="300" height="480"></div>' if w.get('img')
          else f'<div class="wimg none" aria-hidden="true">{HEART_SVG}</div>')
     return (f'<li class="wine" data-key="{wine_key(w["ko"])}"'+f' data-page="{rel}{wine_path(w)}"'+f' data-style="{esc(w["style"])}" data-country="{esc(w["country"])}" data-now="{1 if w["now"] else 0}"'+(f' data-tags="{esc(w["tags"])}"' if w.get('tags') else '')+(f' data-push="{w["push"]}"' if w.get('push') else '')+f' data-q="{esc(hay)}">'
-            f'{pic}<div class="wbody"><div class="wtop"><span class="wstyle">{esc(w["style"])}</span>{status}</div>'+
+            f'{pic}<div class="wbody"><div class="wtop"><span class="wstyle">{esc(w["style"])}</span>{promo_badge(w)}{status}</div>'+
             f'<h3><button class="wname" type="button" data-wcard aria-haspopup="dialog">{esc(w["ko"])}</button></h3>'+(f'<p class="wen" lang="en">{esc(w["en"])}</p>' if w['en'] else '')+
             (f'<p class="wmeta">{esc(meta)}</p>' if meta else '')+viv_html(w)+buys_html(w)+
             (f'<div class="wsocial" data-stats="{wine_key(w["ko"])}" hidden></div>' if MEMBERS_OPEN else '')+
@@ -1626,7 +1629,7 @@ def page_wine(rel,w):
     <p class="crumb"><a href="{rel}wines/">와인 목록</a> › {esc(w['ko'])}</p>
     <div class="wdetail">{pic}
       <div class="wbody">
-        <div class="wtop"><span class="wstyle">{esc(w['style'])}</span>{st}</div>
+        <div class="wtop"><span class="wstyle">{esc(w['style'])}</span>{promo_badge(w)}{st}</div>
         <h1>{esc(w['ko'])}</h1>{f'<p class="wen" lang="en">{esc(w["en"])}</p>' if w.get('en') else ''}
         {viv_html(w)}
         {buys_html(w,True)}
