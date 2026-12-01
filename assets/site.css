@@ -512,6 +512,7 @@ button.textlink{background:none;border:0;padding:0;cursor:pointer;font:inherit;c
 .wlist{color:var(--muted);font-weight:400;font-size:.86em;margin-right:4px}
 .woff{color:#c0392b;margin-right:4px}
 .wbadge.disc{background:#eee;color:#777}
+.wbadge.promo{background:#c8102e;color:#fff}
 
 /* 와인 카드 팝업 (11/25) */
 .wname{all:unset;cursor:pointer;font:inherit;color:inherit}
