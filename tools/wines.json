@@ -170,7 +170,8 @@
     "r": 4.2,
     "n": 15164,
     "url": "https://www.vivino.com/w/85352"
-   }
+   },
+   "special": true
   },
   {
    "ko": "도멘 그노 뚜헨 말벡 '르 꼬뜨'",
@@ -600,7 +601,8 @@
    "style": "포트·셰리",
    "now": true,
    "post": "",
-   "tags": "m s DC"
+   "tags": "m s DC",
+   "special": true
   },
   {
    "ko": "바도사 화이트 포트",
@@ -612,7 +614,8 @@
    "style": "포트·셰리",
    "now": true,
    "post": "",
-   "tags": "m s DC"
+   "tags": "m s DC",
+   "special": true
   },
   {
    "ko": "바론 도베른 핀 플레르 그랑 크뤼 블랑 드 누아",
@@ -1156,7 +1159,8 @@
    "style": "스파클링",
    "now": true,
    "post": "posts/n224125862520/",
-   "tags": "l d SC P"
+   "tags": "l d SC P",
+   "special": true
   },
   {
    "ko": "아퀘지 로자토",
@@ -1629,7 +1633,8 @@
     "r": 4.0,
     "n": 5726,
     "url": "https://www.vivino.com/w/1184916"
-   }
+   },
+   "special": true
   },
   {
    "ko": "쾰러 루프레히트 칼슈타터 자우마겐 리슬링 카비네트 트로켄",
@@ -1660,7 +1665,8 @@
    "post": "posts/n224239431820/",
    "img": "assets/wines/wc2dd322f.jpg",
    "tags": "f d M G",
-   "rank": 29
+   "rank": 29,
+   "special": true
   },
   {
    "ko": "크룹 브라더스 '더 프로페서'",
@@ -1677,7 +1683,8 @@
     "r": 4.3,
     "n": 76,
     "url": "https://www.vivino.com/w/1677714"
-   }
+   },
+   "special": true
   },
   {
    "ko": "크룹 브라더스 '더 휠맨'",
@@ -1723,7 +1730,8 @@
    "post": "posts/n223493705775/",
    "tags": "l o C",
    "push": 2,
-   "order": true
+   "order": true,
+   "special": true
   },
   {
    "ko": "테누타 일 코르노 미나에모로",
@@ -1803,7 +1811,8 @@
    "style": "포트·셰리",
    "now": true,
    "post": "",
-   "tags": "l d SC"
+   "tags": "l d SC",
+   "special": true
   },
   {
    "ko": "티키 싱글 빈야드 리슬링",
@@ -2074,7 +2083,8 @@
     "r": 4.3,
     "n": 158,
     "url": "https://www.vivino.com/w/4166322"
-   }
+   },
+   "special": true
   },
   {
    "ko": "하셀그로브 캣린 쉬라즈 매그넘",
