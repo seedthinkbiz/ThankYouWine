@@ -1502,10 +1502,50 @@ def cart_btn(w):
     """장바구니 담기(2026-11-30 도하). 수입사 단종 와인은 문의만."""
     if w.get('disc'): return ''
     return f'<button class="btn sm cartadd" type="button" data-cart-add="{wine_key(w["ko"])}" data-cart-name="{esc(w["ko"])}">담기</button>'
+# 검색 별칭(2026-12-01 도하): 이름에 없어도 지역·품종·종류의 다른 표기로 찾히게.
+# (찾는 말, 붙일 말) — 와인의 이름·영문·지역·품종 중 하나라도 '찾는 말'을 담으면 '붙일 말'을 검색어에 더함.
+SEARCH_ALIASES=[
+    (('샹파뉴','champagne','샴페인'),'샴페인 샹파뉴 champagne'),
+    (('크레망','crémant','cremant'),'크레망 cremant'),
+    (('프로세코','prosecco'),'프로세코 prosecco'),
+    (('까바','cava'),'까바 카바 cava'),
+    (('보르도','bordeaux'),'보르도 bordeaux'),
+    (('부르고뉴','bourgogne','burgundy'),'부르고뉴 버건디 bourgogne burgundy'),
+    (('rhône','rhone','côtes du rh'),'론 rhone'),
+    (('루아르','loire'),'루아르 loire'),
+    (('토스카나','toscana','tuscany'),'토스카나 투스카니 toscana tuscany'),
+    (('끼안티','chianti','키안티'),'끼안티 키안티 chianti'),
+    (('피에몬테','piemonte'),'피에몬테 piemonte'),
+    (('멘도사','멘도자','mendoza'),'멘도사 멘도자 mendoza'),
+    (('말보로','말버러','marlborough'),'말보로 말버러 marlborough'),
+    (('콜차과','콜차구아','colchagua'),'콜차과 콜차구아 colchagua'),
+    (('나파','napa'),'나파 napa'),
+    (('까베르네 소비뇽','카베르네 소비뇽','cabernet sauvignon','까쇼'),'까베르네 카베르네 소비뇽 쇼비뇽 까쇼 cabernet'),
+    (('소비뇽 블랑','쇼비뇽 블랑','sauvignon blanc'),'소비뇽블랑 쇼비뇽블랑 sauvignonblanc'),
+    (('샤르도네','chardonnay','샤도네이'),'샤르도네 샤도네이 chardonnay'),
+    (('피노 누아','피노누아','pinot noir'),'피노누아 피노 누아르 pinotnoir'),
+    (('메를로','멀롯','merlot'),'메를로 멀롯 merlot'),
+    (('쉬라즈','시라','shiraz','syrah'),'쉬라즈 시라 shiraz syrah'),
+    (('말벡','malbec'),'말벡 malbec'),
+    (('리슬링','riesling'),'리슬링 riesling'),
+    (('템프라니요','tempranillo'),'템프라니요 뗌쁘라니요 tempranillo'),
+    (('네비올로','nebbiolo'),'네비올로 nebbiolo'),
+    (('산지오베제','sangiovese'),'산지오베제 sangiovese'),
+    (('진판델','zinfandel','프리미티보','primitivo'),'진판델 프리미티보 zinfandel primitivo'),
+    (('그르나슈','가르나차','grenache','garnacha'),'그르나슈 가르나차 grenache garnacha'),
+]
+def search_extra(w):
+    src=' '.join([w['ko'],w['en'],w['region'],w['grape']]).lower()
+    add=[]
+    for keys,extra in SEARCH_ALIASES:
+        if any(k in src for k in keys): add.append(extra)
+    if w['region'].startswith('론'): add.append('론 rhone')
+    if w['style']=='스파클링': add.append('스파클링 sparkling 발포 버블')
+    return ' '.join(add)
 def wine_card(rel,w):
     where=' '.join(x for x in (w['country'],w['region']) if x)
     meta=' · '.join(x for x in (w['vintage'],where,w['grape']) if x)
-    hay=' '.join([w['ko'],w['en'],w['vintage'],w['country'],w['region'],w['grape'],w['style']]).lower()
+    hay=' '.join([w['ko'],w['en'],w['vintage'],w['country'],w['region'],w['grape'],w['style'],search_extra(w)]).lower()
     status=('<span class="wbadge now">지금 매장에</span>' if w['now'] else '<span class="wbadge disc">수입사 단종</span>' if w.get('disc') else f'<span class="wbadge order">{esc(w["eta"])} · 예약 가능</span>' if w.get('eta') else '<span class="wbadge order">주문 가능</span>' if w.get('order') else '<span class="wbadge">재입고 문의</span>')
     purl=w.get('post') or ''
     post=(f'<a class="textlink" href="{purl}" target="_blank" rel="noopener">소개 글 →</a>' if purl.startswith('http')
