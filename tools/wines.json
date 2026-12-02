@@ -270,9 +270,9 @@
     "url": "https://www.vivino.com/w/5575062"
    },
    "special": true,
-   "list_price": 76000,
    "promo": "연말 특가",
-   "order": true
+   "order": true,
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "라스 쿠아트로 에스타시오네스 아이렌",
@@ -946,9 +946,9 @@
     "url": "https://www.vivino.com/w/1158568"
    },
    "special": true,
-   "list_price": 48000,
    "promo": "연말 특가",
-   "order": true
+   "order": true,
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "샤또 르 종시에 블라이",
@@ -11963,8 +11963,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 38000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "플러 데 당텔르 꼬뜨 뒤 론 빌라주 세규레",
@@ -11978,8 +11978,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 52000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "트리움 데 발므",
@@ -11993,8 +11993,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 80000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "샤또 부르디요 그라브",
@@ -12008,8 +12008,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 72000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "샤또 벨 아시스 쿠로",
@@ -12023,8 +12023,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 118000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "드 브라네르 뒤크리",
@@ -12038,8 +12038,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 120000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "샤또 말에스까스 크뤼 부르주아 익셉셔널",
@@ -12053,8 +12053,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 174000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "샤또 뚜르 시바동",
@@ -12068,8 +12068,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 48000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "샤또 네르베송",
@@ -12083,8 +12083,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 48000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "마르키 데 부아 레드",
@@ -12098,8 +12098,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 48000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "샤또 레 베르니유 심플르망 메를로",
@@ -12113,8 +12113,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 48000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "샤또 르 클레리오",
@@ -12128,8 +12128,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 48000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "마르키 데 부아 화이트",
@@ -12143,8 +12143,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 48000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "도멘 푸르동 생 오뱅 1er 레 프리오네",
@@ -12158,8 +12158,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 192000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "클로저리 데 알리지에 쥬브레 샹베르탱",
@@ -12173,8 +12173,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 260000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "도멘 뒤 샤르보니에 뚜렌 가메",
@@ -12188,8 +12188,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 62000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "퀸타 다 코르테 그랑데 레제바",
@@ -12203,8 +12203,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 98000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "샤또 페이라솔 화이트",
@@ -12218,8 +12218,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 134000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "샤또 페이라솔 퀴베 데 코멘더 화이트",
@@ -12233,8 +12233,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 100000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "갈리시앙 프레스티지 블랑",
@@ -12248,8 +12248,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 42000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "몽즈 그라농",
@@ -12263,8 +12263,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 72000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "폴 드 코스트 블랑 드 블랑 브룻",
@@ -12278,8 +12278,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 32000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "펀 키스 블랑 드 블랑 브룻",
@@ -12293,8 +12293,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 34000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "도멘 페리에 시냥 베르제롱",
@@ -12308,8 +12308,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 106000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "소뮈르 에르보쥬",
@@ -12323,8 +12323,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 44000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "베르나르 비죠따 브룻 트라디숑 매그넘",
@@ -12338,8 +12338,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 344000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "베르나르 비죠따 로제",
@@ -12353,8 +12353,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 176000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
    "ko": "베르나르 비죠따 트와 쎄빠쥐",
@@ -12368,8 +12368,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 230000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   }
  ],
  "price_date": "2026-11-30"
