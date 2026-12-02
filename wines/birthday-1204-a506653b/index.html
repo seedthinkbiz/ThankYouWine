@@ -47,13 +47,18 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 .poster img{width:100%;border-radius:18px;box-shadow:0 2px 10px rgba(150,40,72,.15)}
 .poster a{display:inline-block;margin-top:8px;color:var(--gray);font-size:14px}
 footer{text-align:center;color:var(--gray);font-size:13px;padding-top:24px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0}
+.topbar img{height:38px;width:auto;display:block}
+.home{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;color:var(--rose);background:#fff;border:2px solid var(--rose);border-radius:999px;padding:8px 16px}
+.home.big{font-size:16px;padding:13px 26px;margin-top:22px;background:var(--rose);color:#fff}
 footer a{color:var(--rose)}
 </style></head><body>
 <div class="wrap">
+<div class="topbar"><a href="/" aria-label="땡큐와인 홈"><img src="/assets/logo-wide.png" alt="땡큐와인"></a><a class="home" href="/">땡큐와인 홈페이지 →</a></div>
 <section class="hero">
   <span class="tag">MEMBER ONLY · HIDDEN SALE</span>
   <h1>땡큐와인 사장 생일 기념<br>히든 세일</h1>
-  <p>12월 4일, 사장 생일을 맞아 멤버분들께만 조용히 열어요.<br>사장이 직접 고른 와인 6병을 생일 특가 박스로 준비했어요.</p>
+  <p>12월 4일, 사장 생일을 맞아 멤버분들께만 조용히 열어요.<br>제가 생일에 마시고 싶은 데일리 와인부터 샴페인까지,<br>추천하고 싶은 와인들을 6병에 꽉꽉 담았어요.</p>
   <div class="deco">🎂🥂🎁</div>
 </section>
 <ul class="notice">
@@ -86,6 +91,6 @@ footer a{color:var(--rose)}
   <img src="box.jpg" alt="사장 생일 특가 박스 안내 이미지">
   <a href="box.jpg" download>이미지 저장하기</a>
 </div>
-<footer><a href="/">땡큐와인</a> · 와인 토탈 서비스</footer>
+<footer><a class="home big" href="/">땡큐와인 홈페이지 가기 →</a><p style="margin-top:14px">땡큐와인 · 와인 토탈 서비스</p></footer>
 </div>
 </body></html>
