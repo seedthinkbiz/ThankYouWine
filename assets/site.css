@@ -700,3 +700,16 @@ a.topt{text-decoration:none}
 .opts .check span{color:var(--muted)}
 .opts .check.off{opacity:.45}
 .donelist{white-space:pre-wrap;font:inherit;font-size:.92rem;background:var(--bg);border-radius:12px;padding:12px 14px;margin:0}
+
+/* 첫 화면 팝업: 앱 받기 + 구매 내역 연결 (12/2) */
+.homepop{position:fixed;inset:0;z-index:1000;background:rgba(20,10,14,.55);display:flex;align-items:center;justify-content:center;padding:16px;animation:hpfade .2s ease}
+.homepop-card{position:relative;background:#fff;border-radius:18px;max-width:380px;width:100%;padding:28px 22px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.homepop-card img{border-radius:14px;margin:0 auto 10px;display:block}
+.homepop-card h2{font-size:21px;line-height:1.35;margin:0 0 12px;color:#7a1f33}
+.homepop-card ul{list-style:none;text-align:left;margin:0 auto 16px;padding:12px 14px;background:#faf5f6;border-radius:12px;font-size:15px;line-height:1.75}
+.homepop-btns{display:flex;flex-direction:column;gap:8px}
+.homepop-btns .btn{width:100%;justify-content:center;text-align:center}
+.homepop-note{font-size:13px;color:#777;margin:10px 0 4px}
+.homepop-later{background:none;border:0;color:#888;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}
+.homepop .x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:26px;line-height:1;color:#999;cursor:pointer;padding:4px 8px}
+@keyframes hpfade{from{opacity:0}to{opacity:1}}
