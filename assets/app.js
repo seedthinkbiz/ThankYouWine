@@ -66,7 +66,36 @@
     el.querySelector('a').addEventListener('click',()=>store.set(HIDE_KEY,Date.now()));
     document.body.appendChild(el);
   }
-  setTimeout(appbar,4000);
+  /* ---------- 첫 화면 팝업: 앱 받기 + 구매 내역 연결 (도하 12/2) ---------- */
+  const POP_KEY='ty-home-pop-hide', POP_DAYS=7;
+  function homePop(){
+    if(page!=='/'||document.documentElement.hasAttribute('data-preview')) return false;
+    const h=store.get(POP_KEY); if(h&&Date.now()-h<POP_DAYS*864e5) return false;
+    const sa=standalone(), logged=!!token();
+    if(sa&&logged) return false;
+    const appBtn=sa?'':'<a class="btn wine" href="'+REL+'app/" data-pop-go>앱 받기</a>';
+    const loginBtn=logged?'':'<a class="btn '+(sa?'wine':'line')+'" href="'+REL+'login/?next='+encodeURIComponent('/me/')+'" data-pop-go>로그인하고 구매 내역 연결</a>';
+    const el=document.createElement('div'); el.className='homepop'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-labelledby','homepop-t');
+    el.innerHTML='<div class="homepop-card"><button class="x" type="button" aria-label="닫기">×</button>'
+      +'<img src="/assets/app/icon-192.png" alt="" width="64" height="64">'
+      +'<h2 id="homepop-t">땡큐와인 앱 받고<br>구매 내역 연결하세요</h2>'
+      +'<ul><li>🍷 매장에서 산 와인이 <b>\'내 와인\'</b>에 차곡차곡</li><li>💝 로그인 회원만 보는 <b>특가</b></li><li>🔔 특가·신규 입고 소식 <b>알림</b></li></ul>'
+      +'<div class="homepop-btns">'+appBtn+loginBtn+'</div>'
+      +'<p class="homepop-note">로그인하시면 매장 구매 내역을 확인해 \'내 와인\'으로 연결해 드려요.</p>'
+      +'<button class="homepop-later" type="button">다음에 할게요</button></div>';
+    const esc=e=>{if(e.key==='Escape')close()};
+    const close=()=>{store.set(POP_KEY,Date.now());el.remove();document.removeEventListener('keydown',esc)};
+    el.querySelector('.x').addEventListener('click',close);
+    el.querySelector('.homepop-later').addEventListener('click',close);
+    el.addEventListener('click',e=>{if(e.target===el)close()});
+    $$('[data-pop-go]',el).forEach(a=>a.addEventListener('click',()=>{store.set(POP_KEY,Date.now());store.set(HIDE_KEY,Date.now())}));
+    document.addEventListener('keydown',esc);
+    document.body.appendChild(el);
+    return true;
+  }
+  let popShown=false;
+  setTimeout(()=>{popShown=homePop()},1500);
+  setTimeout(()=>{if(!popShown&&!document.querySelector('.homepop'))appbar()},4000);
 
   /* ---------- /app/ 페이지 ---------- */
   const ap=$('[data-app-page]');
