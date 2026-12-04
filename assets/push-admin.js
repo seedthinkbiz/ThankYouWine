@@ -31,7 +31,7 @@
   }
   ['input','change'].forEach(ev=>box.addEventListener(ev,e=>{ if(e.target.closest('[data-pa-title],[data-pa-body],[data-pa-topic],[data-pa-url]')) preview(); }));
   el.wine.addEventListener('change',()=>{
-    const w=WINES[+el.wine.value];
+    const w=el.wine.value===''?null:WINES[+el.wine.value];   // '고르지 않음'(빈 값)이 첫 와인으로 읽히지 않게
     if(!w){image='';el.url.value='/wines/';preview();return}
     el.url.value=w.u; image=w.i||'';
     if(!el.title.value.trim()) el.title.value=w.k.slice(0,40);
