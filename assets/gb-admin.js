@@ -95,7 +95,7 @@
       return `<li${off?' class="off"':''} data-rid="${+r.id}"><span><b>${esc(r.name)}</b> ${ph} · <b>${+r.qty}병</b> <span class="muted small">· ${esc(tags)}</span>${r.note?`<br><span class="muted small">“${esc(r.note)}”</span>`:''}</span><span class="gabtns">${acts}</span></li>`; };
     const add=g.status==='closed'||g.status==='arrived'?'':`<div class="gaadd" data-ga-add>
         <input data-ga-an placeholder="이름" maxlength="40" aria-label="이름" autocomplete="off">
-        <input data-ga-ap type="tel" inputmode="tel" placeholder="휴대폰 번호 (모르면 비워 두기)" maxlength="20" aria-label="휴대폰 번호" autocomplete="off">
+        <input data-ga-ap type="tel" inputmode="tel" placeholder="휴대폰 번호 (선택)" maxlength="20" aria-label="휴대폰 번호" autocomplete="off">
         <input data-ga-aq type="number" min="1" max="99" value="1" aria-label="병 수" inputmode="numeric">
         <input data-ga-ao placeholder="메모 (선택)" maxlength="300" aria-label="메모" autocomplete="off">
         <button class="btn line sm" type="button" data-ga-radd>직접 추가</button></div>
@@ -305,6 +305,7 @@
     for(const s in map){ const b=t.closest(s); if(b){ run(map[s]==='qty'||map[s]==='back'?null:b,()=>rsvAct(g,r,map[s],li)); return; } }
   });
   el.q.addEventListener('input',search);
+  el.neu.addEventListener('input',()=>{ if(el.msg.textContent) tell(''); });   // 고치기 시작하면 앞의 안내는 지워요
   box.addEventListener('keydown',e=>{
     if(e.key!=='Enter'||e.isComposing) return;
     if(e.target===el.q){ e.preventDefault(); const f=$('[data-ga-pick]',el.results); if(f) f.click(); return; }

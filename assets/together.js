@@ -86,13 +86,16 @@
     if(listEl) paintList();
   }
 
-  /* ---------- 홈 첫 화면: 지금 모으는 와인 띠(두 개까지) ---------- */
+  /* ---------- 홈 첫 화면: 지금 모으는 와인 띠(마감이 가장 가까운 하나 + 여럿이면 '모두 보기') ---------- */
   function paintHome(){
     const L=ROUNDS.filter(live);
-    homeEl.innerHTML=L.slice(0,2).map(g=>{ const left=g.goal-g.reserved;
-      const sub=(left>0?`${g.reserved}/${g.goal}병 모였어요 · ${left}병 더 모이면 발주해요`:`${g.reserved}/${g.goal}병, 목표가 모였어요 · 발주 전까지 예약할 수 있어요`)+(g.closes_on?` · ${kday(g.closes_on)}까지`:'');
-      return `<a class="eventbar" href="${REL}together/${PAGE}#g-${esc(g.id)}"><span class="ev-k">모이면 발주</span><span class="ev-t"><b>${esc(g.title)}</b><span>${esc(sub)}</span></span><span class="ev-c">예약하기 →</span></a>`; }).join('')
-      +(L.length>2?`<a class="textlink gbmore" href="${REL}together/${PAGE}">지금 모으는 와인 ${L.length}종 모두 보기 →</a>`:'');
+    homeEl.innerHTML=L.slice(0,1).map(g=>{ const left=g.goal-g.reserved;
+      const parts=left<=0?[`목표 ${g.goal}병이 모였어요`,'발주 전까지 예약할 수 있어요']:g.reserved>0?[`${g.reserved}/${g.goal}병 모였어요`,`${left}병 더 모이면 발주해요`]:[`${g.goal}병이 모이면 발주해요`];
+      if(g.closes_on) parts.push(`${kday(g.closes_on)}까지`);
+      /* 한 마디씩 묶어서('12월 9일(수)까지'가 중간에서 끊기지 않게), 사이 점은 CSS(.gbdots)가 그려요. 줄 맨 앞·맨 끝에는 점이 남지 않아요 */
+      const sub=parts.map(t=>`<i>${esc(t)}</i>`).join('');
+      return `<a class="eventbar" href="${REL}together/${PAGE}#g-${esc(g.id)}"><span class="ev-k">모이면 발주</span><span class="ev-t"><b>${esc(g.title)}</b><span class="gbdots"><span>${sub}</span></span></span><span class="ev-c">예약하기 →</span></a>`; }).join('')
+      +(L.length>1?`<a class="textlink gbmore" href="${REL}together/${PAGE}">지금 모으는 와인 ${L.length}종 모두 보기 →</a>`:'');
   }
 
   /* ---------- 와인 목록·와인 페이지: 이 와인을 모으는 중이면 한 줄 ---------- */
@@ -100,7 +103,7 @@
     $$('[data-gb-line]').forEach(el=>el.remove());
     const by={}; ROUNDS.filter(live).forEach(g=>{ if(!by[g.wine_key]) by[g.wine_key]=g; });
     const line=g=>{ const p=document.createElement('p'); p.className='wgb'; p.setAttribute('data-gb-line','');
-      p.innerHTML=`<a href="${REL}together/${PAGE}#g-${esc(g.id)}"><b>모이면 발주</b><span>${g.reserved}/${g.goal}병 모였어요</span><i>예약하기 →</i></a>`; return p; };
+      p.innerHTML=`<a href="${REL}together/${PAGE}#g-${esc(g.id)}"><b>모이면 발주</b><span>${+g.reserved>0?`${+g.reserved}/${+g.goal}병 모였어요`:`${+g.goal}병이 모이면 발주해요`}</span><i>예약하기 →</i></a>`; return p; };
     if(wdetail){ const g=by[wdetail.dataset.key], acts=$('.wbody .wacts',wdetail); if(g&&acts) acts.before(line(g)); }
     if(wlist) Object.values(by).forEach(g=>{ const li=$('.wine[data-key="'+String(g.wine_key).replace(/[^\w-]/g,'')+'"]',wlist), acts=li&&$('.wacts',li); if(acts) acts.before(line(g)); });
   }
@@ -118,7 +121,7 @@
   function priceHtml(g){
     const lp=+g.list_price||0;
     /* 회원 특가가 등록된 와인: 와인 카드와 같은 자리(정가 + 로그인하고 특가 보기 → 승인 회원에겐 특가) */
-    if(g.special) return `<p class="wprice locked" data-price="${esc(g.wine_key)}">${lp?`<s class="wlist">정가 ${won(lp)}</s> `:''}<a class="wlock" href="${REL}login/${PAGE}" data-price-login>로그인하고 특가 보기</a></p>`;
+    if(g.special) return `<p class="wprice locked" data-price="${esc(g.wine_key)}" data-price-hash="#g-${esc(g.id)}">${lp?`<s class="wlist">정가 ${won(lp)}</s> `:''}<a class="wlock" href="${REL}login/${PAGE}" data-price-login>로그인하고 특가 보기</a></p>`;
     return `<p class="wprice">${lp?`<span class="wlist">정가 ${won(lp)}</span> `:''}<span class="gbask">가격은 확인 연락 때 알려 드려요</span></p>`;
   }
   function card(g){
@@ -198,10 +201,13 @@
     const total=g.reserved-(mine?+mine.qty||0:0)+qty;
     note.textContent=qty>=MAXQ?`${MAXQ}병보다 많이 필요하시면 카톡으로 알려 주세요.`:total>=g.goal?`이 예약으로 목표 ${g.goal}병이 모여요.`:`이 예약으로 ${total}/${g.goal}병이 돼요.`;
   }
+  /* 예약 창 맨 위 와인 칸(예약이 저장되면 새 병 수로 다시 그려요) */
+  function wineBox(g){ const mine=MINE[g.id];
+    $('[data-gb-wine]',dlg).innerHTML=`<b>${esc(g.title)}</b><span>지금 ${+g.reserved}/${+g.goal}병 모였어요${mine?` · 내 예약 ${+mine.qty||0}병`:''}</span>`; }
   function openDlg(g){
     cur=g; const mine=MINE[g.id], f=form.elements;
     $('#gb-dlg-t').textContent=mine?'예약 바꾸기':'예약하기';
-    $('[data-gb-wine]',dlg).innerHTML=`<b>${esc(g.title)}</b><span>지금 ${+g.reserved}/${+g.goal}병 모였어요${mine?` · 내 예약 ${+mine.qty||0}병`:''}</span>`;
+    wineBox(g);
     form.hidden=false; doneEl.hidden=true; doneEl.innerHTML=''; say('');
     qty=mine?Math.max(1,Math.min(MAXQ,+mine.qty||1)):1; paintQty();
     /* 미리 채우기: 내 예약 → 로그인 회원 정보 → 이 기기에서 한 다른 예약 */
@@ -257,7 +263,7 @@
     if(!j.secret){ say(REASON._); return; }   // 저장됐다는 표시(비밀값)가 없으면 예약된 게 아니에요
     const s2=store.get(); s2[g.id]={s:j.secret,n:j.qty}; store.set(s2);
     MINE[g.id]={gb_id:g.id,qty:j.qty,name,phone,note,secret:j.secret};
-    g.reserved=j.total; g.people=j.people; g.goal=j.goal; lastSig=''; paintList();
+    g.reserved=j.total; g.people=j.people; g.goal=j.goal; lastSig=''; paintList(); wineBox(g);
     const left=j.goal-j.total;
     form.hidden=true;
     doneEl.innerHTML=`<b>${j.kind==='change'?'예약을 바꿨어요':'예약했어요'}</b>

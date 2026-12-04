@@ -78,15 +78,19 @@
      HTML 에는 정가와 '로그인하고 특가 보기'만 있어요. 로그인하면 ty_prices(로그인한 사람만 읽기)에서 받아 채워요.
      fillPrices(칸들): 나중에 그려지는 칸('모이면 발주' 카드 등)도 같은 규칙으로 채우려고 함수로 뒀어요(2026-12-04).
      돌려주는 값: ''(로그인 안 함) | 'wait'(가입 승인 대기) | 'ok'(특가를 읽음) | 'error' */
-  const priceBack=()=>REL+'login/?next='+encodeURIComponent(location.pathname+location.search);
+  /* 로그인하고 돌아올 곳: 지금 화면. 칸에 data-price-hash 가 있으면 그 자리까지('모이면 발주' 카드 #g-…) */
+  const priceBack=el=>REL+'login/?next='+encodeURIComponent(location.pathname+location.search+((el&&el.dataset.priceHash)||''));
   let linkFor='', linkP=null;
   const isLinked=u=>{ if(linkFor!==u.id||!linkP){ linkFor=u.id;
-      linkP=client.from('ty_links').select('ref').eq('user_id',u.id).maybeSingle().then(({data})=>!!data,()=>false); }
+      /* 잠깐 못 읽은 것(오류)은 기억해 두지 않아요. 다음에 다시 물어봐요 */
+      const p=client.from('ty_links').select('ref').eq('user_id',u.id).maybeSingle()
+        .then(({data,error})=>{ if(error&&linkP===p) linkP=null; return !!data; },()=>{ if(linkP===p) linkP=null; return false; });
+      linkP=p; }
     return linkP; };
   async function fillPrices(els){
     els=[...(els||[])].filter(el=>el&&el.dataset&&el.dataset.price&&!el.classList.contains('open'));
     if(!els.length) return '';
-    els.forEach(el=>{const a=$('[data-price-login]',el); if(a&&!a.classList.contains('wait')) a.href=priceBack();});
+    els.forEach(el=>{const a=$('[data-price-login]',el); if(a&&!a.classList.contains('wait')) a.href=priceBack(el);});
     const u=user; if(!u||!client) return '';
     /* 2026-11-30 도하: 장부 구매 기록이 확인돼 승인(연결)된 회원만 특가. 아니면 '가입 승인 대기 중' */
     if(!await isLinked(u)){ els.forEach(el=>{const a=$('[data-price-login]',el); if(a){a.textContent='가입 승인 대기 중'; a.href=REL+'me/'; a.classList.add('wait');}}); return 'wait'; }

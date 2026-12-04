@@ -736,9 +736,10 @@ a.topt{text-decoration:none}
 .gbbar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
 .gbbar i{display:block;height:100%;background:var(--wine);border-radius:999px;transition:width .5s}
 .gbcount{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
-.gbcount b{font-family:var(--serif);font-size:1.55rem;line-height:1.2;color:var(--wine);font-variant-numeric:tabular-nums}
-.gbcount b small{font:500 .95rem var(--sans);color:var(--muted);margin-left:3px}
+.gbcount>b{font-family:var(--serif);font-size:1.55rem;line-height:1.2;color:var(--wine);font-variant-numeric:tabular-nums}
+.gbcount>b small{font:500 .95rem var(--sans);color:var(--muted);margin-left:3px}
 .gbcount span{font-size:.93rem}
+.gbcount span b{color:var(--wine)}
 .gbwhen{font-size:.88rem;color:var(--muted)}
 .gbwhen b{color:var(--wine)}
 .gbmine{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--wine-soft);font-size:.95rem}
@@ -761,6 +762,7 @@ a.topt{text-decoration:none}
 }
 /* 예약 창 */
 .gbdlg form{gap:14px}
+.gbdlg textarea{min-height:68px}
 .gbwine{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--wine-soft);margin-bottom:14px}
 .gbwine b{font-size:1.02rem}
 .gbwine span{font-size:.9rem;color:var(--muted)}
@@ -772,6 +774,10 @@ a.topt{text-decoration:none}
 .gbdlg input[readonly]{color:var(--muted);background:var(--line)}
 /* 홈 첫 화면 띠 · 와인 목록·와인 페이지의 '모으는 중' 한 줄 */
 [data-gb-home]:empty{display:none}
+.gbdots{display:block;overflow:hidden}
+.gbdots>span{display:flex;flex-wrap:wrap;margin-left:-1.1em}
+.gbdots i{font-style:normal;white-space:nowrap}
+.gbdots i::before{content:'·';display:inline-block;width:1.1em;text-align:center}
 .gbmore{display:inline-block;margin-top:10px;font-size:.9rem}
 .wgb{margin:8px 0 0;font-size:.9rem}
 .wgb a{display:inline-flex;flex-wrap:wrap;gap:2px 8px;align-items:center;padding:6px 12px;border-radius:10px;background:var(--wine-soft);color:var(--ink);text-decoration:none}
@@ -794,6 +800,7 @@ a.topt{text-decoration:none}
 .garow .gabar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:10px}
 .garow .gabar i{display:block;height:100%;background:var(--wine)}
 .garow .wbadge{margin-left:2px}
+.garow .linkrow .textlink{font-size:.92rem}
 .gainfo{margin:8px 0 0}
 .gahit{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--wine-soft)}
 .gawarn{margin:8px 0 0;color:#a12a1d}

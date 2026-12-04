@@ -13,6 +13,7 @@
 | `about/` | 소개 (와인 컨설턴트 이도하) |
 | `blog/` | 블로그 글 목록 (사이트에 올린 글 전부, 분류 필터) |
 | `posts/<slug>/` | 블로그 글 본문 페이지 (한 줄 요약 · 한눈에 보기 · 본문 · 사진 · FAQ · 네이버 원문 링크) |
+| `together/` | 모이면 발주: 예약 공동구매(와인별 예약 병 수, 목표가 모이면 발주, 결제 없음). 설명은 `docs/together.md`, 서버 표는 `docs/supabase-groupbuy.sql` |
 | `faq/` `privacy/` `404.html` | 자주 묻는 질문, 개인정보처리방침, 404 |
 | `assets/site.css` `assets/site.js` `assets/img/` | 공통 스타일·스크립트, 바틀 사진·프로필·OG 이미지 |
 | `api/posts.js` | 블로그 글 API (네이버 RSS → JSON, 30분 캐시) |
