@@ -1,4 +1,4 @@
-/* 관리자 화면(/admin/) 4번 '모이면 발주' (2026-12-04 도하)
+/* 관리자 화면(/admin/) 4번 '모이면 할인' (2026-12-04 도하, 12/5 '모이면 발주'에서 이름 바꿈)
    - 관리자 계정일 때만 보여요(is_admin). 모을 와인(회차)을 열고 닫고, 예약자를 보고, 카톡·전화로 받은 예약을 직접 넣어요.
    - 표: ty_gb(회차) · ty_gb_rsv(예약). 둘 다 관리자만 직접 읽고 써요(docs/supabase-groupbuy.sql).
      손님 화면(/together/, assets/together.js)은 병 수와 사람 수만 받아요.
@@ -27,7 +27,7 @@
   const client=()=>window.TYMembers&&window.TYMembers.client;
   const must=r=>{ if(r&&r.error) throw r.error; return r&&r.data; };
   const why=e=>{ const m=(e&&(e.message||e.details))||String(e||'');
-    if(e&&(e.code==='PGRST205'||e.code==='42P01'||(/ty_gb/.test(m)&&/find|exist/i.test(m)))) return "서버에 '모이면 발주' 표가 아직 없어요. docs/supabase-groupbuy.sql 을 Supabase 에서 한 번 실행하면 쓸 수 있어요.";
+    if(e&&(e.code==='PGRST205'||e.code==='42P01'||(/ty_gb/.test(m)&&/find|exist/i.test(m)))) return "서버에 '모이면 할인' 표가 아직 없어요. docs/supabase-groupbuy.sql 을 Supabase 에서 한 번 실행하면 쓸 수 있어요.";
     if(e&&e.code==='23505') return '같은 번호로 이미 예약이 있어요.';
     return m||'알 수 없는 오류예요.'; };
   let toastT=null;
@@ -54,14 +54,22 @@
   /* ---------- 복사해서 보낼 글(도하가 고쳐서 직접 보내요) ---------- */
   function introText(g){
     const n=sum(g.id), goal=+g.goal;
-    return ['[땡큐와인 모이면 발주]', g.title, '',
-      n>=goal?`목표 ${goal}병이 모였어요. 발주 전까지 더 예약하실 수 있어요.`:n?`${goal}병이 모이면 발주해요. 지금 ${n}병 모였어요.`:`${goal}병이 모이면 발주해요.`,
+    return ['[땡큐와인 모이면 할인]', g.title, '',
+      n>=goal?`목표 ${goal}병이 모였어요. 발주 전까지 더 예약하실 수 있어요.`:n?`${goal}병이 모이면 할인받아요. 지금 ${n}병 모였어요.`:`${goal}병이 모이면 할인받아요.`,
       g.closes_on?`${kday(g.closes_on)}까지 예약받아요.`:null, g.note||null,
       '예약할 때는 결제하지 않아요. 모이면 확인 연락을 드려요.', '', '예약하기', `${SITE}/together/#g-${g.id}`].filter(x=>x!==null).join('\n');
   }
+  /* 지금 예약 받는 와인 전체(마감일 지난 것은 빼고): 6병·12병 행사가 한꺼번에 들어왔을 때 목록으로 한 번에 알려요(2026-12-05 도하) */
+  const openNow=()=>ROUNDS.filter(g=>g.status==='open'&&!(g.closes_on&&g.closes_on<kstToday()));
+  function listText(L){
+    return ['[땡큐와인 모이면 할인]','여럿이 예약해서 병 수가 모이면 할인받는 와인이에요.','']
+      .concat(L.map(g=>{ const n=sum(g.id), goal=+g.goal;
+        return `· ${g.title}: `+(n>=goal?`목표 ${goal}병이 모였어요`:`${goal}병이 모이면 할인`+(n?` (지금 ${n}병)`:''))+(g.closes_on?`, ${kday(g.closes_on)}까지`:''); }))
+      .concat(['','예약할 때는 결제하지 않아요. 모이면 확인 연락을 드려요.','','예약하기',`${SITE}/together/`]).join('\n');
+  }
   function namesText(g){
     const on=act(g.id);
-    return [`[모이면 발주] ${g.title} · ${sum(g.id)}/${g.goal}병 · ${on.length}명`]
+    return [`[모이면 할인] ${g.title} · ${sum(g.id)}/${g.goal}병 · ${on.length}명`]
       .concat(on.map((r,i)=>`${i+1}. ${r.name} ${r.phone?fmtPhone(r.phone):'(번호 없음)'} ${r.qty}병${r.note?` (${r.note})`:''}`)).join('\n');
   }
 
@@ -112,7 +120,9 @@
   function render(){
     const n=s=>ROUNDS.filter(g=>g.status===s).length;
     el.count.textContent=[n('open')&&`예약 받는 중 ${n('open')}종`,n('draft')&&`준비 중 ${n('draft')}종`,n('ordered')&&`발주 완료 ${n('ordered')}종`].filter(Boolean).join(' · ');
-    el.list.innerHTML='<div class="linkrow"><button class="btn line sm" type="button" data-ga-reload>새로고침</button></div>'
+    const L=openNow();
+    el.list.innerHTML='<div class="linkrow"><button class="btn line sm" type="button" data-ga-reload>새로고침</button>'
+      +(L.length>1?`<button class="btn line sm" type="button" data-copy-text="${esc(listText(L))}">전체 목록 소개 문구 복사</button><button class="btn line sm" type="button" data-ga-pushall>전체 목록으로 앱 알림 쓰기</button>`:'')+'</div>'
       +(ROUNDS.length?ROUNDS.map(row).join(''):"<p class=\"muted\" style=\"margin-top:10px\">아직 모으는 와인이 없어요. 위 '새로 모으기'에서 와인을 골라 열어 보세요.</p>");
   }
 
@@ -258,22 +268,40 @@
   }
 
   /* ---------- 앱 알림 쓰기: 위 '3. 앱 알림 보내기'에 문구를 넣어 줘요(보내는 건 거기서 확인하고) ---------- */
-  function toPush(g){
+  function pushBox(){
     const pb=document.querySelector('[data-push-admin]'), f=pb&&pb.querySelector('[data-pa-form]');
-    if(!pb||pb.hidden||!f||f.hidden){ tell("앱 알림은 위 '3. 앱 알림 보내기'에서 알림 기능을 먼저 켜야 쓸 수 있어요."); return; }
-    const q=s=>pb.querySelector(s), fire=(x,t)=>x.dispatchEvent(new Event(t,{bubbles:true}));
-    const topic=q('[data-pa-topic]'), wine=q('[data-pa-wine]'), title=q('[data-pa-title]'), body=q('[data-pa-body]'), url=q('[data-pa-url]');
-    if(!topic||!wine||!title||!body||!url) return;
-    const n=sum(g.id), goal=+g.goal;
-    topic.value='sale';
-    const opt=[...wine.options].find(o=>o.textContent===g.title); wine.value=opt?opt.value:''; fire(wine,'change');   // 병 사진을 알림에 같이 넣어요
-    title.value=('모이면 발주 · '+g.title).slice(0,40);
-    body.value=((n>=goal?`목표 ${goal}병이 모였어요. 발주 전까지 예약할 수 있어요.`:n?`${goal}병이 모이면 발주해요. 지금 ${n}병 모였어요.`:`${goal}병이 모이면 발주해요.`)
-      +(g.closes_on?` ${kday(g.closes_on)}까지 예약받아요.`:'')+' 예약할 때는 결제하지 않아요.').slice(0,120);
-    url.value='/together/#g-'+g.id;
-    fire(topic,'change'); fire(title,'input'); fire(body,'input'); fire(url,'input');
-    pb.scrollIntoView({behavior:'smooth',block:'start'});
+    if(!pb||pb.hidden||!f||f.hidden){ tell("앱 알림은 위 '3. 앱 알림 보내기'에서 알림 기능을 먼저 켜야 쓸 수 있어요."); return null; }
+    const q=s=>pb.querySelector(s);
+    const o={pb,topic:q('[data-pa-topic]'),wine:q('[data-pa-wine]'),title:q('[data-pa-title]'),body:q('[data-pa-body]'),url:q('[data-pa-url]')};
+    return o.topic&&o.wine&&o.title&&o.body&&o.url?o:null;
+  }
+  function writePush(o,wineTitle,title,body,url){
+    const fire=(x,t)=>x.dispatchEvent(new Event(t,{bubbles:true}));
+    o.topic.value='sale';
+    const opt=wineTitle?[...o.wine.options].find(x=>x.textContent===wineTitle):null; o.wine.value=opt?opt.value:''; fire(o.wine,'change');   // 병 사진을 알림에 같이 넣어요
+    o.title.value=title.slice(0,40); o.body.value=body.slice(0,120); o.url.value=url;
+    fire(o.topic,'change'); fire(o.title,'input'); fire(o.body,'input'); fire(o.url,'input');
+    o.pb.scrollIntoView({behavior:'smooth',block:'start'});
     tell("위 '3. 앱 알림 보내기'에 문구를 넣어 뒀어요. 고친 뒤 '내 폰으로 먼저 받아 보기'로 확인하고 보내 주세요.");
+  }
+  function toPush(g){
+    const o=pushBox(); if(!o) return;
+    const n=sum(g.id), goal=+g.goal;
+    writePush(o,g.title,'모이면 할인 · '+g.title,
+      (n>=goal?`목표 ${goal}병이 모였어요. 발주 전까지 예약할 수 있어요.`:n?`${goal}병이 모이면 할인받아요. 지금 ${n}병 모였어요.`:`${goal}병이 모이면 할인받아요.`)
+        +(g.closes_on?` ${kday(g.closes_on)}까지 예약받아요.`:'')+' 예약할 때는 결제하지 않아요.','/together/#g-'+g.id);
+  }
+  /* 전체 목록 알림: 와인 이름은 들어가는 만큼만 적고 나머지는 '외 N종'. 문장은 120자 안에 들어가는 것까지만 붙여요 */
+  function toPushAll(){
+    const L=openNow(); if(!L.length){ tell('지금 예약 받는 와인이 없어요.'); return; }
+    const o=pushBox(); if(!o) return;
+    const goals=[...new Set(L.map(g=>+g.goal))].sort((a,b)=>a-b);
+    const first=L.map(g=>g.closes_on).filter(Boolean).sort()[0];
+    const head=L.length>1?`${L[0].title} 외 ${L.length-1}종.`:`${L[0].title}.`;
+    let body=head;
+    [goals.length<=3?`${goals.map(n=>n+'병').join('·')}이 모이면 할인받아요.`:'와인마다 정해진 병 수가 모이면 할인받아요.', first?`가장 빠른 마감은 ${kday(first)}이에요.`:'', '예약할 때는 결제하지 않아요.']
+      .forEach(t=>{ if(t&&(body+' '+t).length<=120) body+=' '+t; });
+    writePush(o,'',`모이면 할인 · 지금 모으는 와인 ${L.length}종`,body,'/together/');
   }
 
   /* ---------- 누르기 ---------- */
@@ -290,6 +318,7 @@
     const pk=t.closest('[data-ga-pick]'); if(pk){ pick(pk.dataset.gaPick); return; }
     if(t.closest('[data-ga-unpick]')){ unpick(); el.q.focus(); return; }
     const cr=t.closest('[data-ga-create]'); if(cr){ create(cr.dataset.gaCreate,cr); return; }
+    if(t.closest('[data-ga-pushall]')){ toPushAll(); return; }
     const art=t.closest('[data-ga]'); if(!art) return;
     const g=ROUNDS.find(x=>x.id===art.dataset.ga); if(!g) return;
     const sb=t.closest('[data-ga-status]'); if(sb){ run(sb,()=>setStatus(g,sb.dataset.gaStatus)); return; }

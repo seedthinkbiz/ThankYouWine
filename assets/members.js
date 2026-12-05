@@ -76,9 +76,9 @@
 
   /* ---------- 특가: 로그인한 회원에게만 (2026-11-30 도하) ----------
      HTML 에는 정가와 '로그인하고 특가 보기'만 있어요. 로그인하면 ty_prices(로그인한 사람만 읽기)에서 받아 채워요.
-     fillPrices(칸들): 나중에 그려지는 칸('모이면 발주' 카드 등)도 같은 규칙으로 채우려고 함수로 뒀어요(2026-12-04).
+     fillPrices(칸들): 나중에 그려지는 칸('모이면 할인' 카드 등)도 같은 규칙으로 채우려고 함수로 뒀어요(2026-12-04).
      돌려주는 값: ''(로그인 안 함) | 'wait'(가입 승인 대기) | 'ok'(특가를 읽음) | 'error' */
-  /* 로그인하고 돌아올 곳: 지금 화면. 칸에 data-price-hash 가 있으면 그 자리까지('모이면 발주' 카드 #g-…) */
+  /* 로그인하고 돌아올 곳: 지금 화면. 칸에 data-price-hash 가 있으면 그 자리까지('모이면 할인' 카드 #g-…) */
   const priceBack=el=>REL+'login/?next='+encodeURIComponent(location.pathname+location.search+((el&&el.dataset.priceHash)||''));
   let linkFor='', linkP=null;
   const isLinked=u=>{ if(linkFor!==u.id||!linkP){ linkFor=u.id;
@@ -606,7 +606,7 @@
       :`<p class="muted">아직 찜한 와인이 없어요. <a class="textlink" href="${REL}wines/">와인 목록</a>에서 하트를 눌러 보세요.</p>`;
   }
   /* 관리자 '앱 알림 보내기'(assets/push-admin.js)가 같은 로그인을 써요 */
-  /* '모이면 발주'(assets/together.js)는 특가 채우기(fillPrices)와 예약 창에 미리 넣을 이름·번호(profile)를 같이 써요 */
+  /* '모이면 할인'(assets/together.js)는 특가 채우기(fillPrices)와 예약 창에 미리 넣을 이름·번호(profile)를 같이 써요 */
   window.TYMembers={get client(){return client}, get user(){return user}, get profile(){return profile}, onAuth, fillPrices};
 
   if(hasSocial()){

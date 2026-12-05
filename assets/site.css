@@ -63,7 +63,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav .btn:hover{color:var(--on-wine);background:var(--wine-deep)}
 .navbtn{display:none;width:44px;height:44px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--ink);align-items:center;justify-content:center}
 .navbtn svg{width:24px;height:24px}
-/* 메뉴가 9개(2026-12-04 '모이면 발주' 추가)라 1060px 아래에서는 접는 메뉴로, 그 위 좁은 화면(1061~1139px)은 조금 촘촘하게 */
+/* 메뉴가 9개(2026-12-04 '모이면 할인' 추가)라 1060px 아래에서는 접는 메뉴로, 그 위 좁은 화면(1061~1139px)은 조금 촘촘하게 */
 @media(min-width:1061px) and (max-width:1139px){.nav a,.nav button{padding:8px 6px;font-size:.88rem}.nav .btn{margin-left:4px}}
 @media(max-width:860px){
   .logo .mark{width:22px;height:29px}
@@ -718,7 +718,7 @@ a.topt{text-decoration:none}
 .homepop .x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:26px;line-height:1;color:#999;cursor:pointer;padding:4px 8px}
 @keyframes hpfade{from{opacity:0}to{opacity:1}}
 
-/* ---------- 모이면 발주: 예약 공동구매 (2026-12-04 도하) ---------- */
+/* ---------- 모이면 할인: 예약 공동구매 (2026-12-04 도하) ---------- */
 .gblist{display:grid;gap:14px}
 .gbload{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:var(--radius)}
 .gbcard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px 22px;align-items:start;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--bg);scroll-margin-top:84px;transition:border-color .3s,box-shadow .3s}
@@ -783,7 +783,7 @@ a.topt{text-decoration:none}
 .wgb a{display:inline-flex;flex-wrap:wrap;gap:2px 8px;align-items:center;padding:6px 12px;border-radius:10px;background:var(--wine-soft);color:var(--ink);text-decoration:none}
 .wgb a b,.wgb a i{color:var(--wine);font-style:normal;font-weight:700}
 .wgb a:hover{box-shadow:inset 0 0 0 1px var(--wine)}
-/* 관리자: 모이면 발주 */
+/* 관리자: 모이면 할인 */
 .gbadmin{display:grid;gap:14px}
 .gbadmin h2{margin:0}
 .ganew{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}

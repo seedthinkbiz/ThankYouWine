@@ -1,5 +1,5 @@
-/* 땡큐와인 '모이면 발주' 예약 공동구매 (2026-12-04 도하)
-   - 수입사 특가는 대개 12병 이상 조건이라, 예약을 먼저 받고 목표 병 수가 모이면 발주해요. 결제는 받지 않아요.
+/* 땡큐와인 '모이면 할인' 예약 공동구매 (2026-12-04 도하, 12/5 '모이면 발주'에서 이름 바꿈)
+   - 수입사 할인은 6병·12병 이상 같은 수량 조건이 많아서, 예약을 먼저 받고 목표 병 수가 모이면 할인가로 발주해요. 결제는 받지 않아요.
    - 모으는 와인과 병 수는 Supabase 함수 ty_gb_list 로 받아요(이름·번호는 나오지 않아요).
      예약·변경·취소는 /api/submit(kind=gb)이 Supabase 함수(ty_gb_reserve·ty_gb_cancel)로 저장하고 도하에게 알림을 보내요. (docs/supabase-groupbuy.sql)
    - 예약을 바꾸거나 취소하려면 예약할 때 받은 비밀값이 필요해요. 이 브라우저에만 둬요(ty-gb). 로그인한 채 예약했으면 같은 계정으로도 돼요.
@@ -90,11 +90,11 @@
   function paintHome(){
     const L=ROUNDS.filter(live);
     homeEl.innerHTML=L.slice(0,1).map(g=>{ const left=g.goal-g.reserved;
-      const parts=left<=0?[`목표 ${g.goal}병이 모였어요`,'발주 전까지 예약할 수 있어요']:g.reserved>0?[`${g.reserved}/${g.goal}병 모였어요`,`${left}병 더 모이면 발주해요`]:[`${g.goal}병이 모이면 발주해요`];
+      const parts=left<=0?[`목표 ${g.goal}병이 모였어요`,'발주 전까지 예약할 수 있어요']:g.reserved>0?[`${g.reserved}/${g.goal}병 모였어요`,`${left}병 더 모이면 할인받아요`]:[`${g.goal}병이 모이면 할인받아요`];
       if(g.closes_on) parts.push(`${kday(g.closes_on)}까지`);
       /* 한 마디씩 묶어서('12월 9일(수)까지'가 중간에서 끊기지 않게), 사이 점은 CSS(.gbdots)가 그려요. 줄 맨 앞·맨 끝에는 점이 남지 않아요 */
       const sub=parts.map(t=>`<i>${esc(t)}</i>`).join('');
-      return `<a class="eventbar" href="${REL}together/${PAGE}#g-${esc(g.id)}"><span class="ev-k">모이면 발주</span><span class="ev-t"><b>${esc(g.title)}</b><span class="gbdots"><span>${sub}</span></span></span><span class="ev-c">예약하기 →</span></a>`; }).join('')
+      return `<a class="eventbar" href="${REL}together/${PAGE}#g-${esc(g.id)}"><span class="ev-k">모이면 할인</span><span class="ev-t"><b>${esc(g.title)}</b><span class="gbdots"><span>${sub}</span></span></span><span class="ev-c">예약하기 →</span></a>`; }).join('')
       +(L.length>1?`<a class="textlink gbmore" href="${REL}together/${PAGE}">지금 모으는 와인 ${L.length}종 모두 보기 →</a>`:'');
   }
 
@@ -103,7 +103,7 @@
     $$('[data-gb-line]').forEach(el=>el.remove());
     const by={}; ROUNDS.filter(live).forEach(g=>{ if(!by[g.wine_key]) by[g.wine_key]=g; });
     const line=g=>{ const p=document.createElement('p'); p.className='wgb'; p.setAttribute('data-gb-line','');
-      p.innerHTML=`<a href="${REL}together/${PAGE}#g-${esc(g.id)}"><b>모이면 발주</b><span>${+g.reserved>0?`${+g.reserved}/${+g.goal}병 모였어요`:`${+g.goal}병이 모이면 발주해요`}</span><i>예약하기 →</i></a>`; return p; };
+      p.innerHTML=`<a href="${REL}together/${PAGE}#g-${esc(g.id)}"><b>모이면 할인</b><span>${+g.reserved>0?`${+g.reserved}/${+g.goal}병 모였어요`:`${+g.goal}병이 모이면 할인받아요`}</span><i>예약하기 →</i></a>`; return p; };
     if(wdetail){ const g=by[wdetail.dataset.key], acts=$('.wbody .wacts',wdetail); if(g&&acts) acts.before(line(g)); }
     if(wlist) Object.values(by).forEach(g=>{ const li=$('.wine[data-key="'+String(g.wine_key).replace(/[^\w-]/g,'')+'"]',wlist), acts=li&&$('.wacts',li); if(acts) acts.before(line(g)); });
   }
@@ -131,8 +131,8 @@
     const pic=img?`<img src="${REL}${esc(img)}" alt="${esc(g.title)} 바틀" loading="lazy" width="300" height="480">`:MARK;
     const picBox=url?`<a class="wimg${img?'':' none'}" href="${REL}${esc(url)}"${img?'':' aria-hidden="true" tabindex="-1"'}>${pic}</a>`:`<div class="wimg${img?'':' none'}"${img?'':' aria-hidden="true"'}>${pic}</div>`;
     const who=g.people?`${g.people}명 예약 · `:'';
-    const say={open:g.reserved?`${who}<b>${left}병</b> 더 모이면 발주해요`:`첫 예약을 기다리고 있어요. ${g.goal}병이 모이면 발주해요`,
-      reached:`${who}목표가 모였어요. 확인 연락을 드리고 발주해요`,
+    const say={open:g.reserved?`${who}<b>${left}병</b> 더 모이면 할인받아요`:`첫 예약을 기다리고 있어요. ${g.goal}병이 모이면 할인받아요`,
+      reached:`${who}목표가 모였어요. 확인 연락을 드리고 할인가로 발주해요`,
       ended:`${who}예약을 마감했어요. 예약하신 분들께 따로 연락드려요`,
       ordered:`${who}발주했어요. 와인이 들어오면 예약하신 분들께 연락드려요`,
       arrived:`${who}와인이 들어왔어요. 예약하신 분들께 연락드려요`}[st];
@@ -145,7 +145,7 @@
       +(on?'<button class="textlink" type="button" data-gb-edit>병 수 바꾸기</button>':'')
       +(on||st==='ended'?'<button class="textlink" type="button" data-gb-cancel>예약 취소</button>':'')
       +'<span class="gbsay" data-gb-say hidden></span></p>';
-    const share=`<button class="btn line sm wshare" type="button" data-share="${esc(HERE+'#g-'+g.id)}" data-title="${esc('모이면 발주: '+g.title)}">링크 보내기</button>`;
+    const share=`<button class="btn line sm wshare" type="button" data-share="${esc(HERE+'#g-'+g.id)}" data-title="${esc('모이면 할인: '+g.title)}">링크 보내기</button>`;
     const acts=on?`<div class="gbacts">${mine?'':'<button class="btn wine" type="button" data-gb-reserve>예약하기</button>'}${share}</div>`:'';
     return `<article class="gbcard" id="g-${esc(g.id)}" data-gb="${esc(g.id)}">${picBox}
       <div class="gbhead"><div class="wtop"><span class="wstyle">${esc(g.meta||'')}</span>${BADGE[st]}</div>
@@ -227,7 +227,7 @@
   });
   form.addEventListener('input',()=>{ if(!msgEl.hidden) say(''); });   // 고치기 시작하면 앞의 안내는 지워요
   function fallback(g,name,phone,n,note){
-    const text=`[땡큐와인 모이면 발주 예약]\n와인: ${g.title}\n이름: ${name}\n휴대폰: ${fmtPhone(phone)}\n병 수: ${n}병`+(note?`\n남기실 말: ${note}`:'');
+    const text=`[땡큐와인 모이면 할인 예약]\n와인: ${g.title}\n이름: ${name}\n휴대폰: ${fmtPhone(phone)}\n병 수: ${n}병`+(note?`\n남기실 말: ${note}`:'');
     form.hidden=true;
     doneEl.innerHTML=`<b>자동 접수가 잠시 안 돼요</b><p class="small muted">아래 내용을 문자나 카카오톡(${esc(PHONE)})으로 보내 주시면 바로 예약해 드릴게요.</p><pre class="donelist"></pre>
       <div class="ctas"><a class="btn wine sm" href="sms:${PHONE.replace(/-/g,'')}?body=${encodeURIComponent(text)}">문자로 보내기</a><button class="btn line sm" type="button" data-copy-text="">내용 복사</button><button class="btn line sm" type="button" data-gb-back>돌아가기</button></div>`;
@@ -270,7 +270,7 @@
       <p>${esc(name)}님 ${+j.qty}병 · 지금까지 ${+j.total}/${+j.goal}병 모였어요.</p>
       <p>${left>0?`${left}병 더 모이면`:'목표가 모였어요. 곧'} ${esc(fmtPhone(phone))}(으)로 카톡이나 문자로 확인 연락을 드릴게요. 결제는 그때 안내해 드려요.</p>
       <p class="muted small">병 수를 바꾸거나 취소하려면 이 화면의 '내 예약'에서 하시면 돼요. 발주 전까지 할 수 있어요.</p>
-      <div class="ctas"><button class="btn wine sm" type="button" data-gb-close>확인</button>${left>0?`<button class="btn line sm wshare" type="button" data-share="${esc(HERE+'#g-'+g.id)}" data-title="${esc('모이면 발주: '+g.title)}">같이 모을 분께 링크 보내기</button>`:''}</div>`;
+      <div class="ctas"><button class="btn wine sm" type="button" data-gb-close>확인</button>${left>0?`<button class="btn line sm wshare" type="button" data-share="${esc(HERE+'#g-'+g.id)}" data-title="${esc('모이면 할인: '+g.title)}">같이 모을 분께 링크 보내기</button>`:''}</div>`;
     doneEl.hidden=false;
     load();
   });

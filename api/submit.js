@@ -1,8 +1,8 @@
 // 땡큐와인 접수 API (Vercel Serverless Function, Node 18+)
-// 폼(모임 견적·선물 문의·일반 문의·장바구니 주문 요청·모이면 발주 예약)을 받아 SUBMIT_WEBHOOK_URL(구글 앱스 스크립트 → 스프레드시트+메일)로 넘기고,
+// 폼(모임 견적·선물 문의·일반 문의·장바구니 주문 요청·모이면 할인 예약)을 받아 SUBMIT_WEBHOOK_URL(구글 앱스 스크립트 → 스프레드시트+메일)로 넘기고,
 // RESEND_API_KEY + NOTIFY_EMAIL 이 있으면 이메일 알림도 보냅니다. 둘 다 없으면 503 → 사이트는 '복사해서 보내기' 안내로 전환.
-const KINDS = { party: '모임·행사 와인 견적', gift: '기업·명절 선물 문의', ask: '일반 문의', order: '장바구니 주문 요청', gb: '모이면 발주 예약' };
-const GB_REACHED = '모이면 발주 달성 알림'; // 목표 병 수가 찬 순간에만 따로 한 번 더(메일 제목이 달라서 눈에 띄게)
+const KINDS = { party: '모임·행사 와인 견적', gift: '기업·명절 선물 문의', ask: '일반 문의', order: '장바구니 주문 요청', gb: '모이면 할인 예약' };
+const GB_REACHED = '모이면 할인 달성 알림'; // 목표 병 수가 찬 순간에만 따로 한 번 더(메일 제목이 달라서 눈에 띄게)
 const SB = 'https://bgkignhdshaclcgxrsbp.supabase.co';
 const SB_KEY = 'sb_publishable_Ep0Axlpg3mvLQuA1a4BFzw_orvuNKob'; // 공개돼도 되는 키
 
@@ -64,7 +64,7 @@ const meta = (req, body) => ({
 const bearer = (req) => String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
 const fmtPhone = (s) => { const d = String(s || '').replace(/\D/g, ''); return d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length === 10 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : d; };
 
-// '모이면 발주' 예약(2026-12-04 도하): 수입사 특가는 대개 12병 이상 조건이라, 예약을 먼저 받고 목표 병 수가 모이면 발주해요.
+// '모이면 할인' 예약(2026-12-04 도하): 수입사 할인은 6병·12병 이상 같은 수량 조건이 많아서, 예약을 먼저 받고 목표 병 수가 모이면 할인가로 발주해요.
 // 예약·변경·취소는 Supabase 함수(docs/supabase-groupbuy.sql)가 저장하고 병 수를 세요. 여기서는 그 함수를 부르고 도하에게 알림만 보내요.
 // 결제는 받지 않아요. 로그인한 손님이면 그 사람 토큰을 그대로 넘겨서(본인 예약 변경·취소, 회원 특가 확인) 써요.
 async function sbRpc(name, args, token) {
