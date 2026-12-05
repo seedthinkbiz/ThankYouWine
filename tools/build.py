@@ -96,7 +96,8 @@ def ld_org():
       "address":{"@type":"PostalAddress","streetAddress":"성덕정길 109 2층","addressLocality":"성동구","addressRegion":"서울","addressCountry":"KR"},
       "areaServed":{"@type":"City","name":"서울"},"founder":{"@id":PERSON_ID},"knowsAbout":KNOWS,"sameAs":same,
       "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"모임·행사 와인 구성과 견적","url":BASE+'/gathering/',"description":"인원과 예산에 맞춘 와인 구성, 와인잔 대여, 행사장 배송과 수거"}},
-                    {"@type":"Offer","itemOffered":{"@type":"Service","name":"기업·명절 선물 와인","url":BASE+'/gift/',"description":"거래처·임직원 선물 와인 선정과 포장, 예산에 맞춘 제안"}}]}
+                    {"@type":"Offer","itemOffered":{"@type":"Service","name":"기업·명절 선물 와인","url":BASE+'/gift/',"description":"거래처·임직원 선물 와인 선정과 포장, 예산에 맞춘 제안"}},
+                    {"@type":"Offer","itemOffered":{"@type":"Service","name":"신규 오픈 매장 와인리스트 컨설팅","url":BASE+'/about/#consulting',"description":"와인샵·와인바·식당을 여는 매장의 와인리스트 구성, 판매가 표, 메뉴판, 직원용 와인 설명 카드"}}]}
 def ld_website():
     return {"@context":"https://schema.org","@type":"WebSite","@id":SITE_ID,"url":BASE+'/',"name":"땡큐와인","alternateName":"Thank You Wine","inLanguage":"ko-KR","publisher":{"@id":ORG_ID}}
 def ld_person():
@@ -704,6 +705,33 @@ def page_shop(rel):
 </section>'''
 
 # ---------------- 소개 ----------------
+# 신규 오픈 매장 와인리스트 컨설팅(유료, 11/26 도하). 가격과 구성은 여기 한 곳에서 고쳐요.
+CONSULT=[
+ ('리스트','50만 원','어떤 와인을 들일지 정해 드려요',
+  ['상담 1회 (60분, 온라인 가능)','와인 15종까지, 스타일과 가격대를 고르게','와인마다 한 줄 설명, 권장 판매가, 수입사 안내','7일 안에 전달, 수정 1회']),
+ ('리스트와 메뉴판','100만 원','메뉴판과 직원 설명까지 준비해 드려요',
+  ['와인 20종까지, 위 구성 전부','원가·판매가·마진 표','인쇄용 메뉴판 (PDF)','직원용 와인 설명 카드','첫 발주 수량 제안','14일 안에 전달, 수정 2회']),
+ ('오픈 동행','150만 원','오픈 전 교육과 오픈 뒤 점검까지',
+  ['와인 30종까지, 위 구성 전부','직원 교육 1회 (방문 또는 온라인)','와인잔·보관·서빙 준비 점검','오픈 한 달 뒤 리스트 조정 1회']),
+]
+CONSULT_LINE='리스트 '+CONSULT[0][1]+', 리스트와 메뉴판 '+CONSULT[1][1]+', 오픈 동행 '+CONSULT[2][1]+'(부가세 별도)'
+def consult_section(rel):
+    cards=''.join(f'<div class="set"><span class="who">{n}</span><span class="range">{pr}</span><span class="one">{one}</span><ul>{"".join("<li>"+i+"</li>" for i in items)}</ul></div>' for n,pr,one,items in CONSULT)
+    return f'''
+<section class="sec tight" id="consulting">
+  <style>#consulting .sets{{grid-template-columns:repeat(3,1fr)}}#consulting .set ul li{{display:block;position:relative;border:0;padding:0 0 0 14px;color:var(--ink)}}#consulting .set ul li::before{{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--wine)}}#consulting .set .one{{color:var(--muted);font-size:.92rem}}@media(max-width:820px){{#consulting .sets{{grid-template-columns:1fr}}}}</style>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">신규 오픈 매장 와인리스트 컨설팅</span>
+      <h2>새로 여는 매장의 와인리스트를<br>처음부터 같이 짜 드려요</h2>
+      <p>와인샵, 와인바, 식당을 여는 사장님께. 매장 콘셉트와 손님, 음식, 가격대를 듣고 팔리는 구성으로 리스트를 만들어 드려요. 상담과 전달은 온라인으로도 가능해요.</p>
+    </div>
+    <div class="sets">{cards}</div>
+    <p class="postsnote">문의, 상담, 리스트 초안, 수정, 최종본 전달 순서로 진행해요. 부가세 별도이고, 와인 값과 메뉴판 인쇄비는 포함되지 않아요.</p>
+    <div class="ctas"><a class="btn wine" href="#contact" data-contact>컨설팅 문의하기</a></div>
+  </div>
+</section>'''
+
 def page_about(rel):
     return f'''
 <section class="sec tight" id="about">
@@ -718,12 +746,13 @@ def page_about(rel):
       <li>기업·명절 선물 와인 구성과 제안</li>
       <li>매장 구매와 미리 주문(성동구 성덕정길 109 2층), 와인 목록에 없는 가격은 카카오톡 1:1 안내</li>
       <li>와인 매너·와인 인문학 강의, 시음회 진행</li>
+      <li><span>신규 오픈 매장 <a class="textlink" href="#consulting">와인리스트 컨설팅</a>(유료)</span></li>
       <li>멤버 시음회·모임(멤버십은 현재 초대제로 운영)</li>
       <li><span>와인 수입사 <b>선샤인와인</b>, 와인 강사·인플루언서 매칭 <a class="textlink" href="{SITE['corkmatch']}" target="_blank" rel="noopener">코르크매치</a>와 함께</span></li>
     </ul>
     <div class="ctas"><a class="btn wine" href="{rel}gathering/">모임 와인 견적 받기</a><a class="btn line" href="{rel}gift/">기업·명절 선물 문의</a><a class="btn line" href="{rel}shop/">매장 안내</a></div>
   </div>
-</section>
+</section>{consult_section(rel)}
 <section class="sec" id="doha">
   <div class="wrap">
     <div class="aboutgrid">
@@ -2181,7 +2210,8 @@ def write_extras():
        '- 모임·행사 와인: 송년회, 동호회 정모, 회사 모임, 비즈니스 모임. 인원과 예산에 맞춰 스파클링·화이트·레드를 짜고, 와인잔 대여와 행사장 배송·수거까지 준비. 1인 1병과 2인 1병, 잔 포함과 잔 미포함으로 견적을 나란히 비교.',
        '- 기업·명절 선물: 거래처 명절 선물, 임직원 선물, 감사 인사 한 병. 보르도 5대 샤토부터 데일리 와인까지 예산에 맞춰 고르고 세금계산서 발행.',
        '- 오늘 마실 한 병: 성수동 매장에서 어떤 자리인지, 무엇과 드실지 듣고 골라 드림. 매장 픽업.',
-       '- 멤버 시음회·모임을 매장에서 진행.','',
+       '- 멤버 시음회·모임을 매장에서 진행.',
+       '- 신규 오픈 매장 와인리스트 컨설팅(유료): 와인샵·와인바·식당을 여는 사장님께 매장에 맞는 와인리스트를 구성. '+CONSULT_LINE+'. 안내: '+BASE+'/about/#consulting','',
        '## 병 수 가이드','','한 병(750ml)은 5~6잔. 식사 중심이면 2~3명에 1병, 식사와 대화가 길면 2명에 1병, 와인이 주인공인 모임이면 1명에 1병.','',
        '## 가격','','가격이 확실한 와인은 와인 목록(/wines/)과 와인별 페이지에 원화 가격을 적음. 나머지는 카카오톡 1:1로 안내하고, 예산을 알려 주면 그 안에서 제안(데일리 / 모임·선물용 호텔 납품 와인 / 샴페인·부르고뉴·나파밸리 / 보르도 5대 샤토·빈티지 샴페인).','',
        '## 상황별 와인 고르기','']
