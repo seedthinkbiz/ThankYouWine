@@ -12370,6 +12370,18 @@
    "special": true,
    "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+  },
+  {
+   "ko": "샤토 프리외레 리신",
+   "en": "Château Prieuré-Lichine",
+   "vintage": "2007",
+   "country": "프랑스",
+   "region": "보르도 마고",
+   "grape": "카베르네 소비뇽 65%, 메를로 30%, 쁘띠 베르도 5%",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true
   }
  ],
  "price_date": "2026-11-30"
