@@ -12402,6 +12402,18 @@
    "promo": "연말 특가",
    "list_price": 28000,
    "supplier_note": "오비노 12월 연말 프로모션(레드·화이트 믹스 36병 12,500, 정상 20,000 VAT 별도). 정가=데일리샷 28,000(12/5)"
+  },
+  {
+   "ko": "샤토 프리외레 리신",
+   "en": "Château Prieuré-Lichine",
+   "vintage": "2007",
+   "country": "프랑스",
+   "region": "보르도 마고",
+   "grape": "카베르네 소비뇽 65%, 메를로 30%, 쁘띠 베르도 5%",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true
   }
  ],
  "price_date": "2026-11-30"
