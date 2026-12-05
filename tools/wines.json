@@ -12372,6 +12372,38 @@
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
+   "ko": "그레이트 레전드 오브 포르투갈 레드",
+   "en": "Great Legend of Portugal Red",
+   "vintage": "2021",
+   "grape": "까스텔랑, 트링카데이라, 카마라트, 투리가 나시오날",
+   "style": "레드",
+   "country": "포르투갈",
+   "region": "리스보아",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "promo": "연말 특가",
+   "list_price": 28000,
+   "supplier_note": "오비노 12월 연말 프로모션(레드·화이트 믹스 36병 12,500, 정상 20,000 VAT 별도). 정가=데일리샷 28,000(12/5)"
+  },
+  {
+   "ko": "그레이트 레전드 오브 포르투갈 화이트",
+   "en": "Great Legend of Portugal White",
+   "vintage": "",
+   "grape": "",
+   "style": "화이트",
+   "country": "포르투갈",
+   "region": "리스보아",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "promo": "연말 특가",
+   "list_price": 28000,
+   "supplier_note": "오비노 12월 연말 프로모션(레드·화이트 믹스 36병 12,500, 정상 20,000 VAT 별도). 정가=데일리샷 28,000(12/5)"
+  },
+  {
    "ko": "샤토 프리외레 리신",
    "en": "Château Prieuré-Lichine",
    "vintage": "2007",
