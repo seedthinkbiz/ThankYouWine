@@ -1667,7 +1667,7 @@ def page_wine(rel,w):
 def page_wines(rel):
     W=WINES
     styles=[s for s in STYLE_ORDER if any(w['style']==s for w in W)]
-    countries=sorted({w['country'] for w in W if w['country']},key=lambda c:-sum(1 for w in W if w['country']==c))
+    countries=sorted({w['country'] for w in W if w['country']},key=lambda c:(-sum(1 for w in W if w['country']==c),c))   # 와인 수가 같으면 가나다순(빌드할 때마다 순서가 바뀌지 않게)
     chips=''.join(f'<button class="chip" type="button" data-style="{esc(s)}" aria-pressed="false">{esc(s)}</button>' for s in styles)
     opts=''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in countries)
     now_n=sum(1 for w in W if w['now'])
