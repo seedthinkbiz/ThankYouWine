@@ -56,18 +56,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wordmark .ko{font-family:var(--sans);font-weight:500;font-size:.6rem;letter-spacing:.5em;color:#555;white-space:nowrap}
 .logo:hover .en{color:var(--wine-deep)}
 .nav{display:flex;gap:2px;align-items:center}
-.nav a,.nav button{padding:8px 11px;border-radius:9px;text-decoration:none;color:var(--muted);font:500 .94rem var(--sans);background:none;border:0;cursor:pointer}
+.nav a,.nav button{padding:8px 8px;border-radius:9px;text-decoration:none;color:var(--muted);font:500 .94rem var(--sans);background:none;border:0;cursor:pointer;white-space:nowrap}
 .nav a:hover,.nav button:hover{color:var(--ink);background:var(--paper)}
 .nav a[aria-current="page"]{color:var(--ink);font-weight:700}
 .nav .btn{margin-left:8px;color:var(--on-wine);font-weight:700}
 .nav .btn:hover{color:var(--on-wine);background:var(--wine-deep)}
 .navbtn{display:none;width:44px;height:44px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--ink);align-items:center;justify-content:center}
 .navbtn svg{width:24px;height:24px}
+/* 메뉴가 9개(2026-12-04 '모이면 할인' 추가)라 1060px 아래에서는 접는 메뉴로, 그 위 좁은 화면(1061~1139px)은 조금 촘촘하게 */
+@media(min-width:1061px) and (max-width:1139px){.nav a,.nav button{padding:8px 6px;font-size:.88rem}.nav .btn{margin-left:4px}}
 @media(max-width:860px){
-  .navbtn{display:inline-flex}
   .logo .mark{width:22px;height:29px}
   .wordmark .en{font-size:1.2rem}
   .wordmark .ko{font-size:.54rem}
+}
+@media(max-width:1060px){
+  .navbtn{display:inline-flex}
   .nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px max(16px,env(safe-area-inset-left,0px)) 18px max(16px,env(safe-area-inset-left,0px));gap:2px;box-shadow:0 16px 30px rgba(26,19,22,.08)}
   .nav.open{display:flex}
   .nav a,.nav button{padding:13px 12px;font-size:1.02rem;text-align:left}
@@ -664,7 +668,7 @@ a.topt{text-decoration:none}
 .cartbtn[aria-current="page"]{color:var(--wine)}
 .cartn{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--wine);color:var(--on-wine);font:700 11.5px/19px var(--sans);text-align:center}
 .cartn[hidden]{display:none}
-@media(max-width:860px){.cartbtn{order:2}.nav{order:4}.navbtn{order:3}.top .wrap{gap:4px}}
+@media(max-width:1060px){.cartbtn{order:2}.nav{order:4}.navbtn{order:3}.top .wrap{gap:4px}}
 .btn.cartadd{background:var(--wine);color:var(--on-wine)}
 .btn.cartadd:hover{background:var(--wine-deep)}
 .btn.cartadd.added{background:var(--ink)}
@@ -713,3 +717,105 @@ a.topt{text-decoration:none}
 .homepop-later{background:none;border:0;color:#888;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}
 .homepop .x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:26px;line-height:1;color:#999;cursor:pointer;padding:4px 8px}
 @keyframes hpfade{from{opacity:0}to{opacity:1}}
+
+/* ---------- 모이면 할인: 예약 공동구매 (2026-12-04 도하) ---------- */
+.gblist{display:grid;gap:14px}
+.gbload{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:var(--radius)}
+.gbcard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px 22px;align-items:start;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--bg);scroll-margin-top:84px;transition:border-color .3s,box-shadow .3s}
+.gbcard.hit{border-color:var(--wine);box-shadow:0 0 0 4px var(--wine-soft)}
+.gbcard .wimg{grid-row:1 / span 2;flex:none;width:120px;height:200px;text-decoration:none}
+.gbcard .wimg img{width:120px;height:200px}
+.gbhead,.gbmain{grid-column:2;display:grid;gap:8px;min-width:0}
+.gbhead h3{font-family:var(--sans);font-weight:700;font-size:1.22rem;line-height:1.4}
+.gbhead h3 a{color:inherit;text-decoration:none}
+.gbhead h3 a:hover{color:var(--wine)}
+.gbhead .wprice{margin:0}
+.gbask{font-size:.92rem;font-weight:400;color:var(--muted)}
+.gbnote{font-size:.95rem;color:var(--muted)}
+.gbprog{display:grid;gap:8px;padding:14px 16px;border-radius:14px;background:var(--paper)}
+.gbbar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.gbbar i{display:block;height:100%;background:var(--wine);border-radius:999px;transition:width .5s}
+.gbcount{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.gbcount>b{font-family:var(--serif);font-size:1.55rem;line-height:1.2;color:var(--wine);font-variant-numeric:tabular-nums}
+.gbcount>b small{font:500 .95rem var(--sans);color:var(--muted);margin-left:3px}
+.gbcount span{font-size:.93rem}
+.gbcount span b{color:var(--wine)}
+.gbwhen{font-size:.88rem;color:var(--muted)}
+.gbwhen b{color:var(--wine)}
+.gbmine{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--wine-soft);font-size:.95rem}
+.gbmine b{color:var(--wine)}
+.gbmine .textlink{font-size:.92rem}
+.gbmine .gbsay{flex:1 1 100%;font-size:.9rem;color:var(--muted)}
+.gbacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gbempty{padding:28px;border-radius:16px;background:var(--paper);display:grid;gap:8px}
+.gbempty b{font-size:1.1rem}
+.gbempty p{color:var(--muted)}
+.gbempty .ctas{margin-top:10px}
+.gbfoot{margin-top:16px}
+@media(max-width:560px){
+  .gbcard{grid-template-columns:78px minmax(0,1fr);gap:12px 14px;padding:16px 14px}
+  .gbcard .wimg{grid-row:1;width:78px;height:130px}
+  .gbcard .wimg img{width:78px;height:130px}
+  .gbmain{grid-column:1 / -1}
+  .gbhead h3{font-size:1.08rem}
+  .gbacts .btn{flex:1 1 auto}
+}
+/* 예약 창 */
+.gbdlg form{gap:14px}
+.gbdlg textarea{min-height:68px}
+.gbwine{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--wine-soft);margin-bottom:14px}
+.gbwine b{font-size:1.02rem}
+.gbwine span{font-size:.9rem;color:var(--muted)}
+.gbqty{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:.92rem}
+.gbqty .cqty{margin:0}
+.gbqty .cqty span b{font-size:1.15rem}
+.gbmsg{padding:10px 14px;border-radius:10px;background:#fdf1f0;color:#a12a1d;font-size:.93rem}
+.gbdlg .done .ctas{margin-top:6px}
+.gbdlg input[readonly]{color:var(--muted);background:var(--line)}
+/* 홈 첫 화면 띠 · 와인 목록·와인 페이지의 '모으는 중' 한 줄 */
+[data-gb-home]:empty{display:none}
+.gbdots{display:block;overflow:hidden}
+.gbdots>span{display:flex;flex-wrap:wrap;margin-left:-1.1em}
+.gbdots i{font-style:normal;white-space:nowrap}
+.gbdots i::before{content:'·';display:inline-block;width:1.1em;text-align:center}
+.gbmore{display:inline-block;margin-top:10px;font-size:.9rem}
+.wgb{margin:8px 0 0;font-size:.9rem}
+.wgb a{display:inline-flex;flex-wrap:wrap;gap:2px 8px;align-items:center;padding:6px 12px;border-radius:10px;background:var(--wine-soft);color:var(--ink);text-decoration:none}
+.wgb a b,.wgb a i{color:var(--wine);font-style:normal;font-weight:700}
+.wgb a:hover{box-shadow:inset 0 0 0 1px var(--wine)}
+/* 관리자: 모이면 할인 */
+.gbadmin{display:grid;gap:14px}
+.gbadmin h2{margin:0}
+.ganew{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.ganew summary{cursor:pointer;font-weight:700;color:var(--wine)}
+.gaform{display:grid;gap:14px;margin-top:14px}
+.gaform .ctas{margin-top:0}
+.gaform input{background:var(--bg)}
+.gapick{list-style:none;margin:-6px 0 0;padding:0;max-height:264px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.gapick li+li{border-top:1px solid var(--line)}
+.gapick button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:10px 14px;border:0;background:none;font:inherit;font-size:.95rem;text-align:left;cursor:pointer;color:var(--ink)}
+.gapick button:hover{background:var(--wine-soft)}
+.gapick button span{color:var(--muted);font-size:.86rem;white-space:nowrap}
+.gapicked{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1.5px solid var(--wine);font-size:.95rem}
+.garow .gabar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:10px}
+.garow .gabar i{display:block;height:100%;background:var(--wine)}
+.garow .wbadge{margin-left:2px}
+.garow .linkrow .textlink{font-size:.92rem}
+.gainfo{margin:8px 0 0}
+.gahit{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--wine-soft)}
+.gawarn{margin:8px 0 0;color:#a12a1d}
+.gabtns{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.gabtns input{width:5em;padding:7px 8px;font-size:15px}
+.gapicked .textlink{font-size:.9rem}
+.garsv{margin-top:10px;font-size:.92rem}
+.garsv summary{cursor:pointer;font-weight:600}
+.garsv ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid #eee}
+.garsv li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:8px 0;border-bottom:1px solid #f2efec}
+.garsv li>span:first-child{flex:1 1 220px;min-width:0}
+.garsv li.off>span:first-child{opacity:.5;text-decoration:line-through}
+.garsv a{color:inherit}
+.gaadd{display:grid;grid-template-columns:1fr 1.1fr 5em 1.5fr auto;gap:8px;align-items:center;margin-top:10px}
+.gaadd input{padding:9px 10px;font-size:15px}
+@media(max-width:700px){.gaadd{grid-template-columns:1fr 1fr}}
+.gaedit{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed #e6e1dc}
+.gaedit .ctas{margin-top:0}
