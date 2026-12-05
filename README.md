@@ -13,6 +13,7 @@
 | `about/` | 소개 (와인 컨설턴트 이도하) |
 | `blog/` | 블로그 글 목록 (사이트에 올린 글 전부, 분류 필터) |
 | `posts/<slug>/` | 블로그 글 본문 페이지 (한 줄 요약 · 한눈에 보기 · 본문 · 사진 · FAQ · 네이버 원문 링크) |
+| `together/` | 모이면 할인: 예약 공동구매(와인별 예약 병 수, 목표가 모이면 할인가로 발주, 결제 없음). 설명은 `docs/together.md`, 서버 표는 `docs/supabase-groupbuy.sql` |
 | `faq/` `privacy/` `404.html` | 자주 묻는 질문, 개인정보처리방침, 404 |
 | `assets/site.css` `assets/site.js` `assets/img/` | 공통 스타일·스크립트, 바틀 사진·프로필·OG 이미지 |
 | `api/posts.js` | 블로그 글 API (네이버 RSS → JSON, 30분 캐시) |
@@ -25,6 +26,7 @@
 | `tools/build.py` | 사이트 생성기 (템플릿·문구·SITE 설정). 실행하면 루트에 HTML을 다시 씀 |
 | `tools/scrape_naver.py` `tools/posts_raw/` `tools/posts_meta.json` | 네이버 블로그 글 긁기, 긁은 원문, 글별 주소·한 줄 요약 |
 | `tools/indexnow.py` `tools/indexnow_key.txt` | 배포 후 빙·네이버에 새 주소 알리기 |
+| `tools/together_sql.py` | '모이면 할인' 회차를 한 번에 여는 SQL 만들기(수입사 6병·12병 행사가 들어왔을 때). 쓰는 법은 `docs/together.md` |
 | `tools/preview/` | 아티팩트 미리보기용 출력 (git에 안 올라감) |
 
 HTML 페이지는 `tools/build.py`(템플릿)로 만들었습니다. 블로그 글은 `tools/posts_raw/`(네이버에서 긁은 글, `tools/scrape_naver.py`)와 `tools/posts_meta.json`(글별 주소·한 줄 요약)을 읽어 `posts/` 아래에 만듭니다. **주소·영업시간·카카오톡 채널·네이버 플레이스 링크는 `tools/build.py` 맨 위 `SITE` 블록**만 고치고 저장소 루트에서 `python3 tools/build.py`를 실행하면 루트의 HTML이 다시 만들어집니다. HTML을 직접 고쳐도 되지만, 다음 빌드 때 덮어쓰이니 `build.py`를 고치는 쪽이 안전합니다.

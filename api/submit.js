@@ -1,7 +1,8 @@
 // 땡큐와인 접수 API (Vercel Serverless Function, Node 18+)
-// 폼(모임 견적·선물 문의·일반 문의)을 받아 SUBMIT_WEBHOOK_URL(구글 앱스 스크립트 → 스프레드시트+메일)로 넘기고,
+// 폼(모임 견적·선물 문의·일반 문의·장바구니 주문 요청·모이면 할인 예약)을 받아 SUBMIT_WEBHOOK_URL(구글 앱스 스크립트 → 스프레드시트+메일)로 넘기고,
 // RESEND_API_KEY + NOTIFY_EMAIL 이 있으면 이메일 알림도 보냅니다. 둘 다 없으면 503 → 사이트는 '복사해서 보내기' 안내로 전환.
-const KINDS = { party: '모임·행사 와인 견적', gift: '기업·명절 선물 문의', ask: '일반 문의', order: '장바구니 주문 요청' };
+const KINDS = { party: '모임·행사 와인 견적', gift: '기업·명절 선물 문의', ask: '일반 문의', order: '장바구니 주문 요청', gb: '모이면 할인 예약' };
+const GB_REACHED = '모이면 할인 달성 알림'; // 목표 병 수가 찬 순간에만 따로 한 번 더(메일 제목이 달라서 눈에 띄게)
 const SB = 'https://bgkignhdshaclcgxrsbp.supabase.co';
 const SB_KEY = 'sb_publishable_Ep0Axlpg3mvLQuA1a4BFzw_orvuNKob'; // 공개돼도 되는 키
 
@@ -25,6 +26,107 @@ async function memberInfo(token, items) {
 }
 const MAX_FIELDS = 40, MAX_LEN = 2000;
 
+// 도하에게 알림: SUBMIT_WEBHOOK_URL(구글 앱스 스크립트 → 시트+메일)과, 있으면 Resend 메일. 돌려주는 값: 보낸 길 수와 실패 목록.
+async function notify(record) {
+  const hook = process.env.SUBMIT_WEBHOOK_URL;
+  const resendKey = process.env.RESEND_API_KEY, to = process.env.NOTIFY_EMAIL;
+  const errors = [];
+  if (hook) {
+    try {
+      const r = await fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(record), redirect: 'follow' });
+      if (!r.ok) errors.push('webhook-' + r.status);
+    } catch (e) { errors.push('webhook-fail'); }
+  }
+  if (resendKey && to) {
+    const lines = Object.entries(record.fields).map(([k, v]) => `${k}: ${v}`).join('\n');
+    try {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + resendKey },
+        body: JSON.stringify({
+          from: process.env.NOTIFY_FROM || 'Thank You Wine <onboarding@resend.dev>',
+          to: [to],
+          subject: `[땡큐와인] ${record.kindLabel} 접수`,
+          text: `${record.kindLabel}\n접수 ${record.receivedAt}\n\n${lines}\n\n(페이지 ${record.page})`,
+        }),
+      });
+      if (!r.ok) errors.push('mail-' + r.status);
+    } catch (e) { errors.push('mail-fail'); }
+  }
+  return { configured: !!hook || !!(resendKey && to), sent: (hook ? 1 : 0) + (resendKey && to ? 1 : 0), errors };
+}
+const meta = (req, body) => ({
+  receivedAt: new Date().toISOString(),
+  page: String(body.page || '').slice(0, 200),
+  ua: String(req.headers['user-agent'] || '').slice(0, 200),
+  ip: String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(),
+});
+const bearer = (req) => String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+const fmtPhone = (s) => { const d = String(s || '').replace(/\D/g, ''); return d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length === 10 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : d; };
+
+// '모이면 할인' 예약(2026-12-04 도하): 수입사 할인은 6병·12병 이상 같은 수량 조건이 많아서, 예약을 먼저 받고 목표 병 수가 모이면 할인가로 발주해요.
+// 예약·변경·취소는 Supabase 함수(docs/supabase-groupbuy.sql)가 저장하고 병 수를 세요. 여기서는 그 함수를 부르고 도하에게 알림만 보내요.
+// 결제는 받지 않아요. 로그인한 손님이면 그 사람 토큰을 그대로 넘겨서(본인 예약 변경·취소, 회원 특가 확인) 써요.
+async function sbRpc(name, args, token) {
+  const call = (t) => fetch(SB + '/rest/v1/rpc/' + name, {
+    method: 'POST',
+    headers: { apikey: SB_KEY, 'content-type': 'application/json', ...(t ? { authorization: 'Bearer ' + t } : {}) },
+    body: JSON.stringify(args),
+  });
+  let r = await call(token);
+  if (r.status === 401 && token) r = await call(''); // 로그인이 풀렸으면 비회원으로 한 번 더
+  if (!r.ok) throw new Error('sb-' + r.status);
+  return r.json();
+}
+async function handleGroupBuy(req, res, body) {
+  const cancel = body.action === 'cancel';
+  const gb = String(body.gb || '');
+  if (!/^[a-z0-9][a-z0-9-]{2,39}$/.test(gb)) { res.status(400).json({ ok: false, reason: 'gb' }); return; }
+  const secret = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(String(body.secret || '')) ? String(body.secret) : null;
+  const token = bearer(req);
+  const qty = parseInt(body.qty, 10) || 0;
+  const note = String(body.note || '').replace(/\s+$/g, '').slice(0, 300);
+  let out;
+  try {
+    out = cancel
+      ? await sbRpc('ty_gb_cancel', { p_gb: gb, p_secret: secret }, token)
+      : await sbRpc('ty_gb_reserve', { p_gb: gb, p_name: String(body.name || '').slice(0, 80), p_phone: String(body.phone || '').slice(0, 30), p_qty: qty, p_note: note, p_secret: secret }, token);
+  } catch (e) { res.status(502).json({ ok: false, reason: 'server' }); return; }
+  // 규칙에 걸린 예약(마감·중복·번호 오류 등)은 손님 화면이 이유를 보여 줘요. 저장되지 않았으니 알림도 없어요.
+  if (!out || !out.ok) { res.status(200).json({ ok: false, reason: String((out && out.reason) || 'server') }); return; }
+
+  const reached = !cancel && out.before < out.goal && out.total >= out.goal;
+  const left = out.goal - out.total;
+  const progress = `${out.total}/${out.goal}병 · ${out.people}명` + (reached ? ' · 목표 달성! 발주할 때예요' : left > 0 ? ` · ${left}병 남음` : ' · 목표 넘음');
+  const fields = {};
+  if (cancel) {
+    Object.assign(fields, { '구분': '예약 취소', '진행': progress, '와인': out.title, '이름': out.name, '휴대폰': fmtPhone(out.phone), '병 수': `${out.qty}병 취소` });
+  } else {
+    Object.assign(fields, { '구분': out.kind === 'change' ? `예약 변경 (${out.prev}병 → ${out.qty}병)` : '새 예약', '진행': progress, '와인': out.title, '이름': out.name, '휴대폰': fmtPhone(body.phone), '병 수': `${out.qty}병` });
+    if (note) fields['남기실 말'] = note;
+    let who = '비회원';
+    if (token) {
+      try {
+        const mi = await memberInfo(token, [{ k: String(out.wine_key || ''), n: out.qty }]);
+        if (mi) {
+          who = (mi.linked ? '승인 회원' : '승인 대기 회원') + (mi.email ? ' ' + mi.email : '');
+          if (mi.linked && mi.priced) fields['회원 특가'] = `${(mi.total / out.qty).toLocaleString('ko-KR')}원 × ${out.qty}병 = ${mi.total.toLocaleString('ko-KR')}원`;
+        }
+      } catch (e) { who = '로그인 확인 실패'; }
+    }
+    fields['회원'] = who;
+  }
+  fields['예약자 보기'] = 'https://thankyouwine.com/admin/#gb';
+  const m = meta(req, body);
+  const jobs = [notify({ kind: 'gb', kindLabel: KINDS.gb, fields, ...m })];
+  if (reached) jobs.push(notify({ kind: 'gb-reached', kindLabel: GB_REACHED, ...m,
+    fields: { '와인': out.title, '진행': `${out.total}/${out.goal}병 · ${out.people}명`, '할 일': '목표 병 수가 모였어요. 예약하신 분들께 확인 연락을 드리고 수입사에 발주해 주세요.', '예약자 보기': 'https://thankyouwine.com/admin/#gb' } }));
+  await Promise.all(jobs).catch(() => {}); // 알림이 실패해도 예약은 이미 저장돼 있어요(관리자 화면에서 보여요)
+  res.status(200).json(cancel
+    ? { ok: true, action: 'cancel', total: out.total, goal: out.goal, people: out.people }
+    : { ok: true, action: 'reserve', kind: out.kind, qty: out.qty, total: out.total, goal: out.goal, people: out.people, secret: out.secret, reached });
+}
+
 module.exports = async (req, res) => {
   res.setHeader('cache-control', 'no-store');
   if (req.method !== 'POST') { res.status(405).json({ ok: false, reason: 'method' }); return; }
@@ -36,6 +138,7 @@ module.exports = async (req, res) => {
   const kind = String(body.kind || '');
   if (!KINDS[kind]) { res.status(400).json({ ok: false, reason: 'kind' }); return; }
   if (body.website) { res.status(200).json({ ok: true }); return; } // 봇이 채우는 숨은 칸: 조용히 무시
+  if (kind === 'gb') { await handleGroupBuy(req, res, body); return; }
 
   const fields = {};
   const src = body.fields && typeof body.fields === 'object' ? body.fields : {};
@@ -50,7 +153,7 @@ module.exports = async (req, res) => {
       .map(it => ({ k: String((it && it.k) || '').slice(0, 80), n: Math.max(1, Math.min(99, parseInt(it && it.n, 10) || 1)) }))
       .filter(it => it.k);
     if (!items.length || !fields['휴대폰']) { res.status(400).json({ ok: false, reason: 'empty' }); return; }
-    const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    const token = bearer(req);
     let who = '비회원';
     if (token) {
       try {
@@ -64,43 +167,9 @@ module.exports = async (req, res) => {
     fields['회원'] = who;
   }
 
-  const record = {
-    kind, kindLabel: KINDS[kind], fields,
-    receivedAt: new Date().toISOString(),
-    page: String(body.page || '').slice(0, 200),
-    ua: String(req.headers['user-agent'] || '').slice(0, 200),
-    ip: String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(),
-  };
-
-  const hook = process.env.SUBMIT_WEBHOOK_URL;
-  const resendKey = process.env.RESEND_API_KEY, notify = process.env.NOTIFY_EMAIL;
-  if (!hook && !(resendKey && notify)) { res.status(503).json({ ok: false, reason: 'not-configured' }); return; }
-
-  const errors = [];
-  if (hook) {
-    try {
-      const r = await fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(record), redirect: 'follow' });
-      if (!r.ok) errors.push('webhook-' + r.status);
-    } catch (e) { errors.push('webhook-fail'); }
-  }
-  if (resendKey && notify) {
-    const lines = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join('\n');
-    try {
-      const r = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + resendKey },
-        body: JSON.stringify({
-          from: process.env.NOTIFY_FROM || 'Thank You Wine <onboarding@resend.dev>',
-          to: [notify],
-          subject: `[땡큐와인] ${KINDS[kind]} 접수`,
-          text: `${KINDS[kind]}\n접수 ${record.receivedAt}\n\n${lines}\n\n(페이지 ${record.page})`,
-        }),
-      });
-      if (!r.ok) errors.push('mail-' + r.status);
-    } catch (e) { errors.push('mail-fail'); }
-  }
-
-  const sent = (hook ? 1 : 0) + (resendKey && notify ? 1 : 0);
-  if (errors.length >= sent) { res.status(502).json({ ok: false, reason: errors.join(',') }); return; }
+  const record = { kind, kindLabel: KINDS[kind], fields, ...meta(req, body) };
+  const n = await notify(record);
+  if (!n.configured) { res.status(503).json({ ok: false, reason: 'not-configured' }); return; }
+  if (n.errors.length >= n.sent) { res.status(502).json({ ok: false, reason: n.errors.join(',') }); return; }
   res.status(200).json({ ok: true });
 };
