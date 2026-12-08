@@ -1426,7 +1426,10 @@
    "tags": "l d MSC G",
    "rank": 21,
    "special": true,
-   "list_price": 56000
+   "list_price": 56000,
+   "order": true,
+   "promo": "연말 특가",
+   "supplier_note": "밀레짐와인 가성비 부르고뉴 4종 연말 프로모션(4종 6병 이상 발주 시 10% 할인, VAT 별도, 12/8 안내)"
   },
   {
    "ko": "조나단 세갱 쇼슈아 '끌로 드 샤리에르'",
@@ -1442,7 +1445,10 @@
    "tags": "l d MSC G",
    "rank": 36,
    "special": true,
-   "list_price": 58000
+   "list_price": 58000,
+   "order": true,
+   "promo": "연말 특가",
+   "supplier_note": "밀레짐와인 가성비 부르고뉴 4종 연말 프로모션(4종 6병 이상 발주 시 10% 할인, VAT 별도, 12/8 안내)"
   },
   {
    "ko": "첸토리 모스카토 디 파비아",
@@ -2974,7 +2980,10 @@
     "url": "https://www.vivino.com/w/5952182"
    },
    "special": true,
-   "list_price": 44000
+   "list_price": 44000,
+   "order": true,
+   "promo": "연말 특가",
+   "supplier_note": "밀레짐와인 홀라쇼 쇼비뇽 블랑 특별 프로모션(12병 이상 발주 시 14,900, 정상 20,000, VAT 별도, 12/8 안내)"
   },
   {
    "ko": "앙리 르블랑 블랑 드 블랑",
@@ -7032,14 +7041,16 @@
    "en": "",
    "vintage": "2024",
    "country": "프랑스",
-   "region": "",
-   "grape": "",
+   "region": "부르고뉴",
+   "grape": "피노 누아",
    "style": "레드",
    "now": false,
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 53000
+   "list_price": 53000,
+   "promo": "연말 특가",
+   "supplier_note": "밀레짐와인 가성비 부르고뉴 4종 연말 프로모션(4종 6병 이상 발주 시 10% 할인, VAT 별도, 12/8 안내)"
   },
   {
    "ko": "도멘 푸흐레 샤블리",
@@ -12516,6 +12527,22 @@
    "promo": "연말 특가",
    "list_price": 40000,
    "supplier_note": "12월 와인 프로모션(12/1~12/31, 품목당 12병, 믹스 불가). 수입사 추정 트렌드인터내셔날"
+  },
+  {
+   "ko": "도멘 노르망 마콩 라 로쉬 비네즈",
+   "en": "Domaine Normand Mâcon-La Roche Vineuse",
+   "vintage": "2022",
+   "country": "프랑스",
+   "region": "부르고뉴 마코네",
+   "grape": "샤르도네",
+   "style": "화이트",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "promo": "연말 특가",
+   "list_price": 66000,
+   "supplier_note": "밀레짐와인 가성비 부르고뉴 4종 연말 프로모션(4종 6병 이상 발주 시 10% 할인, VAT 별도, 12/8 안내). 온라인가 없음 → 정가=정상 공급가×2"
   }
  ],
  "price_date": "2026-11-30"
