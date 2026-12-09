@@ -2606,6 +2606,18 @@
    "post": ""
   },
   {
+   "ko": "써 딸보",
+   "en": "Sir Talbot",
+   "vintage": "2024",
+   "country": "프랑스",
+   "region": "보르도 생쥘리앙",
+   "grape": "",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true
+  },
+  {
    "ko": "샤또 록 드 캉달 생떼밀리옹 그랑 크뤼",
    "en": "Château Roc de Candale Saint-Émilion Grand Cru",
    "vintage": "2020",
@@ -13905,18 +13917,6 @@
    "post": "",
    "order": true,
    "supplier_note": "에노테카 24,700 단가 12/9 받음(가격 문의)"
-  },
-  {
-   "ko": "써 딸보",
-   "en": "Sir Talbot",
-   "vintage": "2024",
-   "country": "프랑스",
-   "region": "보르도 생쥘리앙",
-   "grape": "",
-   "style": "레드",
-   "now": false,
-   "post": "",
-   "order": true
   }
  ],
  "price_date": "2026-11-30"
