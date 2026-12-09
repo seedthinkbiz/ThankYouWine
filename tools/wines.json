@@ -13847,6 +13847,49 @@
    "post": "",
    "order": true,
    "supplier_note": "콤마와인(Comma Wine) 업장 카탈로그 2026.08, 12/9 등록(가격 문의)"
+  },
+  {
+   "ko": "프리시전 네비게이터 까베르네 소비뇽",
+   "en": "Precision Navigator Cabernet Sauvignon",
+   "vintage": "2024",
+   "country": "미국",
+   "region": "나파 밸리",
+   "grape": "까베르네 소비뇽",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true,
+   "supplier_note": "삼정주류 18,500(별도가)·에노테카 21,800 단가 12/9 받음(가격 문의)",
+   "special": true,
+   "list_price": 25800
+  },
+  {
+   "ko": "프리시전 네비게이터 진판델",
+   "en": "Precision Navigator Zinfandel",
+   "vintage": "2020",
+   "country": "미국",
+   "region": "캘리포니아",
+   "grape": "진판델",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true,
+   "supplier_note": "삼정주류 18,500(별도가)·에노테카 21,800 단가 12/9 받음(가격 문의)",
+   "special": true,
+   "list_price": 37000
+  },
+  {
+   "ko": "프리시전 네비게이터 샤르도네",
+   "en": "Precision Navigator Chardonnay",
+   "vintage": "2024",
+   "country": "미국",
+   "region": "캘리포니아",
+   "grape": "샤르도네",
+   "style": "화이트",
+   "now": false,
+   "post": "",
+   "order": true,
+   "supplier_note": "에노테카 24,700 단가 12/9 받음(가격 문의)"
   }
  ],
  "price_date": "2026-11-30"
