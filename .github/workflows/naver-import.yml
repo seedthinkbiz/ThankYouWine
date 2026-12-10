@@ -42,6 +42,7 @@ jobs:
           TZ: Asia/Seoul
         run: |
           python tools/build.py
+          python tools/content_check.py -v || echo "::warning::올리기 전 검사에서 문제가 나왔어요. 위 목록을 확인해 주세요."
           git config user.name "thankyouwine-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A

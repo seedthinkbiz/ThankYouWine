@@ -1,0 +1,20 @@
+name: 올리기 전 콘텐츠 검사
+
+# 와인 카드↔블로그 글 연결, 다른 블로그 링크, 블로그 글 가격 노출을 확인해요(tools/content_check.py).
+# PR에서 문제가 있으면 빨간불이 들어와요. main에 올라간 뒤에도 한 번 더 돌려서 알려 줘요.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/content_check.py -v
