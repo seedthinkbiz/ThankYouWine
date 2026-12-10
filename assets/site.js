@@ -289,7 +289,7 @@
     if(r0&&$('#t-'+r0)){ result(r0); intro.hidden=false; if(!from) $('#tstart').textContent='나도 해 보기'; else { $('#tfrom').hidden=true; } }
   }
 
-  /* ---------- 블로그 글 (목록은 HTML에 미리 들어 있어요. 여기서는 분류 필터와 네이버 새 글만) ---------- */
+  /* ---------- 블로그 글 (목록은 HTML에 미리 들어 있어요. 여기서는 분류 필터만) ---------- */
   const splitTitle=t=>{const s=String(t||'');const i=s.indexOf('｜');return i>0?[s.slice(0,i).trim(),s.slice(i+1).trim()]:[s,'']};
   const all=$('#posts-all'), chips=$('#post-chips');
   if(all&&chips){
@@ -301,16 +301,7 @@
       const empty=$('.postsempty',all); if(empty) empty.hidden=n>0;
     });
   }
-  // 네이버에 새로 올라와서 아직 사이트에 없는 글은 RSS로 받아 맨 위에 끼워 넣어요
-  if(all&&!PAGE&&/^https?:/.test(location.protocol)){
-    const have=new Set(CFG.posts||[]);
-    fetch(REL+'api/posts',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{
-      if(!j||!j.ok||!Array.isArray(j.posts)) return;
-      const fresh=j.posts.filter(p=>{const m=String(p.url||'').match(/\/(\d{9,})(?:[?#/]|$)/);return m&&!have.has(m[1])}).map(p=>({...p,url:String(p.url).split('?')[0]}));
-      if(!fresh.length) return;
-      all.insertAdjacentHTML('afterbegin',fresh.slice(0,30).map(p=>{const [a,b]=splitTitle(p.title);return `<a class="post ext" href="${esc(p.url)}" target="_blank" rel="noopener" data-cat="${esc(p.category||'')}"><span class="pcat">네이버 새 글 · ${esc(p.category||'블로그')}</span><h3>${esc(a)}</h3>${b?`<p class="psub">${esc(b)}</p>`:''}${p.lead?`<p class="plead">${esc(p.lead)}</p>`:''}<span class="pmeta"><span>${esc(p.date||'')}</span><i>네이버에서 읽기 →</i></span></a>`}).join(''));
-    }).catch(()=>{});
-  }
+  // 네이버 새 글은 tools/import_naver_new.py(GitHub Actions, 3시간마다)가 사이트 글로 옮겨요. 목록에 네이버 링크 카드는 넣지 않아요.
 
   /* ---------- 폼 ---------- */
   const LABELS={

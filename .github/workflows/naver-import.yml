@@ -1,0 +1,55 @@
+name: 네이버 블로그 새 글 가져오기
+
+# 땡큐와인 네이버 블로그(middaynight109)에 새로 발행된 글을 사이트 블로그 글로 옮겨요.
+# 로그인 없이 공개 글만 읽고, 새 글이 있으면 build.py를 돌려 main에 커밋해요(Vercel이 자동 배포).
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/naver-import.yml'
+      - 'tools/import_naver_new.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: naver-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: 새 글 가져오기
+        id: imp
+        run: |
+          python tools/import_naver_new.py | tee /tmp/import.log
+          echo "new=$(grep -o 'NEW=[0-9]*' /tmp/import.log | tail -1 | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+      - name: 사이트 다시 만들고 main에 올리기
+        if: steps.imp.outputs.new != '0' && steps.imp.outputs.new != ''
+        env:
+          TZ: Asia/Seoul
+        run: |
+          python tools/build.py
+          git config user.name "thankyouwine-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "네이버 블로그 새 글 ${{ steps.imp.outputs.new }}편 사이트로 옮김"
+          for i in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main && python tools/build.py && git add -A && (git diff --cached --quiet || git commit -m "다시 빌드") || true
+            sleep 5
+          done
+          exit 1

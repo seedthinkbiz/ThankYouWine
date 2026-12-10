@@ -69,7 +69,7 @@ PAGES={
  'taste':     dict(path='taste/',     title='와인 심리테스트 · 나와 닮은 와인 유형 찾기 | 땡큐와인', desc='둘 중 하나만 고르는 8가지 질문으로 알아보는 나의 와인 유형. 결과에 맞춰 땡큐와인이 엄선한 추천 와인 3병을 알려 드려요.'),
  'shop':      dict(path='shop/',      title='매장 안내 · 땡큐와인', desc='서울 성동구 성덕정길 109 2층. 매장 픽업, 멤버 시음회·모임 안내.'),
  'about':     dict(path='about/',     title='소개 · 땡큐와인과 와인 컨설턴트 이도하', desc='땡큐와인은 모임·행사·기업 선물 와인부터 와인 강의·시음회까지 맡는 성수동의 와인 토탈 서비스예요. 운영하는 와인 컨설턴트 이도하 소개.'),
- 'blog':      dict(path='blog/',      title='블로그 · 땡큐와인', desc='땡큐와인이 네이버 블로그에 올린 와인 소개·와인 이야기·모임·선물 글을 사이트에서 그대로 읽어요. 글마다 한 줄 요약부터.'),
+ 'blog':      dict(path='blog/',      title='블로그 · 땡큐와인', desc='땡큐와인의 와인 소개·와인 이야기·모임·선물 글을 사이트에서 읽어요. 글마다 한 줄 요약부터.'),
  'occasions': dict(path='occasions/', title='상황별 와인 고르기 · 송년회·거래처 선물·고기·해산물 와인 | 땡큐와인', desc='회사 송년회 몇 병, 거래처 명절 선물 예산, 고기 굽는 날 레드, 해산물 화이트, 생빈티지 선물까지. 땡큐와인의 와인 컨설턴트가 상황별 고르는 기준을 정리했어요.'),
  'faq':       dict(path='faq/',       title='자주 묻는 질문 · 땡큐와인', desc='가격, 모임 와인 병 수, 와인잔 대여, 세금계산서, 멤버에 대해 자주 묻는 질문.'),
  'privacy':   dict(path='privacy/',   title='개인정보처리방침 · 땡큐와인', desc='땡큐와인 개인정보처리방침'),
@@ -1068,7 +1068,7 @@ def load_posts():
         ncat=d.get('category') or it.get('category') or ''
         if ncat in NAVER_CATS: ncat=''
         ntags=[t for t in (d.get('tags') or []) if t and not any(bw in t for bw in BAN_TAG)]
-        p=dict(logNo=d['logNo'],naver='' if d.get('native') else (d.get('url') or f"{SITE['blog']}/{d['logNo']}"),title=main+(' | '+sub if sub else ''),main=main,sub=sub,
+        p=dict(logNo=d['logNo'],naver=(d.get('naverUrl') or '') if d.get('native') else (d.get('url') or f"{SITE['blog']}/{d['logNo']}"),title=main+(' | '+sub if sub else ''),main=main,sub=sub,
                date=parse_date(d.get('date') or it.get('date') or d.get('addDate')) or TODAY.isoformat(),
                category=m.get('category') or ncat or guess_category(main,title),
                tags=(ntags or htags)[:12],blocks=blocks,slug=slug,path='posts/'+slug+'/',
@@ -1248,8 +1248,8 @@ def page_post(rel,p):
       <div class="abody">{body}</div>
       {buybox}
       <aside class="acta"><p>{svc[2]}</p><div class="ctas"><a class="btn wine" href="#contact" data-contact>카톡으로 물어보기</a><a class="btn line" href="{rel}{svc[1]}">{svc[0]}</a></div></aside>
-      {f'<p class="aorig">이 글은 <a href="{p["naver"]}" target="_blank" rel="noopener">땡큐와인 네이버 블로그</a>에 먼저 올린 글이에요.</p>' if p['naver'] else ''}
       {f'<div class="tags">{tags}</div>' if tags else ''}
+      {f'<p class="aorig">이 글은 땡큐와인 네이버 블로그에도 있어요. <a href="{p["naver"]}" target="_blank" rel="noopener">네이버 블로그 원문 보기 →</a></p>' if p['naver'] else ''}
     </article>
   </div>
 </section>
@@ -1262,7 +1262,7 @@ def page_post(rel,p):
 </section>'''
 
 def write_posts_json(posts):
-    data={'updated':TODAY.isoformat(),'note':'사이트에 올린 블로그 글 목록(build.py가 만들어요). 사이트는 이 목록을 HTML에 미리 넣고, /api/posts(네이버 RSS)로 아직 사이트에 없는 새 글만 덧붙여요.',
+    data={'updated':TODAY.isoformat(),'note':'사이트에 올린 블로그 글 목록(build.py가 만들어요). 네이버 새 글은 tools/import_naver_new.py가 3시간마다 사이트 글로 옮겨요.',
           'posts':[{'logNo':p['logNo'],'title':p['title'],'path':p['path'],'url':BASE+'/'+p['path'],'naver':p['naver'],'date':p['date'],'category':p['category'],'lead':p['summary'][:140],
                     'image':next((b['web'] for b in p['blocks'] if b.get('web')),'')} for p in posts]}
     os.makedirs(os.path.join(SITEDIR,'data'),exist_ok=True)
@@ -1291,11 +1291,11 @@ def page_blog(rel):
     <div class="head">
       <span class="kicker">블로그</span>
       <h1>와인 소개와 와인 이야기</h1>
-      <p>네이버 블로그에 올린 글 {len(POSTS)}편을 사이트에서도 읽을 수 있어요. 글마다 한 줄 요약을 먼저 두었어요.</p>
+      <p>땡큐와인이 쓴 와인 소개·와인 이야기 글 {len(POSTS)}편이에요. 글마다 한 줄 요약을 먼저 두었어요.</p>
     </div>
     <div class="chips" id="post-chips" role="group" aria-label="글 분류"><button class="chip" type="button" data-cat="" aria-pressed="true">전체</button>{chips}</div>
     <div class="posts" id="posts-all">{posts_cards(rel,POSTS)}<p class="postsempty" hidden>이 분류의 글이 아직 없어요.</p></div>
-    <div class="morerow"><a class="btn line" href="{SITE['blog']}" target="_blank" rel="noopener">네이버 블로그로 가기</a><a class="textlink" href="{SITE['insta']}" target="_blank" rel="noopener">인스타그램 @{SITE['insta_id']} →</a></div>
+    <div class="morerow"><a class="textlink" href="{SITE['insta']}" target="_blank" rel="noopener">인스타그램 @{SITE['insta_id']} →</a></div>
   </div>
 </section>'''
 def ld_blog():
