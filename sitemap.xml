@@ -262,11 +262,12 @@
   <url><loc>https://thankyouwine.com/wines/pierre-armand-macon-villages-blanc-2024/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/tarapaca-gran-reserva-cabernet-sauvignon-2023/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/meiomi-pinot-noir/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/le-petit-beret-pinot-noir-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/wirra-wirra-12th-man-chardonnay-2025/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/oveja-negra-cabernet-sauvignon-gran-reserva-2021/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/centorri-moscato-di-pavia-2025/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/carpe-diem-bad-boys-2019/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/bolle-blanc-de-blancs-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/bolle-sparkling-rose-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/carpe-diem-feteasca-neagra-2020/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/tarongino/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/san-pedro-1865-selected-vineyards-cabernet-sauvignon/</loc><lastmod>2026-11-30</lastmod></url>
@@ -321,7 +322,7 @@
   <url><loc>https://thankyouwine.com/wines/wcf9f17e5/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/tio-pepe-fino/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/haselgrove-the-old-nut/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/le-petit-beret-muscat-doux-sparkling-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/le-petit-beret-cabernet-sauvignon-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/tread-softly-pinot-grigio-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/totara-marlborough-sauvignon-blanc-2025/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/great-legend-of-portugal-red-2021/</loc><lastmod>2026-11-30</lastmod></url>
@@ -531,6 +532,7 @@
   <url><loc>https://thankyouwine.com/wines/burmester-jockey-club-reserve-tawny-port/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/burmester-tawny-port/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/burmester-white-port/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/le-petit-beret-pinot-noir-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/scotto-family-cellars-chardonnay-2020/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/moet-chandon-imperial-brut/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/perrier-jouet-belle-epoque-rose-2012/</loc><lastmod>2026-11-30</lastmod></url>
@@ -539,10 +541,8 @@
   <url><loc>https://thankyouwine.com/wines/casaemma-giro-bianco-alcohol-free/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w65ee8ffd/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/masset-zero-white/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/bolle-blanc-de-blancs-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/bolle-gift-box-1-bottle-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/bolle-gift-box-2-bottles-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/bolle-sparkling-rose-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w5ffb36ab/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w7174cc7a/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/1879-a-cabernet-sauvignon-reserva-2021/</loc><lastmod>2026-11-30</lastmod></url>
@@ -1188,8 +1188,8 @@
   <url><loc>https://thankyouwine.com/wines/madame-de-rayne/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/chateau-dereszla-tokaji-aszu-5-puttonyos-2019/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/chateau-dyquem-2008/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/le-petit-beret-cabernet-sauvignon-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/le-petit-beret-rose-sparkling-0-0-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/le-petit-beret-muscat-doux-sparkling-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/masset-zero-rose/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w1f54ea99/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/french-bloom-le-rose/</loc><lastmod>2026-11-30</lastmod></url>
