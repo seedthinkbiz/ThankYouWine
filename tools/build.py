@@ -1944,7 +1944,7 @@ def page_login(rel):
       <li>선불권이 있으면 남은 금액과 사용 내역도 볼 수 있어요</li>
       <li>별점·메모는 직접 산 와인에만 남길 수 있고, 나만 봐요</li>
       <li>가입비 없고, 언제든 탈퇴할 수 있어요</li>
-      <li>지인을 소개하면, 그분이 첫 구매를 할 때 소개해 주신 분께 5,000원을 선불권으로 드려요</li>
+      <li>구매 내역이 있는 회원이 지인을 소개하면, 그분이 첫 구매를 할 때 5,000원을 선불권으로 드려요</li>
     </ul>
     <div class="consentbox">
       <label class="check all"><input type="checkbox" data-agree-all><span><b>모두 동의해요</b></span></label>
@@ -2008,7 +2008,7 @@ def page_me(rel):
           <label data-me-src-etc hidden>어디서 알게 되셨나요?<input name="source_etc" maxlength="30" placeholder="예: 와인 강의"></label></div>
         <div class="row"><label><span>추천인 이름 <span class="muted small">(선택)</span></span><input name="ref_name" maxlength="30" placeholder="예: 홍길동"></label>
           <label><span>추천인 휴대폰 뒷 4자리 <span class="muted small">(선택)</span></span><input name="ref_phone4" inputmode="numeric" maxlength="4" placeholder="1234"></label></div>
-        <p class="refevent">추천인 이벤트: 소개받은 분이 땡큐와인에서 첫 구매를 하면, 추천인 회원께 5,000원을 선불권으로 넣어 드려요.</p>
+        <p class="refevent">추천인 이벤트: 소개받은 분이 땡큐와인에서 첫 구매를 하면, 추천인께 5,000원을 선불권으로 넣어 드려요. 추천인은 땡큐와인 구매 내역이 있는 회원이어야 해요.</p>
         <div class="ctas" style="margin-top:12px"><button class="btn wine" type="submit">저장</button><span class="muted small" data-me-msg aria-live="polite"></span></div>
         <p class="meout"><button class="textlink" type="button" data-logout>로그아웃</button> · <button class="textlink" type="button" data-me-delete>회원 탈퇴</button></p>
       </form>
