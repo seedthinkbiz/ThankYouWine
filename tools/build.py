@@ -41,7 +41,7 @@ MAP_KAKAO='https://map.kakao.com/?q='+quote(SITE['address'])
 import hashlib as _hl
 def _asset_v():
     h=_hl.md5()
-    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
+    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js','giftset.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
         try: h.update(open(os.path.join(SITEDIR,'assets',f),'rb').read())
         except OSError: pass
     return h.hexdigest()[:8]
@@ -65,6 +65,7 @@ PAGES={
  'gathering': dict(path='gathering/', title='모임·행사 와인 견적 · 땡큐와인', desc='송년회, 동호회, 회사 모임 와인. 인원과 예산에 맞춘 구성, 와인잔 대여와 배송·수거까지. 가입 없이 견적을 요청하세요.'),
  'gift':      dict(path='gift/',      title='기업·명절 선물 와인 · 땡큐와인', desc='거래처 명절 선물, 임직원 선물, 감사 인사 한 병. 보르도 5대 샤토부터 데일리 와인까지 예산에 맞춰 고르고 세금계산서를 발행해 드려요.'),
  'wines':     dict(path='wines/',     title='와인 목록 · 땡큐와인이 소개하고 판매한 와인 찾기', desc='땡큐와인에서 지금 만날 수 있는 와인과 지금까지 소개·판매한 와인 목록. 이름·나라·스타일로 찾고, 와인별 가격도 확인하세요.'),
+ 'giftset':   dict(path='giftset/',   date='2026-12-11', title='2027 설·연말연초 와인 선물세트 예약 · 땡큐와인', desc='땡큐와인이 엄선한 설·연말연초 와인 선물세트 27종. 오버추어·보카스텔부터 2병 세트까지 선물 케이스에 담아 드려요. 세트와 수량을 예약하면 견적을 보내 드리고, 미리 결제 후 매장 픽업하거나 매장에서 결제해요.'),
  'together':  dict(path='together/',  date='2026-12-05', title='모이면 할인 · 6병·12병이 모이면 할인받는 와인 예약 | 땡큐와인', desc='수입사 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 땡큐와인이 예약을 먼저 받고 목표 병 수가 모이면 할인가로 한 번에 발주해요. 와인별로 지금까지 모인 병 수를 보고 예약하세요. 예약할 때는 결제하지 않아요.'),
  'taste':     dict(path='taste/',     title='와인 심리테스트 · 나와 닮은 와인 유형 찾기 | 땡큐와인', desc='둘 중 하나만 고르는 8가지 질문으로 알아보는 나의 와인 유형. 결과에 맞춰 땡큐와인이 엄선한 추천 와인 3병을 알려 드려요.'),
  'shop':      dict(path='shop/',      title='매장 안내 · 땡큐와인', desc='서울 성동구 성덕정길 109 2층. 매장 픽업, 멤버 시음회·모임 안내.'),
@@ -125,6 +126,8 @@ def ld_page(key):
         return [ld_org(),bc]
     if key=='together':
         return [ld_faq(FAQ_TOGETHER),bc]
+    if key=='giftset':
+        return [ld_giftset(),ld_faq(FAQ_GIFTSET),bc]
     return [bc]
 def ld_script(objs):
     return ''.join('<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>\n' for o in objs if o)
@@ -232,9 +235,9 @@ def footer(rel, gb=False):
   <div class="wrap">
     <p class="fname"><span class="logo">{HEART_SVG}{WORDMARK}</span></p>
     <p class="warn">지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 임신 중 음주는 기형아 출생 위험을 높입니다.</p>
-    <p>땡큐와인은 만 19세 이상만 이용할 수 있어요. 와인 가격은 와인 목록에 적힌 것 말고는 카카오톡으로 1:1 안내해 드려요.</p>
+    <p>땡큐와인은 만 19세 이상만 이용할 수 있어요. 와인 가격은 와인 목록과 선물세트 예약에 적힌 것 말고는 카카오톡으로 1:1 안내해 드려요.</p>
     <p>상호 {SITE['owner']} · 대표 {SITE['ceo']} · 사업자등록번호 {SITE['regno']} · 통신판매업 신고번호 {SITE['mailorder']}<br>{SITE['address']} · {PHONE} · {SITE['email']}</p>
-    <p class="frow"><a href="{rel}gathering/">모임·행사 와인</a><a href="{rel}gift/">기업·명절 선물</a><a href="{rel}wines/">와인 목록</a><a href="{rel}together/">모이면 할인</a><a href="{rel}shop/">매장 안내</a><a href="{rel}occasions/">상황별 와인 고르기</a><a href="{rel}faq/">자주 묻는 질문</a><a href="{rel}app/">앱 받기·알림</a><a href="{rel}privacy/">개인정보처리방침</a><a href="{SITE['blog']}" target="_blank" rel="noopener">블로그</a><a href="{SITE['insta']}" target="_blank" rel="noopener">인스타그램</a><a href="{SITE['corkmatch']}" target="_blank" rel="noopener">코르크매치</a></p>
+    <p class="frow"><a href="{rel}gathering/">모임·행사 와인</a><a href="{rel}gift/">기업·명절 선물</a><a href="{rel}giftset/">설 선물세트 예약</a><a href="{rel}wines/">와인 목록</a><a href="{rel}together/">모이면 할인</a><a href="{rel}shop/">매장 안내</a><a href="{rel}occasions/">상황별 와인 고르기</a><a href="{rel}faq/">자주 묻는 질문</a><a href="{rel}app/">앱 받기·알림</a><a href="{rel}privacy/">개인정보처리방침</a><a href="{SITE['blog']}" target="_blank" rel="noopener">블로그</a><a href="{SITE['insta']}" target="_blank" rel="noopener">인스타그램</a><a href="{SITE['corkmatch']}" target="_blank" rel="noopener">코르크매치</a></p>
     <p>© <span class="year">2026</span> 땡큐와인</p>
   </div>
 </footer>
@@ -578,6 +581,7 @@ def page_gift(rel):
       <p>거래처 명절 선물, 임직원 선물, 감사 인사 한 병. 받는 분과 예산을 알려 주시면 두세 가지로 추려 제안드리고, 세금계산서도 발행해 드려요.</p>
     </div>
     <div class="ctas" style="margin-top:0"><a class="btn wine" href="#ask">선물 문의하기</a><a class="btn line" href="#contact" data-contact>카톡으로 바로 문의</a></div>
+    <a class="gsband" href="{rel}giftset/"><b>2027 설·연말연초 선물세트 예약</b><span>케이스에 담긴 1병·2병 세트 27종, 구성을 보고 예약하면 견적을 보내 드려요 →</span></a>
   </div>
 </section>
 
@@ -1418,6 +1422,7 @@ def page_privacy(rel):
         <tr><td>모임·행사 와인 견적</td><td>연락처(이름, 휴대폰 번호 또는 카카오톡 ID), 인원, 날짜, 장소, 자리 성격, 예산, 음식, 요청 내용</td><td>견적 요청 폼 작성 시</td></tr>
         <tr><td>기업·명절 선물 문의</td><td>회사·이름, 연락처(휴대폰 번호 또는 이메일), 수량, 예산, 받는 분, 필요한 날, 세금계산서 필요 여부, 요청 내용</td><td>선물 문의 폼 작성 시</td></tr>
         <tr id="order"><td>장바구니 주문 요청</td><td>이름, 휴대폰 번호, 주문할 와인·병 수, 받는 방법·결제 방법, 방문 희망 일시, 요청 내용. 로그인한 상태면 회원 계정(이메일)</td><td>장바구니에서 주문 요청을 보낼 때</td></tr>
+        <tr id="giftset"><td>선물세트 예약</td><td>이름(회사), 휴대폰 번호, 예약한 세트·수량, 받으실 날, 받는 방법, 세금계산서·쇼핑백 필요 여부, 요청 내용</td><td>선물세트 예약 화면에서 예약할 때</td></tr>
         <tr id="together"><td>모이면 할인 예약</td><td>이름, 휴대폰 번호, 예약한 와인·병 수, 요청 내용. 로그인한 상태면 회원 계정(이메일)</td><td>모이면 할인에서 예약할 때</td></tr>
         <tr><td>멤버 등록</td><td>이름, 연락처(휴대폰 번호 또는 카카오톡 ID), 구매 내역</td><td>멤버 등록 시</td></tr>
         <tr id="member"><td>회원 가입(내 와인)</td><td>이름, 이메일(카카오·구글 계정 정보), 휴대폰 번호, 매장 구매 기록 중 와인 이름·구매 날짜·병 수, 선불권 충전·사용 내역과 잔액(선불권이 있는 경우), 별점·한 줄 메모</td><td>카카오·구글로 가입하고 내 정보를 저장할 때, 관리자가 구매 기록을 연결할 때</td></tr>
@@ -2287,7 +2292,157 @@ def push_admin_html():
         <script src="../assets/push-admin.js?v={ASSET_V}" defer></script>
       </div>"""
 
-BUILDERS={'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
+# ---------------- 설·연말연초 선물세트 예약 (2026-12-11 도하) ----------------
+# 구성·가격 원본은 tools/giftsets.json(수입사 설 세트 엑셀 27년설세트1126-최종에서 옮김).
+# 12/11 도하: 외부에 보이는 가격은 권장 소비자가만, 실제 금액은 견적 문의. 공급가는 저장소에 두지 않아요(공개 저장소).
+# 예약은 결제 없이 /api/submit kind 'giftset' → 도하에게 알림. 확인 연락 뒤 미리 계좌이체+매장 픽업, 또는 매장 결제(퀵은 매장 결제분만).
+def load_giftsets():
+    try: return json.load(open(os.path.join(HERE,'giftsets.json'),encoding='utf-8'))
+    except OSError: return {'sets':[]}
+GIFTSETS=load_giftsets()
+FAQ_GIFTSET=[
+ ('예약하면 바로 결제되나요?','아니요. 예약은 세트와 수량을 먼저 잡아 두는 거예요. 확인 연락을 드리면서 견적과 결제 방법을 안내해 드려요. 미리 계좌이체하고 매장에서 받아 가시거나, 매장에 오셔서 결제하고 받아 가시면 돼요.'),
+ ('선물 케이스가 있나요?','대부분의 세트는 선물 케이스에 담아 드려요. 세트마다 케이스 포함 여부를 적어 두었어요.'),
+ ('퀵으로 받을 수 있나요?','매장에서 결제하신 세트는 원하시는 곳으로 퀵으로 보내 드려요. 배송비는 따로 안내드리고, 무료 배송은 없어요. 수량이 많으면 받는 방법을 따로 상담해 드려요.'),
+ ('세금계산서가 되나요?','네. 회사 선물이면 예약할 때 세금계산서가 필요하다고 남겨 주세요. 계좌이체로 결제하시면 발행해 드려요.'),
+ ('적힌 가격으로 사는 건가요?','세트마다 적힌 가격은 권장 소비자가예요. 세트와 수량을 남겨 주시면 견적을 따로 보내 드리고, 견적을 보고 정하셔도 돼요.'),
+ ('수량이 모자랄 수도 있나요?','한정 수입 와인은 수량이 정해져 있어서 먼저 예약하신 순서대로 확인 연락을 드려요. 다 나가면 비슷한 가격대의 다른 세트를 추천해 드려요.'),
+]
+def _won(n): return f'{n:,}원'
+def ld_giftset():
+    items=[]
+    for i,g in enumerate(GIFTSETS['sets']):
+        prod={"@type":"Product","name":f"{g['tier']} · {g['title']}","image":BASE+f"/assets/giftsets/{g['id']}.webp",
+              "description":' / '.join(f"{w['ko']} {w['vintage']}" for w in g['wines']),"brand":{"@type":"Brand","name":"땡큐와인"}}
+        if g.get('retail'):
+            prod["offers"]={"@type":"Offer","price":g['retail'],"priceCurrency":"KRW","availability":"https://schema.org/PreOrder","url":BASE+'/giftset/#'+g['id'],"seller":{"@id":ORG_ID}}
+        items.append({"@type":"ListItem","position":i+1,"item":prod})
+    return {"@context":"https://schema.org","@type":"ItemList","name":"땡큐와인 2027 설·연말연초 와인 선물세트","numberOfItems":len(items),"itemListElement":items}
+def giftset_card(rel,g):
+    n=len(g['wines'])
+    wines=''.join(f"<li><b>{esc(w['ko'])} {esc(w['vintage'])}</b><span class='en'>{esc(w['en'])}</span><span>{esc(w['region'])} · {esc(w['grape'])}</span></li>" for w in g['wines'])
+    story=''.join(f"<p>{esc(w['note'])}"+(f"<span class='sc'>{esc(w['scores'])}</span>" if w.get('scores') else '')+"</p>" for w in g['wines'])
+    tags=['<span>선물 케이스 포함</span>' if g.get('case') else '<span class="no">케이스 없음</span>']
+    if g.get('limited'): tags.append(f"<span>{esc(g['limited'])}</span>")
+    price=f"<div class='gsprice'><span>소비자가</span><b>{_won(g['retail'])}</b><a class='gsq' href='#rsv'>견적 문의</a></div>"
+    pick="<span class='gspick'>추천</span>" if g.get('pick') else ''
+    alt=' · '.join(f"{w['ko']} {w['vintage']}" for w in g['wines'])
+    return f'''<article class="gs" id="{g['id']}" data-gs="{g['id']}" data-group="{g['group']}" data-price="{g['retail']}" data-name="{esc(g['tier']+' '+g['title'])}">
+      <div class="gsimg"><img src="{rel}assets/giftsets/{g['id']}.webp" alt="{esc(alt)}" width="900" height="900" loading="lazy">{pick}</div>
+      <div class="gsbody">
+        <span class="gstier">{esc(g['tier'])} · {n}병 세트</span>
+        <h3>{esc(g['title'])}</h3>
+        <ul class="gswines">{wines}</ul>
+        <details class="gsstory"><summary>와인 이야기</summary>{story}</details>
+        <p class="gstags">{''.join(tags)}</p>
+        <div class="gsfoot">{price}
+          <div class="qty" role="group" aria-label="{esc(g['tier'])} 수량"><button type="button" data-d="-1" aria-label="하나 빼기">−</button><input type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="세트 수"><button type="button" data-d="1" aria-label="하나 더하기">+</button></div>
+        </div>
+      </div>
+    </article>'''
+def page_giftset(rel):
+    sets=GIFTSETS['sets']
+    one=[g for g in sets if g['group']==1]; two=[g for g in sets if g['group']==2]
+    pol=f"""<details class="policy"><summary>내용 보기</summary>
+            <p><b>수집 항목</b> 이름(회사), 휴대폰 번호, 예약한 세트·수량, 받으실 날, 받는 방법, 세금계산서·쇼핑백 필요 여부, 요청 내용<br><b>이용 목적</b> 예약 확인, 결제·받는 방법 안내 연락<br><b>보유 기간</b> 선물세트를 받으신 뒤 또는 예약을 취소한 뒤 1년, 요청 시 즉시 삭제<br>동의하지 않을 수 있지만, 이 경우 예약할 수 없어요. <a class="textlink" href="{rel}privacy/#giftset" target="_blank" rel="noopener">개인정보처리방침</a></p>
+          </details>"""
+    return f'''
+<section class="sec tight" id="giftset">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">2027 설 · 연말연초 선물세트</span>
+      <h1>땡큐와인이 엄선한<br>와인 선물세트, 미리 예약하세요</h1>
+      <p>1병 세트 {len(one)}종, 2병 세트 {len(two)}종. 대부분 선물 케이스에 담아 드려요. 적힌 가격은 권장 소비자가예요. 세트와 수량을 남겨 주시면 견적을 따로 보내 드려요. 예약할 때는 결제하지 않아요.</p>
+    </div>
+    <div class="ctas" style="margin-top:0"><a class="btn wine" href="#sets">세트 고르기</a><a class="btn line" href="#how">예약부터 받으실 때까지</a></div>
+  </div>
+</section>
+
+<section class="sec" id="sets">
+  <div class="wrap wide">
+    <div class="chips" id="gs-chips" role="group" aria-label="세트 고르기">
+      <button class="chip" type="button" data-f="" aria-pressed="true">전체 {len(sets)}</button>
+      <button class="chip" type="button" data-f="g1" aria-pressed="false">1병 세트</button>
+      <button class="chip" type="button" data-f="g2" aria-pressed="false">2병 세트</button>
+      <button class="chip" type="button" data-f="p1" aria-pressed="false">소비자가 10만원 이하</button>
+      <button class="chip" type="button" data-f="p2" aria-pressed="false">10~30만원</button>
+      <button class="chip" type="button" data-f="p3" aria-pressed="false">30만원 이상</button>
+    </div>
+    <p class="muted small gsnote">가격은 1세트 권장 소비자가(부가세 포함)예요. 수량을 고른 뒤 아래에서 예약하시면 견적을 보내 드려요.</p>
+    <div class="gsgrid">{''.join(giftset_card(rel,g) for g in sets)}</div>
+    <figure class="gscase"><img src="{rel}assets/giftsets/case.webp" alt="검은색 와인 선물 케이스" width="595" height="500" loading="lazy"><figcaption>선물 케이스 예시예요. 세트에 따라 모양이 조금 달라요.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">진행 순서</span>
+      <h2>예약부터 받으실 때까지</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>세트와 수량을 예약해요</h3><p>이름과 휴대폰 번호, 받으실 날만 남기면 돼요. 가입하지 않아도 되고, 예약할 때는 결제하지 않아요.</p></div>
+      <div class="step"><span class="n">2</span><h3>견적과 확인 연락을 드려요</h3><p>수량을 확인하고 견적을 카톡이나 문자로 보내 드려요. 미리 계좌이체하시거나, 매장에 오셔서 결제하시면 돼요. 회사 선물이면 세금계산서를 발행해 드려요.</p></div>
+      <div class="step"><span class="n">3</span><h3>매장에서 받아요</h3><p>방문 시간을 예약하고 성수동 매장에서 받아 가세요. 매장에서 결제하신 세트는 퀵으로도 보내 드려요. 배송비는 따로 안내드리고, 무료 배송은 없어요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rsv">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">선물세트 예약</span>
+      <h2>예약하고 견적 받기</h2>
+      <p>가입하지 않아도 돼요. 영업일 하루 안에 견적과 함께 연락드려요.</p>
+    </div>
+    <div class="formbox">
+      <div class="gssum" data-gs-sum><p class="muted">위에서 세트 수량을 골라 주세요.</p></div>
+      <form id="f-giftset" novalidate="">
+        <div class="row">
+          <label>이름(회사)<input id="gs-name" type="text" maxlength="60" placeholder="예: 홍길동 또는 OO주식회사 홍길동" required autocomplete="name"></label>
+          <label>휴대폰 번호<input id="gs-phone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" required autocomplete="tel"></label>
+        </div>
+        <div class="row">
+          <label>받으실 날<input id="gs-date" type="text" maxlength="60" placeholder="예: 1월 둘째 주, 설 연휴 전"></label>
+          <label>받는 방법<select id="gs-how">
+            <option>미리 계좌이체하고 매장에서 픽업</option>
+            <option>매장에 와서 결제하고 픽업</option>
+            <option>매장에서 결제하고 퀵으로 받기(배송비 따로)</option>
+            <option>수량이 많아 상담이 필요해요</option>
+          </select></label>
+        </div>
+        <div class="row">
+          <label>세금계산서<select id="gs-tax"><option>필요 없어요</option><option>필요해요</option></select></label>
+          <label>쇼핑백<select id="gs-bag"><option>필요해요</option><option>필요 없어요</option></select></label>
+        </div>
+        <label>남기실 말<textarea id="gs-note" maxlength="1000" placeholder="예: 거래처 20곳에 드릴 거예요"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="consent">
+          <label class="check"><input id="gs-privacy" type="checkbox" required><span>[필수] 개인정보 수집·이용에 동의해요.</span></label>
+          {pol}
+        </div>
+        <button class="btn wine" type="submit">예약하고 견적 받기</button>
+      </form>
+      <div class="done" hidden role="status"></div>
+    </div>
+    <p class="formalt">폼이 번거로우시면 카톡으로 세트 이름과 수량만 보내 주셔도 돼요. <a class="textlink" href="#contact" data-contact>문의하기</a></p>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">자주 묻는 질문</span>
+      <h2>많이 물어보시는 것</h2>
+    </div>
+    {faq_html(FAQ_GIFTSET)}
+    <div class="ctas"><a class="btn line" href="#contact" data-contact>카톡으로 물어보기</a><a class="textlink" href="{rel}gift/">기업 선물 맞춤 상담 →</a></div>
+  </div>
+</section>
+<div class="gsbar" data-gs-bar hidden><span data-gs-bar-t></span><a class="btn wine sm" href="#rsv">견적 받기</a></div>
+<script src="{rel}assets/giftset.js?v={ASSET_V}" defer></script>'''
+
+BUILDERS={'giftset':page_giftset,'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
 
 PREVIEW=False
 AI_BOTS=['GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','anthropic-ai','Google-Extended','Googlebot','Bingbot','PerplexityBot','Perplexity-User','Yeti','Applebot','Applebot-Extended','DuckAssistBot','meta-externalagent','Amazonbot','CCBot']
