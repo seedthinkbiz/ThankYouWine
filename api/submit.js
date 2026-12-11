@@ -1,7 +1,7 @@
 // 땡큐와인 접수 API (Vercel Serverless Function, Node 18+)
-// 폼(모임 견적·선물 문의·일반 문의·장바구니 주문 요청·모이면 할인 예약)을 받아 SUBMIT_WEBHOOK_URL(구글 앱스 스크립트 → 스프레드시트+메일)로 넘기고,
+// 폼(모임 견적·선물 문의·일반 문의·장바구니 주문 요청·모이면 할인 예약·선물세트 예약)을 받아 SUBMIT_WEBHOOK_URL(구글 앱스 스크립트 → 스프레드시트+메일)로 넘기고,
 // RESEND_API_KEY + NOTIFY_EMAIL 이 있으면 이메일 알림도 보냅니다. 둘 다 없으면 503 → 사이트는 '복사해서 보내기' 안내로 전환.
-const KINDS = { party: '모임·행사 와인 견적', gift: '기업·명절 선물 문의', ask: '일반 문의', order: '장바구니 주문 요청', gb: '모이면 할인 예약' };
+const KINDS = { party: '모임·행사 와인 견적', gift: '기업·명절 선물 문의', ask: '일반 문의', order: '장바구니 주문 요청', gb: '모이면 할인 예약', giftset: '선물세트 예약' };
 const GB_REACHED = '모이면 할인 달성 알림'; // 목표 병 수가 찬 순간에만 따로 한 번 더(메일 제목이 달라서 눈에 띄게)
 const SB = 'https://bgkignhdshaclcgxrsbp.supabase.co';
 const SB_KEY = 'sb_publishable_Ep0Axlpg3mvLQuA1a4BFzw_orvuNKob'; // 공개돼도 되는 키

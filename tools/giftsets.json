@@ -1,0 +1,680 @@
+{
+ "season": "2027 설 · 연말연초",
+ "note": "원본: 수입사 설 세트 엑셀(2026-11-26). retail=권장 소비자가. 외부 공개 가격은 소비자가만, 실제 금액은 견적 문의(2026-12-11 도하). 공급가는 공개 저장소에 두지 않아요.",
+ "sets": [
+  {
+   "id": "p1",
+   "group": 1,
+   "tier": "프레스티지 1호",
+   "title": "론 최고급 프리미엄, 오마주 아 자크 페랭",
+   "retail": 900000,
+   "case": true,
+   "limited": "한정 수입",
+   "wines": [
+    {
+     "ko": "샤또 드 보카스텔 오마주 아 자크 페랭",
+     "en": "Château de Beaucastel Hommage à Jacques Perrin",
+     "vintage": "2020",
+     "grape": "무르베드르 75%, 시라 10%, 그르나슈 10%, 쿠누아즈 5%",
+     "region": "프랑스 론 · 샤토뇌프 뒤 파프",
+     "note": "샤토뇌프 뒤 파프 최고 생산자 보카스텔이 좋은 해에만 6,000병 남짓 만드는 퀴베예요. 화려하면서도 우아한 탄닌과 균형이 뛰어나요.",
+     "scores": "Robert Parker 97-99 · James Suckling 99 · Jeb Dunnuck 97-99 · Decanter 98"
+    }
+   ],
+   "src": "프레스티지 1호"
+  },
+  {
+   "id": "p2",
+   "group": 1,
+   "tier": "프레스티지 2호",
+   "title": "오퍼스원이 만든 세컨드, 오버추어",
+   "retail": 550000,
+   "case": true,
+   "pick": true,
+   "limited": "한정 수입",
+   "wines": [
+    {
+     "ko": "오버추어",
+     "en": "Overture",
+     "vintage": "2021",
+     "grape": "까베르네 쇼비뇽 89%, 까베르네 프랑 4%, 쁘띠 베르도 4%, 메를로 3%",
+     "region": "미국 나파밸리",
+     "note": "무똥 로칠드와 로버트 몬다비가 함께 만든 오퍼스원의 세컨드 와인이에요. 받자마자 알아보는 이름이라 귀한 분께 드리기 좋아요.",
+     "scores": "Jane Anson 93"
+    }
+   ],
+   "src": "프레스티지 2호"
+  },
+  {
+   "id": "p3",
+   "group": 1,
+   "tier": "프레스티지 3호",
+   "title": "칠레 프리미엄의 걸작, 세냐",
+   "retail": 300000,
+   "case": true,
+   "limited": "한정 수입",
+   "wines": [
+    {
+     "ko": "세냐",
+     "en": "Seña",
+     "vintage": "2020",
+     "grape": "까베르네 쇼비뇽 53%, 말벡 25%, 까르메네르 15%, 쁘띠 베르도 4%",
+     "region": "칠레 아콩카과 밸리",
+     "note": "칠레 명가 에두아르도 채드윅과 로버트 몬다비가 함께 시작한 칠레 아이콘 와인이에요.",
+     "scores": "James Suckling 98 · Wine Advocate 97 · Vinous 94"
+    }
+   ],
+   "src": "프레스티지 3호"
+  },
+  {
+   "id": "v1",
+   "group": 1,
+   "tier": "VIP 1호",
+   "title": "부르고뉴 그랑 크뤼, 꼬르똥 르 로네",
+   "retail": 600000,
+   "case": true,
+   "limited": "한정 수입",
+   "wines": [
+    {
+     "ko": "꼬르똥 그랑 크뤼 르 로네",
+     "en": "Corton Grand Cru Le Rognet",
+     "vintage": "2020",
+     "grape": "피노 누아 100%",
+     "region": "프랑스 부르고뉴 꼬뜨 드 본",
+     "note": "꼬뜨 드 본의 아르누 가문이 한 해 1,500~2,000병만 만드는 그랑 크뤼예요. 블랙커런트·체리 향이 겹겹이 올라오는 섬세한 스타일이에요.",
+     "scores": "Wine Spectator 94"
+    }
+   ],
+   "src": "VIP 1호"
+  },
+  {
+   "id": "v2",
+   "group": 1,
+   "tier": "VIP 2호",
+   "title": "칠레 해발 900m의 아이콘, 페이터",
+   "retail": 300000,
+   "case": true,
+   "limited": "한 해 5,000병 · 수량 한정",
+   "wines": [
+    {
+     "ko": "페이터",
+     "en": "Pater (Luis Felipe Edwards)",
+     "vintage": "2018",
+     "grape": "까베르네 쇼비뇽 100%",
+     "region": "칠레 콜차과 밸리",
+     "note": "루이스 펠리페 에드워즈가 해발 900m 밭에서 만드는 최상급 아이콘이에요. 셀러에서 1~2년 더 숙성한 뒤 내놓아요.",
+     "scores": "Descorchados 95 · James Suckling 94 · Alistair Cooper MW 95"
+    }
+   ],
+   "src": "VIP 2호"
+  },
+  {
+   "id": "v3",
+   "group": 1,
+   "tier": "VIP 3호",
+   "title": "세냐의 세컨드, 로카스 데 세냐",
+   "retail": 150000,
+   "case": true,
+   "limited": "한정 수입",
+   "wines": [
+    {
+     "ko": "로카스 데 세냐",
+     "en": "Rocas de Seña",
+     "vintage": "2020",
+     "grape": "말벡 38%, 시라 25%, 까베르네 쇼비뇽 15%, 그르나슈 14%, 쁘띠 베르도 8%",
+     "region": "칠레 아콩카과 밸리",
+     "note": "칠레 아이콘 세냐를 만드는 팀이 처음 내놓은 세컨드 라벨이에요.",
+     "scores": "James Suckling 96 · Wine Advocate 93 · Vinous 93"
+    }
+   ],
+   "src": "VIP 3호"
+  },
+  {
+   "id": "r1",
+   "group": 1,
+   "tier": "프리미엄 1호",
+   "title": "브루넬로 리제르바, 일 포지오네 비냐 파가넬리",
+   "retail": 400000,
+   "case": true,
+   "pick": true,
+   "limited": "한정 수입",
+   "wines": [
+    {
+     "ko": "일 포지오네 브루넬로 디 몬탈치노 리제르바 비냐 파가넬리",
+     "en": "Il Poggione Brunello di Montalcino Riserva Vigna Paganelli",
+     "vintage": "2019",
+     "grape": "산지오베제 100%",
+     "region": "이탈리아 토스카나 몬탈치노",
+     "note": "브루넬로 명가 일 포지오네가 좋은 해에만 오래 숙성해 내놓는 리제르바예요. 복합적인 향과 풀 바디.",
+     "scores": "Robert Parker 95 · Decanter 97 · Vinous 98"
+    }
+   ],
+   "src": "프리미엄 1호"
+  },
+  {
+   "id": "r2",
+   "group": 1,
+   "tier": "프리미엄 2호",
+   "title": "부르고뉴 피노 누아, 쇼레 레 본",
+   "retail": 150000,
+   "case": true,
+   "limited": "한정 수입",
+   "wines": [
+    {
+     "ko": "쇼레 레 본",
+     "en": "Chorey-lès-Beaune",
+     "vintage": "2021",
+     "grape": "피노 누아 100%",
+     "region": "프랑스 부르고뉴 꼬뜨 드 본",
+     "note": "둥글고 섬세한 맛에 여운이 길고, 탄닌이 부드러운 레드예요.",
+     "scores": "Wine Spectator 89 (2019 빈티지)"
+    }
+   ],
+   "src": "프리미엄 2호"
+  },
+  {
+   "id": "r3",
+   "group": 1,
+   "tier": "프리미엄 3호",
+   "title": "이탈리아의 왕, 바롤로",
+   "retail": 230000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "엔리코 세라피노 몬클리비오 바롤로",
+     "en": "Enrico Serafino Monclivio Barolo",
+     "vintage": "2020",
+     "grape": "네비올로 100%",
+     "region": "이탈리아 피에몬테",
+     "note": "1878년 피에몬테 카날레에서 시작한 와이너리예요. 35년 넘은 네비올로로 만든 힘 있는 바롤로.",
+     "scores": "James Suckling 93 · Sarah Heller MW 93 · Wine Enthusiast 90"
+    }
+   ],
+   "src": "프리미엄 3호"
+  },
+  {
+   "id": "r4",
+   "group": 1,
+   "tier": "프리미엄 4호",
+   "title": "칠레 LFE의 헌정 와인, 도냐 베르나르다",
+   "retail": 180000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "도냐 베르나르다",
+     "en": "Doña Bernarda (Luis Felipe Edwards)",
+     "vintage": "2020",
+     "grape": "까베르네 쇼비뇽 63%, 시라 27%, 메를로 10%",
+     "region": "칠레 콜차과 밸리",
+     "note": "라벨의 여성은 설립자 루이스 펠리페 에드워즈의 부인이에요. 고마움을 담아 바친 와인이라 감사 선물로 이야기하기 좋아요.",
+     "scores": "Descorchados 96 · James Suckling 94 · Vinous 92"
+    }
+   ],
+   "src": "프리미엄 4호"
+  },
+  {
+   "id": "r5",
+   "group": 1,
+   "tier": "프리미엄 5호",
+   "title": "나파밸리 까베르네, 카브릴로",
+   "retail": 120000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "카브릴로 까베르네 쇼비뇽 나파밸리",
+     "en": "Cabrillo Cabernet Sauvignon Napa Valley",
+     "vintage": "2021",
+     "grape": "까베르네 쇼비뇽 95%, 까베르네 프랑 5%",
+     "region": "미국 나파밸리",
+     "note": "오크 숙성에서 오는 복합적인 향과 풍부한 질감, 긴 여운의 레드예요.",
+     "scores": ""
+    }
+   ],
+   "src": "프리미엄 5호"
+  },
+  {
+   "id": "r6",
+   "group": 1,
+   "tier": "프리미엄 6호",
+   "title": "바로사 쉬라즈, 더 해츨링",
+   "retail": 115000,
+   "case": true,
+   "limited": "한정 수입",
+   "wines": [
+    {
+     "ko": "슈베르트 더 해츨링 쉬라즈",
+     "en": "Schubert Estate The Hatchling Shiraz",
+     "vintage": "2021",
+     "grape": "쉬라즈 100%",
+     "region": "호주 바로사 밸리",
+     "note": "'갓 부화한 새'라는 뜻의 이름이에요. 한 해 7,000병, 섬세한 탄닌의 바로사 쉬라즈.",
+     "scores": "James Halliday 5 Star Winery"
+    }
+   ],
+   "src": "프리미엄 6호"
+  },
+  {
+   "id": "r7",
+   "group": 1,
+   "tier": "프리미엄 7호",
+   "title": "장수와 복을 담은 학, 사러스 쉬라즈",
+   "retail": 60000,
+   "case": false,
+   "wines": [
+    {
+     "ko": "사러스 쉬라즈",
+     "en": "Sarus Shiraz",
+     "vintage": "2021",
+     "grape": "쉬라즈 100%",
+     "region": "호주 바로사 밸리",
+     "note": "장수와 복을 상징하는 두루미과 새 사러스를 이름에 담았어요. 잘 익은 과실 향과 긴 여운, 어른께 드리는 명절 선물로 좋아요.",
+     "scores": ""
+    }
+   ],
+   "src": "프리미엄 7호"
+  },
+  {
+   "id": "r8",
+   "group": 1,
+   "tier": "프리미엄 8호",
+   "title": "움브리아의 보석, 지구라트 몬테팔코 로쏘",
+   "retail": 75000,
+   "case": false,
+   "pick": true,
+   "wines": [
+    {
+     "ko": "루넬리 지구라트 몬테팔코 로쏘",
+     "en": "Lunelli Ziggurat Montefalco Rosso",
+     "vintage": "2021",
+     "grape": "산지오베제 70%, 사그란티노 15%, 메를로 8%, 까베르네 쇼비뇽 7%",
+     "region": "이탈리아 움브리아",
+     "note": "페라리 스푸만테로 유명한 루넬리 가문의 와인이에요. 사그란티노가 들어가 향이 우아하고 힘이 있어요.",
+     "scores": "Wine Spectator 90 · James Suckling 92 · Wine Enthusiast 93"
+    }
+   ],
+   "src": "프리미엄 8호"
+  },
+  {
+   "id": "f1",
+   "group": 2,
+   "tier": "프랑스 1호",
+   "title": "부르고뉴 레드·화이트, 끌로드 르블랑",
+   "retail": 225000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "끌로드 르블랑 부르고뉴 피노 누아",
+     "en": "Claude Leblanc Bourgogne Pinot Noir",
+     "vintage": "2023",
+     "grape": "피노 누아 100%",
+     "region": "프랑스 부르고뉴",
+     "note": "딸기·체리 향에 균형 잡힌 탄닌.",
+     "scores": ""
+    },
+    {
+     "ko": "끌로드 르블랑 부르고뉴 샤르도네",
+     "en": "Claude Leblanc Bourgogne Chardonnay",
+     "vintage": "2023",
+     "grape": "샤르도네 100%",
+     "region": "프랑스 부르고뉴",
+     "note": "아카시아 같은 꽃 향, 부드럽고 깊은 맛.",
+     "scores": ""
+    }
+   ],
+   "src": "프랑스 1호"
+  },
+  {
+   "id": "f2",
+   "group": 2,
+   "tier": "프랑스 2호",
+   "title": "메독 크뤼 부르주아, 샤또 시삭 2병",
+   "retail": 195000,
+   "case": true,
+   "pick": true,
+   "wines": [
+    {
+     "ko": "샤또 시삭",
+     "en": "Château Cissac",
+     "vintage": "2021",
+     "grape": "까베르네 쇼비뇽 57%, 메를로 37%, 쁘띠 베르도 3%, 말벡 3%",
+     "region": "프랑스 보르도 오메독 · 크뤼 부르주아",
+     "note": "국내에서 25년 넘게 사랑받은 클래식 보르도.",
+     "scores": "Wine Enthusiast 92 · James Suckling 90"
+    },
+    {
+     "ko": "르플레 드 시삭",
+     "en": "Reflets de Cissac",
+     "vintage": "2019",
+     "grape": "까베르네 쇼비뇽 70%, 메를로 22%, 쁘띠 베르도 8%",
+     "region": "프랑스 보르도 오메독",
+     "note": "시삭의 세컨드. 산미와 부드러운 탄닌.",
+     "scores": ""
+    }
+   ],
+   "src": "프랑스 2호"
+  },
+  {
+   "id": "f3",
+   "group": 2,
+   "tier": "프랑스 3호",
+   "title": "랑그독 모던 스타일, 주크 2병",
+   "retail": 70000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "주크 까베르네 쇼비뇽",
+     "en": "Zo'oc Cabernet Sauvignon",
+     "vintage": "2023",
+     "grape": "까베르네 쇼비뇽 100%",
+     "region": "프랑스 페이 독",
+     "note": "붉은 과실 향에 부드러운 탄닌.",
+     "scores": ""
+    },
+    {
+     "ko": "주크 시라",
+     "en": "Zo'oc Syrah",
+     "vintage": "2023",
+     "grape": "시라 100%",
+     "region": "프랑스 페이 독",
+     "note": "블랙베리 향, 좋은 밸런스.",
+     "scores": ""
+    }
+   ],
+   "src": "프랑스 3호"
+  },
+  {
+   "id": "i1",
+   "group": 2,
+   "tier": "이탈리아 1호",
+   "title": "브루넬로 2병, 일 포지오네 리제르바와 브루넬로",
+   "retail": 620000,
+   "case": true,
+   "pick": true,
+   "limited": "한정 수입",
+   "wines": [
+    {
+     "ko": "일 포지오네 브루넬로 디 몬탈치노 리제르바 비냐 파가넬리",
+     "en": "Il Poggione Brunello di Montalcino Riserva Vigna Paganelli",
+     "vintage": "2019",
+     "grape": "산지오베제 100%",
+     "region": "이탈리아 토스카나",
+     "note": "좋은 해에만 내놓는 리제르바.",
+     "scores": "Robert Parker 95 · Decanter 97 · Vinous 98"
+    },
+    {
+     "ko": "일 포지오네 브루넬로 디 몬탈치노",
+     "en": "Il Poggione Brunello di Montalcino",
+     "vintage": "2020",
+     "grape": "산지오베제 100%",
+     "region": "이탈리아 토스카나",
+     "note": "화려한 향의 풀 바디.",
+     "scores": "Robert Parker 94 · Wine Spectator 94 · James Suckling 94"
+    }
+   ],
+   "src": "이탈리아1호"
+  },
+  {
+   "id": "i2",
+   "group": 2,
+   "tier": "이탈리아 2호",
+   "title": "피에몬테 레드·화이트, 엔리코 세라피노",
+   "retail": 210000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "엔리코 세라피노 크루바 바르베라 다스티 수페리오레",
+     "en": "Enrico Serafino Cruva Barbera d'Asti Superiore",
+     "vintage": "2021",
+     "grape": "바르베라 100%",
+     "region": "이탈리아 피에몬테",
+     "note": "니차 몬페라토의 좋은 바르베라로 만든 레드.",
+     "scores": "James Suckling 91 (2020 빈티지)"
+    },
+    {
+     "ko": "엔리코 세라피노 그리포 델 콰르타로 가비",
+     "en": "Enrico Serafino Grifo del Quartaro Gavi",
+     "vintage": "2023",
+     "grape": "코르테제 100%",
+     "region": "이탈리아 피에몬테",
+     "note": "피에몬테를 대표하는 DOCG 화이트.",
+     "scores": "James Suckling 91 · Wine Enthusiast 91"
+    }
+   ],
+   "src": "이탈리아 2호"
+  },
+  {
+   "id": "a1",
+   "group": 2,
+   "tier": "호주 1호",
+   "title": "남호주 레드·화이트, 크랜스윅 이스테이트",
+   "retail": 80000,
+   "case": true,
+   "pick": true,
+   "wines": [
+    {
+     "ko": "크랜스윅 이스테이트 쉬라즈",
+     "en": "Cranswick Estate Shiraz",
+     "vintage": "2022",
+     "grape": "쉬라즈 100%",
+     "region": "남호주",
+     "note": "블랙베리·초콜릿 향, 농축된 풍미.",
+     "scores": ""
+    },
+    {
+     "ko": "크랜스윅 이스테이트 샤르도네",
+     "en": "Cranswick Estate Chardonnay",
+     "vintage": "2024",
+     "grape": "샤르도네 100%",
+     "region": "남호주",
+     "note": "산뜻한 산미의 오크 숙성 화이트.",
+     "scores": ""
+    }
+   ],
+   "src": "호주 1호"
+  },
+  {
+   "id": "s1",
+   "group": 2,
+   "tier": "스페인 1호",
+   "title": "라 만차 레드 2병, 에구렌",
+   "retail": 70000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "에구렌 까베르네 쇼비뇽",
+     "en": "Eguren Cabernet Sauvignon",
+     "vintage": "2023",
+     "grape": "까베르네 쇼비뇽 100%",
+     "region": "스페인 라 만차",
+     "note": "매력적인 향, 부드러운 탄닌.",
+     "scores": ""
+    },
+    {
+     "ko": "에구렌 쉬라즈",
+     "en": "Eguren Shiraz",
+     "vintage": "2021",
+     "grape": "쉬라즈 100%",
+     "region": "스페인 라 만차",
+     "note": "둥근 탄닌, 좋은 질감.",
+     "scores": ""
+    }
+   ],
+   "src": "스페인 1호"
+  },
+  {
+   "id": "o1",
+   "group": 2,
+   "tier": "이탈리아 3호",
+   "title": "풀리아 레드와 피노 그리지오, 올트레 피아노",
+   "retail": 80000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "올트레 피아노",
+     "en": "Oltre Piano",
+     "vintage": "2024",
+     "grape": "프리미티보 80%, 산지오베제 20%",
+     "region": "이탈리아 풀리아 살렌토",
+     "note": "진한 과실 향에 부드러운 맛.",
+     "scores": ""
+    },
+    {
+     "ko": "올트레 피아노 피노 그리지오",
+     "en": "Oltre Piano Pinot Grigio",
+     "vintage": "2024",
+     "grape": "피노 그리지오 100%",
+     "region": "이탈리아 프리울리 그라베",
+     "note": "상쾌하고 깔끔한 화이트.",
+     "scores": ""
+    }
+   ],
+   "src": "올트레피아노세트"
+  },
+  {
+   "id": "m2",
+   "group": 2,
+   "tier": "미국 1호",
+   "title": "캘리포니아 로다이 레드·화이트, 블라종",
+   "retail": 130000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "블라종 까베르네 쇼비뇽",
+     "en": "Blazon Cabernet Sauvignon",
+     "vintage": "2023",
+     "grape": "까베르네 쇼비뇽 77%, 메를로 18%, 쁘띠 시라 5%",
+     "region": "미국 캘리포니아 로다이",
+     "note": "과실 향에 은은한 오크.",
+     "scores": ""
+    },
+    {
+     "ko": "블라종 샤르도네",
+     "en": "Blazon Chardonnay",
+     "vintage": "2023",
+     "grape": "샤르도네 100%",
+     "region": "미국 캘리포니아 로다이",
+     "note": "토스트 힌트, 깔끔한 피니시.",
+     "scores": "Wine Enthusiast 92 · Best Buy"
+    }
+   ],
+   "src": "미국 2호"
+  },
+  {
+   "id": "m3",
+   "group": 2,
+   "tier": "미국 2호",
+   "title": "캘리포니아 레드·화이트, 파이어브랜드",
+   "retail": 100000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "파이어브랜드 까베르네 쇼비뇽",
+     "en": "Firebrand Cabernet Sauvignon",
+     "vintage": "2021",
+     "grape": "까베르네 쇼비뇽 100%",
+     "region": "미국 캘리포니아",
+     "note": "체리·오크 향, 부드러운 끝맛.",
+     "scores": ""
+    },
+    {
+     "ko": "파이어브랜드 샤르도네",
+     "en": "Firebrand Chardonnay",
+     "vintage": "2022",
+     "grape": "샤르도네 100%",
+     "region": "미국 캘리포니아",
+     "note": "감귤·열대 과일 향.",
+     "scores": ""
+    }
+   ],
+   "src": "미국 3호"
+  },
+  {
+   "id": "c1",
+   "group": 2,
+   "tier": "칠레 1호",
+   "title": "LFE 그란 레세르바 레드·화이트",
+   "retail": 110000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "LFE 까베르네 쇼비뇽 그란 레세르바",
+     "en": "LFE Cabernet Sauvignon Gran Reserva",
+     "vintage": "2023",
+     "grape": "까베르네 쇼비뇽 100%",
+     "region": "칠레 콜차과 밸리",
+     "note": "12개월 오크 숙성, 볼륨감 있는 레드.",
+     "scores": "Descorchados 90"
+    },
+    {
+     "ko": "LFE 샤르도네 그란 레세르바",
+     "en": "LFE Chardonnay Gran Reserva",
+     "vintage": "2024",
+     "grape": "샤르도네 100%",
+     "region": "칠레 카사블랑카 밸리",
+     "note": "다채로운 과실 향의 세련된 화이트.",
+     "scores": "Descorchados 90"
+    }
+   ],
+   "src": "칠레 1호"
+  },
+  {
+   "id": "c2",
+   "group": 2,
+   "tier": "칠레 2호",
+   "title": "LFE 레세르바 레드·화이트",
+   "retail": 90000,
+   "case": true,
+   "wines": [
+    {
+     "ko": "LFE 까베르네 쇼비뇽 레세르바",
+     "en": "LFE Cabernet Sauvignon Reserva",
+     "vintage": "2024",
+     "grape": "까베르네 쇼비뇽 85%, 까베르네 프랑 10%, 시라 5%",
+     "region": "칠레 콜차과 밸리",
+     "note": "체리·자두 향, 은은한 오크.",
+     "scores": "Descorchados 91"
+    },
+    {
+     "ko": "LFE 샤르도네 레세르바",
+     "en": "LFE Chardonnay Reserva",
+     "vintage": "2024",
+     "grape": "샤르도네 100%",
+     "region": "칠레 콜차과 코스타",
+     "note": "부드럽고 다채로운 과실 향.",
+     "scores": ""
+    }
+   ],
+   "src": "칠레 2호"
+  },
+  {
+   "id": "c3",
+   "group": 2,
+   "tier": "칠레 3호",
+   "title": "LFE 레드·화이트",
+   "retail": 50000,
+   "case": true,
+   "pick": true,
+   "wines": [
+    {
+     "ko": "LFE 까베르네 쇼비뇽",
+     "en": "LFE Cabernet Sauvignon",
+     "vintage": "2025",
+     "grape": "까베르네 쇼비뇽 85%, 까베르네 프랑 10%, 시라 5%",
+     "region": "칠레 센트럴 밸리",
+     "note": "신선하고 부드러운 레드.",
+     "scores": "Descorchados 90"
+    },
+    {
+     "ko": "LFE 샤르도네",
+     "en": "LFE Chardonnay",
+     "vintage": "2025",
+     "grape": "샤르도네 100%",
+     "region": "칠레 센트럴 밸리",
+     "note": "풍부한 과즙과 산뜻한 산미.",
+     "scores": "Alistair Cooper MW 90"
+    }
+   ],
+   "src": "칠레 3호"
+  }
+ ]
+}

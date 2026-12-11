@@ -819,3 +819,55 @@ a.topt{text-decoration:none}
 @media(max-width:700px){.gaadd{grid-template-columns:1fr 1fr}}
 .gaedit{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed #e6e1dc}
 .gaedit .ctas{margin-top:0}
+
+/* ---------- 설·연말연초 선물세트 예약 (/giftset/, 2026-12-11) ---------- */
+.gsband{display:grid;gap:4px;margin-top:26px;padding:18px 22px;border-radius:var(--radius);background:var(--wine-soft);text-decoration:none;border:1px solid #ead3da}
+.gsband b{color:var(--wine);font-size:1.05rem}
+.gsband span{color:var(--ink);font-size:.95rem}
+.gsband:hover{border-color:var(--wine)}
+.gsnote{margin:-6px 0 18px}
+.gsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.gsgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.gsgrid{grid-template-columns:1fr}}
+.gs{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);scroll-margin-top:90px;transition:border-color .15s,box-shadow .15s}
+.gs.on{border-color:var(--wine);box-shadow:0 0 0 2px var(--wine-soft)}
+.gsimg{position:relative;background:var(--paper)}
+.gsimg img{width:100%;height:auto;aspect-ratio:5/4;object-fit:contain}
+.gspick{position:absolute;top:14px;left:14px;background:var(--wine);color:var(--on-wine);font-size:.8rem;font-weight:700;padding:4px 11px;border-radius:999px}
+.gsbody{display:grid;gap:10px;align-content:start;padding:18px 18px 20px}
+.gstier{font-size:.82rem;font-weight:700;color:var(--wine);letter-spacing:.02em}
+.gs h3{font-size:1.12rem;line-height:1.4}
+.gswines{list-style:none;padding:0;display:grid;gap:8px;font-size:.9rem;line-height:1.5}
+.gswines li{display:grid;gap:1px}
+.gswines li b{font-weight:600}
+.gswines li span{color:var(--muted);font-size:.84rem}
+.gswines .en{font-style:italic}
+.gsstory summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--wine)}
+.gsstory p{font-size:.88rem;line-height:1.6;margin-top:8px}
+.gsstory .sc{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+.gstags{display:flex;flex-wrap:wrap;gap:6px}
+.gstags span{font-size:.78rem;padding:3px 9px;border-radius:999px;background:var(--paper);color:var(--ink)}
+.gstags span.no{color:var(--muted)}
+.gsfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.gsprice{display:grid;gap:0}
+.gsprice span{font-size:.78rem;color:var(--muted)}
+.gsq{font-size:.8rem;font-weight:700;color:var(--wine);text-decoration:none;margin-top:2px}
+.gsq:hover{text-decoration:underline}
+.gsprice b{font-size:1.25rem;font-family:var(--serif)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.qty button{width:38px;height:40px;border:0;background:var(--bg);font:700 19px var(--sans);cursor:pointer;color:var(--ink)}
+.qty button:hover{background:var(--wine-soft);color:var(--wine)}
+.qty input{width:44px;height:40px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font:600 16px var(--sans);-moz-appearance:textfield;appearance:textfield;padding:0}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.gscase{margin:30px auto 0;max-width:420px;text-align:center}
+.gscase img{border-radius:14px;width:100%;height:auto}
+.gscase figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.gssum{margin-bottom:20px;padding:16px 18px;border-radius:14px;background:var(--paper)}
+.gssum ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px;font-size:.92rem}
+.gssum li{display:flex;justify-content:space-between;gap:12px}
+.gssum li span:last-child{flex:none;font-weight:600}
+.gstotal{border-top:1px solid var(--line);padding-top:10px;font-size:.98rem}
+.gstotal b{color:var(--wine);font-size:1.1rem}
+.gswarn{color:var(--wine);font-weight:600}
+.gsbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:0 8px 28px rgba(0,0,0,.22);font-weight:600;font-size:.95rem;max-width:calc(100vw - 24px)}
+body.gs-atform .gsbar{display:none}
