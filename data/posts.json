@@ -3,6 +3,28 @@
  "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 네이버 새 글은 tools/import_naver_new.py가 3시간마다 사이트 글로 옮겨요.",
  "posts": [
   {
+   "logNo": "224512404145",
+   "title": "2027 설 와인 선물세트 예약 | 오버추어부터 2병 세트까지 27종",
+   "path": "posts/n224512404145/",
+   "url": "https://thankyouwine.com/posts/n224512404145/",
+   "naver": "https://blog.naver.com/middaynight109/224512404145",
+   "date": "2026-12-11",
+   "category": "모임·선물",
+   "lead": "설 선물, 올해는 뭘 드릴지 벌써 고민되시죠?",
+   "image": "assets/posts/224512404145_1.jpg"
+  },
+  {
+   "logNo": "224512403551",
+   "title": "논알콜 와인이란 | 무알콜·비알콜 차이와 만드는 법, 디뱅·볼레로 알아보기",
+   "path": "posts/n224512403551/",
+   "url": "https://thankyouwine.com/posts/n224512403551/",
+   "naver": "https://blog.naver.com/middaynight109/224512403551",
+   "date": "2026-12-11",
+   "category": "와인 소개",
+   "lead": "논알콜 와인이란은 좋은 논알콜 와인은 ‘와인을 먼저 만든 뒤 알코올만 빼낸’ 와인이에요.",
+   "image": "assets/posts/224512403551_1.jpg"
+  },
+  {
    "logNo": "224487662775",
    "title": "와인 페어링 기본 원칙 | 고기엔 레드? 이제 그만, 맛별로 보는 와인과 음식 궁합",
    "path": "posts/n224487662775/",
@@ -18,7 +40,7 @@
    "title": "10만원대 와인 추천 | 연말 선물로 좋은 샴페인·화이트·레드 네 가지",
    "path": "posts/wine-gift-100k/",
    "url": "https://thankyouwine.com/posts/wine-gift-100k/",
-   "naver": "",
+   "naver": "https://blog.naver.com/middaynight109/224512403882",
    "date": "2026-12-10",
    "category": "모임·선물",
    "lead": "연말 선물하기 좋은 와인 네 가지(마리 드메 뀌베 19세기 샴페인, 샤또 페이라솔 화이트·레드, 벨 글로스 클라크 앤 텔레폰 피노 누아)를 짧게 소개하고, 받는 분 취향에 맞춰 고르는 법을 알려 드려요.",
