@@ -113,8 +113,37 @@
     document.body.appendChild(el);
     return true;
   }
+  /* ---------- 앱인데 알림이 꺼져 있으면 팝업 (도하 12/11: 앱만 받고 알림을 못 보내면 의미가 없음) ----------
+     앱(홈 화면에 추가)으로 열었을 때 알림 구독이 없으면 '알림을 켜야 특가 소식을 받아요' 팝업. 닫으면 3일 뒤 다시. */
+  const PUSHPOP_KEY='ty-pushpop-hide', PUSHPOP_DAYS=3;
+  async function pushPop(){
+    if(!standalone()||!pushOK||/^\/(app|admin|login)\//.test(page)||document.querySelector('.homepop')) return false;
+    const h=store.get(PUSHPOP_KEY); if(h&&Date.now()-h<PUSHPOP_DAYS*864e5) return false;
+    const perm=Notification.permission;
+    if(perm==='granted'){ try{ const st=await serverStatus(await currentSub()); if(st) return false; }catch(e){ return false; } }
+    const denied=perm==='denied';
+    const how=isIOS?'아이폰 <b>설정 › 알림 › 땡큐와인</b>에서 알림 허용을 켜 주세요.':'휴대폰 <b>설정 › 애플리케이션 › 땡큐와인 › 알림</b>(또는 크롬 <b>사이트 설정 › 알림</b>)에서 허용으로 바꿔 주세요.';
+    const el=document.createElement('div'); el.className='homepop'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-labelledby','pushpop-t');
+    el.innerHTML='<div class="homepop-card"><button class="x" type="button" aria-label="닫기">×</button>'
+      +'<img src="/assets/app/icon-192.png" alt="" width="64" height="64">'
+      +'<h2 id="pushpop-t">알림이 꺼져 있어요</h2>'
+      +'<p class="homepop-note" style="font-size:15px;color:#333;margin:0 0 12px">알림을 켜 두셔야 <b>회원 특가</b>와 <b>새로 들어온 와인</b> 소식을 가장 먼저 받을 수 있어요. 알림이 꺼져 있으면 특가가 열려도 알려 드릴 수가 없어요.</p>'
+      +(denied?'<p class="homepop-note" style="text-align:left;background:#faf5f6;border-radius:12px;padding:10px 12px">지금은 이 휴대폰에서 땡큐와인 알림이 <b>차단</b>돼 있어요. '+how+' 그다음 아래 버튼을 눌러 주세요.</p>':'')
+      +'<div class="homepop-btns"><a class="btn wine" href="'+REL+'app/#alarm" data-pushpop-go>알림 켜러 가기</a></div>'
+      +'<p class="homepop-note">밤 9시~아침 8시엔 보내지 않고, 언제든 끌 수 있어요.</p>'
+      +'<button class="homepop-later" type="button">다음에 할게요</button></div>';
+    const esc=e=>{if(e.key==='Escape')close()};
+    const close=()=>{store.set(PUSHPOP_KEY,Date.now());el.remove();document.removeEventListener('keydown',esc)};
+    el.querySelector('.x').addEventListener('click',close);
+    el.querySelector('.homepop-later').addEventListener('click',close);
+    el.addEventListener('click',e=>{if(e.target===el)close()});
+    el.querySelector('[data-pushpop-go]').addEventListener('click',()=>store.set(PUSHPOP_KEY,Date.now()-(PUSHPOP_DAYS*864e5)+36e5)); // 켜러 갔으면 1시간 뒤에만 다시
+    document.addEventListener('keydown',esc);
+    document.body.appendChild(el);
+    return true;
+  }
   let popShown=false;
-  setTimeout(()=>{popShown=homePop()},1500);
+  setTimeout(async()=>{popShown=homePop(); if(!popShown) popShown=await pushPop().catch(()=>false);},1500);
   setTimeout(()=>{if(!popShown&&!document.querySelector('.homepop'))appbar()},4000);
 
   /* ---------- /app/ 페이지 ---------- */
