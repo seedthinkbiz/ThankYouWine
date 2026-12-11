@@ -194,6 +194,7 @@ def header(rel, current):
     return f'''<header class="top">
   <div class="wrap wide">
     <a class="logo" href="{home}" aria-label="땡큐와인 홈">{HEART_SVG}{WORDMARK}</a>
+    <button class="sharebtn" type="button" data-pageshare aria-label="이 페이지 공유·링크 복사" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>공유</span></button>
     <a class="cartbtn" href="{rel}cart/" aria-label="장바구니" data-cart-link{' aria-current="page"' if current=='cart' else ''}>{CART_SVG}<span class="cartn" data-cart-n hidden></span></a>
     <button class="navbtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴">{MENU_SVG}</button>
     <nav class="nav" id="nav" aria-label="주요 메뉴">

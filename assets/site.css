@@ -879,3 +879,23 @@ body.gs-atform .gsbar{display:none}
 [data-me-page].finishing .meform{margin-top:20px}
 .phonebar{background:#7a1f33;color:#fff;text-align:center;padding:10px 16px;font-size:.92em}
 .phonebar a{color:#fff;font-weight:700;text-decoration:underline;margin-left:6px}
+/* 공유·링크 복사 버튼: 앱(홈 화면에 추가)에서만 보여요 (2026-12-11) */
+.sharebtn{order:3;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;font:700 10px/1 var(--sans);padding:0}
+.sharebtn svg{width:21px;height:21px}
+.sharebtn:hover{background:var(--paper)}
+.sharebtn[hidden]{display:none}
+@media(max-width:1060px){.sharebtn{order:2}}
+.sharetoast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);max-width:min(92vw,420px);background:#1a1316;color:#fff;padding:12px 18px;border-radius:12px;font-size:.92rem;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;word-break:break-all}
+.sharetoast.on{opacity:1;transform:translate(-50%,0)}
+diff --git a/tools/build.py b/tools/build.py
+index 89438f3c..645ae199 100644
+--- a/tools/build.py
+++ b/tools/build.py
+@@ -194,6 +194,7 @@ def header(rel, current):
+     return f'''<header class="top">
+   <div class="wrap wide">
+     <a class="logo" href="{home}" aria-label="땡큐와인 홈">{HEART_SVG}{WORDMARK}</a>
+    <button class="sharebtn" type="button" data-pageshare aria-label="이 페이지 공유·링크 복사" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>공유</span></button>
+     <a class="cartbtn" href="{rel}cart/" aria-label="장바구니" data-cart-link{' aria-current="page"' if current=='cart' else ''}>{CART_SVG}<span class="cartn" data-cart-n hidden></span></a>
+     <button class="navbtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴">{MENU_SVG}</button>
+     <nav class="nav" id="nav" aria-label="주요 메뉴">

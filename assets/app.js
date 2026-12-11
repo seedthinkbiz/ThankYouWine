@@ -20,6 +20,26 @@
   const pushOK=('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window)&&window.isSecureContext;
   const kdate=t=>{const d=t?new Date(t):new Date();return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`};
 
+  /* ---------- 공유·링크 복사 (2026-12-11 도하: 앱엔 주소창이 없어 블로그·행사 페이지를 공유하기 어려움) ----------
+     앱(홈 화면에 추가)으로 열었을 때 머리글에 '공유' 버튼이 보여요. 휴대폰 공유 창(카톡 등)이 뜨고, 안 되면 링크를 복사해요. */
+  function pageUrl(){ const u=new URL(location.href); ['source','utm_source','utm_medium','utm_campaign'].forEach(k=>u.searchParams.delete(k)); u.hash=''; return u.href; }
+  function toast(t){ let el=$('.sharetoast'); if(!el){el=document.createElement('div');el.className='sharetoast';el.setAttribute('role','status');document.body.append(el);}
+    el.textContent=t; el.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('on'),2200); }
+  async function copyLink(url){
+    try{ await navigator.clipboard.writeText(url); toast('링크를 복사했어요. 카톡이나 문자에 붙여 넣으세요.'); return; }catch(e){}
+    const ta=document.createElement('textarea'); ta.value=url; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;top:-100px;opacity:0';
+    document.body.append(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy')}catch(e){} ta.parentNode.removeChild(ta);
+    toast(ok?'링크를 복사했어요. 카톡이나 문자에 붙여 넣으세요.':url);
+  }
+  const showShare=()=>{ $$('[data-pageshare]').forEach(b=>b.hidden=!standalone()); };
+  showShare(); if(window.matchMedia) try{matchMedia('(display-mode: standalone)').addEventListener('change',showShare)}catch(e){}
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-pageshare]'); if(!b) return; e.preventDefault();
+    const url=pageUrl(), title=(document.title||'땡큐와인').replace(/\s*·\s*땡큐와인\s*$/,'');
+    if(navigator.share){ try{ await navigator.share({title,url}); return; }catch(err){ if(err&&err.name==='AbortError') return; } }
+    copyLink(url);
+  });
+
   /* ---------- 서비스 워커 ---------- */
   let regP=null;
   if(('serviceWorker' in navigator)&&window.isSecureContext&&!document.documentElement.hasAttribute('data-preview')){
