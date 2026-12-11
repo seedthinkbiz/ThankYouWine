@@ -3,6 +3,17 @@
  "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 네이버 새 글은 tools/import_naver_new.py가 3시간마다 사이트 글로 옮겨요.",
  "posts": [
   {
+   "logNo": "224487662775",
+   "title": "와인 페어링 기본 원칙 | 고기엔 레드? 이제 그만, 맛별로 보는 와인과 음식 궁합",
+   "path": "posts/n224487662775/",
+   "url": "https://thankyouwine.com/posts/n224487662775/",
+   "naver": "https://blog.naver.com/middaynight109/224487662775",
+   "date": "2026-12-11",
+   "category": "와인 소개",
+   "lead": "와인을 잘 모르는 분도 한 번쯤 들어 본 공식이죠. 틀린 말은 아니지만, 요즘처럼 요리가 다양한 시대엔 이것만으로는 부족합니다.",
+   "image": "assets/posts/224487662775_1.jpg"
+  },
+  {
    "logNo": "tw20261210wine100k",
    "title": "10만원대 와인 추천 | 연말 선물로 좋은 샴페인·화이트·레드 네 가지",
    "path": "posts/wine-gift-100k/",
