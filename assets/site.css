@@ -871,3 +871,11 @@ a.topt{text-decoration:none}
 .gswarn{color:var(--wine);font-weight:600}
 .gsbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:0 8px 28px rgba(0,0,0,.22);font-weight:600;font-size:.95rem;max-width:calc(100vw - 24px)}
 body.gs-atform .gsbar{display:none}
+/* 가입 마무리: 휴대폰 번호·알게 된 경로 필수, 추천인 이벤트 (12/11) */
+.meform .req{font-style:normal;font-size:.78em;color:#7a1f33;font-weight:700;margin-left:2px}
+.finishnote{background:#f6f1ee;color:#7a1f33;padding:12px 14px;border-radius:12px;font-weight:700;margin:0 0 14px}
+.refevent{margin:10px 0 0;padding:10px 14px;border:1px dashed #c9a3ad;border-radius:12px;font-size:.92em;color:#5a1726}
+[data-me-page].finishing [data-me-wines],[data-me-page].finishing [data-me-wait],[data-me-page].finishing [data-me-prepaid],[data-me-page].finishing [data-me-saved-box]{display:none!important}
+[data-me-page].finishing .meform{margin-top:20px}
+.phonebar{background:#7a1f33;color:#fff;text-align:center;padding:10px 16px;font-size:.92em}
+.phonebar a{color:#fff;font-weight:700;text-decoration:underline;margin-left:6px}

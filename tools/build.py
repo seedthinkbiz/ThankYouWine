@@ -1425,7 +1425,7 @@ def page_privacy(rel):
         <tr id="giftset"><td>선물세트 예약</td><td>이름(회사), 휴대폰 번호, 예약한 세트·수량, 받으실 날, 받는 방법, 세금계산서·쇼핑백 필요 여부, 요청 내용</td><td>선물세트 예약 화면에서 예약할 때</td></tr>
         <tr id="together"><td>모이면 할인 예약</td><td>이름, 휴대폰 번호, 예약한 와인·병 수, 요청 내용. 로그인한 상태면 회원 계정(이메일)</td><td>모이면 할인에서 예약할 때</td></tr>
         <tr><td>멤버 등록</td><td>이름, 연락처(휴대폰 번호 또는 카카오톡 ID), 구매 내역</td><td>멤버 등록 시</td></tr>
-        <tr id="member"><td>회원 가입(내 와인)</td><td>이름, 이메일(카카오·구글 계정 정보), 휴대폰 번호, 매장 구매 기록 중 와인 이름·구매 날짜·병 수, 선불권 충전·사용 내역과 잔액(선불권이 있는 경우), 별점·한 줄 메모</td><td>카카오·구글로 가입하고 내 정보를 저장할 때, 관리자가 구매 기록을 연결할 때</td></tr>
+        <tr id="member"><td>회원 가입(내 와인)</td><td>이름, 이메일(카카오·구글 계정 정보), 휴대폰 번호, 땡큐와인을 알게 된 경로, 추천인 이름·휴대폰 뒷 4자리(적은 경우), 매장 구매 기록 중 와인 이름·구매 날짜·병 수, 선불권 충전·사용 내역과 잔액(선불권이 있는 경우), 별점·한 줄 메모</td><td>카카오·구글로 가입하고 내 정보를 저장할 때, 관리자가 구매 기록을 연결할 때</td></tr>
         <tr id="push"><td>앱 알림(선택)</td><td>알림 받을 주소(휴대폰·브라우저가 만든 값), 받을 소식 종류(특가·신규 입고), 수신 동의 일시, 기기 종류(브라우저 정보). 로그인한 상태로 켜면 회원 계정과 함께 저장</td><td>앱 알림을 켤 때</td></tr>
         <tr><td>자동 수집</td><td>접속 IP, 브라우저 정보, 접수 시각</td><td>폼 접수 시 자동 기록</td></tr>
       </tbody>
@@ -1943,15 +1943,17 @@ def page_login(rel):
       <li>선불권이 있으면 남은 금액과 사용 내역도 볼 수 있어요</li>
       <li>별점·메모는 직접 산 와인에만 남길 수 있고, 나만 봐요</li>
       <li>가입비 없고, 언제든 탈퇴할 수 있어요</li>
+      <li>지인을 소개하면, 그분이 첫 구매를 할 때 소개해 주신 분께 5,000원을 선불권으로 드려요</li>
     </ul>
     <div class="consentbox">
       <label class="check all"><input type="checkbox" data-agree-all><span><b>모두 동의해요</b></span></label>
       <label class="check"><input type="checkbox" data-agree="age" required><span>[필수] 만 19세 이상이에요.</span></label>
       <label class="check"><input type="checkbox" data-agree="privacy" required><span>[필수] 개인정보 수집·이용에 동의해요. <a class="textlink" href="{rel}privacy/#member" target="_blank" rel="noopener">내용 보기</a></span></label>
-      <p class="muted small">수집: 이름, 이메일(카카오·구글 계정), 휴대폰 번호, 매장 구매 기록(와인 이름·날짜), 선불권 내역(있는 경우), 별점·메모 · 목적: 산 와인 모아 보기와 기록 · 보유: 탈퇴할 때까지</p>
+      <p class="muted small">수집: 이름, 이메일(카카오·구글 계정), 휴대폰 번호, 알게 된 경로·추천인(적은 경우), 매장 구매 기록(와인 이름·날짜), 선불권 내역(있는 경우), 별점·메모 · 목적: 산 와인 모아 보기와 기록 · 보유: 탈퇴할 때까지</p>
     </div>
     <div class="socials">{KAKAO_BTN}{GOOGLE_BTN}</div>
     <p class="muted small" data-login-hint>필수 항목에 동의하면 버튼이 눌려요.</p>
+    <p class="muted small">로그인한 다음 휴대폰 번호와 알게 된 경로를 적으면 가입이 끝나요.</p>
     <p class="soon">회원 기능은 곧 열려요. 그동안 산 와인이 궁금하시면 카톡으로 물어봐 주세요.</p>
   </div>
 </section>"""
@@ -1996,9 +1998,16 @@ def page_me(rel):
           <label class="check"><input type="checkbox" name="age"><span>[필수] 만 19세 이상이에요.</span></label>
           <label class="check"><input type="checkbox" name="privacy"><span>[필수] 개인정보 수집·이용에 동의해요. <a class="textlink" href="{rel}privacy/#member" target="_blank" rel="noopener">내용 보기</a></span></label>
         </div>
-        <div class="row"><label>이름<input name="name" maxlength="50" autocomplete="name"></label>
-          <label>휴대폰 번호<input name="phone" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel"></label></div>
+        <p class="finishnote" data-me-finish-note hidden>휴대폰 번호와 땡큐와인을 알게 된 경로를 남겨 주시면 가입이 끝나요.</p>
+        <div class="row"><label><span>이름 <em class="req">필수</em></span><input name="name" maxlength="50" autocomplete="name"></label>
+          <label><span>휴대폰 번호 <em class="req">필수</em></span><input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel"></label></div>
         <p class="muted small">매장에서 구매할 때 쓰신 번호를 남겨 주세요. 이 번호로 구매 기록을 찾아 연결해 드려요.</p>
+        <div class="row"><label><span>땡큐와인을 어떻게 알게 되셨나요? <em class="req">필수</em></span><select name="source">
+            <option value="">골라 주세요</option><option>지인 소개</option><option>네이버 블로그</option><option>인스타그램</option><option>매장 방문</option><option>모임·행사</option><option>검색(네이버·구글)</option><option>기타</option></select></label>
+          <label data-me-src-etc hidden>어디서 알게 되셨나요?<input name="source_etc" maxlength="30" placeholder="예: 와인 강의"></label></div>
+        <div class="row"><label><span>추천인 이름 <span class="muted small">(선택)</span></span><input name="ref_name" maxlength="30" placeholder="예: 홍길동"></label>
+          <label><span>추천인 휴대폰 뒷 4자리 <span class="muted small">(선택)</span></span><input name="ref_phone4" inputmode="numeric" maxlength="4" placeholder="1234"></label></div>
+        <p class="refevent">추천인 이벤트: 소개받은 분이 땡큐와인에서 첫 구매를 하면, 추천인 회원께 5,000원을 선불권으로 넣어 드려요.</p>
         <div class="ctas" style="margin-top:12px"><button class="btn wine" type="submit">저장</button><span class="muted small" data-me-msg aria-live="polite"></span></div>
         <p class="meout"><button class="textlink" type="button" data-logout>로그아웃</button> · <button class="textlink" type="button" data-me-delete>회원 탈퇴</button></p>
       </form>

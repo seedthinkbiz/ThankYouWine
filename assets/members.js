@@ -48,11 +48,13 @@
   }
   async function saveProfile(d){
     if(!client||!user) return false;
-    const row={id:user.id,name:(profile&&profile.name)||'',phone:(profile&&profile.phone)||'',agreed_at:(profile&&profile.agreed_at)||null,...d,email:user.email||'',updated_at:new Date().toISOString()};
+    const row={id:user.id,name:(profile&&profile.name)||'',phone:(profile&&profile.phone)||'',agreed_at:(profile&&profile.agreed_at)||null,source:(profile&&profile.source)||'',referrer:(profile&&profile.referrer)||'',...d,email:user.email||'',updated_at:new Date().toISOString()};
     const {error}=await client.from('ty_profiles').upsert(row);
     if(error){console.warn('profile',error.message);return false}
     profile={...(profile||{}),...row}; return true;
   }
+  /* 2026-12-11 도하: 휴대폰 번호는 꼭 받아요. 번호가 없으면 가입이 덜 끝난 거예요(예전에 번호 없이 가입한 회원도 다음 로그인 때 받아요) */
+  const needsFinish=()=>!!user&&!(profile&&profile.agreed_at&&/^01\d{8,9}$/.test(digits(profile.phone))&&profile.source);
   const subs=[];
   let lastId='', authReady=false;
   async function setUser(u){ user=u; if((u&&u.id)!==lastId){lastId=u&&u.id; await loadProfile();} authReady=true; subs.forEach(f=>f(user)); }
@@ -239,6 +241,15 @@
     });
   });
 
+  /* 번호·경로를 아직 안 남긴 회원: 다른 페이지 맨 위에 한 줄 안내 */
+  onAuth(()=>{
+    const old=$('.phonebar'); if(old) old.remove();
+    if(!needsFinish()||$('[data-me-page]')||$('[data-login-page]')||$('[data-admin-page]')) return;
+    const bar=document.createElement('div'); bar.className='phonebar';
+    bar.innerHTML=`휴대폰 번호와 알게 된 경로를 남겨 주시면 가입이 끝나요.<a href="${REL}me/">지금 적기</a>`;
+    const top=$('header.top'); if(top) top.append(bar); else document.body.prepend(bar);
+  });
+
   /* ---------- 로그인·가입 ---------- */
   const lp=$('[data-login-page]');
   if(lp){
@@ -363,25 +374,49 @@
         const ag=store.get(AGREE_KEY);
         if(ag){ await saveProfile({name:nameOf(u),agreed_at:ag.at||new Date().toISOString()}); store.del(AGREE_KEY);
           $('[data-me-welcome]',mp).hidden=false;
-          const n=safeNext(new URLSearchParams(location.search).get('next')||''); if(n&&n!==location.pathname){location.replace(n);return} }
+          const n=safeNext(new URLSearchParams(location.search).get('next')||''); if(n&&n!==location.pathname&&!needsFinish()){location.replace(n);return} }
       }
       const agreed=!!(profile&&profile.agreed_at);
       consent.hidden=agreed;
       $('[data-me-hello]',mp).textContent=`${nameOf(u)}님의 와인`;
       $('[data-me-sub]',mp).textContent=`${providerOf(u)} 계정으로 로그인했어요${u.email?' · '+u.email:''}`;
       form.name.value=(profile&&profile.name)||nameOf(u); form.phone.value=(profile&&profile.phone)||'';
+      fillSource(); setFinishing();
       if(agreed) await loadWines(); else {wait.hidden=true; box.hidden=true}
+    }
+    const SRC=[...form.source.options].map(o=>o.value).filter(Boolean), etcBox=$('[data-me-src-etc]',mp);
+    const syncEtc=()=>{etcBox.hidden=form.source.value!=='기타'};
+    form.source.addEventListener('change',syncEtc);
+    function fillSource(){
+      const v=(profile&&profile.source)||'';
+      if(!v) form.source.value=''; else if(SRC.includes(v)) form.source.value=v;
+      else {form.source.value='기타'; form.source_etc.value=v.replace(/^기타:\s*/,'');}
+      syncEtc();
+      const r=String((profile&&profile.referrer)||''), m=r.match(/^(.*?)\s*·\s*(\d{4})$/);
+      form.ref_name.value=m?m[1]:r; form.ref_phone4.value=m?m[2]:'';
+    }
+    function setFinishing(){
+      const f=needsFinish(); mp.classList.toggle('finishing',f);
+      $('[data-me-finish-note]',mp).hidden=!f;
+      $('h2',form).textContent=f?'가입 마무리':'내 정보';
+      $('button[type=submit]',form).textContent=f?'가입 마치기':'저장';
     }
     form.addEventListener('submit',async e=>{e.preventDefault();
       const upd={};
       if(!profile||!profile.agreed_at){ if(!form.age.checked||!form.privacy.checked){msg.textContent='필수 항목에 동의해 주세요.';return} upd.agreed_at=new Date().toISOString(); }
       if(!form.name.value.trim()){msg.textContent='이름을 적어 주세요.';form.name.focus();return}
-      const ph=digits(form.phone.value); if(ph&&!/^01\d{8,9}$/.test(ph)){msg.textContent='휴대폰 번호를 확인해 주세요.';form.phone.focus();return}
-      Object.assign(upd,{name:form.name.value.trim().slice(0,50),phone:ph?fmtPhone(ph):''});
+      const ph=digits(form.phone.value); if(!/^01\d{8,9}$/.test(ph)){msg.textContent=ph?'휴대폰 번호를 확인해 주세요.':'휴대폰 번호를 적어 주세요.';form.phone.focus();return}
+      let src=form.source.value; if(!src){msg.textContent='땡큐와인을 어떻게 알게 되셨는지 골라 주세요.';form.source.focus();return}
+      if(src==='기타'){const t=form.source_etc.value.trim().slice(0,30); if(t) src='기타: '+t;}
+      const rn=form.ref_name.value.trim().slice(0,30), r4=digits(form.ref_phone4.value);
+      if(r4&&r4.length!==4){msg.textContent='추천인 휴대폰 뒷자리는 4자리로 적어 주세요.';form.ref_phone4.focus();return}
+      if(r4&&!rn){msg.textContent='추천인 이름도 같이 적어 주세요.';form.ref_name.focus();return}
+      Object.assign(upd,{name:form.name.value.trim().slice(0,50),phone:fmtPhone(ph),source:src,referrer:rn?(r4?`${rn} · ${r4}`:rn):''});
       msg.textContent='저장하는 중…';
       const ok=await saveProfile(upd);
       msg.textContent=ok?'저장했어요.':'저장하지 못했어요. 잠시 뒤 다시 해 주세요.';
-      if(ok){consent.hidden=true; loadWines();}
+      if(ok){consent.hidden=true; const was=mp.classList.contains('finishing'); setFinishing(); loadWines();
+        if(was){ $('[data-me-welcome]',mp).hidden=false; const n=safeNext(new URLSearchParams(location.search).get('next')||''); if(n&&n!==location.pathname){location.replace(n);return} window.scrollTo({top:0,behavior:'smooth'}); }}
     });
     $('[data-me-delete]',mp).addEventListener('click',async()=>{
       if(!confirm('탈퇴하면 땡큐와인 회원 정보와 별점·메모가 바로 지워져요. 매장 장부의 구매 기록(세금·영수증용)은 그대로 남아요. 탈퇴할까요?')) return;
@@ -415,13 +450,14 @@
     }
     function render(){
       const linkedIds=new Set(LINKS.map(l=>l.user_id));
+      const srcLine=p=>p.source||p.referrer?`<span class="muted small">알게 된 경로: ${esc(p.source||'-')}${p.referrer?` · 추천인 <b>${esc(p.referrer)}</b>`:''}</span>`:'';
       const waiting=PROFILES.filter(p=>!linkedIds.has(p.id)&&p.agreed_at);
       const taken=new Set(LINKS.filter(l=>!isNew(l.ref)).map(l=>l.ref));
       const opts=LEDGER?LEDGER.customers.filter(c=>!taken.has(c.ref)).map(c=>`<option value="${esc(c.ref)}">${esc(c.name)}${c.phone?' · '+esc(c.phone):''}</option>`).join(''):'';
       const hitsOf=p=>LEDGER&&digits(p.phone)?LEDGER.customers.filter(c=>!taken.has(c.ref)&&digits(c.phone)===digits(p.phone)):[];
       // 신규로 시작한 회원 중 장부에 같은 번호 손님(=가입 뒤 첫 구매)이 생긴 사람
       const newbuy=LINKS.filter(l=>isNew(l.ref)).map(l=>{const p=PROFILES.find(x=>x.id===l.user_id)||{}, h=hitsOf(p); return {l,p,h}}).filter(x=>x.h.length===1);
-      const card=(p,body)=>`<article class="arow" data-uid="${esc(p.id)}"><div class="ahead2"><b>${esc(p.name||'(이름 없음)')}</b><span class="muted small">${esc(p.phone||'번호 없음')} · ${esc(p.email||'')} · ${fmtD(p.created_at)} 가입</span></div>${body}</article>`;
+      const card=(p,body)=>`<article class="arow" data-uid="${esc(p.id)}"><div class="ahead2"><b>${esc(p.name||'(이름 없음)')}</b><span class="muted small">${esc(p.phone||'번호 없음')} · ${esc(p.email||'')} · ${fmtD(p.created_at)} 가입</span>${srcLine(p)}</div>${body}</article>`;
       let h='';
       h+=newbuy.map(({l,p,h:hit})=>card(p,`<div class="linkrow"><span class="okmark">신규 회원 첫 구매</span><span class="muted small">장부 ${esc(hit[0].name)} · ${esc(hit[0].phone)} · ${fmtD(l.since)} 이후 구매만</span></div>${preview(hit[0].ref,l.since)}
           <div class="linkrow"><input type="hidden" data-ref value="${esc(hit[0].ref)}"><button class="btn wine sm" type="button" data-adopt>확인하고 보여 주기</button></div>`)).join('');
@@ -436,7 +472,7 @@
       pend.innerHTML=h||'<p class="muted">검토할 회원이 없어요.</p>';
       linked.innerHTML=LINKS.length?LINKS.map(l=>{const p=PROFILES.find(x=>x.id===l.user_id)||{}, c=custOf(l.ref);
         const to=isNew(l.ref)?`수동 승인 · ${fmtD(l.since)}부터 쌓는 중(아직 구매 없음)`:`장부 ${esc(c?c.name:l.ref)}${l.since?` · ${fmtD(l.since)} 이후 구매만`:''}`;
-        return `<article class="arow" data-uid="${esc(l.user_id)}"><div class="ahead2"><button class="aname" type="button" data-view aria-expanded="false" title="손님이 보는 구매 목록 보기"><b>${esc(p.name||'(이름 없음)')}</b> <span aria-hidden="true">▾</span></button><span class="muted small">${esc(p.phone||'')} → ${to} · ${fmtD(l.linked_at)} 연결</span>
+        return `<article class="arow" data-uid="${esc(l.user_id)}"><div class="ahead2"><button class="aname" type="button" data-view aria-expanded="false" title="손님이 보는 구매 목록 보기"><b>${esc(p.name||'(이름 없음)')}</b> <span aria-hidden="true">▾</span></button><span class="muted small">${esc(p.phone||'')} → ${to} · ${fmtD(l.linked_at)} 연결</span>${srcLine(p)}
           <button class="btn line sm" type="button" data-unlink>연결 끊기</button></div><div class="aview" data-view-box hidden></div></article>`}).join(''):'<p class="muted">연결된 회원이 아직 없어요.</p>';
       const cnt=$('[data-admin-count]',ap); if(cnt) cnt.textContent=(newbuy.length+waiting.length)?`검토할 회원 ${newbuy.length+waiting.length}명`:'';
     }
