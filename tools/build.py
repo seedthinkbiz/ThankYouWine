@@ -73,7 +73,7 @@ PAGES={
  'blog':      dict(path='blog/',      title='블로그 · 땡큐와인', desc='땡큐와인의 와인 소개·와인 이야기·모임·선물 글을 사이트에서 읽어요. 글마다 한 줄 요약부터.'),
  'occasions': dict(path='occasions/', title='상황별 와인 고르기 · 송년회·거래처 선물·고기·해산물 와인 | 땡큐와인', desc='회사 송년회 몇 병, 거래처 명절 선물 예산, 고기 굽는 날 레드, 해산물 화이트, 생빈티지 선물까지. 땡큐와인의 와인 컨설턴트가 상황별 고르는 기준을 정리했어요.'),
  'faq':       dict(path='faq/',       title='자주 묻는 질문 · 땡큐와인', desc='가격, 모임 와인 병 수, 와인잔 대여, 세금계산서, 멤버에 대해 자주 묻는 질문.'),
- 'ebook':     dict(path='ebook/',     date='2026-12-13', title='그림으로 쉽게 배우는 와인 · 53쪽 PDF 전자책 | 땡큐와인', desc='포도, 양조, 품종 16가지, 와인 지도, 맛보는 법, 라벨 읽기와 페어링까지 손그림으로 한 쪽에 하나씩. 와인을 처음 알아 가는 어른을 위한 53쪽 PDF 전자책, 14,900원.'),
+ 'ebook':     dict(path='ebook/',     date='2026-12-13', title='와인 컨설턴트의 그림 와인 수업 · 53쪽 PDF 전자책 | 땡큐와인', desc='포도, 양조, 품종 16가지, 와인 지도, 맛보는 법, 라벨 읽기와 페어링까지 손그림으로 한 쪽에 하나씩. 한식과 와인, 3만 원 이하 와인 찾기 부록까지 담은 53쪽 PDF 전자책, 12,900원.'),
  'privacy':   dict(path='privacy/',   title='개인정보처리방침 · 땡큐와인', desc='땡큐와인 개인정보처리방침'),
  'login':     dict(path='login/',     title='로그인 · 땡큐와인', desc='카카오·구글로 로그인하고 내가 산 와인을 모아 보세요.'),
  'me':        dict(path='me/',        title='내 와인 · 땡큐와인', desc='땡큐와인에서 산 와인을 모아 보고 별점과 한 줄 메모를 남겨요.'),
@@ -130,7 +130,7 @@ def ld_page(key):
     if key=='giftset':
         return [ld_giftset(),ld_faq(FAQ_GIFTSET),bc]
     if key=='ebook':
-        return [{"@context":"https://schema.org","@type":"Book","name":"그림으로 쉽게 배우는 와인","bookFormat":"https://schema.org/EBook","numberOfPages":53,"inLanguage":"ko","image":BASE+'/assets/ebook/cover.jpg',"publisher":{"@id":ORG_ID},"offers":{"@type":"Offer","price":14900,"priceCurrency":"KRW","availability":"https://schema.org/InStock","url":BASE+'/ebook/'}},ld_faq(FAQ_EBOOK),bc]
+        return [{"@context":"https://schema.org","@type":"Book","name":"와인 컨설턴트의 그림 와인 수업","bookFormat":"https://schema.org/EBook","numberOfPages":53,"inLanguage":"ko","image":BASE+'/assets/ebook/cover.jpg',"publisher":{"@id":ORG_ID},"offers":{"@type":"Offer","price":12900,"priceCurrency":"KRW","availability":"https://schema.org/InStock","url":BASE+'/ebook/'}},ld_faq(FAQ_EBOOK),bc]
     return [bc]
 def ld_script(objs):
     return ''.join('<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>\n' for o in objs if o)
@@ -590,14 +590,14 @@ def page_ebook(rel):
   <div class="wrap eb-top">
     <div>
       <div class="head" style="text-align:left;margin-bottom:0">
-        <span class="kicker">PDF 전자책</span>
-        <h1>그림으로 쉽게 배우는 와인</h1>
+        <span class="kicker">와인 컨설턴트가 만든 PDF 전자책</span>
+        <h1>와인 컨설턴트의<br>그림 와인 수업</h1>
         <p>와인 매장 진열대 앞에서 뭘 골라야 할지 막막했다면. 포도 한 알부터 라벨 읽기, 오늘 저녁 메뉴에 맞는 한 병까지 손그림으로 한 쪽에 하나씩 담았어요.</p>
       </div>
-      <p class="price">14,900원<small>53쪽 PDF · 요약표·퀴즈·시음 노트 포함</small></p>
+      <p class="price">12,900원<small>53쪽 PDF · 한식 페어링·요약표·시음 노트 포함</small></p>
       <div class="ctas"><a class="btn wine" href="#contact" data-contact>카톡으로 구매하기</a><a class="btn line" href="#inside">미리 보기</a></div>
     </div>
-    <img src="{rel}assets/ebook/cover.jpg" alt="그림으로 쉽게 배우는 와인 표지" width="900" height="1165">
+    <img src="{rel}assets/ebook/cover.jpg" alt="와인 컨설턴트의 그림 와인 수업 표지" width="900" height="1165">
   </div>
 </section>
 
@@ -625,7 +625,7 @@ def page_ebook(rel):
       <li><b>4장 와인 지도</b><span>프랑스, 이탈리아, 스페인·포르투갈, 독일·오스트리아, 미국, 남미, 호주·뉴질랜드·남아공</span></li>
       <li><b>5장 맛보는 법</b><span>제대로 맛보기, 혀가 재는 다섯 가지, 향을 표현하는 말, 상한 와인 구별</span></li>
       <li><b>6장 사고, 따르고, 곁들이기</b><span>라벨 읽기, 가격 차이, 온도, 잔과 코르크, 보관, 페어링, 레스토랑 주문</span></li>
-      <li><b>부록</b><span>인쇄용 한 장 요약표, 용어집, 와인 퀴즈 30문항, 시음 노트 2쪽</span></li>
+      <li><b>부록</b><span>인쇄용 한 장 요약표, 용어집, 한식과 와인, 3만 원 이하 좋은 와인 찾기, 와인 컨설턴트의 습관 열 가지, 시음 노트 2쪽</span></li>
     </ul>
   </div>
 </section>
@@ -638,7 +638,7 @@ def page_ebook(rel):
     </div>
     <div class="steps">
       <div class="step"><span class="n">1</span><h3>카톡으로 구매 의사</h3><p>'와인 전자책 구매'라고 남겨 주세요. 받으실 카톡이나 이메일도 함께요.</p></div>
-      <div class="step"><span class="n">2</span><h3>계좌이체</h3><p>계좌를 알려 드려요. 14,900원을 보내 주시면 돼요.</p></div>
+      <div class="step"><span class="n">2</span><h3>계좌이체</h3><p>계좌를 알려 드려요. 12,900원을 보내 주시면 돼요.</p></div>
       <div class="step"><span class="n">3</span><h3>PDF 받기</h3><p>입금을 확인하면 PDF 파일을 보내 드려요. 받은 날부터 계속 보실 수 있어요.</p></div>
     </div>
   </div>
