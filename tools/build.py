@@ -73,6 +73,7 @@ PAGES={
  'blog':      dict(path='blog/',      title='블로그 · 땡큐와인', desc='땡큐와인의 와인 소개·와인 이야기·모임·선물 글을 사이트에서 읽어요. 글마다 한 줄 요약부터.'),
  'occasions': dict(path='occasions/', title='상황별 와인 고르기 · 송년회·거래처 선물·고기·해산물 와인 | 땡큐와인', desc='회사 송년회 몇 병, 거래처 명절 선물 예산, 고기 굽는 날 레드, 해산물 화이트, 생빈티지 선물까지. 땡큐와인의 와인 컨설턴트가 상황별 고르는 기준을 정리했어요.'),
  'faq':       dict(path='faq/',       title='자주 묻는 질문 · 땡큐와인', desc='가격, 모임 와인 병 수, 와인잔 대여, 세금계산서, 멤버에 대해 자주 묻는 질문.'),
+ 'ebook':     dict(path='ebook/',     date='2026-12-13', title='그림으로 쉽게 배우는 와인 · 53쪽 PDF 전자책 | 땡큐와인', desc='포도, 양조, 품종 16가지, 와인 지도, 맛보는 법, 라벨 읽기와 페어링까지 손그림으로 한 쪽에 하나씩. 와인을 처음 알아 가는 어른을 위한 53쪽 PDF 전자책, 14,900원.'),
  'privacy':   dict(path='privacy/',   title='개인정보처리방침 · 땡큐와인', desc='땡큐와인 개인정보처리방침'),
  'login':     dict(path='login/',     title='로그인 · 땡큐와인', desc='카카오·구글로 로그인하고 내가 산 와인을 모아 보세요.'),
  'me':        dict(path='me/',        title='내 와인 · 땡큐와인', desc='땡큐와인에서 산 와인을 모아 보고 별점과 한 줄 메모를 남겨요.'),
@@ -128,6 +129,8 @@ def ld_page(key):
         return [ld_faq(FAQ_TOGETHER),bc]
     if key=='giftset':
         return [ld_giftset(),ld_faq(FAQ_GIFTSET),bc]
+    if key=='ebook':
+        return [{"@context":"https://schema.org","@type":"Book","name":"그림으로 쉽게 배우는 와인","bookFormat":"https://schema.org/EBook","numberOfPages":53,"inLanguage":"ko","image":BASE+'/assets/ebook/cover.jpg',"publisher":{"@id":ORG_ID},"offers":{"@type":"Offer","price":14900,"priceCurrency":"KRW","availability":"https://schema.org/InStock","url":BASE+'/ebook/'}},ld_faq(FAQ_EBOOK),bc]
     return [bc]
 def ld_script(objs):
     return ''.join('<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>\n' for o in objs if o)
@@ -571,6 +574,87 @@ def page_gathering(rel):
 </section>'''
 
 # ---------------- 기업·명절 선물 ----------------
+FAQ_EBOOK=[
+ ('종이책인가요?','아니요. PDF 파일이에요. 휴대폰, 태블릿, 컴퓨터에서 볼 수 있고, 요약표와 시음 노트는 A4나 레터 용지에 인쇄해서 쓰시면 돼요.'),
+ ('어떻게 받나요?','카카오톡으로 구매 의사를 남겨 주시면 계좌를 알려 드리고, 입금이 확인되면 PDF 파일을 카카오톡이나 이메일로 보내 드려요.'),
+ ('와인을 전혀 몰라도 읽을 수 있나요?','네. 처음 와인을 알아 가는 분을 위해 만들었어요. 한 쪽에 주제 하나, 그림 하나라서 아무 쪽이나 펼쳐 읽어도 돼요.'),
+ ('선물로 보낼 수 있나요?','네. 받으실 분의 카카오톡이나 이메일을 알려 주시면 그쪽으로 보내 드려요.'),
+ ('환불이 되나요?','파일을 보내 드린 뒤에는 환불이 어려워요. 미리 보기 쪽을 충분히 살펴보고 구매해 주세요.'),
+]
+EBOOK_PAGES=[('cover','표지'),('steps','모든 와인의 5단계'),('grapes','먼저 알아 둘 품종 여섯'),('france','와인 지도: 프랑스'),('label','라벨 읽기'),('temperature','알맞은 온도로'),('pairing','페어링 한눈 표')]
+def page_ebook(rel):
+    shots=''.join(f'<figure><a href="{rel}assets/ebook/{k}.jpg" target="_blank" rel="noopener"><img src="{rel}assets/ebook/{k}.jpg" alt="전자책 미리 보기: {t}" loading="lazy" width="900" height="1165"></a><figcaption>{t}</figcaption></figure>' for k,t in EBOOK_PAGES[1:])
+    return f'''
+<style>#ebook .eb-top{{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:center}}#ebook .eb-top img{{width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(60,20,30,.18)}}#ebook .price{{font-size:1.6rem;font-weight:800;color:var(--wine);margin:14px 0 4px}}#ebook .price small{{font-size:.9rem;color:var(--muted);font-weight:500;margin-left:8px}}.eb-shots{{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}}.eb-shots img{{width:100%;height:auto;border:1px solid #e8e0d6;border-radius:4px;display:block}}.eb-shots figcaption{{font-size:.88rem;color:var(--muted);margin-top:6px;text-align:center}}.eb-toc{{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;padding:0;list-style:none}}.eb-toc li{{border-top:1px solid #eadfd3;padding:10px 0}}.eb-toc b{{display:block}}.eb-toc span{{color:var(--muted);font-size:.92rem}}@media(max-width:820px){{#ebook .eb-top{{grid-template-columns:1fr}}#ebook .eb-top img{{max-width:260px}}.eb-shots{{grid-template-columns:repeat(2,1fr)}}.eb-toc{{grid-template-columns:1fr}}}}</style>
+<section class="sec tight" id="ebook">
+  <div class="wrap eb-top">
+    <div>
+      <div class="head" style="text-align:left;margin-bottom:0">
+        <span class="kicker">PDF 전자책</span>
+        <h1>그림으로 쉽게 배우는 와인</h1>
+        <p>와인 매장 진열대 앞에서 뭘 골라야 할지 막막했다면. 포도 한 알부터 라벨 읽기, 오늘 저녁 메뉴에 맞는 한 병까지 손그림으로 한 쪽에 하나씩 담았어요.</p>
+      </div>
+      <p class="price">14,900원<small>53쪽 PDF · 요약표·퀴즈·시음 노트 포함</small></p>
+      <div class="ctas"><a class="btn wine" href="#contact" data-contact>카톡으로 구매하기</a><a class="btn line" href="#inside">미리 보기</a></div>
+    </div>
+    <img src="{rel}assets/ebook/cover.jpg" alt="그림으로 쉽게 배우는 와인 표지" width="900" height="1165">
+  </div>
+</section>
+
+<section class="sec" id="inside">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">미리 보기</span>
+      <h2>한 쪽에 주제 하나, 그림 하나</h2>
+      <p>외울 필요 없이 그림으로 한 번에 보이게 만들었어요. 눌러서 크게 보세요.</p>
+    </div>
+    <div class="eb-shots">{shots}</div>
+  </div>
+</section>
+
+<section class="sec" id="toc">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">차례</span>
+      <h2>여섯 장과 부록</h2>
+    </div>
+    <ul class="eb-toc">
+      <li><b>1장 포도나무와 포도</b><span>포도 한 알 속, 포도밭의 1년, 서늘한 곳과 따뜻한 곳, 떼루아</span></li>
+      <li><b>2장 포도에서 잔까지</b><span>모든 와인의 5단계, 레드와 화이트, 거품, 스위트 와인, 오크통</span></li>
+      <li><b>3장 알아 둘 품종 16가지</b><span>먼저 알 여섯, 레드 여섯, 화이트 넷, 바디 순서, 이게 좋다면 이것도</span></li>
+      <li><b>4장 와인 지도</b><span>프랑스, 이탈리아, 스페인·포르투갈, 독일·오스트리아, 미국, 남미, 호주·뉴질랜드·남아공</span></li>
+      <li><b>5장 맛보는 법</b><span>제대로 맛보기, 혀가 재는 다섯 가지, 향을 표현하는 말, 상한 와인 구별</span></li>
+      <li><b>6장 사고, 따르고, 곁들이기</b><span>라벨 읽기, 가격 차이, 온도, 잔과 코르크, 보관, 페어링, 레스토랑 주문</span></li>
+      <li><b>부록</b><span>인쇄용 한 장 요약표, 용어집, 와인 퀴즈 30문항, 시음 노트 2쪽</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="flow">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">받는 방법</span>
+      <h2>카톡 한 번이면 돼요</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>카톡으로 구매 의사</h3><p>'와인 전자책 구매'라고 남겨 주세요. 받으실 카톡이나 이메일도 함께요.</p></div>
+      <div class="step"><span class="n">2</span><h3>계좌이체</h3><p>계좌를 알려 드려요. 14,900원을 보내 주시면 돼요.</p></div>
+      <div class="step"><span class="n">3</span><h3>PDF 받기</h3><p>입금을 확인하면 PDF 파일을 보내 드려요. 받은 날부터 계속 보실 수 있어요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">자주 묻는 질문</span>
+      <h2>많이 물어보시는 것</h2>
+    </div>
+    {faq_html(FAQ_EBOOK)}
+    <div class="ctas" style="justify-content:center;margin-top:28px"><a class="btn wine" href="#contact" data-contact>카톡으로 구매하기</a></div>
+  </div>
+</section>
+'''
 def page_gift(rel):
     pol=PRIVACY_SNIPPET.format(items='회사·이름, 연락처, 수량, 예산, 요청 내용',rel=rel)
     return f'''
@@ -2454,7 +2538,7 @@ def page_giftset(rel):
 <div class="gsbar" data-gs-bar hidden><span data-gs-bar-t></span><a class="btn wine sm" href="#rsv">견적 받기</a></div>
 <script src="{rel}assets/giftset.js?v={ASSET_V}" defer></script>'''
 
-BUILDERS={'giftset':page_giftset,'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
+BUILDERS={'ebook':page_ebook,'giftset':page_giftset,'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
 
 PREVIEW=False
 AI_BOTS=['GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','anthropic-ai','Google-Extended','Googlebot','Bingbot','PerplexityBot','Perplexity-User','Yeti','Applebot','Applebot-Extended','DuckAssistBot','meta-externalagent','Amazonbot','CCBot']
