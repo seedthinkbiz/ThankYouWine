@@ -3,6 +3,17 @@
  "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 네이버 새 글은 tools/import_naver_new.py가 3시간마다 사이트 글로 옮겨요.",
  "posts": [
   {
+   "logNo": "tw20261215yearendwine",
+   "title": "연말에 와인이 어울리는 이유 | 송년회·크리스마스, 왜 자꾸 와인 잔을 들게 될까",
+   "path": "posts/why-wine-at-year-end/",
+   "url": "https://thankyouwine.com/posts/why-wine-at-year-end/",
+   "naver": "",
+   "date": "2026-12-15",
+   "category": "와인 이야기",
+   "lead": "연말이면 왜 와인 잔을 들게 될까요? 빈티지에 담긴 한 해, 나눠 마시는 술, 축하의 기포까지 다섯 가지 이유와 프랑스·독일·스페인·영국의 연말 와인 이야기를 정리했어요.",
+   "image": "assets/posts/tw20261215yearendwine_0.jpg"
+  },
+  {
    "logNo": "224512625182",
    "title": "땡큐와인 추천인 이벤트 | 지인 소개하고 선불권 받는 방법",
    "path": "posts/n224512625182/",
