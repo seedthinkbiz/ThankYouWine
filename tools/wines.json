@@ -2595,6 +2595,38 @@
    "post": ""
   },
   {
+   "ko": "램버트 에스테이트 쇼콜라티에 타우니",
+   "en": "Lambert Estate The Chocolatier Tawny",
+   "vintage": "NV",
+   "country": "호주",
+   "region": "바로사 밸리",
+   "grape": "",
+   "style": "포트·셰리",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "promo": "연말 특가",
+   "list_price": 80000,
+   "supplier_note": "밀레짐와인 램버트 에스테이트 2종 연말 프로모션(수량 제한 없이 20% 할인, 재고 소진 시 종료, VAT 별도, 12/15 안내). 정상 공급가 66,000 → 52,800. 5~30년 숙성 타우니 주정강화 와인에 다크 초콜릿 블렌딩. 데일리샷 80,000(혜택가 79,000) → 정가 80,000"
+  },
+  {
+   "ko": "램버트 에스테이트 퍼스트 챕터 쉬라즈",
+   "en": "Lambert Estate First Chapter Shiraz",
+   "vintage": "2021",
+   "country": "호주",
+   "region": "바로사 밸리",
+   "grape": "쉬라즈",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "promo": "연말 특가",
+   "list_price": 74000,
+   "supplier_note": "밀레짐와인 램버트 에스테이트 2종 연말 프로모션(수량 제한 없이 20% 할인, 재고 소진 시 종료, VAT 별도, 12/15 안내). 정상 공급가 37,000 → 29,600. 프렌치·아메리칸 오크 14개월, 2021 시음 적기(7,680병 생산). 온라인가 없음 → 정가=정상 공급가×2"
+  },
+  {
    "ko": "크랜스윅 사러스 쉬라즈",
    "en": "Cranswick Sarus Shiraz",
    "vintage": "2021",
