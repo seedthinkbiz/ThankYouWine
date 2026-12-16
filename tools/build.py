@@ -85,6 +85,7 @@ PAGES={
 }
 
 MEMBER_PAGES=('login','me','admin','cart')   # 검색에 안 나오고 사이트맵·llms.txt 에도 안 넣어요
+PAGE_OG={'yeokyung':dict(image=BASE+'/assets/yeokyung/og.jpg')}   # 페이지 전용 공유 썸네일(12/16 도하 '여경협 썸네일')
 HIDDEN_PAGES=('yeokyung',)   # 링크로만 들어오는 행사 페이지: 검색·사이트맵·llms.txt 에 안 넣어요(회원 스크립트는 안 붙임)
 NOINDEX_PAGES=MEMBER_PAGES+HIDDEN_PAGES
 def rel_for(path):
@@ -2765,7 +2766,7 @@ def build(preview=False):
         else: out=os.path.join(ROOT,p['path'],'index.html'); rel=rel_for(p['path'])
         cur=key if key!='index' else 'home'
         ld=ld_blog() if key=='blog' else (ld_occasions() if key=='occasions' else (None if key in NOINDEX_PAGES else ld_page(key)))
-        html=head(key,rel,ld=ld)+header(rel,cur)+'<main>'+BUILDERS[key](rel)+'</main>\n'+footer(rel,gb=key in GB_PAGES)
+        html=head(key,rel,ld=ld,og=PAGE_OG.get(key))+header(rel,cur)+'<main>'+BUILDERS[key](rel)+'</main>\n'+footer(rel,gb=key in GB_PAGES)
         emit(out,html,key)
     for p in POSTS:
         rel='../../'; out=os.path.join(ROOT,p['path'],'index.html')
