@@ -1,7 +1,7 @@
 /* 여경협 송년회 특가 주문서 (2026-12-16 도하)
    가입 없이: 와인 담기(장바구니 ty-cart 그대로) → 같은 페이지 주문서에 이름·휴대폰 → /api/submit kind 'order' → 도하에게 메일·시트 알림.
    결제는 여기서 하지 않아요(확인 문자 때 입금 계좌 안내).
-   배송: 와인(무알콜 와인 포함) 한 번에 6병 이상 무료배송, 12병 이상이면 와인 10% 추가 할인. 논알콜 칵테일(올카인드)은 한 병부터 무료배송.
+   배송: 와인(무알콜 와인 포함) 한 번에 6병 이상 택배 무료배송(12/16 도하: 무료배송은 택배만, 퀵은 추가 비용, 선물 포장 별도), 12병 이상이면 와인 10% 추가 할인. 논알콜 칵테일(올카인드)은 한 병부터 무료배송.
    그보다 적은 와인은 택배 6,000원, 퀵은 거리에 따라. 매장 픽업은 배송비 없음. */
 (function(){
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -27,8 +27,7 @@
     const disc=wineN>=12?Math.round(wineSum*0.1):0;
     let ship=0, shipTxt='';
     if(way==='매장 픽업') shipTxt='매장에서 받기';
-    else if(!wineN || wineN>=6) shipTxt='무료배송';
-    else if(way==='택배'){ ship=6000; shipTxt='택배비'; }
+    else if(way==='택배'){ if(wineN && wineN<6){ ship=6000; shipTxt='택배비'; } else shipTxt='무료배송(택배)'; }
     else shipTxt='퀵 비용은 거리에 따라 확인 문자로 알려 드려요';
     return {v,wineN,wineSum,mixSum,disc,ship,shipTxt,other,total:wineSum+mixSum-disc+ship,n:v.reduce((a,x)=>a+x.n,0)};
   }
@@ -48,8 +47,8 @@
     let h=`<div><span>상품 합계 (${c.n}병)</span><b>${won(c.wineSum+c.mixSum)}</b></div>`;
     if(c.disc) h+=`<div class="ykdisc"><span>와인 12병 이상 10% 추가 할인</span><b>−${won(c.disc)}</b></div>`;
     h+=`<div><span>${c.ship?'택배비':'배송'}</span><b>${c.ship?won(c.ship):esc(c.shipTxt)}</b></div>`;
-    h+=`<div class="big"><span>결제하실 금액</span><b>${won(c.total)}${c.other?' + α':''}</b></div>`;
-    if(c.wineN && c.wineN<6 && getWay()!=='매장 픽업') h+=`<p class="muted small">와인을 ${6-c.wineN}병 더 담으시면 무료배송이에요.</p>`;
+    h+=`<div class="big"><span>결제하실 금액</span><b>${won(c.total)}${getWay()==='퀵'?' + 퀵비':''}${c.other?' + α':''}</b></div>`;
+    if(c.wineN && c.wineN<6 && getWay()!=='매장 픽업') h+=`<p class="muted small">와인을 ${6-c.wineN}병 더 담으시면 택배 무료배송이에요.</p>`;
     else if(c.wineN>=6 && c.wineN<12) h+=`<p class="muted small">와인을 ${12-c.wineN}병 더 담으시면 10% 더 할인돼요.</p>`;
     if(c.other) h+=`<p class="muted small">특가 목록 밖의 와인 ${c.other}종은 가격을 확인해서 알려 드려요.</p>`;
     sumEl.innerHTML=h; sumEl.hidden=false;
