@@ -2186,6 +2186,7 @@ def page_yeokyung(rel):
       <p class="ykship"><b>무료배송</b> 와인(무알콜 와인 포함)은 한 번에 6병 이상 주문하시면 무료로 보내 드리고, 12병 이상이면 10%를 더 할인해 드려요. 논알콜 칵테일은 한 병부터 무료배송이에요.</p>
     </div>
     <div class="ctas" style="margin-top:0"><a class="btn wine" href="{rel}together/">모인 병 수 보고 예약하기</a><a class="btn line" href="#contact" data-contact>카톡으로 물어보기</a></div>
+    <div class="ykgal"><img src="{rel}assets/yeokyung/toast.webp" alt="송년회에서 와인으로 건배하는 모습" loading="lazy"><img src="{rel}assets/yeokyung/bellini.webp" alt="얼음에 담긴 소피 스프리츠 벨리니와 송년의 밤 초대장" loading="lazy"><img src="{rel}assets/yeokyung/charmois-sb.webp" alt="부 샤르무아 소비뇽 블랑-비오니에" loading="lazy"><img src="{rel}assets/yeokyung/charmois-pn.webp" alt="부 샤르무아 피노 누아" loading="lazy"><img src="{rel}assets/yeokyung/divin.webp" alt="디뱅 0.0 무알콜 스파클링" loading="lazy"><img src="{rel}assets/yeokyung/allkind.webp" alt="올카인드 논알콜 스피릿과 칵테일 믹스" loading="lazy"></div>
   </div>
 </section>
 <section class="sec">
