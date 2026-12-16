@@ -7172,7 +7172,6 @@
    "list_price": 98000
   },
   {
-<<<<<<< HEAD
    "ko": "소피 스프리츠 벨리니",
    "en": "SOFI Spritz Bellini",
    "vintage": "NV",
@@ -7199,7 +7198,8 @@
    "special": true,
    "list_price": 15000,
    "img": "assets/wines/wd64dece9.jpg"
-=======
+  },
+  {
    "ko": "도멘 팡시오 크레망 드 부르고뉴",
    "en": "Domaine Pansiot Crémant de Bourgogne",
    "vintage": "",
@@ -7423,7 +7423,6 @@
    "special": true,
    "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 1523). 정상 공급가 281,000 / 당일가(Only Today) 224,800, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
->>>>>>> origin/main
   },
   {
    "ko": "도멘 드 라 슈페트 마랑쥐 비에이 비뉴",
@@ -9473,7 +9472,7 @@
   {
    "ko": "디디에 아미오 끌로 드 라 로쉬 그랑 크뤼",
    "en": "Didier Amiot Clos de la Roche Grand Cru",
-   "vintage": "2023",
+   "vintage": "2024",
    "country": "프랑스",
    "region": "부르고뉴",
    "grape": "피노 누아",
