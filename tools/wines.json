@@ -2398,7 +2398,9 @@
    "style": "화이트",
    "now": true,
    "post": "posts/baron-de-baussac-colombard-sauvignon-2023/",
-   "img": "assets/wines/w4fd5eb08.jpg"
+   "img": "assets/wines/w4fd5eb08.jpg",
+   "special": true,
+   "list_price": 22400
   },
   {
    "ko": "바롱 드 보삭 비오니에",
@@ -3252,7 +3254,9 @@
    "post": "posts/n224478284928/",
    "img": "assets/wines/w65ee8ffd.jpg",
    "order": true,
-   "supplier_note": "콤마와인(Comma Wine) 업장 카탈로그 2026.08, 12/9 등록(가격 문의)"
+   "supplier_note": "콤마와인(Comma Wine) 업장 카탈로그 2026.08, 12/9 등록(가격 문의)",
+   "special": true,
+   "list_price": 48000
   },
   {
    "ko": "장 페리에 사부아 샤르도네",
@@ -7039,6 +7043,34 @@
    "order": true,
    "special": true,
    "list_price": 98000
+  },
+  {
+   "ko": "소피 스프리츠 벨리니",
+   "en": "SOFI Spritz Bellini",
+   "vintage": "NV",
+   "country": "호주",
+   "region": "",
+   "grape": "화이트 와인 베이스(백도·생강·로즈마리)",
+   "style": "스파클링",
+   "now": true,
+   "post": "",
+   "special": true,
+   "list_price": 37000,
+   "img": "assets/wines/w51df5d51.jpg"
+  },
+  {
+   "ko": "로델리아 로사토",
+   "en": "Rodelia Rosato",
+   "vintage": "",
+   "country": "이탈리아",
+   "region": "베네토",
+   "grape": "피노 그리, 피노 누아, 레포스코",
+   "style": "로제",
+   "now": true,
+   "post": "",
+   "special": true,
+   "list_price": 15000,
+   "img": "assets/wines/wd64dece9.jpg"
   },
   {
    "ko": "도멘 드 라 슈페트 마랑쥐 비에이 비뉴",
