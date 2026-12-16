@@ -334,31 +334,90 @@ def eventbar_html():
     return ''.join(f'<a class="eventbar" href="{e["url"]}" target="_blank" rel="noopener"><span class="ev-k">행사</span><span class="ev-t"><b>{esc(e["title"])}</b><span>{esc(e["when"])} · {esc(e["where"])} · {esc(e["who"])}</span></span><span class="ev-c">{esc(e["cta"])} →</span></a>' for e in live_events())
 def eventbox_html(p):
     return ''.join(f'<aside class="eventbox"><b>신청은 코르크매치 행사 페이지에서</b><p>{esc(e["title"])}<br>{esc(e["when"])} · {esc(e["where"])} · {esc(e["who"])}</p><a class="btn wine" href="{e["url"]}" target="_blank" rel="noopener">{esc(e["cta"])}</a></aside>' for e in live_events() if p['logNo'] in e.get('posts',()))
+# ── 홈 구매 전환(2026-12-16 도하 "랜딩이 주문에 도움이 안 돼"): 첫 화면에 지금 매장에 있는 와인을 담기 버튼과 함께 ──
+def home_picks():
+    """홈 추천 와인 8병: 지금 매장에 있고(now) 사진·회원 특가가 있는 와인 중 최근 3개월 많이 팔린 순 5병 + 연말 특가 2병 + 스파클링 1병.
+    재고(wines.json now/soldout)가 바뀌면 빌드 때 자동으로 바뀌어요."""
+    c=[w for w in WINES if w['now'] and not w.get('soldout') and not w.get('disc') and w.get('img') and w.get('special')]
+    sold=lambda w:(BUYS.get(wine_key(w['ko'])) or {}).get('b90',0)
+    c.sort(key=lambda w:(-sold(w),not w.get('promo'),w['ko']))
+    promo=[w for w in c if w.get('promo')][:2]
+    picks=[w for w in c if w not in promo][:5]+promo
+    if not any(w['style']=='스파클링' for w in picks):
+        sp=[w for w in c if w['style']=='스파클링' and w not in picks]
+        if sp: picks.append(sp[0])
+    for w in c:
+        if len(picks)>=8: break
+        if w not in picks: picks.append(w)
+    return picks[:8]
+HOME_NOW=[   # 지금 진행 중(홈 첫 화면 오른쪽). until 지나면 빌드 때 빠져요.
+    dict(k='연말 특가',t='수입사 연말 특가 와인',d='12월에만 받은 가격으로 들여온 와인이에요.',href='wines/?q=%EC%97%B0%EB%A7%90%20%ED%8A%B9%EA%B0%80',until='2026-12-31'),
+    dict(k='설 선물',t='2027 설 선물세트 예약',d='오버추어부터 2병 세트까지 27종, 가격을 적어 두었어요.',href='giftset/',until='2027-02-10'),
+    dict(k='모이면 할인',t='함께 주문하면 할인되는 와인',d='지금 열려 있는 회차를 확인해 보세요.',href='together/',until='2099-12-31'),
+]
+def home_now_html(rel):
+    t=datetime.date.today()
+    out=[]
+    for x in HOME_NOW:
+        if datetime.date.fromisoformat(x['until'])<t: continue
+        out.append(f'<a class="hnow" href="{rel}{x["href"]}"><span class="hk">{esc(x["k"])}</span><b>{esc(x["t"])}</b><span class="hd">{esc(x["d"])}</span><span class="more">보기 →</span></a>')
+    return ''.join(out)
+HOME_SHORTCUTS=[('연말 특가','연말 특가'),('스파클링·샴페인','스파클링'),('화이트','화이트'),('레드','레드'),('무알콜','무알콜')]
+def home_cuts_html(rel):
+    from urllib.parse import quote
+    return ''.join(f'<a class="chip" href="{rel}wines/?q={quote(q)}">{esc(l)}</a>' for l,q in HOME_SHORTCUTS)+f'<a class="chip strong" href="{rel}wines/">와인 전체 보기 →</a>'
 def page_index(rel):
+    picks=home_picks()
     return f'''
-<section class="hero">
+<section class="hero hbuy">
   <div class="wrap wide">
     <div class="herogrid">
       <div>
-        <h1>오늘 자리에 맞는 와인,<br>함께 골라 드려요</h1>
-        <p class="lead">집에서 마실 한 병부터 30명 송년회, 거래처 명절 선물까지. <b>인원과 예산, 자리의 분위기</b>만 알려 주시면 와인 구성부터 잔 준비까지 땡큐와인이 맞춰 드려요.</p>
+        <h1>지금 매장에 있는 와인,<br>담아서 바로 주문하세요</h1>
+        <p class="lead">가입하지 않아도 돼요. 와인을 담고 <b>이름과 휴대폰 번호</b>만 남기시면 재고와 가격을 확인해 바로 연락드려요. 결제한 뒤 성수동 매장에서 가져가시거나, 매장에서 결제하고 퀵으로 받으실 수 있어요.</p>
         <div class="ctas">
-          <a class="btn wine" href="{rel}gathering/">모임 와인 견적 받기</a>
-          <a class="btn line" href="{rel}gift/">기업·명절 선물 문의</a>
-          <a class="textlink" href="{rel}blog/">블로그에서 와인 둘러보기 →</a>
-          <a class="textlink" href="#taste-teaser">1분 와인 심리테스트 →</a>
+          <a class="btn wine" href="#picks">추천 와인 보고 담기</a>
+          <a class="btn line" href="{rel}wines/">와인 전체 보기</a>
+          <a class="textlink" href="{rel}gathering/">모임·선물 견적 받기 →</a>
         </div>
         {eventbar_html()}
         <div data-gb-home></div>
       </div>
-      <div>
-        <div class="bottles">{''.join(bottle(rel,k,c) for k,c in HERO_BOTTLES)}</div>
-        <p class="bottlenote">요즘 모임에서 가장 많이 찾으시는 와인들이에요.</p>
+      <div class="hnows">
+        <p class="hnow-h">지금 진행 중</p>
+        {home_now_html(rel)}
       </div>
     </div>
   </div>
 </section>
-{taste_teaser(rel)}
+
+<section class="sec tight" id="picks">
+  <div class="wrap wide">
+    <div class="head">
+      <span class="kicker">지금 매장에</span>
+      <h2>요즘 땡큐와인이 권하는 와인</h2>
+      <p>요즘 가장 많이 찾으시는 와인과 연말 특가 와인이에요. 담아 두고 한 번에 주문 요청하시면 돼요. 회원 특가는 로그인하면 보여요.</p>
+    </div>
+    <ul class="wines hpicks">{''.join(wine_card(rel,w) for w in picks)}</ul>
+    <div class="hcuts" aria-label="와인 빠르게 찾기">{home_cuts_html(rel)}</div>
+  </div>
+</section>
+
+<section class="sec" id="howbuy">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">주문 방법</span>
+      <h2>담고, 번호 남기고, 받으세요</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>와인을 담아요</h3><p>마음에 드는 와인의 '담기'를 누르세요. 몇 병이든 장바구니에 모아 두면 돼요.</p></div>
+      <div class="step"><span class="n">2</span><h3>번호만 남겨요</h3><p>장바구니에서 이름과 휴대폰 번호, 받는 방법만 고르면 주문 요청이 끝나요. 가입은 필요 없어요.</p></div>
+      <div class="step"><span class="n">3</span><h3>결제하고 받아요</h3><p>확인 연락 때 오실 시간을 정해요. 미리 계좌이체하고 픽업하시거나, 매장에서 결제하고 가져가시거나 퀵으로 받으세요.</p></div>
+    </div>
+    <div class="ctas"><a class="btn wine" href="{rel}cart/">장바구니로 가기</a><a class="btn line" href="#contact" data-contact>카톡으로 물어보기</a></div>
+  </div>
+</section>
+
 <section class="sec" id="services">
   <div class="wrap">
     <div class="head">
@@ -387,23 +446,6 @@ def page_index(rel):
   </div>
 </section>
 
-<section class="sec" id="price">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">가격</span>
-      <h2>예산을 말씀해 주시면<br>그 안에서 가장 좋은 구성을 찾아요</h2>
-      <p>가격이 확실한 와인은 <a href="{rel}wines/">와인 목록</a>에 적어 두었어요. 나머지는 수입사 행사와 입고 시기에 따라 자주 바뀌어서 1:1 카카오톡으로 안내드려요.</p>
-    </div>
-    <dl class="ranges">
-      <div><dt>데일리</dt><dd><b>여러 병 쓰는 모임</b><span>집에서 편하게, 모임에서 여러 병 쓰기 좋은 와인</span></dd></div>
-      <div><dt>모임 · 선물</dt><dd><b>한 병도 손색없는 와인</b><span>호텔에 납품되는 와인, 선물로 건네도 좋은 한 병</span></dd></div>
-      <div><dt>특별한 날</dt><dd><b>샴페인 · 부르고뉴 · 나파밸리</b><span>기념일, 특별한 손님이 오는 자리</span></dd></div>
-      <div><dt>프리미엄</dt><dd><b>보르도 5대 샤토 · 빈티지 샴페인</b><span>VIP 선물, 이야기가 있는 한 병</span></dd></div>
-    </dl>
-    <div class="ctas"><a class="btn wine" href="#contact" data-contact>카톡으로 가격 물어보기</a></div>
-  </div>
-</section>
-
 <section class="sec" id="blog">
   <div class="wrap">
     <div class="head">
@@ -416,6 +458,7 @@ def page_index(rel):
   </div>
 </section>
 
+{taste_teaser(rel)}
 <section class="sec" id="shop">
   <div class="wrap">
     <div class="shopgrid">
@@ -427,7 +470,7 @@ def page_index(rel):
         <div class="ctas"><a class="btn line" href="{MAP_NAVER}" target="_blank" rel="noopener">네이버 지도</a><a class="btn line" href="{MAP_KAKAO}" target="_blank" rel="noopener">카카오맵</a><a class="textlink" href="{rel}shop/">매장 안내 →</a></div>
       </div>
       <ul class="shoplist">
-        <li><b>매장 픽업</b><span>카톡으로 미리 주문해 두고 들러 가세요. 취향을 말씀해 주시면 자리에서 골라 드려요.</span></li>
+        <li><b>매장 픽업</b><span>홈페이지에서 담아 주문 요청하거나 카톡으로 미리 주문해 두고 들러 가세요. 취향을 말씀해 주시면 자리에서 골라 드려요.</span></li>
         <li><b>시음회 · 모임</b><span>멤버 시음회와 모임을 매장에서 열어요.</span></li>
       </ul>
     </div>
@@ -455,7 +498,8 @@ def page_index(rel):
       <div class="ctas"><a class="btn wine" href="#contact" data-contact>문의하기</a><a class="btn line" href="{rel}gathering/">모임 와인 견적 받기</a></div>
     </div>
   </div>
-</section>'''
+</section>
+<nav class="mbar" aria-label="빠른 주문"><a class="btn wine" href="{rel}cart/" data-cart-link>장바구니<span data-cart-n hidden></span></a><a class="btn line" href="#contact" data-contact>카톡 문의</a></nav>'''
 
 # ---------------- 모임·행사 와인 ----------------
 def page_gathering(rel):
