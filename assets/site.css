@@ -939,3 +939,7 @@ body.gs-atform .gsbar{display:none}
   .hpicks .wacts .cartadd{width:100%}
   .hpicks .wprice{font-size:.85rem}
 }
+.cartjoin{margin-top:14px;padding:16px 18px;border:1px solid var(--wine);border-radius:14px;background:var(--wine-soft)}
+.cartjoin b{display:block;color:var(--wine);font-size:1.02rem}
+.cartjoin p{margin:6px 0 10px;color:var(--muted);font-size:.93rem}
+.cartjoin .ctas{margin-top:0;display:flex;flex-wrap:wrap;gap:8px}

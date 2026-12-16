@@ -374,7 +374,7 @@ def page_index(rel):
     <div class="herogrid">
       <div>
         <h1>지금 매장에 있는 와인,<br>담아서 바로 주문하세요</h1>
-        <p class="lead">가입하지 않아도 돼요. 와인을 담고 <b>이름과 휴대폰 번호</b>만 남기시면 재고와 가격을 확인해 바로 연락드려요. 결제한 뒤 성수동 매장에서 가져가시거나, 매장에서 결제하고 퀵으로 받으실 수 있어요.</p>
+        <p class="lead">와인을 담고 주문 요청을 남기시면 재고와 가격을 확인해 바로 연락드려요. <b>회원으로 주문하시면 회원 특가</b>로 살 수 있어요. 결제한 뒤 성수동 매장에서 가져가시거나, 매장에서 결제하고 퀵으로 받으실 수 있어요.</p>
         <div class="ctas">
           <a class="btn wine" href="#picks">추천 와인 보고 담기</a>
           <a class="btn line" href="{rel}wines/">와인 전체 보기</a>
@@ -396,7 +396,7 @@ def page_index(rel):
     <div class="head">
       <span class="kicker">지금 매장에</span>
       <h2>요즘 땡큐와인이 권하는 와인</h2>
-      <p>요즘 가장 많이 찾으시는 와인과 땡큐와인 연말 특가 와인이에요. 담아 두고 한 번에 주문 요청하시면 돼요. 회원 특가는 로그인하면 보여요.</p>
+      <p>요즘 가장 많이 찾으시는 와인과 땡큐와인 연말 특가 와인이에요. 담아 두고 한 번에 주문 요청하시면 돼요. 회원가입하면 회원 특가가 보이고, 그 가격으로 주문할 수 있어요.</p>
     </div>
     <ul class="wines hpicks">{''.join(wine_card(rel,w) for w in picks)}</ul>
     <div class="hcuts" aria-label="와인 빠르게 찾기">{home_cuts_html(rel)}</div>
@@ -407,14 +407,14 @@ def page_index(rel):
   <div class="wrap">
     <div class="head">
       <span class="kicker">주문 방법</span>
-      <h2>담고, 번호 남기고, 받으세요</h2>
+      <h2>담고, 주문 요청하고, 받으세요</h2>
     </div>
     <div class="steps">
       <div class="step"><span class="n">1</span><h3>와인을 담아요</h3><p>마음에 드는 와인의 '담기'를 누르세요. 몇 병이든 장바구니에 모아 두면 돼요.</p></div>
-      <div class="step"><span class="n">2</span><h3>번호만 남겨요</h3><p>장바구니에서 이름과 휴대폰 번호, 받는 방법만 고르면 주문 요청이 끝나요. 가입은 필요 없어요.</p></div>
+      <div class="step"><span class="n">2</span><h3>회원 또는 비회원으로 주문해요</h3><p>회원은 로그인하고 회원 특가로 주문하세요. 비회원은 이름과 휴대폰 번호, 받는 방법만 남기면 돼요. 회원가입하면 다음 주문부터 특가로 살 수 있어요.</p></div>
       <div class="step"><span class="n">3</span><h3>결제하고 받아요</h3><p>확인 연락 때 오실 시간을 정해요. 미리 계좌이체하고 픽업하시거나, 매장에서 결제하고 가져가시거나 퀵으로 받으세요.</p></div>
     </div>
-    <div class="ctas"><a class="btn wine" href="{rel}cart/">장바구니로 가기</a><a class="btn line" href="#contact" data-contact>카톡으로 물어보기</a></div>
+    <div class="ctas"><a class="btn wine" href="{rel}cart/">장바구니로 가기</a><a class="btn line" href="{rel}login/">회원가입하고 특가 보기</a><a class="textlink" href="#contact" data-contact>카톡으로 물어보기 →</a></div>
   </div>
 </section>
 
@@ -2160,7 +2160,7 @@ def page_cart(rel):
       <div>
         <ul class="cartlist" data-cart-list></ul>
         <div class="cartsum" data-cart-sum></div>
-        <p class="note" data-cart-login hidden><a class="textlink" href="{rel}login/?next=/cart/">로그인</a>하면 승인된 회원은 특가로 합계를 볼 수 있어요.</p>
+        <div class="cartjoin" data-cart-login hidden><b>회원으로 주문하면 회원 특가로 살 수 있어요</b><p>회원가입하고 승인되면 와인마다 회원 특가가 보이고, 그 가격으로 주문할 수 있어요. 이미 회원이면 로그인만 하세요.</p><div class="ctas"><a class="btn wine sm" href="{rel}login/?next=/cart/">회원가입·로그인하고 특가로 주문</a><a class="btn line sm" href="#f-order">비회원으로 주문하기</a></div></div>
       </div>
       <div class="formbox">
         <form id="f-order" data-cart-form novalidate="">
