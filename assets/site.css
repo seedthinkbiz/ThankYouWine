@@ -907,3 +907,5 @@ body.gs-atform .gsbar{display:none}
 .ykp b{color:var(--wine)}
 .ykn{margin-top:22px}
 .ykall{margin-top:16px}
+.ykship{margin-top:12px;padding:10px 14px;border-radius:10px;background:#f7f1ec;color:var(--wine);font-size:.95rem}
+.ykship b{margin-right:6px}
