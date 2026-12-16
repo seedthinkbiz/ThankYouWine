@@ -2267,7 +2267,7 @@ def page_yeokyung(rel):
               {PRIVACY_SNIPPET.format(items='이름, 휴대폰 번호, 받는 주소, 주문할 와인·병 수, 요청 내용',rel=rel)}
             </div>
             <button class="btn wine" type="submit">주문 접수하기</button>
-            <p class="muted small">접수하시면 확인 문자와 함께 입금 계좌를 보내 드려요. 입금이 확인되면 바로 보내 드려요.</p>
+            <p class="muted small">접수하시면 확인 문자와 함께 입금 계좌를 보내 드려요. 주문은 {esc(d['closes'])}까지 모아서 발주한 뒤 순서대로 보내 드려요.</p>
           </form>
           <div class="done" hidden role="status" data-yk-done></div>
         </div>

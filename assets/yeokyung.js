@@ -93,7 +93,7 @@
       if(!r.ok||!j||!j.ok) throw new Error((j&&j.reason)||'http-'+r.status);
       Cart().set([]);
       form.hidden=true;
-      doneEl.innerHTML=`<b>주문을 접수했어요</b><p>${esc(fmtPhone(phone))}(으)로 확인 문자와 입금 계좌를 보내 드릴게요. 입금이 확인되면 바로 보내 드려요.</p><pre class="donelist"></pre>`;
+      doneEl.innerHTML=`<b>주문을 접수했어요</b><p>${esc(fmtPhone(phone))}(으)로 확인 문자와 입금 계좌를 보내 드릴게요. 주문은 12월 23일까지 모아서 발주한 뒤 순서대로 보내 드려요.</p><pre class="donelist"></pre>`;
       $('.donelist',doneEl).textContent=wineLines+'\n'+fields['금액'];
       doneEl.hidden=false; doneEl.scrollIntoView({behavior:'smooth',block:'center'});
     }catch(err){
