@@ -46,7 +46,7 @@ async function notify(record) {
         body: JSON.stringify({
           from: process.env.NOTIFY_FROM || 'Thank You Wine <onboarding@resend.dev>',
           to: [to],
-          subject: `[땡큐와인] ${record.kindLabel} 접수`,
+          subject: `[땡큐와인] ${record.fields['주문 경로'] ? record.fields['주문 경로'] + ' ' : ''}${record.kindLabel} 접수${record.fields['이름'] ? ' · ' + record.fields['이름'] : ''}`,
           text: `${record.kindLabel}\n접수 ${record.receivedAt}\n\n${lines}\n\n(페이지 ${record.page})`,
         }),
       });

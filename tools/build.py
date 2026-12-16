@@ -41,7 +41,7 @@ MAP_KAKAO='https://map.kakao.com/?q='+quote(SITE['address'])
 import hashlib as _hl
 def _asset_v():
     h=_hl.md5()
-    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js','giftset.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
+    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js','giftset.js','yeokyung.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
         try: h.update(open(os.path.join(SITEDIR,'assets',f),'rb').read())
         except OSError: pass
     return h.hexdigest()[:8]
@@ -66,6 +66,7 @@ PAGES={
  'gift':      dict(path='gift/',      title='기업·명절 선물 와인 · 땡큐와인', desc='거래처 명절 선물, 임직원 선물, 감사 인사 한 병. 보르도 5대 샤토부터 데일리 와인까지 예산에 맞춰 고르고 세금계산서를 발행해 드려요.'),
  'wines':     dict(path='wines/',     title='와인 목록 · 땡큐와인이 소개하고 판매한 와인 찾기', desc='땡큐와인에서 지금 만날 수 있는 와인과 지금까지 소개·판매한 와인 목록. 이름·나라·스타일로 찾고, 와인별 가격도 확인하세요.'),
  'giftset':   dict(path='giftset/',   date='2026-12-11', title='2027 설·연말연초 와인 선물세트 예약 · 땡큐와인', desc='땡큐와인이 엄선한 설·연말연초 와인 선물세트 27종. 오버추어·보카스텔부터 2병 세트까지 선물 케이스에 담아 드려요. 세트와 수량을 예약하면 견적을 보내 드리고, 매장 픽업이나 택배로 받으실 수 있어요.'),
+ 'yeokyung':  dict(path='yeokyung/',  date='2026-12-16', title='여경협 송년회 와인 특가 · 땡큐와인', desc='12월 15일 한국여성경제인협회 서울지회 송년회에서 함께 마신 와인과 논알콜 칵테일을 모아서 주문할 수 있게 열었어요.'),
  'together':  dict(path='together/',  date='2026-12-05', title='모이면 할인 · 6병·12병이 모이면 할인받는 와인 예약 | 땡큐와인', desc='좋은 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 땡큐와인이 예약을 먼저 받고 목표 병 수가 모이면 할인가로 한 번에 발주해요. 와인별로 지금까지 모인 병 수를 보고 예약하세요. 예약할 때는 결제하지 않아요.'),
  'taste':     dict(path='taste/',     title='와인 심리테스트 · 나와 닮은 와인 유형 찾기 | 땡큐와인', desc='둘 중 하나만 고르는 8가지 질문으로 알아보는 나의 와인 유형. 결과에 맞춰 땡큐와인이 엄선한 추천 와인 3병을 알려 드려요.'),
  'shop':      dict(path='shop/',      title='매장 안내 · 땡큐와인', desc='서울 성동구 성덕정길 109 2층. 매장 픽업, 멤버 시음회·모임 안내.'),
@@ -84,6 +85,8 @@ PAGES={
 }
 
 MEMBER_PAGES=('login','me','admin','cart')   # 검색에 안 나오고 사이트맵·llms.txt 에도 안 넣어요
+HIDDEN_PAGES=('yeokyung',)   # 링크로만 들어오는 행사 페이지: 검색·사이트맵·llms.txt 에 안 넣어요(회원 스크립트는 안 붙임)
+NOINDEX_PAGES=MEMBER_PAGES+HIDDEN_PAGES
 def rel_for(path):
     return '../'*path.count('/')
 
@@ -158,7 +161,7 @@ def head(key, rel, page=None, ld=None, og=None):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="{'noindex,nofollow' if key in MEMBER_PAGES else 'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1'}">
+<meta name="robots" content="{'noindex,nofollow' if key in NOINDEX_PAGES else 'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1'}">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="{og.get('type','website')}">
 <meta property="og:site_name" content="땡큐와인">
@@ -2199,6 +2202,83 @@ def page_cart(rel):
 # 모으는 와인(회차)과 예약은 Supabase 에 있어요(docs/supabase-groupbuy.sql). 회차는 관리자 화면(/admin/ 4번)에서 열고 닫아서,
 # 이 화면의 와인 카드·병 수는 assets/together.js 가 그때그때 받아 그려요(다시 빌드할 필요 없음). 특가 숫자는 여기에도 없어요:
 # 정가만 보이고, 승인된 회원 브라우저만 ty_prices 에서 특가를 받아 채워요(assets/members.js fillPrices).
+def page_yeokyung(rel):
+    """여경협 송년회 와인 특가(12/16 도하): 특가 와인을 따로 보여 주고, 맨 아래 전체 와인 목록으로."""
+    d=json.load(open(os.path.join(ROOT,'tools','yeokyung.json'),encoding='utf-8'))
+    byko={w['ko']:w for w in WINES}
+    secs=''; data={}
+    for g in d['groups']:
+        grp='mix' if g.get('goal')==3 else 'wine'
+        cards=''
+        for it in g['items']:
+            w=byko[it['ko']]; lp=w.get('list_price') or 0
+            data[wine_key(w['ko'])]={'n':w['ko'],'p':it['price'],'g':grp,'i':w.get('img','')}
+            img=(f'<img src="{rel}{w["img"]}" alt="{esc(w["ko"])} 바틀" width="120" height="200" loading="lazy">' if w.get('img') else '')
+            meta=' · '.join(x for x in (w.get('style'),w.get('country')) if x)
+            old=f'<s>{lp:,}원</s> ' if lp>it['price'] else ''
+            cards+=(f'<article class="ykc"><a class="ykimg" href="{rel}{wine_path(w)}">{img}</a><div class="ykb">'
+                    f'<span class="ykm">{esc(meta)}</span><h3><a href="{rel}{wine_path(w)}">{esc(w["ko"])}</a></h3>'
+                    +(f'<p>{esc(it["desc"])}</p>' if it.get('desc') else '')+
+                    f'<div class="ykp"><span>{old}<b>{it["price"]:,}원</b></span>{cart_btn(w)}</div></div></article>')
+        lead=f'<p class="muted">{esc(g["lead"])}</p>' if g.get('lead') else ''
+        secs+=f'<h2 class="ykh">{esc(g["title"])}</h2>{lead}<div class="ykgrid">{cards}</div>'
+    return f"""
+<section class="sec tight" id="yeokyung">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">한국여성경제인협회 서울지회 · 2026 송년회</span>
+      <h1>송년회에서 함께 마신<br>와인을 다시 만나 보세요</h1>
+      <p>어디서 구할 수 있냐고 물어봐 주신 분들이 계셔서, 그날 마신 와인과 논알콜 칵테일을 특가로 준비했어요. 한 병부터 주문하실 수 있어요. 가입하지 않으셔도 돼요. 마음에 드는 와인을 담고 아래 주문서에 이름과 휴대폰 번호만 적어 보내 주시면, 확인 문자와 함께 입금 계좌를 안내해 드려요.</p>
+      <p class="ykship"><b>무료배송</b> 와인(무알콜 와인 포함)은 한 번에 6병 이상 주문하시면 무료로 보내 드리고, 12병 이상이면 10%를 더 할인해 드려요. 논알콜 칵테일은 한 병부터 무료배송이에요. 그보다 적으면 퀵이나 택배 중 편한 방법으로, 배송비만 더해져요.</p>
+    </div>
+    <div class="ctas" style="margin-top:0"><a class="btn wine" href="#order">주문하기</a><a class="btn line" href="#contact" data-contact>카톡으로 주문하기</a></div>
+    <div class="ykgal"><img src="{rel}assets/yeokyung/toast.webp" alt="송년회에서 와인으로 건배하는 모습" loading="lazy"><img src="{rel}assets/yeokyung/bellini.webp" alt="얼음에 담긴 소피 스프리츠 벨리니와 송년의 밤 초대장" loading="lazy"><img src="{rel}assets/yeokyung/charmois-sb.webp" alt="부 샤르무아 소비뇽 블랑-비오니에" loading="lazy"><img src="{rel}assets/yeokyung/charmois-pn.webp" alt="부 샤르무아 피노 누아" loading="lazy"><img src="{rel}assets/yeokyung/divin.webp" alt="디뱅 0.0 무알콜 스파클링" loading="lazy"><img src="{rel}assets/yeokyung/allkind.webp" alt="올카인드 논알콜 스피릿과 칵테일 믹스" loading="lazy"></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap wide">
+    {secs}
+    <p class="muted small ykn">특가는 {esc(d['closes'])}까지예요. 와인(무알콜 와인 포함)은 6병 이상 무료배송, 12병 이상이면 무료배송에 10% 추가 할인, 논알콜 칵테일은 한 병부터 무료배송이에요. 그보다 적으면 퀵이나 택배 중 편한 방법으로 받으시고 배송비만 더해져요. 매장에서 받아 가셔도 돼요. 가격은 부가세 포함이에요.</p>
+    <div class="ykorder" id="order" data-yk-order>
+      <h2 class="ykh">주문서</h2>
+      <div class="ykogrid">
+        <div>
+          <div class="ykcart" data-yk-list><p class="muted">위에서 와인을 담아 주세요. 담은 와인이 여기에 보여요.</p></div>
+          <div class="yksum" data-yk-sum hidden></div>
+        </div>
+        <div class="formbox">
+          <form data-yk-form novalidate="">
+            <div class="row">
+              <label>이름<input id="y-name" type="text" maxlength="40" required autocomplete="name"></label>
+              <label>휴대폰 번호<input id="y-phone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" required autocomplete="tel"></label>
+            </div>
+            <fieldset class="opts"><legend>받는 방법</legend>
+              <label class="check"><input type="radio" name="y-get" value="택배" checked><span><b>택배</b> 6병 미만 와인은 택배비 6,000원이 더해져요.</span></label>
+              <label class="check"><input type="radio" name="y-get" value="퀵"><span><b>퀵</b> 6병 미만 와인은 거리에 따른 퀵 비용이 더해져요.</span></label>
+              <label class="check"><input type="radio" name="y-get" value="매장 픽업"><span><b>매장에서 받기</b> 성수동 매장으로 오셔서 가져가요.</span></label>
+            </fieldset>
+            <label data-yk-addr>받는 주소<input id="y-addr" type="text" maxlength="200" placeholder="예: 서울 강남구 테헤란로 123, 4층" autocomplete="street-address"></label>
+            <label>남기실 말(선택)<textarea id="y-note" maxlength="500" placeholder="예: 받는 분 이름이 달라요, 선물 포장 부탁드려요"></textarea></label>
+            <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="consent">
+              <label class="check"><input id="y-ok" type="checkbox" required><span>[필수] 만 19세 이상이고, 주문 연락을 위한 개인정보 수집·이용에 동의해요.</span></label>
+              {PRIVACY_SNIPPET.format(items='이름, 휴대폰 번호, 받는 주소, 주문할 와인·병 수, 요청 내용',rel=rel)}
+            </div>
+            <button class="btn wine" type="submit">주문 접수하기</button>
+            <p class="muted small">접수하시면 확인 문자와 함께 입금 계좌를 보내 드려요. 입금이 확인되면 바로 보내 드려요.</p>
+          </form>
+          <div class="done" hidden role="status" data-yk-done></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctas ykall"><a class="btn line" href="{rel}wines/">땡큐와인 전체 와인 리스트 보기</a></div>
+  </div>
+</section>
+<div class="gsbar ykbar" data-yk-bar hidden><span data-yk-bar-t></span><a class="btn wine sm" href="#order">주문서로</a></div>
+<script type="application/json" id="yk-data">{json.dumps(data,ensure_ascii=False)}</script>
+<script src="{rel}assets/yeokyung.js?v={ASSET_V}" defer></script>
+"""
+
 def page_together(rel):
     pol=f"""<details class="policy"><summary>내용 보기</summary>
             <p><b>수집 항목</b> 이름, 휴대폰 번호, 예약한 와인·병 수, 요청 내용<br><b>이용 목적</b> 예약 확인, 발주·입고·결제 안내 연락<br><b>보유 기간</b> 와인을 받으신 뒤 또는 발주하지 않기로 한 뒤 1년, 요청 시 즉시 삭제<br>동의하지 않을 수 있지만, 이 경우 예약할 수 없어요. <a class="textlink" href="{rel}privacy/#together" target="_blank" rel="noopener">개인정보처리방침</a></p>
@@ -2588,7 +2668,7 @@ def page_giftset(rel):
 <div class="gsbar" data-gs-bar hidden><span data-gs-bar-t></span><a class="btn wine sm" href="#rsv">견적 받기</a></div>
 <script src="{rel}assets/giftset.js?v={ASSET_V}" defer></script>'''
 
-BUILDERS={'ebook':page_ebook,'giftset':page_giftset,'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
+BUILDERS={'yeokyung':page_yeokyung,'ebook':page_ebook,'giftset':page_giftset,'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
 
 PREVIEW=False
 AI_BOTS=['GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','anthropic-ai','Google-Extended','Googlebot','Bingbot','PerplexityBot','Perplexity-User','Yeti','Applebot','Applebot-Extended','DuckAssistBot','meta-externalagent','Amazonbot','CCBot']
@@ -2605,7 +2685,7 @@ def rfc822(iso):
     return datetime.datetime.strptime(iso,'%Y-%m-%d').replace(hour=9).strftime('%a, %d %b %Y %H:%M:%S +0900')
 
 def write_extras():
-    pages=[(BASE+'/'+p['path'],p.get('date') or TODAY.isoformat()) for k,p in PAGES.items() if p['path']!='404.html' and k not in MEMBER_PAGES]   # date: 나중에 생긴 화면은 만든 날
+    pages=[(BASE+'/'+p['path'],p.get('date') or TODAY.isoformat()) for k,p in PAGES.items() if p['path']!='404.html' and k not in NOINDEX_PAGES]   # date: 나중에 생긴 화면은 만든 날
     posts=[(BASE+'/'+p['path'],p['date']) for p in POSTS]
     posts+=[(BASE+'/'+wine_path(w),price_date().isoformat()) for w in WINES]
     sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u,d in pages+posts)+'</urlset>\n'
@@ -2625,7 +2705,7 @@ def write_extras():
        '- 멤버: 10만원 상당의 멤버십 혜택(정가 10만원, 현재 초대제로 운영). 누적 구매 금액에 따른 혜택이 있고, 입고 소식·시음회·모임 안내를 카카오톡으로 먼저 받아요.']+[f"- 다가오는 행사: {e['title']} · {e['when']} · {e['where']} · {e['who']} · 안내와 신청: {e['url']}" for e in live_events()]+['',
        '## 주요 페이지','']
     for k,p in PAGES.items():
-        if p['path'] in ('404.html','privacy/') or k in MEMBER_PAGES: continue
+        if p['path'] in ('404.html','privacy/') or k in NOINDEX_PAGES: continue
         L.append(f"- [{p['title'].split(' · ')[0]}]({BASE}/{p['path']}): {p['desc']}")
     L+=['','## 블로그 글 (와인 소개·와인 이야기·모임·선물)','']
     for p in POSTS: L.append(f"- [{p['title']}]({BASE}/{p['path']}): {p['summary']}")
@@ -2684,7 +2764,7 @@ def build(preview=False):
         if p['path']=='404.html': out=os.path.join(ROOT,'404.html'); rel=''
         else: out=os.path.join(ROOT,p['path'],'index.html'); rel=rel_for(p['path'])
         cur=key if key!='index' else 'home'
-        ld=ld_blog() if key=='blog' else (ld_occasions() if key=='occasions' else (None if key in MEMBER_PAGES else ld_page(key)))
+        ld=ld_blog() if key=='blog' else (ld_occasions() if key=='occasions' else (None if key in NOINDEX_PAGES else ld_page(key)))
         html=head(key,rel,ld=ld)+header(rel,cur)+'<main>'+BUILDERS[key](rel)+'</main>\n'+footer(rel,gb=key in GB_PAGES)
         emit(out,html,key)
     for p in POSTS:
