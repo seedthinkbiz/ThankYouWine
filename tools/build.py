@@ -66,7 +66,7 @@ PAGES={
  'gift':      dict(path='gift/',      title='기업·명절 선물 와인 · 땡큐와인', desc='거래처 명절 선물, 임직원 선물, 감사 인사 한 병. 보르도 5대 샤토부터 데일리 와인까지 예산에 맞춰 고르고 세금계산서를 발행해 드려요.'),
  'wines':     dict(path='wines/',     title='와인 목록 · 땡큐와인이 소개하고 판매한 와인 찾기', desc='땡큐와인에서 지금 만날 수 있는 와인과 지금까지 소개·판매한 와인 목록. 이름·나라·스타일로 찾고, 와인별 가격도 확인하세요.'),
  'giftset':   dict(path='giftset/',   date='2026-12-11', title='2027 설·연말연초 와인 선물세트 예약 · 땡큐와인', desc='땡큐와인이 엄선한 설·연말연초 와인 선물세트 27종. 오버추어·보카스텔부터 2병 세트까지 선물 케이스에 담아 드려요. 세트와 수량을 예약하면 견적을 보내 드리고, 매장 픽업이나 택배로 받으실 수 있어요.'),
- 'together':  dict(path='together/',  date='2026-12-05', title='모이면 할인 · 6병·12병이 모이면 할인받는 와인 예약 | 땡큐와인', desc='수입사 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 땡큐와인이 예약을 먼저 받고 목표 병 수가 모이면 할인가로 한 번에 발주해요. 와인별로 지금까지 모인 병 수를 보고 예약하세요. 예약할 때는 결제하지 않아요.'),
+ 'together':  dict(path='together/',  date='2026-12-05', title='모이면 할인 · 6병·12병이 모이면 할인받는 와인 예약 | 땡큐와인', desc='좋은 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 땡큐와인이 예약을 먼저 받고 목표 병 수가 모이면 할인가로 한 번에 발주해요. 와인별로 지금까지 모인 병 수를 보고 예약하세요. 예약할 때는 결제하지 않아요.'),
  'taste':     dict(path='taste/',     title='와인 심리테스트 · 나와 닮은 와인 유형 찾기 | 땡큐와인', desc='둘 중 하나만 고르는 8가지 질문으로 알아보는 나의 와인 유형. 결과에 맞춰 땡큐와인이 엄선한 추천 와인 3병을 알려 드려요.'),
  'shop':      dict(path='shop/',      title='매장 안내 · 땡큐와인', desc='서울 성동구 성덕정길 109 2층. 매장 픽업, 멤버 시음회·모임 안내.'),
  'about':     dict(path='about/',     title='소개 · 땡큐와인과 와인 컨설턴트 이도하', desc='땡큐와인은 모임·행사·기업 선물 와인부터 와인 강의·시음회까지 맡는 성수동의 와인 토탈 서비스예요. 운영하는 와인 컨설턴트 이도하 소개.'),
@@ -263,14 +263,14 @@ FAQ_ALL=[
  ('매장에서 마셔 볼 수 있나요?','멤버 시음회와 모임을 매장에서 열어요. 일정은 카카오톡과 인스타그램으로 알려 드리고, 멤버에게 먼저 초대를 드려요.'),
  ('미리 주문하고 찾아갈 수 있나요?','네. 카톡으로 미리 주문해 두면 매장에서 바로 가져가실 수 있어요. 모임·행사 와인은 행사장으로 배송하고, 잔을 빌리셨으면 수거까지 해 드려요.'),
  ('매장에 안 가고 퀵으로 받을 수 있나요?','퀵 배송은 매장에서 결제하신 뒤에 보내 드려요. 미리 결제하신 와인은 예약한 시간에 매장에 오셔서 받아 가시면 돼요.'),
- ('모이면 할인이 뭔가요?','수입사 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 그래서 예약을 먼저 받고, 목표 병 수가 모이면 할인가로 한 번에 발주하는 방식이에요. 모이면 할인 화면에서 와인별로 지금까지 모인 병 수를 보고 예약할 수 있고, 예약할 때는 결제하지 않아요. 목표가 모이면 확인 연락을 드려요.'),
+ ('모이면 할인이 뭔가요?','좋은 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 그래서 예약을 먼저 받고, 목표 병 수가 모이면 할인가로 한 번에 발주하는 방식이에요. 모이면 할인 화면에서 와인별로 지금까지 모인 병 수를 보고 예약할 수 있고, 예약할 때는 결제하지 않아요. 목표가 모이면 확인 연락을 드려요.'),
  ('미성년자도 살 수 있나요?','아니요. 땡큐와인은 만 19세 이상만 이용할 수 있어요. 모임과 시음회 참석자도 모두 만 19세 이상이어야 해요.'),
 ]
 # '모이면 할인'(2026-12-04 도하) 화면의 질문. 결제·취소·받는 방법은 장바구니 주문 요청과 같은 원칙(확인 연락 뒤 계좌이체 또는 매장 결제, 방문 전 예약, 무료 배송 없음).
 FAQ_TOGETHER=[
  ('예약하면 바로 결제되나요?','아니요. 예약은 사겠다는 뜻만 남기는 거예요. 목표 병 수가 모이면 카톡이나 문자로 확인 연락을 드리고, 결제는 그때 계좌이체나 매장 결제로 안내해 드려요.'),
  ('목표 병 수가 안 모이면 어떻게 되나요?','마감일까지 모이지 않으면 할인 조건이 되지 않아 발주하지 않을 수 있어요. 그때는 예약하신 분들께 따로 알려 드려요. 미리 결제한 것이 없으니 따로 하실 일은 없어요.'),
- ('예약을 바꾸거나 취소할 수 있나요?','발주 전까지는 예약한 휴대폰이나 컴퓨터에서 병 수를 바꾸거나 취소할 수 있어요. 다른 기기에서는 카톡이나 문자로 알려 주시면 바꿔 드려요. 발주한 뒤에는 수입사에 주문이 들어간 상태라 취소가 어려워요.'),
+ ('예약을 바꾸거나 취소할 수 있나요?','주문 확정 전까지는 예약한 휴대폰이나 컴퓨터에서 병 수를 바꾸거나 취소할 수 있어요. 다른 기기에서는 카톡이나 문자로 알려 주시면 바꿔 드려요. 주문을 확정한 뒤에는 취소가 어려워요.'),
  ('가격은 어떻게 되나요?','와인마다 정가가 적혀 있고, 모였을 때 드리는 할인가(회원 특가)는 로그인한 승인 회원에게 함께 보여요. 로그인하지 않으셨거나 가격이 적혀 있지 않은 와인은 확인 연락 때 가격을 알려 드려요.'),
  ('와인은 어떻게 받나요?','와인이 들어오면 연락드려요. 방문 시간을 예약하고 성수동 매장에서 받아 가시면 돼요. 매장에서 결제하신 와인은 원하시는 곳으로 퀵으로 보내 드리고, 배송비는 따로 안내드려요. 무료 배송은 없어요.'),
 ]
@@ -286,7 +286,7 @@ FAQ_GIFT=[
  ('VIP나 대표님께 드릴 와인은 무엇이 좋나요?','보르도 5대 샤토, 나파밸리, 빈티지 샴페인처럼 받자마자 알아보는 와인을 많이 찾으세요. 태어난 해 빈티지처럼 이야기가 있는 와인도 찾아 드려요.'),
  ('와인을 잘 모르는 분께 선물해도 괜찮을까요?','네. 와인마다 산지와 맛, 어울리는 음식을 적은 소개 카드를 함께 넣어 드려서, 받는 분이 와인을 잘 몰라도 편하게 드실 수 있어요.'),
  ('기업 선물 와인도 세금계산서가 되나요?','네. 계좌이체로 결제하시면 세금계산서를 발행해 드려요.'),
- ('선물 와인은 어떻게 전달되나요?','매장 픽업, 사무실 배송으로 전달하고, 수량이 많으면 수입사에서 바로 배송해 드릴 수 있어요.'),
+ ('선물 와인은 어떻게 전달되나요?','매장 픽업, 사무실 배송으로 전달하고, 수량이 많으면 원하시는 곳으로 바로 배송해 드릴 수 있어요.'),
 ]
 def faq_html(items):
     return '<div class="faq">'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in items)+'</div>'
@@ -721,7 +721,7 @@ def page_gift(rel):
       <h2>받는 분에 따라 다르게 골라요</h2>
     </div>
     <div class="gifts">
-      <div class="gift"><span class="tag">명절 · 연말</span><h3>거래처 선물</h3><p>같은 예산이라도 이름이 알려진 와인과 숨은 보석 같은 와인은 느낌이 달라요. 받는 분들의 성향을 듣고 골라요. 수량이 많으면 수입사에서 바로 배송해 드릴 수 있어요.</p></div>
+      <div class="gift"><span class="tag">명절 · 연말</span><h3>거래처 선물</h3><p>같은 예산이라도 이름이 알려진 와인과 숨은 보석 같은 와인은 느낌이 달라요. 받는 분들의 성향을 듣고 골라요. 수량이 많으면 원하시는 곳으로 바로 배송해 드릴 수 있어요.</p></div>
       <div class="gift"><span class="tag">임직원 · VIP</span><h3>특별한 한 병</h3><p>보르도 5대 샤토, 나파밸리, 빈티지 샴페인처럼 받자마자 알아보는 와인. 태어난 해 빈티지처럼 이야기가 있는 와인도 찾아 드려요.</p></div>
       <div class="gift"><span class="tag">감사 · 축하</span><h3>마음을 담은 한 병</h3><p>와인마다 산지와 맛, 어울리는 음식을 적은 소개 카드를 함께 넣어 드려요. 받는 분이 와인을 잘 몰라도 편하게 드실 수 있게요.</p></div>
     </div>
@@ -754,7 +754,7 @@ def page_gift(rel):
     <div class="steps">
       <div class="step"><span class="n">1</span><h3>예산과 수량, 받는 분</h3><p>1병 예산, 몇 병인지, 누가 받으시는지 알려 주세요. 필요한 날짜도요.</p></div>
       <div class="step"><span class="n">2</span><h3>두세 가지 제안</h3><p>예산 안에서 두세 가지를 골라 가격과 함께 카톡으로 보내 드려요. 와인마다 왜 골랐는지도 적어 드려요.</p></div>
-      <div class="step"><span class="n">3</span><h3>세금계산서와 전달</h3><p>계좌이체로 결제하시면 세금계산서를 발행해 드려요. 매장 픽업, 사무실 배송, 수량이 많으면 수입사 직접 배송으로 전달해요.</p></div>
+      <div class="step"><span class="n">3</span><h3>세금계산서와 전달</h3><p>계좌이체로 결제하시면 세금계산서를 발행해 드려요. 매장 픽업, 사무실 배송, 수량이 많으면 직접 배송으로 전달해요.</p></div>
     </div>
   </div>
 </section>
@@ -1732,7 +1732,7 @@ def wine_card(rel,w):
     where=' '.join(x for x in (w['country'],w['region']) if x)
     meta=' · '.join(x for x in (w['vintage'],where,w['grape']) if x)
     hay=' '.join([w['ko'],w['en'],w['vintage'],w['country'],w['region'],w['grape'],w['style'],w.get('promo',''),search_extra(w)]).lower()
-    status=(f'<span class="wbadge now">지금 매장에{" · "+str(w["left"])+"병 남음" if w.get("left") else ""}</span>' if w['now'] else '<span class="wbadge">품절</span>' if w.get('soldout') else '<span class="wbadge disc">수입사 단종</span>' if w.get('disc') else f'<span class="wbadge order">{esc(w["eta"])} · 예약 가능</span>' if w.get('eta') else '<span class="wbadge order">주문 가능</span>' if w.get('order') else '<span class="wbadge">재입고 문의</span>')
+    status=(f'<span class="wbadge now">지금 매장에{" · "+str(w["left"])+"병 남음" if w.get("left") else ""}</span>' if w['now'] else '<span class="wbadge">품절</span>' if w.get('soldout') else '<span class="wbadge disc">단종</span>' if w.get('disc') else f'<span class="wbadge order">{esc(w["eta"])} · 예약 가능</span>' if w.get('eta') else '<span class="wbadge order">주문 가능</span>' if w.get('order') else '<span class="wbadge">재입고 문의</span>')
     purl=w.get('post') or ''
     post=(f'<a class="textlink" href="{purl}" target="_blank" rel="noopener">소개 글 →</a>' if purl.startswith('http')
           else f'<a class="textlink" href="{rel}{purl}">소개 글 →</a>' if purl else '')
@@ -1804,7 +1804,7 @@ def page_wine(rel,w):
     purl=w.get('post') or ''
     post=(f'<a class="textlink" href="{purl}" target="_blank" rel="noopener">소개 글 →</a>' if purl.startswith('http') else f'<a class="textlink" href="{rel}{purl}">소개 글 →</a>' if purl else '')
     pic=(f'<div class="wimg big"><img src="{rel}{w["img"]}" alt="{esc(w["ko"])} 바틀" width="300" height="480"></div>' if w.get('img') else f'<div class="wimg big none" aria-hidden="true">{HEART_SVG}</div>')
-    st=(f'<span class="wbadge now">지금 매장에{" · "+str(w["left"])+"병 남음" if w.get("left") else ""}</span>' if w['now'] else '<span class="wbadge">품절</span>' if w.get('soldout') else '<span class="wbadge disc">수입사 단종</span>' if w.get('disc') else f'<span class="wbadge order">{esc(w["eta"])} · 예약 가능</span>' if w.get('eta') else '<span class="wbadge order">주문 가능</span>' if (w.get('order') or w.get('price')) else '<span class="wbadge">재입고 문의</span>')
+    st=(f'<span class="wbadge now">지금 매장에{" · "+str(w["left"])+"병 남음" if w.get("left") else ""}</span>' if w['now'] else '<span class="wbadge">품절</span>' if w.get('soldout') else '<span class="wbadge disc">단종</span>' if w.get('disc') else f'<span class="wbadge order">{esc(w["eta"])} · 예약 가능</span>' if w.get('eta') else '<span class="wbadge order">주문 가능</span>' if (w.get('order') or w.get('price')) else '<span class="wbadge">재입고 문의</span>')
     ask='주문 문의' if w.get('price') else '가격 문의'
     return f"""
 <section class="sec tight" id="wine">
@@ -1822,7 +1822,7 @@ def page_wine(rel,w):
         <p>{esc(wine_desc(w))} <a class="textlink" href="{rel}shop/#order">픽업·배송 안내 →</a><a class="textlink" style="margin-left:18px" href="{rel}shop/#members">멤버 혜택 →</a></p>
         <div class="wacts">{cart_btn(w)}<a class="btn {'line ' if not w.get('disc') else ''}sm" href="#contact" data-contact data-wine="{esc(w['ko'])}" data-ask="{wine_key(w['ko'])}">{ask}</a><button class="btn line sm wshare" type="button" data-share="{BASE}/{wine_path(w)}" data-title="{esc(w['ko'])}">링크 보내기</button>{(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기"><svg viewBox="10 8 130 120" aria-hidden="true"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></svg><span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')}{post}</div>
         <p class="savenote" data-save-note hidden></p>
-        {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 수입사 가격이 바뀌면 달라질 수 있어요.</p>' if w.get('price') else ''}
+        {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 이후 가격은 달라질 수 있어요.</p>' if w.get('price') else ''}
       </div>
     </div>
   </div>
@@ -2209,7 +2209,7 @@ def page_together(rel):
     <div class="head">
       <span class="kicker">모이면 할인</span>
       <h1>여럿이 예약하고,<br>모이면 할인받아요</h1>
-      <p>수입사 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 한 분이 그만큼 다 사지 않아도 되게, 예약을 먼저 받고 목표 병 수가 모이면 할인가로 한 번에 발주해요. 예약할 때는 결제하지 않아요.</p>
+      <p>좋은 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 한 분이 그만큼 다 사지 않아도 되게, 예약을 먼저 받고 목표 병 수가 모이면 할인가로 한 번에 발주해요. 예약할 때는 결제하지 않아요.</p>
     </div>
     <div class="gblist" data-gb-list aria-live="polite"><p class="gbload muted">지금 모으는 와인을 불러오는 중이에요…</p></div>
     <noscript><p class="muted">이 화면은 자바스크립트가 켜져 있어야 보여요. 카톡이나 문자({PHONE})로 물어봐 주셔도 돼요.</p></noscript>
@@ -2235,7 +2235,7 @@ def page_together(rel):
     </div>
     <div class="steps">
       <div class="step"><span class="n">1</span><h3>예약해요</h3><p>이름과 휴대폰 번호, 병 수만 남기면 돼요. 가입하지 않아도 되고, 예약할 때는 결제하지 않아요.</p></div>
-      <div class="step"><span class="n">2</span><h3>모이면 할인가로 발주해요</h3><p>목표 병 수가 모이면 예약하신 분들께 카톡이나 문자로 확인 연락을 드리고, 수입사에 할인 조건으로 발주해요. 결제는 그때 계좌이체나 매장 결제로 안내해 드려요.</p></div>
+      <div class="step"><span class="n">2</span><h3>모이면 할인가로 주문을 확정해요</h3><p>목표 병 수가 모이면 예약하신 분들께 카톡이나 문자로 확인 연락을 드리고, 할인가로 주문을 확정해요. 결제는 그때 계좌이체나 매장 결제로 안내해 드려요.</p></div>
       <div class="step"><span class="n">3</span><h3>매장에서 받아요</h3><p>와인이 들어오면 연락드려요. 방문 시간을 예약하고 성수동 매장에서 받아 가세요. 매장에서 결제하신 와인은 퀵으로도 보내 드려요. 배송비는 따로 안내드리고, 무료 배송은 없어요.</p></div>
     </div>
   </div>
@@ -2389,7 +2389,7 @@ def page_app(rel):
       <p class="muted" data-push-unsupported hidden></p>
       <div data-push-form hidden>
         <p class="small" style="margin:0 0 8px">받고 싶은 소식을 골라 주세요.</p>
-        <label class="check"><input type="checkbox" data-push-topic value="sale" checked><span><b>특가</b> · 수입사 행사가, 마지막 몇 병 같은 좋은 가격 소식</span></label>
+        <label class="check"><input type="checkbox" data-push-topic value="sale" checked><span><b>특가</b> · 특가 와인, 마지막 몇 병 같은 좋은 가격 소식</span></label>
         <label class="check"><input type="checkbox" data-push-topic value="new" checked><span><b>신규 입고</b> · 새로 들어온 와인 소식</span></label>
         <p class="muted small" data-push-consent>[선택] 버튼을 누르면 땡큐와인(한낮의밤)의 특가·신규 입고 소식(광고성 정보)을 앱 알림으로 받는 데 동의하는 거예요. 밤 9시~아침 8시엔 보내지 않고, 언제든 끌 수 있어요. <a class="textlink" href="{rel}privacy/#push">개인정보 처리 내용</a></p>
         <div class="ctas"><button class="btn wine" type="button" data-push-on>동의하고 알림 켜기</button><button class="btn line" type="button" data-push-save hidden>받을 소식 저장</button><button class="btn line" type="button" data-push-off hidden>알림 끄기</button></div>
