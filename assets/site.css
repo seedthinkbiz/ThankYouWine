@@ -887,3 +887,23 @@ body.gs-atform .gsbar{display:none}
 @media(max-width:1060px){.sharebtn{order:2}}
 .sharetoast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);max-width:min(92vw,420px);background:#1a1316;color:#fff;padding:12px 18px;border-radius:12px;font-size:.92rem;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;word-break:break-all}
 .sharetoast.on{opacity:1;transform:translate(-50%,0)}
+/* 여경협 송년회 특가 페이지 (/yeokyung/, 12/16) */
+.ykh{font-size:1.3rem;margin:34px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ykh:first-child{margin-top:0}
+.ykh span{font-size:.85rem;font-weight:600;color:var(--wine)}
+.ykgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:980px){.ykgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.ykgrid{grid-template-columns:1fr}}
+.ykc{display:flex;gap:14px;padding:14px;border:1px solid var(--line,#eadfd8);border-radius:14px;background:#fff}
+.ykimg{flex:0 0 76px;height:136px;display:flex;align-items:center;justify-content:center}
+.ykimg img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.ykb{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ykm{font-size:.78rem;color:var(--muted)}
+.ykb h3{font-size:1rem;margin:0;line-height:1.35}
+.ykb h3 a{color:inherit;text-decoration:none}
+.ykb p{margin:0;font-size:.86rem;line-height:1.5;color:var(--muted)}
+.ykb .ykp{margin-top:auto;font-size:1rem;color:var(--ink,#222)}
+.ykp s{color:var(--muted);font-size:.85rem;margin-right:4px}
+.ykp b{color:var(--wine)}
+.ykn{margin-top:22px}
+.ykall{margin-top:16px}
