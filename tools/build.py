@@ -2214,13 +2214,18 @@ def page_yeokyung(rel):
         for it in g['items']:
             w=byko[it['ko']]; lp=w.get('list_price') or 0
             data[wine_key(w['ko'])]={'n':w['ko'],'p':it['price'],'g':grp,'i':w.get('img','')}
+            # 한정 수량(12/16 도하 '콜롬바드 3병만 더 받고 품절'): left=한 주문에 담을 수 있는 최대 병 수, soldout=품절
+            if it.get('soldout'): data[wine_key(w['ko'])]['so']=1
+            elif it.get('left'): data[wine_key(w['ko'])]['m']=int(it['left'])
             img=(f'<img src="{rel}{w["img"]}" alt="{esc(w["ko"])} 바틀" width="120" height="200" loading="lazy">' if w.get('img') else '')
             meta=' · '.join(x for x in (w.get('style'),w.get('country')) if x)
             old=f'<s>{lp:,}원</s> ' if lp>it['price'] else ''
             cards+=(f'<article class="ykc"><a class="ykimg" href="{rel}{wine_path(w)}">{img}</a><div class="ykb">'
                     f'<span class="ykm">{esc(meta)}</span><h3><a href="{rel}{wine_path(w)}">{esc(w["ko"])}</a></h3>'
-                    +(f'<p>{esc(it["desc"])}</p>' if it.get('desc') else '')+
-                    f'<div class="ykp"><span>{old}<b>{it["price"]:,}원</b></span>{cart_btn(w)}</div></div></article>')
+                    +(f'<p>{esc(it["desc"])}</p>' if it.get('desc') else '')
+                    +(f'<p class="ykleft">한정 수량 · {int(it["left"])}병 남았어요</p>' if it.get('left') and not it.get('soldout') else '')+
+                    f'<div class="ykp"><span>{old}<b>{it["price"]:,}원</b></span>'
+                    +('<span class="wbadge">품절</span>' if it.get('soldout') else cart_btn(w))+'</div></div></article>')
         lead=f'<p class="muted">{esc(g["lead"])}</p>' if g.get('lead') else ''
         secs+=f'<h2 class="ykh">{esc(g["title"])}</h2>{lead}<div class="ykgrid">{cards}</div>'
     return f"""

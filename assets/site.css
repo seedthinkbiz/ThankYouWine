@@ -907,6 +907,8 @@ body.gs-atform .gsbar{display:none}
 .ykb .ykp{margin-top:auto;font-size:1rem;color:var(--ink,#222)}
 .ykp s{color:var(--muted);font-size:.85rem;margin-right:4px}
 .ykp b{color:var(--wine)}
+.ykleft{color:var(--wine);font-size:.85rem;font-weight:600;margin:4px 0 0}
+.ykso{color:var(--wine);font-size:.85rem}
 .ykn{margin-top:22px}
 .ykall{margin-top:16px}
 .ykship{margin-top:12px;padding:10px 14px;border-radius:10px;background:#f7f1ec;color:var(--wine);font-size:.95rem}

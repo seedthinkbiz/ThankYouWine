@@ -34,10 +34,14 @@
   function line(it){
     const d=D[it.k]||{}, name=d.n||it.name||'와인';
     const pic=d.i?`<img src="${REL}${esc(d.i)}" alt="" width="48" height="80" loading="lazy">`:'<span class="ykni"></span>';
-    const price=d.p?`${won(d.p*it.n)}`:'<span class="muted small">가격 확인 후 안내</span>';
+    const price=d.so?'<span class="ykso">품절이라 빼 주세요</span>':d.p?`${won(d.p*it.n)}`:'<span class="muted small">가격 확인 후 안내</span>';
     return `<li data-k="${esc(it.k)}">${pic}<div class="ykli"><b>${esc(name)}</b><div class="ykrow"><div class="qty"><button type="button" data-q="-1" aria-label="한 병 빼기">−</button><input type="text" inputmode="numeric" value="${it.n}" aria-label="병 수" readonly><button type="button" data-q="1" aria-label="한 병 더">+</button></div><span class="ykamt">${price}</span><button type="button" class="textlink" data-rm>빼기</button></div></div></li>`;
   }
   function paint(){
+    /* 한정 수량(m): 담을 수 있는 병 수를 넘으면 맞춰 줘요 */
+    const cur=items(); let fixed=false;
+    cur.forEach(it=>{const d=D[it.k]; if(d&&d.m&&it.n>d.m){it.n=d.m;fixed=true}});
+    if(fixed&&Cart()){ Cart().set(cur); return; }
     const c=calc();
     if(!c.v.length){
       list.innerHTML='<p class="muted">위에서 와인을 담아 주세요. 담은 와인이 여기에 보여요.</p>';
@@ -58,7 +62,7 @@
     const li=e.target.closest('[data-k]'); if(!li||!Cart()) return;
     const k=li.dataset.k, v=items(), it=v.find(x=>x.k===k); if(!it) return;
     const q=e.target.closest('[data-q]');
-    if(q){ it.n=Math.max(1,Math.min(99,it.n+(+q.dataset.q))); Cart().set(v); return; }
+    if(q){ const d=D[k]||{}; it.n=Math.max(1,Math.min(d.m||99,it.n+(+q.dataset.q))); Cart().set(v); return; }
     if(e.target.closest('[data-rm]')) Cart().set(v.filter(x=>x.k!==k));
   });
   document.addEventListener('ty-cart',paint);
@@ -76,6 +80,7 @@
     e.preventDefault();
     const c=calc();
     if(!c.v.length){ list.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    if(c.v.some(it=>D[it.k]&&D[it.k].so)){ list.scrollIntoView({behavior:'smooth',block:'center'}); return; }
     if(!form.checkValidity()){ form.reportValidity(); return; }
     const ph=$('#y-phone',form), phone=digits(ph.value);
     if(phone.length<9){ ph.setCustomValidity('휴대폰 번호를 확인해 주세요'); form.reportValidity(); ph.setCustomValidity(''); return; }
