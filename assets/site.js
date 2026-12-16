@@ -60,7 +60,7 @@
   let toastT=null;
   function cartToast(name){
     let t=$('.carttoast'); if(!t){t=document.createElement('div');t.className='carttoast';t.setAttribute('role','status');document.body.appendChild(t);}
-    t.innerHTML=`<span><b>${esc(name)}</b> 담았어요</span><a class="textlink" href="${REL}cart/${PAGE}">장바구니 보기 →</a>`;
+    t.innerHTML=$('[data-yk-order]')?`<span><b>${esc(name)}</b> 담았어요</span><a class="textlink" href="#order">주문서 보기 ↓</a>`:`<span><b>${esc(name)}</b> 담았어요</span><a class="textlink" href="${REL}cart/${PAGE}">장바구니 보기 →</a>`;
     t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),3200);
   }
   document.addEventListener('click',e=>{
