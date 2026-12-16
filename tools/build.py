@@ -2440,7 +2440,7 @@ def load_giftsets():
 GIFTSETS=load_giftsets()
 FAQ_GIFTSET=[
  ('예약하면 바로 결제되나요?','아니요. 예약은 세트와 수량을 먼저 잡아 두는 거예요. 확인 연락을 드리면서 견적과 결제 방법을 안내해 드려요. 미리 계좌이체하고 매장에서 받아 가시거나, 매장에 오셔서 결제하고 받아 가시면 돼요.'),
- ('선물 케이스가 있나요?','대부분의 세트는 선물 케이스에 담아 드려요. 세트마다 케이스 포함 여부를 적어 두었어요.'),
+ ('선물 케이스가 있나요?','대부분의 세트는 선물 케이스에 담아 드려요. 세트마다 케이스 포함 여부를 적어 두었어요. 택배로 보낼 때는 케이스를 한글 무늬 포장지로 한 번 더 싸서 상자에 담아 보내 드려요.'),
  ('퀵으로 받을 수 있나요?','매장에서 결제하신 세트는 원하시는 곳으로 퀵으로 보내 드려요. 배송비는 견적에 따라 함께 안내해 드리고, 수량이 많으면 받는 방법을 따로 상담해 드려요.'),
  ('택배로 보낼 수 있나요?','네. 결제를 확인한 뒤 택배로 보내 드려요. 택배비는 받는 곳마다 6,000원이고, 한 곳에 보내는 박스가 여러 개면 추가될 수 있어요. 거래처 여러 곳에 보내실 때는 받는 분 주소 목록을 함께 주시면 돼요.'),
  ('세금계산서가 되나요?','네. 회사 선물이면 예약할 때 세금계산서가 필요하다고 남겨 주세요. 계좌이체로 결제하시면 발행해 드려요.'),
@@ -2448,25 +2448,28 @@ FAQ_GIFTSET=[
  ('수량이 모자랄 수도 있나요?','한정 수입 와인은 수량이 정해져 있어서 먼저 예약하신 순서대로 확인 연락을 드려요. 다 나가면 비슷한 가격대의 다른 세트를 추천해 드려요.'),
 ]
 def _won(n): return f'{n:,}원'
+def _wv(w): return f"{w['ko']} {w['vintage']}".strip()   # 빈티지 모르는 세트(12/14 소믈리에 컬렉션)는 이름만
 def ld_giftset():
     items=[]
     for i,g in enumerate(GIFTSETS['sets']):
         prod={"@type":"Product","name":f"{g['tier']} · {g['title']}","image":BASE+f"/assets/giftsets/{g['id']}.webp",
-              "description":' / '.join(f"{w['ko']} {w['vintage']}" for w in g['wines']),"brand":{"@type":"Brand","name":"땡큐와인"}}
+              "description":' / '.join(_wv(w) for w in g['wines']),"brand":{"@type":"Brand","name":"땡큐와인"}}
         if g.get('retail'):
             prod["offers"]={"@type":"Offer","price":g['retail'],"priceCurrency":"KRW","availability":"https://schema.org/PreOrder","url":BASE+'/giftset/#'+g['id'],"seller":{"@id":ORG_ID}}
         items.append({"@type":"ListItem","position":i+1,"item":prod})
     return {"@context":"https://schema.org","@type":"ItemList","name":"땡큐와인 2027 설·연말연초 와인 선물세트","numberOfItems":len(items),"itemListElement":items}
 def giftset_card(rel,g):
     n=len(g['wines'])
-    wines=''.join(f"<li><b>{esc(w['ko'])} {esc(w['vintage'])}</b><span class='en'>{esc(w['en'])}</span><span>{esc(w['region'])} · {esc(w['grape'])}</span></li>" for w in g['wines'])
+    wines=''.join(f"<li><b>{esc(_wv(w))}</b><span class='en'>{esc(w['en'])}</span><span>{esc(w['region'])} · {esc(w['grape'])}</span></li>" for w in g['wines'])
     story=''.join(f"<p>{esc(w['note'])}"+(f"<span class='sc'>{esc(w['scores'])}</span>" if w.get('scores') else '')+"</p>" for w in g['wines'])
     tags=['<span>선물 케이스 포함</span>' if g.get('case') else '<span class="no">케이스 없음</span>']
+    if g.get('tools'): tags.append(f"<span>{esc(g['tools'])}</span>")
     if g.get('limited'): tags.append(f"<span>{esc(g['limited'])}</span>")
-    price=f"<div class='gsprice'><span>소비자가</span><b>{_won(g['retail'])}</b><a class='gsq' href='#rsv'>견적 문의</a></div>"
+    price=(f"<div class='gsprice'><span>소비자가</span><b>{_won(g['retail'])}</b><a class='gsq' href='#rsv'>견적 문의</a></div>" if g.get('retail')
+           else "<div class='gsprice'><span>소비자가</span><b>가격 문의</b><a class='gsq' href='#rsv'>견적 문의</a></div>")
     pick="<span class='gspick'>추천</span>" if g.get('pick') else ''
-    alt=' · '.join(f"{w['ko']} {w['vintage']}" for w in g['wines'])
-    return f'''<article class="gs" id="{g['id']}" data-gs="{g['id']}" data-group="{g['group']}" data-price="{g['retail']}" data-name="{esc(g['tier']+' '+g['title'])}">
+    alt=' · '.join(_wv(w) for w in g['wines'])
+    return f'''<article class="gs" id="{g['id']}" data-gs="{g['id']}" data-group="{g['group']}" data-price="{g.get('retail') or 0}" data-name="{esc(g['tier']+' '+g['title'])}">
       <div class="gsimg"><img src="{rel}assets/giftsets/{g['id']}.webp" alt="{esc(alt)}" width="900" height="900" loading="lazy">{pick}</div>
       <div class="gsbody">
         <span class="gstier">{esc(g['tier'])} · {n}병 세트</span>
@@ -2509,7 +2512,10 @@ def page_giftset(rel):
     </div>
     <p class="muted small gsnote">가격은 1세트 권장 소비자가(부가세 포함)예요. 수량을 고른 뒤 아래에서 예약하시면 견적을 보내 드려요.</p>
     <div class="gsgrid">{''.join(giftset_card(rel,g) for g in sets)}</div>
-    <figure class="gscase"><img src="{rel}assets/giftsets/case.webp" alt="검은색 와인 선물 케이스" width="595" height="500" loading="lazy"><figcaption>선물 케이스 예시예요. 세트에 따라 모양이 조금 달라요.</figcaption></figure>
+    <div class="gscases">
+      <figure class="gscase"><img src="{rel}assets/giftsets/case.webp" alt="검은색 와인 선물 케이스" width="595" height="500" loading="lazy"><figcaption>선물 케이스 예시예요. 세트에 따라 모양이 조금 달라요.</figcaption></figure>
+      <figure class="gscase"><img src="{rel}assets/giftsets/wrap.webp" alt="한글 무늬 포장지로 싼 선물 케이스를 택배 상자에 담은 모습" width="368" height="500" loading="lazy"><figcaption>택배로 보낼 때는 한글 무늬 포장지로 싸서 상자에 담아 보내 드려요.</figcaption></figure>
+    </div>
   </div>
 </section>
 
