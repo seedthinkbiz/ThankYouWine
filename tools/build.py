@@ -2173,27 +2173,27 @@ def page_yeokyung(rel):
             cards+=(f'<article class="ykc"><a class="ykimg" href="{rel}{wine_path(w)}">{img}</a><div class="ykb">'
                     f'<span class="ykm">{esc(meta)}</span><h3><a href="{rel}{wine_path(w)}">{esc(w["ko"])}</a></h3>'
                     +(f'<p>{esc(it["desc"])}</p>' if it.get('desc') else '')+
-                    f'<p class="ykp">{old}<b>{it["price"]:,}원</b></p></div></article>')
+                    f'<div class="ykp"><span>{old}<b>{it["price"]:,}원</b></span>{cart_btn(w)}</div></div></article>')
         lead=f'<p class="muted">{esc(g["lead"])}</p>' if g.get('lead') else ''
-        secs+=f'<h2 class="ykh">{esc(g["title"])} <span>{g["goal"]}병이 모이면 발주</span></h2>{lead}<div class="ykgrid">{cards}</div>'
+        secs+=f'<h2 class="ykh">{esc(g["title"])}</h2>{lead}<div class="ykgrid">{cards}</div>'
     return f"""
 <section class="sec tight" id="yeokyung">
   <div class="wrap">
     <div class="head">
       <span class="kicker">한국여성경제인협회 서울지회 · 2026 송년회</span>
       <h1>송년회에서 함께 마신<br>와인을 다시 만나 보세요</h1>
-      <p>어디서 구할 수 있냐고 물어봐 주신 분들이 계셔서, 그날 마신 와인과 논알콜 칵테일을 모아서 주문할 수 있게 열었어요. 종류마다 정해진 병 수가 모이면 아래 가격으로 같이 발주해요. 한 병만 예약하셔도 괜찮고, 예약할 때는 결제하지 않아요.</p>
-      <p class="ykship"><b>무료배송</b> 와인(무알콜 와인 포함)은 한 번에 6병 이상 주문하시면 무료로 보내 드리고, 12병 이상이면 10%를 더 할인해 드려요. 논알콜 칵테일은 한 병부터 무료배송이에요.</p>
+      <p>어디서 구할 수 있냐고 물어봐 주신 분들이 계셔서, 그날 마신 와인과 논알콜 칵테일을 특가로 준비했어요. 한 병부터 주문하실 수 있어요. 마음에 드는 와인을 담아 주문 요청을 보내시거나 카톡으로 말씀해 주시면, 확인 연락을 드린 뒤 결제와 받으실 방법을 안내해 드려요.</p>
+      <p class="ykship"><b>무료배송</b> 와인(무알콜 와인 포함)은 한 번에 6병 이상 주문하시면 무료로 보내 드리고, 12병 이상이면 10%를 더 할인해 드려요. 논알콜 칵테일은 한 병부터 무료배송이에요. 그보다 적으면 퀵이나 택배 중 편한 방법으로, 배송비만 더해져요.</p>
     </div>
-    <div class="ctas" style="margin-top:0"><a class="btn wine" href="{rel}together/">모인 병 수 보고 예약하기</a><a class="btn line" href="#contact" data-contact>카톡으로 물어보기</a></div>
+    <div class="ctas" style="margin-top:0"><a class="btn wine" href="#contact" data-contact>카톡으로 주문하기</a><a class="btn line" href="{rel}cart/">담은 와인 주문 요청</a></div>
     <div class="ykgal"><img src="{rel}assets/yeokyung/toast.webp" alt="송년회에서 와인으로 건배하는 모습" loading="lazy"><img src="{rel}assets/yeokyung/bellini.webp" alt="얼음에 담긴 소피 스프리츠 벨리니와 송년의 밤 초대장" loading="lazy"><img src="{rel}assets/yeokyung/charmois-sb.webp" alt="부 샤르무아 소비뇽 블랑-비오니에" loading="lazy"><img src="{rel}assets/yeokyung/charmois-pn.webp" alt="부 샤르무아 피노 누아" loading="lazy"><img src="{rel}assets/yeokyung/divin.webp" alt="디뱅 0.0 무알콜 스파클링" loading="lazy"><img src="{rel}assets/yeokyung/allkind.webp" alt="올카인드 논알콜 스피릿과 칵테일 믹스" loading="lazy"></div>
   </div>
 </section>
 <section class="sec">
   <div class="wrap wide">
     {secs}
-    <p class="muted small ykn">{esc(d['closes'])}까지 예약을 받아요. 병 수가 모인 와인은 연락드린 뒤 결제와 받으실 방법을 안내해 드려요. 와인(무알콜 와인 포함)은 6병 이상 무료배송, 12병 이상이면 무료배송에 10% 추가 할인, 논알콜 칵테일은 한 병부터 무료배송이고, 그보다 적으면 매장 픽업이나 퀵으로 받으실 수 있어요. 가격은 부가세 포함이에요.</p>
-    <div class="ctas ykall"><a class="btn wine" href="{rel}together/">모인 병 수 보고 예약하기</a><a class="btn line" href="{rel}wines/">땡큐와인 전체 와인 리스트 보기</a></div>
+    <p class="muted small ykn">특가는 {esc(d['closes'])}까지예요. 와인(무알콜 와인 포함)은 6병 이상 무료배송, 12병 이상이면 무료배송에 10% 추가 할인, 논알콜 칵테일은 한 병부터 무료배송이에요. 그보다 적으면 퀵이나 택배 중 편한 방법으로 받으시고 배송비만 더해져요. 매장에서 받아 가셔도 돼요. 가격은 부가세 포함이에요.</p>
+    <div class="ctas ykall"><a class="btn wine" href="{rel}cart/">담은 와인 주문 요청</a><a class="btn line" href="{rel}wines/">땡큐와인 전체 와인 리스트 보기</a></div>
   </div>
 </section>
 """

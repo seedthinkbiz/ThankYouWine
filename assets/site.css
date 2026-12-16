@@ -912,3 +912,4 @@ body.gs-atform .gsbar{display:none}
 .ykgal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px}
 .ykgal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}
 @media(max-width:620px){.ykgal{grid-template-columns:repeat(2,1fr)}}
+.ykb .ykp{display:flex;align-items:center;justify-content:space-between;gap:8px}
