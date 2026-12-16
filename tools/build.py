@@ -2183,7 +2183,7 @@ def page_yeokyung(rel):
       <span class="kicker">한국여성경제인협회 서울지회 · 2026 송년회</span>
       <h1>송년회에서 함께 마신<br>와인을 다시 만나 보세요</h1>
       <p>어디서 구할 수 있냐고 물어봐 주신 분들이 계셔서, 그날 마신 와인과 논알콜 칵테일을 모아서 주문할 수 있게 열었어요. 종류마다 정해진 병 수가 모이면 아래 가격으로 같이 발주해요. 한 병만 예약하셔도 괜찮고, 예약할 때는 결제하지 않아요.</p>
-      <p class="ykship"><b>무료배송</b> 와인은 6병 이상, 무알콜 와인은 3병 이상, 논알콜 칵테일은 한 병부터 무료로 보내 드려요.</p>
+      <p class="ykship"><b>무료배송</b> 와인(무알콜 와인 포함)은 한 번에 6병 이상 주문하시면 무료로 보내 드리고, 12병 이상이면 10%를 더 할인해 드려요. 논알콜 칵테일은 한 병부터 무료배송이에요.</p>
     </div>
     <div class="ctas" style="margin-top:0"><a class="btn wine" href="{rel}together/">모인 병 수 보고 예약하기</a><a class="btn line" href="#contact" data-contact>카톡으로 물어보기</a></div>
   </div>
@@ -2191,7 +2191,7 @@ def page_yeokyung(rel):
 <section class="sec">
   <div class="wrap wide">
     {secs}
-    <p class="muted small ykn">{esc(d['closes'])}까지 예약을 받아요. 병 수가 모인 와인은 연락드린 뒤 결제와 받으실 방법을 안내해 드려요. 와인 6병 이상, 무알콜 와인 3병 이상, 논알콜 칵테일은 한 병부터 무료배송이고, 그보다 적으면 매장 픽업이나 퀵으로 받으실 수 있어요. 가격은 부가세 포함이에요.</p>
+    <p class="muted small ykn">{esc(d['closes'])}까지 예약을 받아요. 병 수가 모인 와인은 연락드린 뒤 결제와 받으실 방법을 안내해 드려요. 와인(무알콜 와인 포함)은 6병 이상 무료배송, 12병 이상이면 무료배송에 10% 추가 할인, 논알콜 칵테일은 한 병부터 무료배송이고, 그보다 적으면 매장 픽업이나 퀵으로 받으실 수 있어요. 가격은 부가세 포함이에요.</p>
     <div class="ctas ykall"><a class="btn wine" href="{rel}together/">모인 병 수 보고 예약하기</a><a class="btn line" href="{rel}wines/">땡큐와인 전체 와인 리스트 보기</a></div>
   </div>
 </section>
