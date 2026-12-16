@@ -456,7 +456,8 @@
    "tags": "l d SC GP",
    "rank": 0.5,
    "special": true,
-   "list_price": 778000
+   "list_price": 778000,
+   "left": 1
   },
   {
    "ko": "모엣 & 샹동 임페리얼 브뤼",

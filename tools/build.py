@@ -353,7 +353,11 @@ def home_picks():
     for w in c:
         if len(picks)>=8: break
         if w not in picks: picks.append(w)
+    # 꼭 넣는 와인(12/16 도하 '요즘 권하는 와인에 3L 모엣샹동도 넣어줘'): 매장에 있을 때만, 맨 앞에
+    force=[w for w in c if w['ko'] in HOME_PICK_FORCE]
+    picks=force+[w for w in picks if w not in force]
     return picks[:8]
+HOME_PICK_FORCE=('모엣 & 샹동 임페리얼 브뤼 3L',)
 HOME_NOW=[   # 지금 진행 중(홈 첫 화면 오른쪽). until 지나면 빌드 때 빠져요.
     dict(k='연말 특가',t='땡큐와인 연말 특가',d='12월 한 달만 특가로 드리는 와인이에요.',href='wines/?q=%EC%97%B0%EB%A7%90%20%ED%8A%B9%EA%B0%80',until='2026-12-31'),
     dict(k='설 선물',t='2027 설 선물세트 예약',d='오버추어부터 2병 세트까지 27종, 가격을 적어 두었어요.',href='giftset/',until='2027-02-10'),
