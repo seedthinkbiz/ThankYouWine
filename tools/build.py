@@ -353,7 +353,11 @@ def home_picks():
     for w in c:
         if len(picks)>=8: break
         if w not in picks: picks.append(w)
+    # 꼭 넣는 와인(12/16 도하 '요즘 권하는 와인에 3L 모엣샹동도 넣어줘'): 매장에 있을 때만, 맨 앞에
+    force=[w for w in c if w['ko'] in HOME_PICK_FORCE]
+    picks=force+[w for w in picks if w not in force]
     return picks[:8]
+HOME_PICK_FORCE=('모엣 & 샹동 임페리얼 브뤼 3L',)
 HOME_NOW=[   # 지금 진행 중(홈 첫 화면 오른쪽). until 지나면 빌드 때 빠져요.
     dict(k='연말 특가',t='땡큐와인 연말 특가',d='12월 한 달만 특가로 드리는 와인이에요.',href='wines/?q=%EC%97%B0%EB%A7%90%20%ED%8A%B9%EA%B0%80',until='2026-12-31'),
     dict(k='설 선물',t='2027 설 선물세트 예약',d='오버추어부터 2병 세트까지 27종, 가격을 적어 두었어요.',href='giftset/',until='2027-02-10'),
@@ -1297,6 +1301,9 @@ def render_body(p,rel):
                 href=b['href']; m=_re.search(r'blog\.naver\.com/(?:PostView\.naver\?[^"]*logNo=|middaynight109/)(\d{9,})',href)
                 if m and m.group(1) in by_logno:
                     x=by_logno[m.group(1)]; out.append(f'<p class="plink"><a href="{rel}{x["path"]}">→ {esc(x["main"])}</a></p>')
+                elif href.startswith(BASE+'/'):   # 사이트 안 주소(와인 페이지 등)는 같은 창으로(12/17)
+                    lab=sanitize_text(b.get('label') or '')
+                    out.append(f'<p class="plink"><a href="{rel}{esc(href[len(BASE)+1:])}">{("→ "+esc(lab)) if lab else esc(href)}</a></p>')
                 else:
                     lab=sanitize_text(b.get('label') or '')
                     out.append(f'<p class="plink"><a href="{esc(href)}" target="_blank" rel="noopener">{("→ "+esc(lab)) if lab else esc(href)}</a></p>')
@@ -1802,6 +1809,45 @@ def wine_desc(w):
         st2=('성수동 땡큐와인 매장에 있어요'+(f"(지금 {w['left']}병 남았어요)" if w.get('left') else '')) if w['now'] else '지금은 품절이에요' if w.get('soldout') else '주문하면 받아 드려요' if w.get('order') else '다시 구해 드릴 수 있는지 알아봐 드려요'
         return head_+f". 가격은 문의해 주세요. {st2}."
     return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + (f". 정가 {w['list_price']:,}원, 땡큐와인 특가는 로그인하면 보여요. {st}." if (w.get('list_price') or 0)>w['price'] else f". 땡큐와인 특가는 로그인하면 보여요. {st}.")
+def _grapes(w): return {g.strip() for g in _re.split(r'[·,/]| 블렌드',w.get('grape') or '') if g.strip()}
+_STYLE_NEAR={'스위트':{'스위트','스파클링'},'포트·셰리':{'포트·셰리','스위트'}}
+def similar_wines(w,n=4):
+    """비슷한 와인 추천(2026-12-17 도하: 와인 페이지에 비슷하거나 같이 많이 찾는 와인, 되도록 재고 있는 걸로).
+    같은 종류(레드·화이트…)만 고르고 품종·나라·지역·맛 태그가 겹칠수록 점수를 줘요. 지금 매장에 있는 와인을 크게 앞세우고, 많이 팔린 와인·밀어 주는 와인(push)을 그다음에."""
+    near=_STYLE_NEAR.get(w['style'],{w['style']}); g0=_grapes(w); t0=set((w.get('tags') or '').split())
+    out=[]
+    for c in WINES:
+        if c is w or c['ko']==w['ko'] or c.get('disc') or c.get('soldout') or c['style'] not in near: continue
+        sc=0.0
+        if c['style']==w['style']: sc+=2
+        sc+=3*len(g0 & _grapes(c))
+        if w['country'] and c['country']==w['country']: sc+=2
+        if w['region'] and c['region'] and (w['region'] in c['region'] or c['region'] in w['region']): sc+=1.5
+        sc+=0.7*len(t0 & set((c.get('tags') or '').split()))
+        if c['now']: sc+=8
+        elif c.get('order') or c.get('eta'): sc+=1
+        b=BUYS.get(wine_key(c['ko'])) or {}
+        sc+=min(b.get('b90',0),24)/8+(1 if b.get('top') else 0)+(c.get('push') or 0)*0.8+(0.5 if c.get('img') else 0)
+        out.append((sc,c['ko'],c))
+    out.sort(key=lambda x:(-x[0],x[1]))
+    return [c for _,_,c in out[:n]]
+def _wa(t):
+    t=_re.sub(r'[^0-9A-Za-z가-힣]+$','',t or '')
+    if not t: return '와'
+    ch=t[-1]
+    if '가'<=ch<='힣': return '과' if (ord(ch)-0xAC00)%28 else '와'
+    return '과' if ch in '013678LMNRlmnr' else '와'
+def similar_html(rel,w):
+    S=similar_wines(w)
+    if not S: return ''
+    li=''
+    for c in S:
+        pic=(f'<img src="{rel}{c["img"]}" alt="{esc(c["ko"])} 바틀" loading="lazy" width="300" height="480">' if c.get('img') else HEART_SVG)
+        meta=' · '.join(x for x in (c['country'],c.get('grape')) if x)
+        st='<span class="wbadge now">지금 매장에</span>' if c['now'] else '<span class="wbadge order">주문 가능</span>' if c.get('order') else ''
+        li+=(f'<li><a href="{rel}{wine_path(c)}"><div class="wsimg{"" if c.get("img") else " none"}">{pic}</div>'
+             f'<div class="wsb">{st}<b>{esc(c["ko"])}</b>{f"<small>{esc(meta)}</small>" if meta else ""}</div></a></li>')
+    return f'<div class="wsim"><h2>비슷한 와인도 함께 보세요</h2><p class="note">{esc(w["ko"])}{_wa(w["ko"])} 비슷한 스타일로, 지금 매장에 있는 와인을 먼저 골랐어요.</p><ul>{li}</ul></div>'
 def page_wine(rel,w):
     where=' '.join(x for x in (w['country'],w['region']) if x)
     rows=''.join(f'<tr><th>{k}</th><td>{esc(v)}</td></tr>' for k,v in (('빈티지',w.get('vintage')),('나라·지역',where),('품종',w.get('grape')),('스타일',w.get('style'))) if v)
@@ -1829,6 +1875,7 @@ def page_wine(rel,w):
         {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 이후 가격은 달라질 수 있어요.</p>' if w.get('price') else ''}
       </div>
     </div>
+    {similar_html(rel,w)}
   </div>
 </section>"""
 def page_wines(rel):
@@ -2203,6 +2250,22 @@ def page_cart(rel):
 # 모으는 와인(회차)과 예약은 Supabase 에 있어요(docs/supabase-groupbuy.sql). 회차는 관리자 화면(/admin/ 4번)에서 열고 닫아서,
 # 이 화면의 와인 카드·병 수는 assets/together.js 가 그때그때 받아 그려요(다시 빌드할 필요 없음). 특가 숫자는 여기에도 없어요:
 # 정가만 보이고, 승인된 회원 브라우저만 ty_prices 에서 특가를 받아 채워요(assets/members.js fillPrices).
+def YK_FAQ(rel,closes):
+    """여경협 특가 자주 묻는 질문(12/16 도하가 답을 정해 줌)."""
+    c=esc(closes)
+    return [
+     ('카드로 결제할 수 있나요?','카드 결제는 매장에 오셔서 받아 가실 때만 돼요. 택배나 퀵으로 받으시면 계좌이체로 결제해 주세요. 주문을 접수하시면 확인 문자로 입금 계좌를 보내 드려요.'),
+     ('세금계산서나 현금영수증을 받을 수 있나요?','네, 세금계산서나 현금영수증 중 필요하신 것으로 발행해 드려요. 주문서 남기실 말에 어느 쪽인지 적어 주시면 확인 문자로 필요한 정보를 여쭤볼게요.'),
+     ('언제 받을 수 있나요?',f'주문은 {c}까지 모아서 발주한 뒤 순서대로 보내 드려요. 그 전에 받으셔야 하면 남기실 말에 받으실 날짜를 적어 주세요.'),
+     ('여러 곳으로 나눠 보낼 수 있나요?','네, 나눠 보내 드릴 수 있어요. 다만 무료배송은 한 곳으로 받으실 때만 해당되고, 나눠 보내면 받는 곳마다 택배비가 더해져요.'),
+     ('논알콜 칵테일도 6병에 들어가나요?','논알콜 칵테일은 따로 보내 드려서 와인 무료배송 병 수에는 들어가지 않아요. 대신 논알콜 칵테일은 한 병부터 무료배송이에요.'),
+     ('와인을 섞어서 12병이어도 10% 할인되나요?','네, 와인(무알콜 와인 포함)을 섞어서 한 번에 12병 이상이면 와인 금액에서 10%를 더 할인해 드려요.'),
+     (f'{c}이 지나서 주문해도 되나요?',f'특가와 무료배송은 {c}까지예요. 그 뒤에 주문하시면 할인이 끝나거나 무료배송 혜택이 적용되지 않을 수 있어요.'),
+     ('선물 포장도 되나요?','네, 선물 포장은 별도 비용이에요. 남기실 말에 적어 주시면 확인 문자로 금액을 알려 드려요.'),
+     ('퀵이나 제주도로도 보내 주시나요?','네, 보내 드려요. 무료배송은 택배 기준이라 퀵은 거리에 따라, 제주도·도서산간은 지역에 따라 추가 비용이 생길 수 있어요.'),
+     ('매장에서 받아 갈 수 있나요?','네, 성수동 땡큐와인 매장(성덕정길 109 2층)에서 받아 가실 수 있어요. 오시기 전에 연락 주시면 준비해 둘게요. 매장에서는 카드 결제도 돼요.'),
+     ('무알콜 와인은 알코올이 전혀 없나요?',f'무알콜·논알콜·비알콜이 어떻게 다른지, 어떻게 만드는지 블로그에 정리해 두었어요. <a href="{rel}posts/n224512403551/">논알콜 와인이란 글 보기 →</a> 디뱅 오리진 스파클링 이야기는 <a href="{rel}posts/n224478284928/">여기</a>에 있어요.'),
+    ]
 def page_yeokyung(rel):
     """여경협 송년회 와인 특가(12/16 도하): 특가 와인을 따로 보여 주고, 맨 아래 전체 와인 목록으로."""
     d=json.load(open(os.path.join(ROOT,'tools','yeokyung.json'),encoding='utf-8'))
@@ -2229,8 +2292,8 @@ def page_yeokyung(rel):
     <div class="head">
       <span class="kicker">한국여성경제인협회 서울지회 · 2026 송년회</span>
       <h1>송년회에서 함께 마신<br>와인을 다시 만나 보세요</h1>
-      <p>어디서 구할 수 있냐고 물어봐 주신 분들이 계셔서, 그날 마신 와인과 논알콜 칵테일을 특가로 준비했어요. 한 병부터 주문하실 수 있어요. 가입하지 않으셔도 돼요. 마음에 드는 와인을 담고 아래 주문서에 이름과 휴대폰 번호만 적어 보내 주시면, 확인 문자와 함께 입금 계좌를 안내해 드려요.</p>
-      <p class="ykship"><b>무료배송</b> 와인(무알콜 와인 포함)은 한 번에 6병 이상 주문하시면 택배로 무료로 보내 드리고, 12병 이상이면 10%를 더 할인해 드려요. 논알콜 칵테일은 한 병부터 무료배송이에요. 그보다 적으면 택배비 6,000원이 더해져요. 퀵으로 받으시거나 제주도·도서산간 지역이면 추가 비용이 생길 수 있고, 선물 포장은 별도 비용이에요. 와인은 6병·12병 단위 박스에 담아 택배로 보내 드려요. 주문은 {esc(d['closes'])}까지 모아서 그 뒤에 한꺼번에 보내 드려요. 그 전에 받으셔야 하면 남기실 말에 받으실 날짜를 적어 주세요.</p>
+      <p>어디서 구할 수 있냐고 물어봐 주신 분들이 계셔서, 그날 마신 와인과 논알콜 칵테일을 특가로 준비했어요. 한 병부터 주문하실 수 있어요. 마음에 드는 와인을 담고 아래 주문서에 이름과 휴대폰 번호만 적어 보내 주시면, 확인 문자와 함께 입금 계좌를 안내해 드려요.</p>
+      <p class="ykship"><b>무료배송</b> 와인(무알콜 와인 포함)은 한 번에 6병 이상 주문하시면 택배로 무료로 보내 드리고, 12병 이상이면 10%를 더 할인해 드려요. 무료배송은 한 곳으로 받으실 때만 해당돼요. 논알콜 칵테일은 따로 보내 드려서 와인 병 수에는 들어가지 않고, 한 병부터 무료배송이에요. 와인이 6병보다 적으면 택배비 6,000원이 더해져요. 퀵으로 받으시거나 제주도·도서산간 지역이면 추가 비용이 생길 수 있고, 선물 포장은 별도 비용이에요. 와인은 6병·12병 단위 박스에 담아 택배로 보내 드려요. 주문은 {esc(d['closes'])}까지 모아서 그 뒤에 한꺼번에 보내 드려요. 그 전에 받으셔야 하면 남기실 말에 받으실 날짜를 적어 주세요.</p>
     </div>
     <div class="ctas" style="margin-top:0"><a class="btn wine" href="#order">주문하기</a><a class="btn line" href="#contact" data-contact>카톡으로 주문하기</a></div>
     <div class="ykgal"><img src="{rel}assets/yeokyung/toast.webp" alt="송년회에서 와인으로 건배하는 모습" loading="lazy"><img src="{rel}assets/yeokyung/bellini.webp" alt="얼음에 담긴 소피 스프리츠 벨리니와 송년의 밤 초대장" loading="lazy"><img src="{rel}assets/yeokyung/charmois-sb.webp" alt="부 샤르무아 소비뇽 블랑-비오니에" loading="lazy"><img src="{rel}assets/yeokyung/charmois-pn.webp" alt="부 샤르무아 피노 누아" loading="lazy"><img src="{rel}assets/yeokyung/divin.webp" alt="디뱅 0.0 무알콜 스파클링" loading="lazy"><img src="{rel}assets/yeokyung/allkind.webp" alt="올카인드 논알콜 스피릿과 칵테일 믹스" loading="lazy"></div>
@@ -2239,7 +2302,7 @@ def page_yeokyung(rel):
 <section class="sec">
   <div class="wrap wide">
     {secs}
-    <p class="muted small ykn">특가는 {esc(d['closes'])}까지예요. 와인(무알콜 와인 포함)은 6병 이상 무료배송, 12병 이상이면 무료배송에 10% 추가 할인, 논알콜 칵테일은 한 병부터 무료배송이에요. 무료배송은 택배 기준이고, 그보다 적으면 택배비 6,000원이 더해져요. 퀵으로 받으시거나 제주도·도서산간 지역이면 추가 비용이 생길 수 있어요. 선물 포장은 별도 비용이에요. 매장에서 받아 가셔도 돼요. 가격은 부가세 포함이에요.</p>
+    <p class="muted small ykn">특가는 {esc(d['closes'])}까지예요. 와인(무알콜 와인 포함)은 6병 이상 무료배송, 12병 이상이면 무료배송에 10% 추가 할인, 논알콜 칵테일은 와인 병 수에 들어가지 않고 한 병부터 무료배송이에요. 무료배송은 한 곳으로 택배로 받으실 때 기준이고, 그보다 적으면 택배비 6,000원이 더해져요. 퀵으로 받으시거나 제주도·도서산간 지역이면 추가 비용이 생길 수 있어요. 선물 포장은 별도 비용이에요. 매장에서 받아 가셔도 돼요. 가격은 부가세 포함이에요.</p>
     <div class="ykorder" id="order" data-yk-order>
       <h2 class="ykh">주문서</h2>
       <div class="ykogrid">
@@ -2274,6 +2337,8 @@ def page_yeokyung(rel):
       </div>
     </div>
     <div class="ctas ykall"><a class="btn line" href="{rel}wines/">땡큐와인 전체 와인 리스트 보기</a></div>
+    <h2 class="ykh" id="faq">자주 묻는 질문</h2>
+    {faq_html(YK_FAQ(rel,d['closes']))}
   </div>
 </section>
 <div class="gsbar ykbar" data-yk-bar hidden><span data-yk-bar-t></span><a class="btn wine sm" href="#order">주문서로</a></div>

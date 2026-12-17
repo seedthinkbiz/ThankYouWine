@@ -3,11 +3,22 @@
  "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 네이버 새 글은 tools/import_naver_new.py가 3시간마다 사이트 글로 옮겨요.",
  "posts": [
   {
+   "logNo": "tw20261217top100",
+   "title": "요즘 많이 찾는 와인 100가지 | 샴페인·칠레·미국·뉴질랜드, 이름으로 많이 검색하는 와인 한눈에",
+   "path": "posts/most-searched-wines-100/",
+   "url": "https://thankyouwine.com/posts/most-searched-wines-100/",
+   "naver": "",
+   "date": "2026-12-17",
+   "category": "와인 소개",
+   "lead": "요즘 사람들이 가장 많이 검색하고 찾는 와인 100가지를 샴페인·모스카토·칠레·아르헨티나·미국·호주·뉴질랜드·프랑스·이탈리아·스페인·포트로 나눠 정리했어요. 이름을 누르면 땡큐와인 와인 페이지로 이동하고, 재고와 가격은 카톡으로 알려 드려요.",
+   "image": "assets/posts/tw20261217top100_0.jpg"
+  },
+  {
    "logNo": "tw20261215yearendwine",
    "title": "연말에 와인이 어울리는 이유 | 송년회·크리스마스, 왜 자꾸 와인 잔을 들게 될까",
    "path": "posts/why-wine-at-year-end/",
    "url": "https://thankyouwine.com/posts/why-wine-at-year-end/",
-   "naver": "",
+   "naver": "https://blog.naver.com/middaynight109/224519391192",
    "date": "2026-12-15",
    "category": "와인 이야기",
    "lead": "연말이면 왜 와인 잔을 들게 될까요? 빈티지에 담긴 한 해, 나눠 마시는 술, 축하의 기포까지 다섯 가지 이유와 프랑스·독일·스페인·영국의 연말 와인 이야기를 정리했어요.",
