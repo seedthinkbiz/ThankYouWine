@@ -2105,8 +2105,12 @@ def write_taste_share():
 # 회원은 코르크매치·비노나루와 같은 Supabase(카카오·구글). 구매 내역은 장부에서 관리자가 '연결'한 회원 것만 올라가요. 가격은 어디에도 없어요.
 import hashlib as _hashlib
 def wine_key(ko): return 'w'+_hashlib.md5(ko.encode('utf-8')).hexdigest()[:10]   # tools/ledger_export.py 와 같은 규칙
+def write_set_rules():
+    """2+1·1+1 행사(12/17 도하): set_n 병 단위로 담을 때만 회원 특가, 남는 병은 정가. 서버(api/submit.js)가 읽는 표."""
+    rules={wine_key(w['ko']):int(w['set_n']) for w in WINES if (w.get('set_n') or 0)>1}
+    open(os.path.join(SITEDIR,'api','_sets.json'),'w',encoding='utf-8').write(json.dumps(rules,ensure_ascii=False,sort_keys=True)+'\n')
 def wine_index_json():
-    idx={wine_key(w['ko']):{k:v for k,v in (('k',w['ko']),('i',w.get('img','')),('s',w['style']),('c',w['country']),('p',w.get('post','')),('l',w.get('list_price') or 0),('n',1 if w['now'] else 0),('u',wine_path(w)),('x',1 if w.get('special') else 0),('d',1 if w.get('disc') else 0)) if v} for w in WINES}
+    idx={wine_key(w['ko']):{k:v for k,v in (('k',w['ko']),('i',w.get('img','')),('s',w['style']),('c',w['country']),('p',w.get('post','')),('l',w.get('list_price') or 0),('n',1 if w['now'] else 0),('u',wine_path(w)),('x',1 if w.get('special') else 0),('d',1 if w.get('disc') else 0),('b',w.get('set_n') or 0)) if v} for w in WINES}
     return json.dumps(idx,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 KAKAO_BTN='<button class="btn social kakao" type="button" data-login-provider="kakao">카카오로 시작하기</button>'
 GOOGLE_BTN='<button class="btn social google" type="button" data-login-provider="google">구글로 시작하기</button>'
@@ -2867,3 +2871,4 @@ def _fixhref(href):
 if __name__=='__main__':
     import sys
     build(preview='--preview' in sys.argv)
+    if '--preview' not in sys.argv: write_set_rules()

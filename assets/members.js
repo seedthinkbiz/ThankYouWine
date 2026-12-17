@@ -134,13 +134,23 @@
     const won=n=>Number(n).toLocaleString('ko-KR')+'원';
     let PRICES=null, MEMBER='';   // MEMBER: ''(로그인 안 함) | 'wait'(승인 대기) | 'ok'
     const items=()=>Cart?Cart.get():[];
+    function lineTotal(it,r,w){   // 2+1·1+1 행사 와인은 세트 단위 병만 특가, 남는 병은 정가(서버 api/submit.js 와 같은 계산)
+      const p=+r.price, lp=+r.list_price||+w.l||p, b=+w.b||0;
+      if(b>1){ const inSet=Math.floor(it.n/b)*b; return inSet*p+(it.n-inSet)*lp; }
+      return p*it.n;
+    }
     function line(it){
       const w=WI[it.k]||{}, name=w.k||it.name||'와인';
       const pic=w.i?`<div class="wimg"><img src="${REL}${esc(w.i)}" alt="" loading="lazy" width="300" height="480"></div>`:`<div class="wimg none" aria-hidden="true">${$('.logo .mark')?$('.logo .mark').outerHTML:''}</div>`;
       const meta=[w.s,w.c].filter(Boolean).join(' · ');
       const r=PRICES&&PRICES[it.k];
       let price='';
-      if(r){ const p=+r.price, lp=+r.list_price||+w.l||0;
+      if(r){ const p=+r.price, lp=+r.list_price||+w.l||0, b=+w.b||0;
+        if(b>1){   // 2+1·1+1 행사(12/17 도하): b병 단위로 담을 때만 특가, 남는 병은 정가
+          const inSet=Math.floor(it.n/b)*b, rest=it.n-inSet, tag=`${b-1}+1`;
+          price=(lp>p?`<s class="wlist">${won(lp)}</s> `:'')+`<span class="wsale">${tag} 특가</span> <b>${won(p)}</b> <span class="muted small">(${b}병 단위로 담으면)</span>`+
+            `<br><span class="muted small">${inSet?`${inSet}병 특가 ${won(p*inSet)}`:''}${inSet&&rest?' + ':''}${rest?`${rest}병 정가 ${won((lp||p)*rest)}`:''} = ${won(lineTotal(it,r,w))}${rest?` · ${b-rest}병 더 담으면 모두 특가`:''}</span>`;
+        } else
         price=(lp>p?`<s class="wlist">${won(lp)}</s> `:'')+`<span class="wsale">특가</span> <b>${won(p)}</b>`+(it.n>1?` <span class="muted small">× ${it.n} = ${won(p*it.n)}</span>`:''); }
       else if(w.l) price=`<span class="muted">정가 ${won(w.l)}</span>`;
       else price=`<span class="muted">가격은 확인 후 안내</span>`;
@@ -161,7 +171,7 @@
       let h=`<div><span>모두</span><b>${v.length}종 · ${n}병</b></div>`;
       if(MEMBER==='ok'&&PRICES){
         const priced=v.filter(it=>PRICES[it.k]), rest=v.length-priced.length;
-        const tot=priced.reduce((a,it)=>a+(+PRICES[it.k].price)*it.n,0);
+        const tot=priced.reduce((a,it)=>a+lineTotal(it,PRICES[it.k],WI[it.k]||{}),0);
         if(priced.length) h+=`<div class="big"><span>회원 특가 합계${rest?` (${priced.length}종)`:''}</span><b>${won(tot)}</b></div>`;
         if(rest) h+=`<p class="muted small">${rest}종은 가격을 확인해서 연락드릴 때 알려 드려요.</p>`;
         h+=`<p class="muted small">특가는 수입사 가격에 따라 달라질 수 있어요. 확인 연락 때 최종 금액을 알려 드려요.</p>`;
