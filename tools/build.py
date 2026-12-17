@@ -1301,6 +1301,9 @@ def render_body(p,rel):
                 href=b['href']; m=_re.search(r'blog\.naver\.com/(?:PostView\.naver\?[^"]*logNo=|middaynight109/)(\d{9,})',href)
                 if m and m.group(1) in by_logno:
                     x=by_logno[m.group(1)]; out.append(f'<p class="plink"><a href="{rel}{x["path"]}">→ {esc(x["main"])}</a></p>')
+                elif href.startswith(BASE+'/'):   # 사이트 안 주소(와인 페이지 등)는 같은 창으로(12/17)
+                    lab=sanitize_text(b.get('label') or '')
+                    out.append(f'<p class="plink"><a href="{rel}{esc(href[len(BASE)+1:])}">{("→ "+esc(lab)) if lab else esc(href)}</a></p>')
                 else:
                     lab=sanitize_text(b.get('label') or '')
                     out.append(f'<p class="plink"><a href="{esc(href)}" target="_blank" rel="noopener">{("→ "+esc(lab)) if lab else esc(href)}</a></p>')
@@ -1660,7 +1663,7 @@ def preview_head_inline(html):
 
 
 # ---------------- 와인 목록 (2026-11-23 도하: 판매 중·판매했던 와인 전부, 검색, 가격은 문의) ----------------
-# 목록은 tools/wines.json 한 곳에서 고쳐요. now=true 면 '지금 매장에', order=true 면 '주문 가능'(수입사 주문), 아니면 '재입고 문의'. 가격 칸은 일부러 없어요.
+# 목록은 tools/wines.json 한 곳에서 고쳐요. now=true 면 '지금 매장에', order=true 면 '주문 가능'(수입사 주문), find=true 면 '구해 드려요'(많이 찾는 와인, 12/17), 아니면 '재입고 문의'. 가격 칸은 일부러 없어요.
 STYLE_ORDER=['레드','화이트','로제','스파클링','스위트','포트·셰리','무알콜','기타']
 def load_wines():
     fn=os.path.join(HERE,'wines.json')
@@ -1740,7 +1743,7 @@ def wine_card(rel,w):
     where=' '.join(x for x in (w['country'],w['region']) if x)
     meta=' · '.join(x for x in (w['vintage'],where,w['grape']) if x)
     hay=' '.join([w['ko'],w['en'],w['vintage'],w['country'],w['region'],w['grape'],w['style'],w.get('promo',''),search_extra(w)]).lower()
-    status=(f'<span class="wbadge now">지금 매장에{" · "+str(w["left"])+"병 남음" if w.get("left") else ""}</span>' if w['now'] else '<span class="wbadge">품절</span>' if w.get('soldout') else '<span class="wbadge disc">단종</span>' if w.get('disc') else f'<span class="wbadge order">{esc(w["eta"])} · 예약 가능</span>' if w.get('eta') else '<span class="wbadge order">주문 가능</span>' if w.get('order') else '<span class="wbadge">재입고 문의</span>')
+    status=(f'<span class="wbadge now">지금 매장에{" · "+str(w["left"])+"병 남음" if w.get("left") else ""}</span>' if w['now'] else '<span class="wbadge">품절</span>' if w.get('soldout') else '<span class="wbadge disc">단종</span>' if w.get('disc') else f'<span class="wbadge order">{esc(w["eta"])} · 예약 가능</span>' if w.get('eta') else '<span class="wbadge order">주문 가능</span>' if w.get('order') else '<span class="wbadge">구해 드려요</span>' if w.get('find') else '<span class="wbadge">재입고 문의</span>')
     purl=w.get('post') or ''
     post=(f'<a class="textlink" href="{purl}" target="_blank" rel="noopener">소개 글 →</a>' if purl.startswith('http')
           else f'<a class="textlink" href="{rel}{purl}">소개 글 →</a>' if purl else '')
@@ -1803,7 +1806,7 @@ def wine_desc(w):
     st=('성수동 땡큐와인 매장에 있어요'+(f"(지금 {w['left']}병 남았어요)" if w.get('left') else '')) if w['now'] else '지금은 품절이에요' if w.get('soldout') else '주문하면 받아 드려요'
     if not w.get('price'):
         head_=f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '')
-        st2=('성수동 땡큐와인 매장에 있어요'+(f"(지금 {w['left']}병 남았어요)" if w.get('left') else '')) if w['now'] else '지금은 품절이에요' if w.get('soldout') else '주문하면 받아 드려요' if w.get('order') else '다시 구해 드릴 수 있는지 알아봐 드려요'
+        st2=('성수동 땡큐와인 매장에 있어요'+(f"(지금 {w['left']}병 남았어요)" if w.get('left') else '')) if w['now'] else '지금은 품절이에요' if w.get('soldout') else '주문하면 받아 드려요' if w.get('order') else '구해 드릴 수 있는지 알아봐 드려요' if w.get('find') else '다시 구해 드릴 수 있는지 알아봐 드려요'
         return head_+f". 가격은 문의해 주세요. {st2}."
     return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + (f". 정가 {w['list_price']:,}원, 땡큐와인 특가는 로그인하면 보여요. {st}." if (w.get('list_price') or 0)>w['price'] else f". 땡큐와인 특가는 로그인하면 보여요. {st}.")
 def page_wine(rel,w):
@@ -1812,7 +1815,7 @@ def page_wine(rel,w):
     purl=w.get('post') or ''
     post=(f'<a class="textlink" href="{purl}" target="_blank" rel="noopener">소개 글 →</a>' if purl.startswith('http') else f'<a class="textlink" href="{rel}{purl}">소개 글 →</a>' if purl else '')
     pic=(f'<div class="wimg big"><img src="{rel}{w["img"]}" alt="{esc(w["ko"])} 바틀" width="300" height="480"></div>' if w.get('img') else f'<div class="wimg big none" aria-hidden="true">{HEART_SVG}</div>')
-    st=(f'<span class="wbadge now">지금 매장에{" · "+str(w["left"])+"병 남음" if w.get("left") else ""}</span>' if w['now'] else '<span class="wbadge">품절</span>' if w.get('soldout') else '<span class="wbadge disc">단종</span>' if w.get('disc') else f'<span class="wbadge order">{esc(w["eta"])} · 예약 가능</span>' if w.get('eta') else '<span class="wbadge order">주문 가능</span>' if (w.get('order') or w.get('price')) else '<span class="wbadge">재입고 문의</span>')
+    st=(f'<span class="wbadge now">지금 매장에{" · "+str(w["left"])+"병 남음" if w.get("left") else ""}</span>' if w['now'] else '<span class="wbadge">품절</span>' if w.get('soldout') else '<span class="wbadge disc">단종</span>' if w.get('disc') else f'<span class="wbadge order">{esc(w["eta"])} · 예약 가능</span>' if w.get('eta') else '<span class="wbadge order">주문 가능</span>' if (w.get('order') or w.get('price')) else '<span class="wbadge">구해 드려요</span>' if w.get('find') else '<span class="wbadge">재입고 문의</span>')
     ask='주문 문의' if w.get('price') else '가격 문의'
     return f"""
 <section class="sec tight" id="wine">

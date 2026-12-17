@@ -1,0 +1,707 @@
+{
+ "logNo": "tw20261217top100",
+ "native": true,
+ "url": "",
+ "title": "요즘 많이 찾는 와인 100가지｜샴페인·칠레·미국·뉴질랜드, 이름으로 많이 검색하는 와인 한눈에",
+ "desc": "",
+ "date": "2026. 12. 17.",
+ "category": "",
+ "tags": [
+  "인기와인",
+  "와인추천",
+  "와인선물",
+  "샴페인추천",
+  "칠레와인",
+  "미국와인",
+  "뉴질랜드소비뇽블랑",
+  "모스카토다스티",
+  "와인입문",
+  "땡큐와인"
+ ],
+ "blocks": [
+  {
+   "type": "img",
+   "src": "",
+   "alt": "몬테스 알파·모엣 샹동·클라우디 베이·돔 페리뇽·알마비바·케이머스 여섯 병과 '요즘 많이 찾는 와인 100' 제목 표지",
+   "file": "img/tw20261217top100_0.jpg"
+  },
+  {
+   "type": "p",
+   "text": "와인을 고를 때 많은 분들이 제일 먼저 하는 일이 와인 이름을 검색하는 거예요."
+  },
+  {
+   "type": "p",
+   "text": "선물할 와인, 모임에 가져갈 와인, 처음 마셔 볼 와인. 결국 검색창에 들어가는 이름은 생각보다 비슷하더라고요."
+  },
+  {
+   "type": "p",
+   "text": "그래서 **요즘 사람들이 가장 많이 찾는 와인 100가지**를 모아 땡큐와인 와인 목록에 모두 올려 두었어요. 온라인에서 많이 팔리고 후기가 많은 와인, 그리고 이름만으로 검색이 많은 유명 와인을 함께 골랐어요."
+  },
+  {
+   "type": "p",
+   "text": "순위가 아니라 종류와 나라별로 묶었어요. 와인 이름을 누르면 땡큐와인 홈페이지의 와인 페이지로 바로 이동해요."
+  },
+  {
+   "type": "p",
+   "text": "매장에 있는 와인도 있고, 수입사를 통해 구할 수 있는지 알아봐 드리는 와인도 있어요. 마음에 드는 와인이 있으면 이름만 카톡으로 보내 주세요. 재고와 가격을 1:1로 알려 드릴게요."
+  },
+  {
+   "type": "h2",
+   "text": "샴페인·스파클링: 축하 자리에 제일 먼저 찾는 이름"
+  },
+  {
+   "type": "img",
+   "src": "",
+   "alt": "모엣 샹동·뵈브 클리코·돔 페리뇽·파이퍼 하이직 샴페인 네 병",
+   "file": "img/tw20261217top100_1.jpg"
+  },
+  {
+   "type": "p",
+   "text": "생일, 승진, 송년회처럼 축하할 일이 있으면 가장 먼저 검색하는 와인이 샴페인이에요. 이름이 잘 알려진 샴페인 하우스의 기본 퀴베부터 특별한 날의 프레스티지 퀴베, 스페인 까바까지 묶었어요."
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/moet-chandon-imperial-brut/",
+   "label": "모엣 & 샹동 임페리얼 브뤼 · 프랑스 샹파뉴"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/moet-chandon-rose-imperial/",
+   "label": "모엣 샹동 로제 임페리얼 · 프랑스 샹파뉴 · 피노 누아·피노 뫼니에·샤르도네"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/veuve-clicquot-yellow-label-brut/",
+   "label": "뵈브 클리코 옐로우 라벨 · 프랑스 샹파뉴"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/dom-perignon-2017/",
+   "label": "돔 페리뇽 · 프랑스 샹파뉴"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/krug-grande-cuvee-173eme-edition/",
+   "label": "크룩 그랑 뀌베 173 에디션 · 프랑스 샹파뉴"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/armand-de-brignac-brut-gold/",
+   "label": "아르망 드 브리냑 브뤼 골드 · 프랑스 샹파뉴 · 샤르도네·피노 누아·피노 뫼니에"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/louis-roederer-cristal/",
+   "label": "루이 로드레 크리스탈 · 프랑스 샹파뉴 · 피노 누아·샤르도네"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/bollinger-special-cuvee/",
+   "label": "볼랭저 스페셜 퀴베 · 프랑스 샹파뉴 · 피노 누아·샤르도네·피노 뫼니에"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/taittinger-brut-reserve/",
+   "label": "떼땅져 브뤼 레제르브 · 프랑스 샹파뉴 · 샤르도네·피노 누아·피노 뫼니에"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/laurent-perrier-la-cuvee/",
+   "label": "로랑 페리에 라 퀴베 · 프랑스 샹파뉴 · 샤르도네·피노 누아·피노 뫼니에"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/piper-heidsieck-cuvee-brut/",
+   "label": "파이퍼 하이직 뀌베 브뤼 · 프랑스 샹파뉴"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/perrier-jouet-grand-brut/",
+   "label": "페리에 주에 그랑 브뤼 · 프랑스 샹파뉴 · 피노 누아·피노 뫼니에·샤르도네"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/pol-roger-brut-reserve/",
+   "label": "폴 로저 브뤼 레제르브 · 프랑스 샹파뉴 · 피노 누아·피노 뫼니에·샤르도네"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/billecart-salmon-brut-rose/",
+   "label": "빌까르 살몽 브뤼 로제 · 프랑스 샹파뉴 · 샤르도네·피노 누아·피노 뫼니에"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/bohigas-reserva-cava-brut/",
+   "label": "보히가스 리제르바 까바 브뤼 · 스페인 카탈루냐 · 마카베오·사렐로·파레야다"
+  },
+  {
+   "type": "h2",
+   "text": "모스카토: 달콤한 와인을 찾을 때"
+  },
+  {
+   "type": "p",
+   "text": "와인이 처음이거나 단 와인을 좋아하는 분들이 가장 많이 찾는 종류예요. 알코올이 낮고 살짝 기포가 있어 디저트나 과일과 잘 맞아요."
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/gancia-moscato-dasti/",
+   "label": "간치아 모스카토 다스티 · 이탈리아 피에몬테 · 모스카토"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/canti-moscato-dasti/",
+   "label": "칸티 모스카토 다스티 · 이탈리아 피에몬테 · 모스카토"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/boschi-dei-signori-moscato-dasti/",
+   "label": "보스키 델 시뇨리 모스카토 다스티 · 이탈리아 피에몬테 · 모스카토"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/rapel-carilisa-moscato-dasti/",
+   "label": "라펠 카릴리사 모스카토 다스티 · 이탈리아 피에몬테 · 모스카토"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/centorri-moscato-di-pavia-2025/",
+   "label": "첸토리 모스카토 디 파비아 · 이탈리아 롬바르디아 · 모스카토"
+  },
+  {
+   "type": "h2",
+   "text": "칠레: 처음 와인을 고를 때 가장 많이 검색하는 나라"
+  },
+  {
+   "type": "img",
+   "src": "",
+   "alt": "몬테스 알파·1865·클라우디 베이·러시안 잭·킴 크로포드 다섯 병",
+   "file": "img/tw20261217top100_2.jpg"
+  },
+  {
+   "type": "p",
+   "text": "한국에서 와인 하면 칠레를 먼저 떠올리는 분이 많아요. 부담 없는 데일리 와인부터 칠레를 대표하는 아이콘 와인까지 이름으로 찾는 와인이 특히 많아요."
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/montes-alpha-cabernet-sauvignon-2022/",
+   "label": "몬테스 알파 까베르네 소비뇽 · 칠레 콜차구아 밸리 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/montes-classic-series-cabernet-sauvignon/",
+   "label": "몬테스 클래식 시리즈 까베르네 소비뇽 · 칠레 콜차과 밸리 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/montes-alpha-m/",
+   "label": "몬테스 알파 엠 · 칠레 콜차과 밸리 · 까베르네 소비뇽 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/montes-purple-angel/",
+   "label": "몬테스 퍼플 엔젤 · 칠레 콜차과 밸리 · 카르메네르"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/san-pedro-1865-selected-vineyards-cabernet-sauvignon/",
+   "label": "1865 셀렉티드 빈야드 까베르네 소비뇽 · 칠레 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/concha-y-toro-casillero-del-diablo-cabernet-sauvignon/",
+   "label": "카시예로 델 디아블로 까베르네 소비뇽 · 칠레 센트럴 밸리 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/santa-rita-120-cabernet-sauvignon/",
+   "label": "산타 리타 120 까베르네 소비뇽 · 칠레 센트럴 밸리 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/baron-philippe-de-rothschild-escudo-rojo/",
+   "label": "에스쿠도 로호 · 칠레 마이포 밸리 · 레드 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/almaviva-2024/",
+   "label": "알마비바 · 칠레 마이포 푸엔테 알토 · 까베르네 소비뇽 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/concha-y-toro-don-melchor/",
+   "label": "돈 멜초 · 칠레 마이포 밸리 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/sena/",
+   "label": "세냐 · 칠레 아콩카과 밸리 · 레드 블렌드"
+  },
+  {
+   "type": "h2",
+   "text": "아르헨티나: 진한 레드를 원할 때 말벡"
+  },
+  {
+   "type": "p",
+   "text": "아르헨티나 멘도사의 말벡은 진한 색과 부드러운 과실감 덕분에 고기 요리와 함께 많이 찾는 레드예요."
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/trapiche-broquel-malbec/",
+   "label": "트라피체 브로켈 말벡 · 아르헨티나 멘도사 · 말벡"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/catena-malbec/",
+   "label": "까테나 말벡 · 아르헨티나 멘도사 · 말벡"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/el-enemigo-malbec/",
+   "label": "엘 에네미고 말벡 · 아르헨티나 멘도사 · 말벡"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/kaiken-ultra-malbec/",
+   "label": "카이켄 울트라 말벡 · 아르헨티나 멘도사 · 말벡"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/trapiche-iscay-malbec-cabernet-franc/",
+   "label": "트라피체 이스까이 말벡 까베르네 프랑 · 아르헨티나 멘도사 · 말벡·까베르네 프랑"
+  },
+  {
+   "type": "h2",
+   "text": "미국: 나파 밸리 까베르네부터 캘리포니아 데일리까지"
+  },
+  {
+   "type": "img",
+   "src": "",
+   "alt": "알마비바·케이머스·무똥 까데·첸토리 모스카토 네 병",
+   "file": "img/tw20261217top100_3.jpg"
+  },
+  {
+   "type": "p",
+   "text": "미국 와인은 진하고 풍성한 맛 덕분에 선물용으로 특히 많이 찾아요. 나파 밸리의 유명 와이너리와 편하게 마시기 좋은 캘리포니아 와인을 함께 모았어요."
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/robert-mondavi-napa-valley-cabernet-sauvignon/",
+   "label": "로버트 몬다비 나파 밸리 까베르네 소비뇽 · 미국 나파 밸리 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/woodbridge-by-robert-mondavi-cabernet-sauvignon/",
+   "label": "우드브릿지 바이 로버트 몬다비 까베르네 소비뇽 · 미국 캘리포니아 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/caymus-napa-valley-cabernet-sauvignon-2023/",
+   "label": "케이머스 나파 밸리 까베르네 소비뇽 · 미국 나파 밸리 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/silver-oak-alexander-valley-cabernet-sauvignon/",
+   "label": "실버 오크 알렉산더 밸리 까베르네 소비뇽 · 미국 소노마 알렉산더 밸리 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/joseph-phelps-insignia/",
+   "label": "조셉 펠프스 인시그니아 · 미국 나파 밸리 · 까베르네 소비뇽 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/jordan-alexander-valley-cabernet-sauvignon/",
+   "label": "조던 까베르네 소비뇽 · 미국 소노마 알렉산더 밸리 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/duckhorn-napa-valley-merlot/",
+   "label": "덕혼 나파 밸리 메를로 · 미국 나파 밸리 · 메를로"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/the-prisoner-red-blend/",
+   "label": "더 프리즈너 레드 블렌드 · 미국 나파 밸리 · 진판델 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/josh-cellars-cabernet-sauvignon/",
+   "label": "조쉬 셀라 까베르네 소비뇽 · 미국 캘리포니아 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/689-cellars-submission-cabernet-sauvignon/",
+   "label": "서브미션 까베르네 소비뇽 · 미국 캘리포니아 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/sexual-chocolate/",
+   "label": "섹슈얼 초콜릿 · 미국 캘리포니아 · 레드 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/meiomi-pinot-noir/",
+   "label": "메이오미 피노 누아 · 미국 캘리포니아 · 피노 누아"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/bread-butter-pinot-noir/",
+   "label": "브레드 앤 버터 피노 누아 · 미국 캘리포니아 · 피노 누아"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/bread-butter-chardonnay/",
+   "label": "브레드 앤 버터 샤르도네 · 미국 캘리포니아 · 샤르도네"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/far-niente-napa-valley-chardonnay/",
+   "label": "파 니엔테 나파 밸리 샤도네이 · 미국 캘리포니아 나파 밸리 · 샤도네이"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/kendall-jackson-vintners-reserve-chardonnay/",
+   "label": "켄달 잭슨 빈트너스 리저브 샤르도네 · 미국 캘리포니아 · 샤르도네"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/chateau-ste-michelle-columbia-valley-riesling/",
+   "label": "샤또 생 미셸 리슬링 · 미국 워싱턴 콜럼비아 밸리 · 리슬링"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/beringer-main-vine-white-zinfandel/",
+   "label": "베린저 화이트 진판델 · 미국 캘리포니아 · 진판델"
+  },
+  {
+   "type": "h2",
+   "text": "호주: 쉬라즈의 나라"
+  },
+  {
+   "type": "p",
+   "text": "호주는 진하고 스파이시한 쉬라즈로 잘 알려져 있어요. 마트에서 자주 보던 데일리 와인부터 호주를 대표하는 펜폴즈 그랜지까지 담았어요."
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/yellow-tail-shiraz/",
+   "label": "옐로우 테일 쉬라즈 · 호주 사우스 이스턴 오스트레일리아 · 쉬라즈"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/19-crimes-red-blend/",
+   "label": "19 크라임스 레드 블렌드 · 호주"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/wolf-blass-yellow-label-cabernet-sauvignon/",
+   "label": "울프 블라스 옐로우 라벨 까베르네 소비뇽 · 호주 사우스 오스트레일리아 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/barossa-ink-shiraz/",
+   "label": "바로사 잉크 쉬라즈 · 호주 바로사 밸리 · 쉬라즈"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/two-hands-angels-share-shiraz/",
+   "label": "투핸즈 엔젤스 쉐어 쉬라즈 · 호주 맥라렌 베일 · 쉬라즈"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/penfolds-bin-389-cabernet-shiraz/",
+   "label": "펜폴즈 빈 389 까베르네 쉬라즈 · 호주 사우스 오스트레일리아 · 까베르네 소비뇽·쉬라즈"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/penfolds-grange/",
+   "label": "펜폴즈 그랜지 · 호주 사우스 오스트레일리아 · 쉬라즈"
+  },
+  {
+   "type": "h2",
+   "text": "뉴질랜드: 상큼한 화이트는 말보로 소비뇽 블랑"
+  },
+  {
+   "type": "p",
+   "text": "화이트 와인 검색에서 빠지지 않는 곳이 뉴질랜드 말보로예요. 패션프루트·자몽 같은 상큼한 향이 또렷해서 해산물, 샐러드와 잘 어울려요."
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/cloudy-bay-sauvignon-blanc-2025/",
+   "label": "클라우디 베이 소비뇽 블랑 · 뉴질랜드 말버러 · 소비뇽 블랑"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/kim-crawford-sauvignon-blanc/",
+   "label": "킴 크로포드 소비뇽 블랑 · 뉴질랜드 말버러 · 소비뇽 블랑"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/oyster-bay-sauvignon-blanc/",
+   "label": "오이스터 베이 소비뇽 블랑 · 뉴질랜드 말보로 · 소비뇽 블랑"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/villa-maria-private-bin-sauvignon-blanc/",
+   "label": "빌라 마리아 프라이빗 빈 소비뇽 블랑 · 뉴질랜드 말보로 · 소비뇽 블랑"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/russian-jack-sauvignon-blanc-2025/",
+   "label": "러시안 잭 소비뇽 블랑 · 뉴질랜드 마틴버러 · 소비뇽 블랑"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/taka-sauvignon-blanc/",
+   "label": "타카 소비뇽 블랑 · 뉴질랜드 말보로 · 소비뇽 블랑"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/pa-road-marlborough-sauvignon-blanc/",
+   "label": "파 로드 말보로 소비뇽 블랑 · 뉴질랜드 말보로 · 소비뇽 블랑"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/stone-bay-sauvignon-blanc/",
+   "label": "스톤 베이 소비뇽 블랑 · 뉴질랜드 말보로 · 소비뇽 블랑"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/babich-black-label-marlborough-sauvignon-blanc/",
+   "label": "배비치 블랙 라벨 말보로 소비뇽 블랑 · 뉴질랜드 말보로 · 소비뇽 블랑"
+  },
+  {
+   "type": "h2",
+   "text": "프랑스: 보르도 그랑 크뤼부터 부르고뉴·론·프로방스까지"
+  },
+  {
+   "type": "p",
+   "text": "와인의 본고장답게 '한 번쯤 마셔 보고 싶은 와인'으로 가장 많이 검색되는 이름이 프랑스에 몰려 있어요. 보르도 1등급 샤또부터 편하게 마시는 데일리 와인까지 함께 담았어요."
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/chateau-margaux/",
+   "label": "샤또 마고 · 프랑스 보르도 마고 · 까베르네 소비뇽 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/chateau-mouton-rothschild/",
+   "label": "샤또 무똥 로칠드 · 프랑스 보르도 뽀이약 · 까베르네 소비뇽 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/chateau-lafite-rothschild/",
+   "label": "샤또 라피트 로칠드 · 프랑스 보르도 뽀이약 · 까베르네 소비뇽 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/chateau-latour/",
+   "label": "샤또 라뚜르 · 프랑스 보르도 뽀이약 · 까베르네 소비뇽 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/chateau-talbot-2023/",
+   "label": "샤또 딸보 · 프랑스 보르도 생쥘리앙"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/chateau-mont-perat-rouge/",
+   "label": "샤또 몽페라 루즈 · 프랑스 보르도 · 메를로 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/mouton-cadet-heritage-rouge-2022/",
+   "label": "무똥 까데 헤리티지 루즈 · 프랑스 보르도"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/louis-jadot-bourgogne-pinot-noir/",
+   "label": "루이 자도 부르고뉴 피노 누아 · 프랑스 부르고뉴 · 피노 누아"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/joseph-drouhin-laforet-bourgogne-pinot-noir/",
+   "label": "조셉 드루앵 라포레 부르고뉴 피노 누아 · 프랑스 부르고뉴 · 피노 누아"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/william-fevre-chablis/",
+   "label": "윌리엄 페브르 샤블리 · 프랑스 부르고뉴 샤블리 · 샤르도네"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/e-guigal-cotes-du-rhone-rouge/",
+   "label": "이 기갈 꼬뜨 뒤 론 루즈 · 프랑스 론 · 그르나슈·시라"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/chateau-desclans-whispering-angel/",
+   "label": "샤또 데스클랑 위스퍼링 엔젤 · 프랑스 프로방스 · 그르나슈 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/roche-mazet-cabernet-sauvignon/",
+   "label": "로쉐 마제 까베르네 소비뇽 · 프랑스 랑그독 · 까베르네 소비뇽"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/anciens-temps-cabernet-syrah/",
+   "label": "앙시앙 땅 까베르네 시라 · 프랑스 랑그독 · 까베르네 소비뇽·시라"
+  },
+  {
+   "type": "h2",
+   "text": "이탈리아·스페인: 슈퍼 투스칸과 리오하"
+  },
+  {
+   "type": "p",
+   "text": "이탈리아는 토스카나의 '슈퍼 투스칸'과 피에몬테 와인이, 스페인은 리오하와 리베라 델 두에로 와인이 많이 검색돼요. 말린 포도로 진하게 만든 아파시멘토 와인도 꾸준히 찾는 분이 많아요."
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/antinori-tignanello/",
+   "label": "티냐넬로 · 이탈리아 토스카나 · 산지오베제 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/sassicaia-2022/",
+   "label": "사시까이아 · 이탈리아 토스카나 볼게리 · 까베르네 소비뇽·까베르네 프랑"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/ornellaia/",
+   "label": "오르넬라이아 · 이탈리아 토스카나 볼게리 · 까베르네 소비뇽 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/castello-banfi-brunello-di-montalcino/",
+   "label": "반피 브루넬로 디 몬탈치노 · 이탈리아 토스카나 몬탈치노 · 산지오베제"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/antinori-santa-cristina-rosso/",
+   "label": "안티노리 산타 크리스티나 로쏘 · 이탈리아 토스카나 · 산지오베제 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/gaja-barbaresco/",
+   "label": "가야 바르바레스코 · 이탈리아 피에몬테 · 네비올로"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/gianni-gagliardo-villa-m-rosso/",
+   "label": "빌라 엠 로쏘 · 이탈리아 피에몬테 · 브라케토 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/passo-del-sud-appassimento/",
+   "label": "파쏘 델 써드 아파시멘토 · 이탈리아 풀리아 · 레드 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/piccini-ristretto/",
+   "label": "피치니 리스트레토 · 이탈리아 토스카나 · 산지오베제 블렌드"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/marques-de-riscal-reserva/",
+   "label": "마르께스 데 리스칼 레세르바 · 스페인 리오하 · 템프라니요"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/vega-sicilia-unico/",
+   "label": "베가 시칠리아 우니코 · 스페인 리베라 델 두에로 · 템프라니요"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/torres-sangre-de-toro/",
+   "label": "토레스 상그레 데 토로 · 스페인 카탈루냐 · 가르나차·카리녜나"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/mucho-mas-red/",
+   "label": "무초 마스 레드 · 스페인 스페인 · 템프라니요 블렌드"
+  },
+  {
+   "type": "h2",
+   "text": "독일 리슬링과 포트 와인"
+  },
+  {
+   "type": "p",
+   "text": "식사 뒤 한 잔으로 많이 찾는 포트 와인과, 산뜻한 단맛이 매력인 독일 리슬링이에요."
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/bex-riesling/",
+   "label": "벡스 리슬링 · 독일 나헤 · 리슬링"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/grahams-10-year-old-tawny-port/",
+   "label": "그라함 10년 토니 포트 · 포르투갈 도우루 · 포르투갈 토착 품종"
+  },
+  {
+   "type": "link",
+   "href": "https://thankyouwine.com/wines/kopke-fine-ruby-port/",
+   "label": "콥케 파인 루비 포트 · 포르투갈 도우루 · 포르투갈 토착 품종"
+  },
+  {
+   "type": "h2",
+   "text": "알고 마시면 더 재밌는 이야기"
+  },
+  {
+   "type": "p",
+   "text": "**몬테스 알파 라벨의 천사** 몬테스 와인 병마다 천사가 그려져 있죠. 공동 창립자 더글러스 머레이가 여러 번 위기를 넘기면서 자신을 지켜 주는 수호천사가 있다고 믿었고, 그 천사가 몬테스의 상징이 되었다고 해요."
+  },
+  {
+   "type": "p",
+   "text": "**1865라는 숫자** 1865는 와인을 만든 해가 아니라 산 페드로 와이너리가 문을 연 해예요. 그래서 빈티지가 바뀌어도 라벨 위 숫자는 늘 1865랍니다."
+  },
+  {
+   "type": "p",
+   "text": "**돔 페리뇽은 사람 이름** 17세기 프랑스 오빌레 수도원에서 와인을 돌보던 수도사 피에르 페리뇽의 이름에서 왔어요. '별을 마시고 있다'는 유명한 말도 그의 이야기로 전해지지만, 실제로는 훨씬 뒤에 생긴 이야기라고 해요."
+  },
+  {
+   "type": "p",
+   "text": "**19 크라임스의 19가지 죄** 18~19세기 영국에서 죄수를 호주로 보내던 19가지 죄목에서 이름을 따왔어요. 그래서 라벨에 실제 죄수들의 얼굴과 이야기가 담겨 있어요."
+  },
+  {
+   "type": "h2",
+   "text": "자주 묻는 질문"
+  },
+  {
+   "type": "p",
+   "text": "**Q. 이 100가지는 어떻게 골랐나요?**"
+  },
+  {
+   "type": "p",
+   "text": "A. 온라인에서 많이 팔리고 후기가 많은 와인과, 이름으로 검색이 많은 유명 와인을 모아 땡큐와인이 정리했어요. 순위가 아니라 종류와 나라별로 묶었어요."
+  },
+  {
+   "type": "p",
+   "text": "**Q. 여기 있는 와인은 모두 살 수 있나요?**"
+  },
+  {
+   "type": "p",
+   "text": "A. 성수동 땡큐와인 매장에 있는 와인도 있고, 수입사를 통해 구할 수 있는지 알아봐 드리는 와인도 있어요. 와인 페이지에서 '가격 문의'를 누르거나 카톡으로 이름을 보내 주세요."
+  },
+  {
+   "type": "p",
+   "text": "**Q. 처음 와인을 고르는 분께는 무엇이 좋을까요?**"
+  },
+  {
+   "type": "p",
+   "text": "A. 진한 레드가 좋으면 칠레 몬테스 알파나 1865, 상큼한 화이트가 좋으면 뉴질랜드 말보로 소비뇽 블랑, 달콤한 와인이 좋으면 모스카토 다스티부터 시작해 보세요."
+  },
+  {
+   "type": "p",
+   "text": "**Q. 선물용으로 많이 찾는 와인은요?**"
+  },
+  {
+   "type": "p",
+   "text": "A. 샴페인은 모엣 샹동·뵈브 클리코·돔 페리뇽, 레드는 알마비바·케이머스·나파 밸리 까베르네가 특히 많이 찾는 이름이에요. 받는 분 취향을 알려 주시면 함께 골라 드려요."
+  },
+  {
+   "type": "p",
+   "text": "마음에 드는 와인 이름을 카톡으로 보내 주세요. 땡큐와인이 재고와 가격을 확인해서 알려 드릴게요."
+  }
+ ]
+}
