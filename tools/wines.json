@@ -3075,11 +3075,10 @@
    "region": "마이포 푸엔테 알토",
    "grape": "까베르네 소비뇽 블렌드",
    "style": "레드",
-   "now": true,
+   "now": false,
    "post": "https://blog.naver.com/middaynight109/224484684995",
    "img": "assets/wines/we955fdbe.jpg",
    "tags": "f d M G",
-   "push": 3,
    "list_price": 399000,
    "rank": 17,
    "vivino": {
@@ -3087,7 +3086,8 @@
     "n": 56406,
     "url": "https://www.vivino.com/w/4086"
    },
-   "special": true
+   "special": true,
+   "soldout": true
   },
   {
    "ko": "인도미타 그란 레세르바 까베르네 소비뇽",
