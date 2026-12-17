@@ -1809,6 +1809,45 @@ def wine_desc(w):
         st2=('성수동 땡큐와인 매장에 있어요'+(f"(지금 {w['left']}병 남았어요)" if w.get('left') else '')) if w['now'] else '지금은 품절이에요' if w.get('soldout') else '주문하면 받아 드려요' if w.get('order') else '다시 구해 드릴 수 있는지 알아봐 드려요'
         return head_+f". 가격은 문의해 주세요. {st2}."
     return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + (f". 정가 {w['list_price']:,}원, 땡큐와인 특가는 로그인하면 보여요. {st}." if (w.get('list_price') or 0)>w['price'] else f". 땡큐와인 특가는 로그인하면 보여요. {st}.")
+def _grapes(w): return {g.strip() for g in _re.split(r'[·,/]| 블렌드',w.get('grape') or '') if g.strip()}
+_STYLE_NEAR={'스위트':{'스위트','스파클링'},'포트·셰리':{'포트·셰리','스위트'}}
+def similar_wines(w,n=4):
+    """비슷한 와인 추천(2026-12-17 도하: 와인 페이지에 비슷하거나 같이 많이 찾는 와인, 되도록 재고 있는 걸로).
+    같은 종류(레드·화이트…)만 고르고 품종·나라·지역·맛 태그가 겹칠수록 점수를 줘요. 지금 매장에 있는 와인을 크게 앞세우고, 많이 팔린 와인·밀어 주는 와인(push)을 그다음에."""
+    near=_STYLE_NEAR.get(w['style'],{w['style']}); g0=_grapes(w); t0=set((w.get('tags') or '').split())
+    out=[]
+    for c in WINES:
+        if c is w or c['ko']==w['ko'] or c.get('disc') or c.get('soldout') or c['style'] not in near: continue
+        sc=0.0
+        if c['style']==w['style']: sc+=2
+        sc+=3*len(g0 & _grapes(c))
+        if w['country'] and c['country']==w['country']: sc+=2
+        if w['region'] and c['region'] and (w['region'] in c['region'] or c['region'] in w['region']): sc+=1.5
+        sc+=0.7*len(t0 & set((c.get('tags') or '').split()))
+        if c['now']: sc+=8
+        elif c.get('order') or c.get('eta'): sc+=1
+        b=BUYS.get(wine_key(c['ko'])) or {}
+        sc+=min(b.get('b90',0),24)/8+(1 if b.get('top') else 0)+(c.get('push') or 0)*0.8+(0.5 if c.get('img') else 0)
+        out.append((sc,c['ko'],c))
+    out.sort(key=lambda x:(-x[0],x[1]))
+    return [c for _,_,c in out[:n]]
+def _wa(t):
+    t=_re.sub(r'[^0-9A-Za-z가-힣]+$','',t or '')
+    if not t: return '와'
+    ch=t[-1]
+    if '가'<=ch<='힣': return '과' if (ord(ch)-0xAC00)%28 else '와'
+    return '과' if ch in '013678LMNRlmnr' else '와'
+def similar_html(rel,w):
+    S=similar_wines(w)
+    if not S: return ''
+    li=''
+    for c in S:
+        pic=(f'<img src="{rel}{c["img"]}" alt="{esc(c["ko"])} 바틀" loading="lazy" width="300" height="480">' if c.get('img') else HEART_SVG)
+        meta=' · '.join(x for x in (c['country'],c.get('grape')) if x)
+        st='<span class="wbadge now">지금 매장에</span>' if c['now'] else '<span class="wbadge order">주문 가능</span>' if c.get('order') else ''
+        li+=(f'<li><a href="{rel}{wine_path(c)}"><div class="wsimg{"" if c.get("img") else " none"}">{pic}</div>'
+             f'<div class="wsb">{st}<b>{esc(c["ko"])}</b>{f"<small>{esc(meta)}</small>" if meta else ""}</div></a></li>')
+    return f'<div class="wsim"><h2>비슷한 와인도 함께 보세요</h2><p class="note">{esc(w["ko"])}{_wa(w["ko"])} 비슷한 스타일로, 지금 매장에 있는 와인을 먼저 골랐어요.</p><ul>{li}</ul></div>'
 def page_wine(rel,w):
     where=' '.join(x for x in (w['country'],w['region']) if x)
     rows=''.join(f'<tr><th>{k}</th><td>{esc(v)}</td></tr>' for k,v in (('빈티지',w.get('vintage')),('나라·지역',where),('품종',w.get('grape')),('스타일',w.get('style'))) if v)
@@ -1836,6 +1875,7 @@ def page_wine(rel,w):
         {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 이후 가격은 달라질 수 있어요.</p>' if w.get('price') else ''}
       </div>
     </div>
+    {similar_html(rel,w)}
   </div>
 </section>"""
 def page_wines(rel):
