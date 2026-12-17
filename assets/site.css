@@ -819,3 +819,188 @@ a.topt{text-decoration:none}
 @media(max-width:700px){.gaadd{grid-template-columns:1fr 1fr}}
 .gaedit{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed #e6e1dc}
 .gaedit .ctas{margin-top:0}
+
+/* ---------- 설·연말연초 선물세트 예약 (/giftset/, 2026-12-11) ---------- */
+.gsband{display:grid;gap:4px;margin-top:26px;padding:18px 22px;border-radius:var(--radius);background:var(--wine-soft);text-decoration:none;border:1px solid #ead3da}
+.gsband b{color:var(--wine);font-size:1.05rem}
+.gsband span{color:var(--ink);font-size:.95rem}
+.gsband:hover{border-color:var(--wine)}
+.gsnote{margin:-6px 0 18px}
+.gsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.gsgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.gsgrid{grid-template-columns:1fr}}
+.gs{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);scroll-margin-top:90px;transition:border-color .15s,box-shadow .15s}
+.gs.on{border-color:var(--wine);box-shadow:0 0 0 2px var(--wine-soft)}
+.gsimg{position:relative;background:var(--paper)}
+.gsimg img{width:100%;height:auto;aspect-ratio:5/4;object-fit:contain}
+.gspick{position:absolute;top:14px;left:14px;background:var(--wine);color:var(--on-wine);font-size:.8rem;font-weight:700;padding:4px 11px;border-radius:999px}
+.gsbody{display:grid;gap:10px;align-content:start;padding:18px 18px 20px}
+.gstier{font-size:.82rem;font-weight:700;color:var(--wine);letter-spacing:.02em}
+.gs h3{font-size:1.12rem;line-height:1.4}
+.gswines{list-style:none;padding:0;display:grid;gap:8px;font-size:.9rem;line-height:1.5}
+.gswines li{display:grid;gap:1px}
+.gswines li b{font-weight:600}
+.gswines li span{color:var(--muted);font-size:.84rem}
+.gswines .en{font-style:italic}
+.gsstory summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--wine)}
+.gsstory p{font-size:.88rem;line-height:1.6;margin-top:8px}
+.gsstory .sc{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+.gstags{display:flex;flex-wrap:wrap;gap:6px}
+.gstags span{font-size:.78rem;padding:3px 9px;border-radius:999px;background:var(--paper);color:var(--ink)}
+.gstags span.no{color:var(--muted)}
+.gsfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.gsprice{display:grid;gap:0}
+.gsprice span{font-size:.78rem;color:var(--muted)}
+.gsq{font-size:.8rem;font-weight:700;color:var(--wine);text-decoration:none;margin-top:2px}
+.gsq:hover{text-decoration:underline}
+.gsprice b{font-size:1.25rem;font-family:var(--serif)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.qty button{width:38px;height:40px;border:0;background:var(--bg);font:700 19px var(--sans);cursor:pointer;color:var(--ink)}
+.qty button:hover{background:var(--wine-soft);color:var(--wine)}
+.qty input{width:44px;height:40px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font:600 16px var(--sans);-moz-appearance:textfield;appearance:textfield;padding:0}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.gscases{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:24px;margin-top:30px}
+.gscase{margin:0;max-width:420px;flex:1 1 280px;text-align:center}
+.gscases .gscase:nth-child(2){max-width:300px}
+.gscase img{border-radius:14px;width:100%;height:auto}
+.gscase figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.gssum{margin-bottom:20px;padding:16px 18px;border-radius:14px;background:var(--paper)}
+.gssum ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px;font-size:.92rem}
+.gssum li{display:flex;justify-content:space-between;gap:12px}
+.gssum li span:last-child{flex:none;font-weight:600}
+.gstotal{border-top:1px solid var(--line);padding-top:10px;font-size:.98rem}
+.gstotal b{color:var(--wine);font-size:1.1rem}
+.gswarn{color:var(--wine);font-weight:600}
+.gsbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:0 8px 28px rgba(0,0,0,.22);font-weight:600;font-size:.95rem;max-width:calc(100vw - 24px)}
+body.gs-atform .gsbar{display:none}
+/* 가입 마무리: 휴대폰 번호·알게 된 경로 필수, 추천인 이벤트 (12/11) */
+.meform .req{font-style:normal;font-size:.78em;color:#7a1f33;font-weight:700;margin-left:2px}
+.finishnote{background:#f6f1ee;color:#7a1f33;padding:12px 14px;border-radius:12px;font-weight:700;margin:0 0 14px}
+.refevent{margin:10px 0 0;padding:10px 14px;border:1px dashed #c9a3ad;border-radius:12px;font-size:.92em;color:#5a1726}
+[data-me-page].finishing [data-me-wines],[data-me-page].finishing [data-me-wait],[data-me-page].finishing [data-me-prepaid],[data-me-page].finishing [data-me-saved-box]{display:none!important}
+[data-me-page].finishing .meform{margin-top:20px}
+.phonebar{background:#7a1f33;color:#fff;text-align:center;padding:10px 16px;font-size:.92em}
+.phonebar a{color:#fff;font-weight:700;text-decoration:underline;margin-left:6px}
+/* 공유·링크 복사 버튼: 앱(홈 화면에 추가)에서만 보여요 (2026-12-11) */
+.sharebtn{order:3;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;font:700 10px/1 var(--sans);padding:0}
+.sharebtn svg{width:21px;height:21px}
+.sharebtn:hover{background:var(--paper)}
+.sharebtn[hidden]{display:none}
+@media(max-width:1060px){.sharebtn{order:2}}
+.sharetoast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);max-width:min(92vw,420px);background:#1a1316;color:#fff;padding:12px 18px;border-radius:12px;font-size:.92rem;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;word-break:break-all}
+.sharetoast.on{opacity:1;transform:translate(-50%,0)}
+/* 여경협 송년회 특가 페이지 (/yeokyung/, 12/16) */
+.ykh{font-size:1.3rem;margin:34px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ykh:first-child{margin-top:0}
+.ykh span{font-size:.85rem;font-weight:600;color:var(--wine)}
+.ykgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:980px){.ykgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.ykgrid{grid-template-columns:1fr}}
+.ykc{display:flex;gap:14px;padding:14px;border:1px solid var(--line,#eadfd8);border-radius:14px;background:#fff}
+.ykimg{flex:0 0 76px;height:136px;display:flex;align-items:center;justify-content:center}
+.ykimg img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.ykb{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ykm{font-size:.78rem;color:var(--muted)}
+.ykb h3{font-size:1rem;margin:0;line-height:1.35}
+.ykb h3 a{color:inherit;text-decoration:none}
+.ykb p{margin:0;font-size:.86rem;line-height:1.5;color:var(--muted)}
+.ykb .ykp{margin-top:auto;font-size:1rem;color:var(--ink,#222)}
+.ykp s{color:var(--muted);font-size:.85rem;margin-right:4px}
+.ykp b{color:var(--wine)}
+.ykn{margin-top:22px}
+.ykall{margin-top:16px}
+.ykship{margin-top:12px;padding:10px 14px;border-radius:10px;background:#f7f1ec;color:var(--wine);font-size:.95rem}
+.ykship b{margin-right:6px}
+.ykgal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px}
+.ykgal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}
+@media(max-width:620px){.ykgal{grid-template-columns:repeat(2,1fr)}}
+.ykb .ykp{display:flex;align-items:center;justify-content:space-between;gap:8px}
+/* 여경협 특가 주문서 (12/16) */
+.ykorder{margin-top:44px;scroll-margin-top:80px}
+.ykogrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media (max-width:820px){.ykogrid{grid-template-columns:1fr}}
+.yklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.yklist li{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.yklist img{width:40px;height:66px;object-fit:contain;flex:none}
+.ykni{width:40px;height:66px;flex:none;background:var(--bg);border-radius:6px}
+.ykli{flex:1;min-width:0}.ykli b{display:block;font-size:.95rem;line-height:1.35;margin-bottom:6px}
+.ykrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ykrow .qty button{width:32px;height:34px;font-size:17px}.ykrow .qty input{width:38px;height:34px;font-size:15px}
+.ykamt{font-weight:700;margin-left:auto}
+.yksum{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--wine-soft);display:grid;gap:6px}
+.yksum>div{display:flex;justify-content:space-between;gap:10px}
+.yksum .big{font-size:1.12rem;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.yksum .big b{color:var(--wine)}
+.yksum .ykdisc b{color:var(--wine)}
+.yksum p{margin:0}
+body.yk-atform .ykbar{display:none}
+/* ── 홈 구매 전환(2026-12-16): 지금 진행 중·추천 와인·바로가기·모바일 아래 고정 바 ── */
+.hbuy{padding-block:56px 36px}
+.hbuy .herogrid{align-items:center}
+.hnows{display:grid;gap:10px}
+.hnow-h{margin:0 0 2px;font:700 13px var(--sans);letter-spacing:.08em;color:var(--wine)}
+.hnow{display:grid;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;position:relative}
+.hnow:hover{border-color:var(--wine)}
+.hnow .hk{font:700 12px var(--sans);color:var(--wine)}
+.hnow b{font-size:1.05rem}
+.hnow .hd{color:var(--muted);font-size:.92rem}
+.hnow .more{position:absolute;right:16px;top:14px;color:var(--wine);font-size:.9rem}
+.hpicks{grid-template-columns:repeat(4,1fr)}
+.hpicks .wine{flex-direction:column;padding:12px}
+.hpicks .wimg{width:100%;height:190px;display:flex;justify-content:center}
+.hpicks .wimg img{height:100%;width:auto;object-fit:contain}
+.hpicks .wen,.hpicks .wviv{display:none}
+.hcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hcuts .chip{text-decoration:none}
+.hcuts .chip.strong{border-color:var(--wine);color:var(--wine);font-weight:700}
+.mbar{display:none}
+@media(max-width:1100px){.hpicks{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+  .hbuy{padding-block:36px 24px}
+  .hpicks{grid-template-columns:repeat(2,1fr);gap:10px}
+  .hpicks .wimg{height:150px}
+  .hpicks .wmeta,.hpicks .wbuys{font-size:.82rem}
+  .mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+  .mbar .btn{flex:1;justify-content:center;text-align:center}
+  .mbar [data-cart-n]{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:#fff;color:var(--wine);font-size:12px;line-height:20px}
+  body:has(.mbar){padding-bottom:76px}
+}
+@media(max-width:760px){
+  .hbuy .herogrid{gap:18px}
+  .hbuy .ctas .btn.line{display:none}
+  .hnows{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px}
+  .hnow-h{display:none}
+  .hnow{flex:0 0 62%;scroll-snap-align:start;padding:12px 14px}
+  .hnow .hd,.hnow .more{display:none}
+  .hnow b{font-size:.98rem}
+}
+.hpicks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hpicks .wine,.hpicks .wbody{min-width:0}
+@media(max-width:1100px){.hpicks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  .hpicks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hpicks .wine{padding:10px}
+  .hpicks .wtop{flex-wrap:wrap;gap:4px}
+  .hpicks .hbs,.hpicks .wsave,.hpicks .wacts .textlink,.hpicks .wacts .btn.line{display:none}
+  .hpicks h3{font-size:.98rem}
+  .hpicks .wacts .cartadd{width:100%}
+  .hpicks .wprice{font-size:.85rem}
+}
+.cartjoin{margin-top:14px;padding:16px 18px;border:1px solid var(--wine);border-radius:14px;background:var(--wine-soft)}
+.cartjoin b{display:block;color:var(--wine);font-size:1.02rem}
+.cartjoin p{margin:6px 0 10px;color:var(--muted);font-size:.93rem}
+.cartjoin .ctas{margin-top:0;display:flex;flex-wrap:wrap;gap:8px}
+/* 비슷한 와인 추천(12/17) */
+.wsim{margin-top:44px;border-top:1px solid var(--rule,#e6e1e4);padding-top:28px}
+.wsim h2{font-size:1.25rem;margin:0 0 6px}
+.wsim ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.wsim li a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;border:1px solid var(--rule,#e6e1e4);border-radius:14px;padding:12px;background:#fff}
+.wsim li a:hover{border-color:#7a1f33}
+.wsimg{height:150px;display:flex;align-items:center;justify-content:center}
+.wsimg img{height:150px;width:auto;object-fit:contain}
+.wsimg.none .mark{width:30px;height:40px;opacity:.28}
+.wsb{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.wsb b{font-size:.95rem;line-height:1.35;word-break:keep-all}
+.wsb small{color:#7b7582;font-size:.8rem}
+.wsb .wbadge{align-self:flex-start}
+@media (max-width:640px){.wsim ul{grid-template-columns:repeat(2,1fr)}}

@@ -18,6 +18,9 @@ create table if not exists public.ty_profiles (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+-- 2026-12-11: 알게 된 경로·추천인(가입 때 받음, 추천인은 '이름 · 휴대폰 뒷 4자리')
+alter table public.ty_profiles add column if not exists source text not null default '' check (char_length(source) <= 40);
+alter table public.ty_profiles add column if not exists referrer text not null default '' check (char_length(referrer) <= 60);
 alter table public.ty_profiles enable row level security;
 drop policy if exists ty_profiles_own on public.ty_profiles;
 create policy ty_profiles_own on public.ty_profiles for all to authenticated

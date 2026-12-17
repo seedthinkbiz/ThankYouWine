@@ -1,7 +1,205 @@
 {
  "updated": "2026-11-03",
- "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 사이트는 이 목록을 HTML에 미리 넣고, /api/posts(네이버 RSS)로 아직 사이트에 없는 새 글만 덧붙여요.",
+ "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 네이버 새 글은 tools/import_naver_new.py가 3시간마다 사이트 글로 옮겨요.",
  "posts": [
+  {
+   "logNo": "tw20261217top100",
+   "title": "요즘 많이 찾는 와인 100가지 | 샴페인·칠레·미국·뉴질랜드, 이름으로 많이 검색하는 와인 한눈에",
+   "path": "posts/most-searched-wines-100/",
+   "url": "https://thankyouwine.com/posts/most-searched-wines-100/",
+   "naver": "",
+   "date": "2026-12-17",
+   "category": "와인 소개",
+   "lead": "요즘 사람들이 가장 많이 검색하고 찾는 와인 100가지를 샴페인·모스카토·칠레·아르헨티나·미국·호주·뉴질랜드·프랑스·이탈리아·스페인·포트로 나눠 정리했어요. 이름을 누르면 땡큐와인 와인 페이지로 이동하고, 재고와 가격은 카톡으로 알려 드려요.",
+   "image": "assets/posts/tw20261217top100_0.jpg"
+  },
+  {
+   "logNo": "tw20261215yearendwine",
+   "title": "연말에 와인이 어울리는 이유 | 송년회·크리스마스, 왜 자꾸 와인 잔을 들게 될까",
+   "path": "posts/why-wine-at-year-end/",
+   "url": "https://thankyouwine.com/posts/why-wine-at-year-end/",
+   "naver": "https://blog.naver.com/middaynight109/224519391192",
+   "date": "2026-12-15",
+   "category": "와인 이야기",
+   "lead": "연말이면 왜 와인 잔을 들게 될까요? 빈티지에 담긴 한 해, 나눠 마시는 술, 축하의 기포까지 다섯 가지 이유와 프랑스·독일·스페인·영국의 연말 와인 이야기를 정리했어요.",
+   "image": "assets/posts/tw20261215yearendwine_0.jpg"
+  },
+  {
+   "logNo": "224512625182",
+   "title": "땡큐와인 추천인 이벤트 | 지인 소개하고 선불권 받는 방법",
+   "path": "posts/n224512625182/",
+   "url": "https://thankyouwine.com/posts/n224512625182/",
+   "naver": "https://blog.naver.com/middaynight109/224512625182",
+   "date": "2026-12-11",
+   "category": "와인 소개",
+   "lead": "땡큐와인을 주변에 소개해 주시는 분들께 작은 고마움을 전하려고 추천인 이벤트를 시작해요.",
+   "image": "assets/posts/224512625182_1.jpg"
+  },
+  {
+   "logNo": "224512404145",
+   "title": "2027 설 와인 선물세트 예약 | 오버추어부터 2병 세트까지 27종",
+   "path": "posts/n224512404145/",
+   "url": "https://thankyouwine.com/posts/n224512404145/",
+   "naver": "https://blog.naver.com/middaynight109/224512404145",
+   "date": "2026-12-11",
+   "category": "모임·선물",
+   "lead": "설 선물, 올해는 뭘 드릴지 벌써 고민되시죠?",
+   "image": "assets/posts/224512404145_1.jpg"
+  },
+  {
+   "logNo": "224512403551",
+   "title": "논알콜 와인이란 | 무알콜·비알콜 차이와 만드는 법, 디뱅·볼레로 알아보기",
+   "path": "posts/n224512403551/",
+   "url": "https://thankyouwine.com/posts/n224512403551/",
+   "naver": "https://blog.naver.com/middaynight109/224512403551",
+   "date": "2026-12-11",
+   "category": "와인 소개",
+   "lead": "논알콜 와인이란은 좋은 논알콜 와인은 ‘와인을 먼저 만든 뒤 알코올만 빼낸’ 와인이에요.",
+   "image": "assets/posts/224512403551_1.jpg"
+  },
+  {
+   "logNo": "224487662775",
+   "title": "와인 페어링 기본 원칙 | 고기엔 레드? 이제 그만, 맛별로 보는 와인과 음식 궁합",
+   "path": "posts/n224487662775/",
+   "url": "https://thankyouwine.com/posts/n224487662775/",
+   "naver": "https://blog.naver.com/middaynight109/224487662775",
+   "date": "2026-12-11",
+   "category": "와인 소개",
+   "lead": "와인을 잘 모르는 분도 한 번쯤 들어 본 공식이죠. 틀린 말은 아니지만, 요즘처럼 요리가 다양한 시대엔 이것만으로는 부족합니다.",
+   "image": "assets/posts/224487662775_1.jpg"
+  },
+  {
+   "logNo": "tw20261210wine100k",
+   "title": "10만원대 와인 추천 | 연말 선물로 좋은 샴페인·화이트·레드 네 가지",
+   "path": "posts/wine-gift-100k/",
+   "url": "https://thankyouwine.com/posts/wine-gift-100k/",
+   "naver": "https://blog.naver.com/middaynight109/224512403882",
+   "date": "2026-12-10",
+   "category": "모임·선물",
+   "lead": "연말 선물하기 좋은 와인 네 가지(마리 드메 뀌베 19세기 샴페인, 샤또 페이라솔 화이트·레드, 벨 글로스 클라크 앤 텔레폰 피노 누아)를 짧게 소개하고, 받는 분 취향에 맞춰 고르는 법을 알려 드려요.",
+   "image": "assets/posts/tw20261210wine100k_0.jpg"
+  },
+  {
+   "logNo": "tw20261207awtsummit",
+   "title": "2026 아시아와인트로피 써밋 | 메달 받은 헝가리 와인부터 한국 청수 와인까지",
+   "path": "posts/asia-wine-trophy-summit-2026/",
+   "url": "https://thankyouwine.com/posts/asia-wine-trophy-summit-2026/",
+   "naver": "",
+   "date": "2026-12-10",
+   "category": "와인 이야기",
+   "lead": "12월 7일 2026 아시아와인트로피 써밋에서 만난 메달 와인을 정리했어요. 헝가리 사우스카·줄리엣 빅토르·보이키, 알자스, 뉴질랜드 이사벨 이스테이트, 한국 청수 그랑 코토와 시상식 소식까지 담았어요.",
+   "image": "assets/posts/tw20261207awtsummit_0.jpg"
+  },
+  {
+   "logNo": "224487667869",
+   "title": "해리스 파커 샤르도네 | 풍성한 캘리포니아 샤르도네 추천, 파인애플과 바닐라의 화이트",
+   "path": "posts/n224487667869/",
+   "url": "https://thankyouwine.com/posts/n224487667869/",
+   "naver": "https://blog.naver.com/middaynight109/224487667869",
+   "date": "2026-12-10",
+   "category": "와인 소개",
+   "lead": "같은 샤르도네라도 어디서 왔느냐에 따라 맛이 완전히 달라집니다.",
+   "image": "assets/posts/224487667869_1.jpg"
+  },
+  {
+   "logNo": "224487662394",
+   "title": "샴페인과 스파클링 차이 | 브뤼 뜻, 당도 7단계, 까바·프로세코·크레망까지 한 번에",
+   "path": "posts/n224487662394/",
+   "url": "https://thankyouwine.com/posts/n224487662394/",
+   "naver": "https://blog.naver.com/middaynight109/224487662394",
+   "date": "2026-12-09",
+   "category": "와인 소개",
+   "lead": "연말이 다가오면 가장 많이 찾게 되는 와인, 스파클링.",
+   "image": "assets/posts/224487662394_1.jpg"
+  },
+  {
+   "logNo": "224487667491",
+   "title": "피타스 샤르도네 | 오크 없는 이탈리아 샤르도네 추천, 부드럽고 균형 잡힌 프리울리 화이트",
+   "path": "posts/n224487667491/",
+   "url": "https://thankyouwine.com/posts/n224487667491/",
+   "naver": "https://blog.naver.com/middaynight109/224487667491",
+   "date": "2026-12-08",
+   "category": "와인 소개",
+   "lead": "샤르도네라고 하면 버터와 바닐라 향이 진한 와인을 떠올리는 분이 많습니다.",
+   "image": "assets/posts/224487667491_1.jpg"
+  },
+  {
+   "logNo": "224487662026",
+   "title": "뱅쇼 만들기와 와인 칵테일 | 남은 와인으로 만드는 상그리아·키르·미모사까지",
+   "path": "posts/n224487662026/",
+   "url": "https://thankyouwine.com/posts/n224487662026/",
+   "naver": "https://blog.naver.com/middaynight109/224487662026",
+   "date": "2026-12-07",
+   "category": "와인 소개",
+   "lead": "찬바람이 불면 생각나는 따뜻한 와인, 뱅쇼.",
+   "image": "assets/posts/224487662026_1.jpg"
+  },
+  {
+   "logNo": "224487667165",
+   "title": "해리스 파커 피노 누아 | 엑스포 판매 1위, 가볍고 부드러운 캘리포니아 피노누아 추천",
+   "path": "posts/n224487667165/",
+   "url": "https://thankyouwine.com/posts/n224487667165/",
+   "naver": "https://blog.naver.com/middaynight109/224487667165",
+   "date": "2026-12-06",
+   "category": "와인 소개",
+   "lead": "지난 11월 6일부터 8일까지 대전 DCC에서 열린 2026 대전국제와인엑스포, 땡큐와인은 초이스 트레이딩 G03 부스에서 사흘 동안 손님들을 만났습니다.",
+   "image": "assets/posts/224487667165_1.jpg"
+  },
+  {
+   "logNo": "224487661599",
+   "title": "와인 상식 오해 7가지 | 오래될수록 좋다? 코르크가 숨 쉰다? 와인의 눈물은 좋은 와인?",
+   "path": "posts/n224487661599/",
+   "url": "https://thankyouwine.com/posts/n224487661599/",
+   "naver": "https://blog.naver.com/middaynight109/224487661599",
+   "date": "2026-12-05",
+   "category": "와인 소개",
+   "lead": "와인을 마시다 보면 꼭 한 번씩 듣게 되는 말들이 있습니다.",
+   "image": "assets/posts/224487661599_1.jpg"
+  },
+  {
+   "logNo": "224487658847",
+   "title": "무똥까데 헤리티지 2022 추천 | ‘막내 와인’에서 시작된 로칠드 가문의 부드러운 보르도",
+   "path": "posts/n224487658847/",
+   "url": "https://thankyouwine.com/posts/n224487658847/",
+   "naver": "https://blog.naver.com/middaynight109/224487658847",
+   "date": "2026-12-04",
+   "category": "와인 소개",
+   "lead": "무똥까데 헤리티지 2022 추천은 보르도 1등급 샤토 무똥 로칠드를 이끈 가문이 만드는 보르도 레드예요.",
+   "image": "assets/posts/224487658847_1.jpg"
+  },
+  {
+   "logNo": "224487658431",
+   "title": "샤또 블랑숑 2020 | 생떼밀리옹 옆 로마인의 마을에서 온 보르도 메를로",
+   "path": "posts/n224487658431/",
+   "url": "https://thankyouwine.com/posts/n224487658431/",
+   "naver": "https://blog.naver.com/middaynight109/224487658431",
+   "date": "2026-12-03",
+   "category": "와인 소개",
+   "lead": "샤또 블랑숑 2020은 생떼밀리옹 바로 옆 위성 산지에서, 좋은 빈티지 2020으로 만나는 메를로 중심 보르도예요.",
+   "image": "assets/posts/224487658431_1.jpg"
+  },
+  {
+   "logNo": "224487658076",
+   "title": "클라우디베이 펠로러스 | 샴페인 방식으로 만든 뉴질랜드 스파클링, 이름은 돌고래에서?",
+   "path": "posts/n224487658076/",
+   "url": "https://thankyouwine.com/posts/n224487658076/",
+   "naver": "https://blog.naver.com/middaynight109/224487658076",
+   "date": "2026-12-02",
+   "category": "와인 소개",
+   "lead": "클라우디베이 펠로러스는 소비뇽 블랑 명가가 샴페인과 같은 전통 방식으로 만든 말보로 스파클링이에요.",
+   "image": "assets/posts/224487658076_1.jpg"
+  },
+  {
+   "logNo": "224487661229",
+   "title": "오픈식 선물 와인 20병 | 부 샤르무아 화이트·페어허즈 레드로 준비한 개업 감사 선물",
+   "path": "posts/n224487661229/",
+   "url": "https://thankyouwine.com/posts/n224487661229/",
+   "naver": "https://blog.naver.com/middaynight109/224487661229",
+   "date": "2026-12-01",
+   "category": "모임·선물",
+   "lead": "가게 문을 처음 여는 날, 와 주신 분들께 무엇을 들려 보내면 좋을까요?",
+   "image": "assets/posts/224487661229_1.jpg"
+  },
   {
    "logNo": "tw20261130app",
    "title": "땡큐와인 홈페이지를 열고, 앱 알림을 시작했어요 | 홈 화면에 추가하고 특가·신규 입고 소식 받는 방법",
@@ -12,6 +210,17 @@
    "category": "땡큐와인 소식",
    "lead": "땡큐와인 홈페이지를 열고 앱 알림을 시작했어요. 홈 화면에 추가하면 앱처럼 열리고, 알림을 켜 두면 특가·신규 입고 소식을 먼저 받아요. 갤럭시·아이폰 설치 방법을 정리했어요.",
    "image": "assets/posts/tw20261130app_1.jpg"
+  },
+  {
+   "logNo": "224487657700",
+   "title": "스타즈 오가닉 까바 | 음악 축제의 별을 담은 유기농 스페인 스파클링, 다들 왜 좋아할까?",
+   "path": "posts/n224487657700/",
+   "url": "https://thankyouwine.com/posts/n224487657700/",
+   "naver": "https://blog.naver.com/middaynight109/224487657700",
+   "date": "2026-11-30",
+   "category": "와인 소개",
+   "lead": "스타즈 오가닉 까바는 유기농 포도로 만들고 빈티지까지 표기한 페렐라다의 전통 방식 까바예요.",
+   "image": "assets/posts/224487657700_1.jpg"
   },
   {
    "logNo": "tw20261129winehum",
@@ -36,6 +245,39 @@
    "image": "assets/posts/224390812828_9.jpg"
   },
   {
+   "logNo": "224487657273",
+   "title": "샤또 록 드 캉달 2020 추천 | 연말 선물 보르도 레드, 이름에 숨은 영국 왕가 이야기",
+   "path": "posts/n224487657273/",
+   "url": "https://thankyouwine.com/posts/n224487657273/",
+   "naver": "https://blog.naver.com/middaynight109/224487657273",
+   "date": "2026-11-29",
+   "category": "모임·선물",
+   "lead": "샤또 록 드 캉달 2020 추천은 명성 높은 이웃들과 같은 언덕을 나눠 쓰는 생떼밀리옹 동쪽 끝의 작은 샤또예요.",
+   "image": "assets/posts/224487657273_1.jpg"
+  },
+  {
+   "logNo": "224487656932",
+   "title": "샤또 라 피루엣뜨 | 메독 크뤼 부르주아 보르도 레드 추천, 말을 사랑한 가족의 정석 와인",
+   "path": "posts/n224487656932/",
+   "url": "https://thankyouwine.com/posts/n224487656932/",
+   "naver": "https://blog.naver.com/middaynight109/224487656932",
+   "date": "2026-11-28",
+   "category": "와인 소개",
+   "lead": "샤또 라 피루엣뜨는 자갈 토양 + 까베르네 쇼비뇽 중심 블렌딩 + 오크 숙성이라는 메독 레드의 기본 공식을 충실하게 따르는 와인이에요.",
+   "image": "assets/posts/224487656932_1.jpg"
+  },
+  {
+   "logNo": "224487656545",
+   "title": "모엣 샹동 연말 에디션 | 레드 패키지의 엔드 오브 이어 한정판 샴페인",
+   "path": "posts/n224487656545/",
+   "url": "https://thankyouwine.com/posts/n224487656545/",
+   "naver": "https://blog.naver.com/middaynight109/224487656545",
+   "date": "2026-11-27",
+   "category": "모임·선물",
+   "lead": "연말이 되면 꼭 찾으시는 샴페인이 있어요. 모엣 샹동 임페리얼, 그중에서도 연말에만 나오는 빨간 옷을 입은 한정판이에요.",
+   "image": "assets/posts/224487656545_1.jpg"
+  },
+  {
    "logNo": "tw20261126awt",
    "title": "2026 아시아와인트로피, 이번 대회에서 눈에 띈 와인들 | 조지아 크베브리의 약진, 그리고 메달 받은 한국 와인",
    "path": "posts/asia-wine-trophy-2026-results/",
@@ -45,6 +287,39 @@
    "category": "와인 소개",
    "lead": "2026 아시아와인트로피에서 그랑골드를 받은 와인, 줄줄이 메달을 받은 조지아 크베브리 와인, 그리고 메달을 받은 한국 와이너리를 정리했어요. 12월 7일 업계 대상 써밋 안내도 함께 담았어요.",
    "image": "assets/posts/tw20261126awt_1.jpg"
+  },
+  {
+   "logNo": "224489148568",
+   "title": "르 물랑 로즈 드 말에스까스 2020 | 조금 기다리면 더 맛있어지는 오메독 보르도 레드",
+   "path": "posts/n224489148568/",
+   "url": "https://thankyouwine.com/posts/n224489148568/",
+   "naver": "https://blog.naver.com/middaynight109/224489148568",
+   "date": "2026-11-26",
+   "category": "와인 소개",
+   "lead": "르 물랑 로즈 드 말에스까스 2020은 마고와 생쥘리앙 사이 오메독 샤또가 만든, 단단한 구조의 보르도 레드예요.",
+   "image": "assets/posts/224489148568_1.jpg"
+  },
+  {
+   "logNo": "224489148087",
+   "title": "카르페디엠 배드보이즈 2019 | 몰도바와 조지아 품종이 만난 과감한 레드",
+   "path": "posts/n224489148087/",
+   "url": "https://thankyouwine.com/posts/n224489148087/",
+   "naver": "https://blog.naver.com/middaynight109/224489148087",
+   "date": "2026-11-26",
+   "category": "와인 소개",
+   "lead": "카르페디엠 배드보이즈 2019는 몰도바의 페테아스카 네그라와 조지아의 사페라비를 한 병에 담은 레드예요.",
+   "image": "assets/posts/224489148087_1.jpg"
+  },
+  {
+   "logNo": "224483929012",
+   "title": "르쁘띠베레 0.0 로제 스파클링 | 체리·라즈베리 향의 프랑스 무알콜 로제 스파클링",
+   "path": "posts/n224483929012/",
+   "url": "https://thankyouwine.com/posts/n224483929012/",
+   "naver": "https://blog.naver.com/middaynight109/224483929012",
+   "date": "2026-11-26",
+   "category": "와인 소개",
+   "lead": "르쁘띠베레 0.0 로제 스파클링은 체리와 라즈베리 향에 기분 좋은 쌉쌀함이 더해진 분홍빛 무알콜 스파클링이에요.",
+   "image": "assets/posts/224483929012_1.jpg"
   },
   {
    "logNo": "tw20261125party",
@@ -67,6 +342,116 @@
    "category": "모임·선물",
    "lead": "버나드 론클라스 셀렉션 브뤼는 샹파뉴 랭스에서 샤르도네·피노 뫼니에·피노 누아로 만들어 효모 앙금과 3년 숙성한 논빈티지 브뤼 샴페인이에요. 자두와 딸기 향, 부드러운 기포가 매력이라 연말 건배주와 샴페인 입문용으로 추천해요.",
    "image": "assets/posts/tw20261125lonclas_1.jpg"
+  },
+  {
+   "logNo": "224489147573",
+   "title": "라스 쿠아트로 에스타시오네스 아이렌 | 스페인 데일리 화이트 와인 추천, 돈키호테의 땅 라 만차에서 온 한 병",
+   "path": "posts/n224489147573/",
+   "url": "https://thankyouwine.com/posts/n224489147573/",
+   "naver": "https://blog.naver.com/middaynight109/224489147573",
+   "date": "2026-11-25",
+   "category": "와인 소개",
+   "lead": "라스 쿠아트로 에스타시오네스 아이렌은 돈키호테의 땅 라 만차 + 스페인 토착 품종 아이렌 + 부담 없는 데일리 화이트예요.",
+   "image": "assets/posts/224489147573_1.jpg"
+  },
+  {
+   "logNo": "224487656170",
+   "title": "40명 송년회 와인 16병 구성 | 몇 병이 적당할까? 성수 땡큐와인",
+   "path": "posts/n224487656170/",
+   "url": "https://thankyouwine.com/posts/n224487656170/",
+   "naver": "https://blog.naver.com/middaynight109/224487656170",
+   "date": "2026-11-25",
+   "category": "모임·선물",
+   "lead": "40명이 모이는 송년회, 와인은 몇 병이 적당할까요?",
+   "image": "assets/posts/224487656170_1.jpg"
+  },
+  {
+   "logNo": "224487655801",
+   "title": "30명 송년회 와인 12병 구성 | 몇 병이 적당할까? 성수 땡큐와인",
+   "path": "posts/n224487655801/",
+   "url": "https://thankyouwine.com/posts/n224487655801/",
+   "naver": "https://blog.naver.com/middaynight109/224487655801",
+   "date": "2026-11-24",
+   "category": "모임·선물",
+   "lead": "30명이 모이는 송년회, 와인은 몇 병이 적당할까요?",
+   "image": "assets/posts/224487655801_1.jpg"
+  },
+  {
+   "logNo": "224489117388",
+   "title": "다렌버그 리틀 베니스 2011 | 15년 숙성된 맥라렌 베일 싱글 빈야드 쉬라즈",
+   "path": "posts/n224489117388/",
+   "url": "https://thankyouwine.com/posts/n224489117388/",
+   "naver": "https://blog.naver.com/middaynight109/224489117388",
+   "date": "2026-11-23",
+   "category": "와인 소개",
+   "lead": "다렌버그 리틀 베니스 2011은 포도밭 한 곳의 개성을 담고 15년의 시간을 지나온 맥라렌 베일 쉬라즈예요.",
+   "image": "assets/posts/224489117388_1.jpg"
+  },
+  {
+   "logNo": "224487639644",
+   "title": "25명 송년회 와인 10병 구성 | 몇 병이 적당할까? 성수 땡큐와인",
+   "path": "posts/n224487639644/",
+   "url": "https://thankyouwine.com/posts/n224487639644/",
+   "naver": "https://blog.naver.com/middaynight109/224487639644",
+   "date": "2026-11-23",
+   "category": "모임·선물",
+   "lead": "25명이 모이는 송년회, 와인은 몇 병이 적당할까요?",
+   "image": "assets/posts/224487639644_1.jpg"
+  },
+  {
+   "logNo": "224483953793",
+   "title": "10명 홈파티 와인 6병 구성 | 집들이·가족 모임 와인, 성수 땡큐와인",
+   "path": "posts/n224483953793/",
+   "url": "https://thankyouwine.com/posts/n224483953793/",
+   "naver": "https://blog.naver.com/middaynight109/224483953793",
+   "date": "2026-11-22",
+   "category": "모임·선물",
+   "lead": "집에서 10명 정도 모일 때 와인은 6병이면 충분해요.",
+   "image": "assets/posts/224483953793_1.jpg"
+  },
+  {
+   "logNo": "224484684995",
+   "title": "알마비바 2024 | 무똥 로칠드와 콘차 이 토로가 만든 칠레 아이콘 와인, 라벨에 숨은 피가로의 결혼",
+   "path": "posts/n224484684995/",
+   "url": "https://thankyouwine.com/posts/n224484684995/",
+   "naver": "https://blog.naver.com/middaynight109/224484684995",
+   "date": "2026-11-21",
+   "category": "와인 소개",
+   "lead": "칠레 와인 하면 보통 가볍게 마시는 데일리 와인을 먼저 떠올리시죠.",
+   "image": "assets/posts/224484684995_1.jpg"
+  },
+  {
+   "logNo": "224483953207",
+   "title": "연말 선물 와인 | 2병 선물 박스부터 1병 선물까지, 성수 땡큐와인",
+   "path": "posts/n224483953207/",
+   "url": "https://thankyouwine.com/posts/n224483953207/",
+   "naver": "https://blog.naver.com/middaynight109/224483953207",
+   "date": "2026-11-21",
+   "category": "모임·선물",
+   "lead": "감사 인사로 와인 한 병 건네기 좋은 계절이에요.",
+   "image": "assets/posts/224483953207_1.jpg"
+  },
+  {
+   "logNo": "224483952630",
+   "title": "연말 와인 박스 구성 4가지 | 송년회 12병부터 선물 2병 박스까지, 성수 땡큐와인",
+   "path": "posts/n224483952630/",
+   "url": "https://thankyouwine.com/posts/n224483952630/",
+   "naver": "https://blog.naver.com/middaynight109/224483952630",
+   "date": "2026-11-20",
+   "category": "모임·선물",
+   "lead": "연말이 되면 와인 고르는 일이 부쩍 많아지죠.",
+   "image": "assets/posts/224483952630_1.jpg"
+  },
+  {
+   "logNo": "224483706526",
+   "title": "조지아 와인 인문학 | 8천 년 크베브리와 포도나무 십자가, 와인이 한 나라의 역사가 된 이유",
+   "path": "posts/n224483706526/",
+   "url": "https://thankyouwine.com/posts/n224483706526/",
+   "naver": "https://blog.naver.com/middaynight109/224483706526",
+   "date": "2026-11-19",
+   "category": "와인 소개",
+   "lead": "와인을 마실 때 우리는 보통 맛을 이야기합니다. 산미가 좋다, 타닌이 부드럽다, 과일 향이 진하다.",
+   "image": "assets/posts/224483706526_1.jpg"
   },
   {
    "logNo": "224480813078",
