@@ -41,7 +41,7 @@ MAP_KAKAO='https://map.kakao.com/?q='+quote(SITE['address'])
 import hashlib as _hl
 def _asset_v():
     h=_hl.md5()
-    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js','giftset.js','yeokyung.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
+    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js','giftset.js','yeokyung.js','winemap.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
         try: h.update(open(os.path.join(SITEDIR,'assets',f),'rb').read())
         except OSError: pass
     return h.hexdigest()[:8]
@@ -65,6 +65,7 @@ PAGES={
  'gathering': dict(path='gathering/', title='모임·행사 와인 견적 · 땡큐와인', desc='송년회, 동호회, 회사 모임 와인. 인원과 예산에 맞춘 구성, 와인잔 대여와 배송·수거까지. 견적을 요청하세요.'),
  'gift':      dict(path='gift/',      title='기업·명절 선물 와인 · 땡큐와인', desc='거래처 명절 선물, 임직원 선물, 감사 인사 한 병. 보르도 5대 샤토부터 데일리 와인까지 예산에 맞춰 고르고 세금계산서를 발행해 드려요.'),
  'wines':     dict(path='wines/',     title='와인 목록 · 땡큐와인이 소개하고 판매한 와인 찾기', desc='땡큐와인에서 지금 만날 수 있는 와인과 지금까지 소개·판매한 와인 목록. 이름·나라·스타일로 찾고, 와인별 가격도 확인하세요.'),
+ 'winemap':   dict(path='wines/map/', date='2026-12-17', title='와인 지도 · 땡큐와인 와인은 어디서 왔을까 | 땡큐와인', desc='땡큐와인이 소개하고 판매한 와인을 산지 지도로 봐요. 프랑스 부르고뉴·보르도부터 칠레·호주·뉴질랜드까지, 핀을 누르면 그 지역 와인이 나와요.'),
  'giftset':   dict(path='giftset/',   date='2026-12-11', title='2027 설·연말연초 와인 선물세트 예약 · 땡큐와인', desc='땡큐와인이 엄선한 설·연말연초 와인 선물세트 27종. 오버추어·보카스텔부터 2병 세트까지 선물 케이스에 담아 드려요. 세트와 수량을 예약하면 견적을 보내 드리고, 매장 픽업이나 택배로 받으실 수 있어요.'),
  'yeokyung':  dict(path='yeokyung/',  date='2026-12-16', title='여경협 송년회 와인 특가 · 땡큐와인', desc='12월 15일 한국여성경제인협회 서울지회 송년회에서 함께 마신 와인과 논알콜 칵테일을 모아서 주문할 수 있게 열었어요.'),
  'together':  dict(path='together/',  date='2026-12-05', title='모이면 할인 · 6병·12병이 모이면 할인받는 와인 예약 | 땡큐와인', desc='좋은 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 땡큐와인이 예약을 먼저 받고 목표 병 수가 모이면 할인가로 한 번에 발주해요. 와인별로 지금까지 모인 병 수를 보고 예약하세요. 예약할 때는 결제하지 않아요.'),
@@ -1892,6 +1893,7 @@ def page_wines(rel):
       <span class="kicker">와인 목록</span>
       <h1>땡큐와인이 소개하고 판매한 와인</h1>
       <p>지금 매장에 있는 와인 {now_n}종, 주문해서 받아 드릴 수 있는 와인 {sum(1 for w in W if w.get('order') and not w['now'])}종, 지금까지 소개하고 판매한 와인까지 모두 {len(W)}종이에요. 카톡이나 문자로 와인 이름만 보내 주시면 가격을 알려 드려요. 다 나간 와인도 다시 구해 드릴 수 있는지 알아봐 드려요.</p>
+      <p class="wmaplink"><a class="textlink" href="{rel}wines/map/">어디서 온 와인인지, 와인 지도로 보기 →</a></p>
     </div>
     <div class="wpick" id="wpick">
       <h2>뭘 골라야 할지 모르겠다면</h2>
@@ -1921,6 +1923,60 @@ def page_wines(rel):
     <p class="muted small" style="margin-top:28px">'지금 매장에'는 매장 재고 기준이라 그사이 다 나갔을 수 있어요. 가져가시기 전에 카톡으로 한 번 확인해 주세요.</p>
   </div>
 </section>"""
+
+
+# ---------------- 와인 지도 (2026-12-17 도하: 와인 리스트를 지도로도, 어디서 온 와인인지) ----------------
+# 산지 핀·좌표는 tools/wine_map.json. 멀리서 보면 나라 핀, 확대하면 산지 핀(assets/winemap.js). 지도 바탕은 OpenStreetMap(코르크매치와 같은 Leaflet).
+def winemap_data():
+    M=json.load(open(os.path.join(HERE,'wine_map.json'),encoding='utf-8'))
+    al=M.get('alias',{}); cxy=M['countries']
+    pins=[]; pidx={}
+    for c,ko,lat,lon,keys in M['pins']:
+        pidx.setdefault(c,[]).append((len(pins),keys)); pins.append({'c':c,'n':ko,'y':lat,'x':lon})
+    rest={}; W=[]; miss=set()
+    for w in WINES:
+        c=al.get(w['country'],w['country'])
+        if not c or c not in cxy: continue
+        r=w['region'] or ''
+        pi=next((i for i,keys in pidx.get(c,[]) if any(k in r for k in keys)),None)
+        if pi is None:
+            if r and r!=c: miss.add((c,r))
+            if c not in rest:
+                rest[c]=len(pins); pins.append({'c':c,'n':'지역 표기 없음','y':cxy[c][0],'x':cxy[c][1],'o':1})
+            pi=rest[c]
+        st='n' if w['now'] else 's' if w.get('soldout') else 'd' if w.get('disc') else 'o' if (w.get('order') or w.get('eta')) else ''
+        W.append({k:v for k,v in (('k',w['ko']),('s',w['style']),('r',r),('v',w.get('vintage') or ''),('g',w.get('grape') or ''),('t',st),('u',wine_path(w)),('i',(w.get('img') or ''))) if v}|{'p':pi})
+    if miss: print('와인 지도: 핀 없는 지역(나라 핀으로 감)',sorted(miss))
+    countries=[{'c':c,'y':cxy[c][0],'x':cxy[c][1]} for c in cxy]
+    return {'pins':pins,'wines':W,'countries':countries}
+def page_winemap(rel):
+    D=winemap_data()
+    styles=[s for s in STYLE_ORDER if any(w['s']==s for w in D['wines'])]
+    chips=''.join(f'<button class="chip" type="button" data-style="{esc(s)}" aria-pressed="false">{esc(s)}</button>' for s in styles)
+    data=json.dumps(D,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+    return f"""
+<link rel="stylesheet" href="{rel}assets/vendor/leaflet/leaflet.css">
+<section class="sec tight" id="winemap">
+  <div class="wrap wide">
+    <div class="head">
+      <span class="kicker">와인 지도</span>
+      <h1>이 와인, 어디서 왔을까요</h1>
+      <p>땡큐와인이 소개하고 판매한 와인 {len(D['wines'])}종을 산지 지도에 모았어요. 나라를 누르면 가까이 보이고, 산지 핀을 누르면 그 지역 와인이 나와요. <a class="textlink" href="{rel}wines/">목록으로 보기 →</a></p>
+    </div>
+    <div class="wmfilter">
+      <div class="chips" id="wmchips" role="group" aria-label="스타일"><button class="chip" type="button" data-style="" aria-pressed="true">전체</button>{chips}</div>
+      <label class="wnow"><input id="wmnow" type="checkbox"> 지금 매장에 있는 와인만</label>
+    </div>
+    <div class="wmgrid">
+      <div class="wmmap" id="wmmap" role="region" aria-label="와인 산지 지도"></div>
+      <div class="wmside" id="wmside" aria-live="polite"></div>
+    </div>
+    <p class="muted small" style="margin-top:18px">산지는 와인 라벨과 수입사 자료 기준이에요. 지역이 적혀 있지 않은 와인은 나라 안 '지역 표기 없음' 핀에 모았어요. '지금 매장에'는 매장 재고 기준이라 그사이 다 나갔을 수 있어요.</p>
+  </div>
+</section>
+<script type="application/json" id="wmdata">{data}</script>
+<script src="{rel}assets/vendor/leaflet/leaflet.js" defer></script>
+<script src="{rel}assets/winemap.js?v={ASSET_V}" defer></script>"""
 
 
 # ---------------- 와인 심리테스트 (2026-11-26 도하: 땡큐와인 홈페이지에 와인 심리테스트) ----------------
@@ -2735,7 +2791,7 @@ def page_giftset(rel):
 <div class="gsbar" data-gs-bar hidden><span data-gs-bar-t></span><a class="btn wine sm" href="#rsv">견적 받기</a></div>
 <script src="{rel}assets/giftset.js?v={ASSET_V}" defer></script>'''
 
-BUILDERS={'yeokyung':page_yeokyung,'ebook':page_ebook,'giftset':page_giftset,'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
+BUILDERS={'yeokyung':page_yeokyung,'ebook':page_ebook,'giftset':page_giftset,'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'winemap':page_winemap,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
 
 PREVIEW=False
 AI_BOTS=['GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','anthropic-ai','Google-Extended','Googlebot','Bingbot','PerplexityBot','Perplexity-User','Yeti','Applebot','Applebot-Extended','DuckAssistBot','meta-externalagent','Amazonbot','CCBot']
