@@ -1294,7 +1294,7 @@
    "region": "나파 밸리",
    "grape": "",
    "style": "레드",
-   "now": true,
+   "now": false,
    "post": "posts/n224293634932/",
    "img": "assets/wines/wcfcb09ab.jpg",
    "tags": "f d M G",
@@ -1305,7 +1305,8 @@
     "url": "https://www.vivino.com/w/7073"
    },
    "special": true,
-   "list_price": 210000
+   "list_price": 210000,
+   "soldout": true
   },
   {
    "ko": "오베하 네그라 까베르네 소비뇽 그란 레세르바",
