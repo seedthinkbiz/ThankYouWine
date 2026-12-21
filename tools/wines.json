@@ -6190,6 +6190,23 @@
    "list_price": 49000
   },
   {
+   "ko": "오크팜 티에볼리 진판델",
+   "en": "Oak Farm Vineyards Tievoli Zinfandel",
+   "vintage": "2022",
+   "country": "미국",
+   "region": "캘리포니아 로다이(Lodi)",
+   "grape": "진판델 81%·쁘띠 시라 13%·프리미티보 6%",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true,
+   "supplier_note": "비탈와인 김지원 부장 12/21 제안(정상가 38,000원, 공급가인지 소비자가인지 미확인 → 가격 문의). Wine Enthusiast 91점 Best Buy, 비비노 4.2. 1944·1964년 식재 올드 바인 진판델 주축, 프렌치·아메리칸 오크 9개월(새 오크 30%). 블루베리·라즈베리·백후추·유칼립투스·감초, 매끄러운 질감. 'Tievoli'를 거꾸로 읽으면 'I love it' → 선물용 스토리. 데일리샷 12/21 이 상품 없음.",
+   "img": "assets/wines/wfa3985f4.jpg",
+   "vivino": {
+    "r": 4.2
+   }
+  },
+  {
    "ko": "레아 샤도네이",
    "en": "Leia Chardonnay",
    "vintage": "2024",
