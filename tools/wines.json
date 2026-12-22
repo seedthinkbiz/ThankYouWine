@@ -3726,7 +3726,10 @@
    "grape": "쉬라",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "list_only": true,
+   "ask_special": true,
+   "list_price": 42000
   },
   {
    "ko": "오트레 프리미티보",
