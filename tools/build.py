@@ -1676,6 +1676,7 @@ def load_wines():
             w['img']+='?v='+_hl.md5(open(p,'rb').read()).hexdigest()[:8]
     for w in W:   # 2026-11-30 도하: 특가 숫자는 저장소(공개)에 두지 않아요. special=true 면 '특가 있음' 표시만(값은 Supabase ty_prices)
         if w.get('special'): w['price']=1
+        elif w.get('list_only') and w.get('list_price'): w['price']=w['list_price']   # 2026-12-22 도하: 특가 없이 정가만 보이는 와인
     W.sort(key=lambda w:(not w['now'],not w.get('promo'),w.get('rank') or 9999,bool(w.get('disc')),not w.get('order'),not w.get('img'),STYLE_ORDER.index(w['style']) if w['style'] in STYLE_ORDER else 99,w['ko']))
     return W
 # 실제 장부 구매 기록에서 뽑은 숫자(tools/wine_buys.py). 가짜 평점은 만들지 않아요.
@@ -1781,6 +1782,8 @@ def price_html(w,cls='wprice',link=None):
     HTML·구조화 데이터·llms.txt 어디에도 특가 숫자를 넣지 않아요. 정가만 두고, 특가는 로그인한 회원 브라우저가
     Supabase ty_prices(로그인한 사람만 읽기, docs/supabase-prices.sql)에서 받아 채워요(assets/members.js).
     보일 때는 늘 '정가 X원 N% Y원'(2026-11-24 도하: 최대 정가 대비 할인율)."""
+    if w.get('list_only') and not w.get('special'):   # 2026-12-22 도하: 정가만 표시(회원 특가 없음)
+        return f'<p class="{cls}">정가 {w["list_price"]:,}원</p>'
     p=w['price']; lp=w.get('list_price') or 0
     head_=f'<s class="wlist">정가 {lp:,}원</s> ' if lp>p else ''
     return (f'<p class="{cls} locked" data-price="{wine_key(w["ko"])}">{head_}'
@@ -1809,6 +1812,8 @@ def wine_desc(w):
         head_=f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '')
         st2=('성수동 땡큐와인 매장에 있어요'+(f"(지금 {w['left']}병 남았어요)" if w.get('left') else '')) if w['now'] else '지금은 품절이에요' if w.get('soldout') else '주문하면 받아 드려요' if w.get('order') else '다시 구해 드릴 수 있는지 알아봐 드려요'
         return head_+f". 가격은 문의해 주세요. {st2}."
+    if w.get('list_only') and not w.get('special'):
+        return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + f". 정가 {w['list_price']:,}원. {st}."
     return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + (f". 정가 {w['list_price']:,}원, 땡큐와인 특가는 로그인하면 보여요. {st}." if (w.get('list_price') or 0)>w['price'] else f". 땡큐와인 특가는 로그인하면 보여요. {st}.")
 def _grapes(w): return {g.strip() for g in _re.split(r'[·,/]| 블렌드',w.get('grape') or '') if g.strip()}
 _STYLE_NEAR={'스위트':{'스위트','스파클링'},'포트·셰리':{'포트·셰리','스위트'}}
@@ -1873,7 +1878,7 @@ def page_wine(rel,w):
         <p>{esc(wine_desc(w))} <a class="textlink" href="{rel}shop/#order">픽업·배송 안내 →</a><a class="textlink" style="margin-left:18px" href="{rel}shop/#members">멤버 혜택 →</a></p>
         <div class="wacts">{cart_btn(w)}<a class="btn {'line ' if not w.get('disc') else ''}sm" href="#contact" data-contact data-wine="{esc(w['ko'])}" data-ask="{wine_key(w['ko'])}">{ask}</a><button class="btn line sm wshare" type="button" data-share="{BASE}/{wine_path(w)}" data-title="{esc(w['ko'])}">링크 보내기</button>{(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기"><svg viewBox="10 8 130 120" aria-hidden="true"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></svg><span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')}{post}</div>
         <p class="savenote" data-save-note hidden></p>
-        {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 이후 가격은 달라질 수 있어요.</p>' if w.get('price') else ''}
+        {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 이후 가격은 달라질 수 있어요.</p>' if w.get('special') else ''}
       </div>
     </div>
     {similar_html(rel,w)}
@@ -2903,7 +2908,7 @@ def build(preview=False):
         emit(out,html,'post')
     for w in WINES:
         path=wine_path(w); rel=rel_for(path); out=os.path.join(ROOT,path,'index.html')
-        page=dict(path=path,title=(f"{w['ko']} 특가 · 성수 땡큐와인" if w.get('price') else f"{w['ko']} · 성수 땡큐와인"),desc=short(wine_desc(w),150))
+        page=dict(path=path,title=(f"{w['ko']} 특가 · 성수 땡큐와인" if w.get('special') else f"{w['ko']} · 성수 땡큐와인"),desc=short(wine_desc(w),150))
         html=head('wine',rel,page=page,ld=ld_wine(w),og=dict(image=(BASE+'/'+w['img']) if w.get('img') else None))+header(rel,'wines')+'<main>'+page_wine(rel,w)+'</main>\n'+footer(rel,gb=True)
         emit(out,html,'wine')
     write_taste_share()

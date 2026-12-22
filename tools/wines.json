@@ -3737,7 +3737,9 @@
    "grape": "프리미티보",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "list_only": true,
+   "list_price": 38000
   },
   {
    "ko": "오트레 피아노",
