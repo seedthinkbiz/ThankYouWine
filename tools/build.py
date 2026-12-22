@@ -1783,7 +1783,8 @@ def price_html(w,cls='wprice',link=None):
     Supabase ty_prices(로그인한 사람만 읽기, docs/supabase-prices.sql)에서 받아 채워요(assets/members.js).
     보일 때는 늘 '정가 X원 N% Y원'(2026-11-24 도하: 최대 정가 대비 할인율)."""
     if w.get('list_only') and not w.get('special'):   # 2026-12-22 도하: 정가만 표시(회원 특가 없음)
-        return f'<p class="{cls}">정가 {w["list_price"]:,}원</p>'
+        ask_=' <small class="wask">회원 특가는 문의해 주세요</small>' if w.get('ask_special') else ''   # 2026-12-22 도하(오트레 쉬라)
+        return f'<p class="{cls}">정가 {w["list_price"]:,}원{ask_}</p>'
     p=w['price']; lp=w.get('list_price') or 0
     head_=f'<s class="wlist">정가 {lp:,}원</s> ' if lp>p else ''
     return (f'<p class="{cls} locked" data-price="{wine_key(w["ko"])}">{head_}'
@@ -1813,7 +1814,7 @@ def wine_desc(w):
         st2=('성수동 땡큐와인 매장에 있어요'+(f"(지금 {w['left']}병 남았어요)" if w.get('left') else '')) if w['now'] else '지금은 품절이에요' if w.get('soldout') else '주문하면 받아 드려요' if w.get('order') else '다시 구해 드릴 수 있는지 알아봐 드려요'
         return head_+f". 가격은 문의해 주세요. {st2}."
     if w.get('list_only') and not w.get('special'):
-        return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + f". 정가 {w['list_price']:,}원. {st}."
+        return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + f". 정가 {w['list_price']:,}원.{' 회원 특가는 문의해 주세요.' if w.get('ask_special') else ''} {st}."
     return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + (f". 정가 {w['list_price']:,}원, 땡큐와인 특가는 로그인하면 보여요. {st}." if (w.get('list_price') or 0)>w['price'] else f". 땡큐와인 특가는 로그인하면 보여요. {st}.")
 def _grapes(w): return {g.strip() for g in _re.split(r'[·,/]| 블렌드',w.get('grape') or '') if g.strip()}
 _STYLE_NEAR={'스위트':{'스위트','스파클링'},'포트·셰리':{'포트·셰리','스위트'}}
