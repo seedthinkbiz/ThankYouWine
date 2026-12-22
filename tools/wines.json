@@ -8177,6 +8177,20 @@
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 49,000 → 할인가 44,100(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 750ml."
   },
   {
+   "ko": "피에르 다무아 쥬브레 샹베르탱 라 쥐스티스",
+   "en": "Pierre Damoy Gevrey-Chambertin La Justice",
+   "vintage": "2008",
+   "country": "프랑스",
+   "region": "부르고뉴",
+   "grape": "피노 누아",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true,
+   "supplier_note": "12/22 도하 공급가 263,200(VAT 별도, 포함 289,520). 쥬브레 샹베르탱 마을 북쪽 리우디 La Justice, 2008 숙성 빈티지. 데일리샷 12/22 같은 와인 없음(마을급 쥬브레 385,000만 있음). 도하 12/22: 주문 가능, 가격 문의.",
+   "img": "assets/wines/wa6f2ed15.jpg"
+  },
+  {
    "ko": "사우스카 레이트 하비스트 뀌베 (500ml)",
    "en": "Sauska Late Harvest Cuvée",
    "vintage": "2024",
