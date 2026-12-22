@@ -5737,6 +5737,38 @@
    "list_price": 30000
   },
   {
+   "ko": "큐 리제르바 까베르네 소비뇽",
+   "en": "Q Reserva Cabernet Sauvignon",
+   "vintage": "2022",
+   "country": "칠레",
+   "region": "",
+   "grape": "까베르네 소비뇽",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "promo": "연말 특가",
+   "list_price": 20000,
+   "supplier_note": "금양인터내셔날 12/22 연말 행사공급가 9,900(VAT 별도), 12병 발주·까베르네/메를로 혼합 가능, 재고 소진 시 종료. 데일리샷 12/22 이 상품 없음 → 정가=공급가×2(19,800→20,000). 생산자는 칠레 꽈사르 와인즈(Quasar, 쿠리코 밸리)로 보임(와인21 '꽈사르 큐 리제르바 메를로' 2022 32,000원), 확인 전이라 사이트엔 안 씀"
+  },
+  {
+   "ko": "큐 리제르바 메를로",
+   "en": "Q Reserva Merlot",
+   "vintage": "2022",
+   "country": "칠레",
+   "region": "",
+   "grape": "메를로",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
+   "promo": "연말 특가",
+   "list_price": 20000,
+   "supplier_note": "금양인터내셔날 12/22 연말 행사공급가 9,900(VAT 별도), 12병 발주·까베르네/메를로 혼합 가능, 재고 소진 시 종료. 데일리샷 12/22 이 상품 없음 → 정가=공급가×2(19,800→20,000). 생산자는 칠레 꽈사르 와인즈(Quasar, 쿠리코 밸리)로 보임(와인21 '꽈사르 큐 리제르바 메를로' 2022 32,000원), 확인 전이라 사이트엔 안 씀"
+  },
+  {
    "ko": "피칠레무 레세르바 까베르네 소비뇽",
    "en": "Pichilemu Reserva Cabernet Sauvignon",
    "vintage": "",
