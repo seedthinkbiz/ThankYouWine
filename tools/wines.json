@@ -3742,7 +3742,8 @@
    "now": false,
    "post": "",
    "list_only": true,
-   "list_price": 38000
+   "ask_special": true,
+   "list_price": 42000
   },
   {
    "ko": "오트레 피아노",
@@ -3753,7 +3754,10 @@
    "grape": "피아노",
    "style": "화이트",
    "now": false,
-   "post": ""
+   "post": "",
+   "list_only": true,
+   "ask_special": true,
+   "list_price": 42000
   },
   {
    "ko": "마리 로즈 샤르도네",
