@@ -15,7 +15,7 @@ async function memberInfo(token, items) {
   const get = async (path) => { const r = await fetch(SB + path, { headers: h }); if (!r.ok) throw new Error('sb-' + r.status); return r.json(); };
   const u = await fetch(SB + '/auth/v1/user', { headers: h }).then(r => (r.ok ? r.json() : null));
   if (!u || !u.id) return null;
-  const out = { email: u.email || '', linked: false, total: 0, priced: 0, missing: [] };
+  const out = { email: u.email || '', linked: false, total: 0, priced: 0, missing: [], lines: {} };
   const link = await get('/rest/v1/ty_links?select=ref&user_id=eq.' + encodeURIComponent(u.id)).catch(() => []);
   out.linked = Array.isArray(link) && link.length > 0;
   if (!out.linked || !items.length) return out;
@@ -30,9 +30,9 @@ async function memberInfo(token, items) {
     const b = SETS[it.k] || 0;
     if (b > 1) {
       const inSet = Math.floor(it.n / b) * b, rest = it.n - inSet;
-      out.total += inSet * m[it.k] + rest * (lp[it.k] || m[it.k]);
+      out.lines[it.k] = inSet * m[it.k] + rest * (lp[it.k] || m[it.k]); out.total += out.lines[it.k];
       if (rest) out.sets.push(`${rest}병은 ${b}병 단위가 아니라 정가`);
-    } else out.total += m[it.k] * it.n;
+    } else { out.lines[it.k] = m[it.k] * it.n; out.total += out.lines[it.k]; }
   });
   return out;
 }
@@ -43,7 +43,7 @@ const MAX_FIELDS = 40, MAX_LEN = 2000;
 const won = (n) => Number(n).toLocaleString('ko-KR') + '원';
 const offOf = (c, total) => { const d = Math.floor(total * c.pct / 100 / 10) * 10; return c.max_off ? Math.min(d, c.max_off) : d; };
 const couponRule = (c) => `${c.pct}% 할인${c.max_off ? `(최대 ${won(c.max_off)})` : ''}${c.min_total ? ` · ${won(c.min_total)} 이상 주문` : ''} · ${String(c.ends_on).slice(5).replace('-', '/').replace(/^0/, '')}까지`;
-async function couponFor(raw, fields, memberTotal) {
+async function couponFor(raw, fields, memberLines, items) {
   const code = String(raw || '').toUpperCase().replace(/\s/g, '').slice(0, 20);
   if (!code) return null;
   const phone = String(fields['휴대폰'] || '').replace(/\D/g, '');
@@ -56,11 +56,18 @@ async function couponFor(raw, fields, memberTotal) {
     return null;
   }
   fields['쿠폰'] = `${c.code} ${c.title} · ${couponRule(c)}`;
+  // 쿠폰 제외 와인(할인 뒤 마진 15% 미만, docs/supabase-coupons.sql)은 금액 계산에서 빼요
+  const ex = new Set(Array.isArray(c.exclude) ? c.exclude : []);
+  const exIn = items.filter(it => ex.has(it.k));
+  const names = String(fields['와인'] || '').split('\n');   // 장바구니가 items 와 같은 순서로 보내요
+  if (exIn.length) fields['쿠폰 제외 와인'] = exIn.map(it => (names[items.indexOf(it)] || it.k).replace(/ × \d+병$/, '')).join(', ') + ' · 이 와인은 쿠폰 할인에서 빼 주세요';
+  const memberTotal = memberLines ? items.filter(it => !ex.has(it.k)).reduce((a, it) => a + (memberLines[it.k] || 0), 0) : null;
+  c.base = memberTotal;
   if (memberTotal != null) {
-    if (memberTotal < c.min_total) { fields['쿠폰 할인'] = `회원 특가 합계 ${won(memberTotal)}이 ${won(c.min_total)} 미만이라 아직 적용 안 됨`; c.discount = 0; }
-    else { c.discount = offOf(c, memberTotal); fields['쿠폰 할인'] = `-${won(c.discount)} → 쿠폰 적용 ${won(memberTotal - c.discount)}`; }
+    if (memberTotal < c.min_total) { fields['쿠폰 할인'] = `쿠폰 적용 와인 회원 특가 합계 ${won(memberTotal)}이 ${won(c.min_total)} 미만이라 아직 적용 안 됨`; c.discount = 0; }
+    else { c.discount = offOf(c, memberTotal); fields['쿠폰 할인'] = `-${won(c.discount)} (쿠폰 적용 와인 ${won(memberTotal)} 기준)`; }
   } else {
-    fields['쿠폰 할인'] = `최종 금액 확인 후 적용(${won(c.min_total)} 이상이면 ${c.pct}%${c.max_off ? `, 최대 ${won(c.max_off)}` : ''})`;
+    fields['쿠폰 할인'] = `최종 금액 확인 후 적용(제외 와인 빼고 ${won(c.min_total)} 이상이면 ${c.pct}%${c.max_off ? `, 최대 ${won(c.max_off)}` : ''})`;
   }
   return c;
 }
@@ -187,9 +194,9 @@ module.exports = async (req, res) => {
   }
   if (!Object.keys(fields).length) { res.status(400).json({ ok: false, reason: 'empty' }); return; }
 
-  let coupon = null, memberTotal = null;
+  let coupon = null, memberLines = null, items = [];
   if (kind === 'order') {
-    const items = (Array.isArray(body.items) ? body.items : []).slice(0, 60)
+    items = (Array.isArray(body.items) ? body.items : []).slice(0, 60)
       .map(it => ({ k: String((it && it.k) || '').slice(0, 80), n: Math.max(1, Math.min(99, parseInt(it && it.n, 10) || 1)) }))
       .filter(it => it.k);
     if (!items.length || !fields['휴대폰']) { res.status(400).json({ ok: false, reason: 'empty' }); return; }
@@ -200,13 +207,13 @@ module.exports = async (req, res) => {
         const mi = await memberInfo(token, items);
         if (mi) {
           who = (mi.linked ? '승인 회원' : '승인 대기 회원') + (mi.email ? ' ' + mi.email : '');
-          if (mi.linked && mi.priced && !mi.missing.length) memberTotal = mi.total;
+          if (mi.linked && mi.priced && !mi.missing.length) memberLines = mi.lines;
           if (mi.linked && mi.priced) fields['회원 특가 합계'] = mi.total.toLocaleString('ko-KR') + '원' + (mi.missing.length ? ` (${mi.priced}종, 가격 없는 ${mi.missing.length}종 제외)` : '') + (mi.sets && mi.sets.length ? ` · 2+1 행사: ${mi.sets.join(', ')}` : '');
         }
       } catch (e) { who = '로그인 확인 실패'; }
     }
     fields['회원'] = who;
-    coupon = await couponFor(body.coupon, fields, memberTotal);
+    coupon = await couponFor(body.coupon, fields, memberLines, items);
   }
 
   const record = { kind, kindLabel: KINDS[kind], fields, ...meta(req, body) };
@@ -216,7 +223,7 @@ module.exports = async (req, res) => {
   // 쿠폰 사용 기록은 주문 요청이 도하에게 전달된 뒤에만 남겨요(전달이 안 되면 손님이 문자로 다시 보내니까 쿠폰이 날아가지 않게)
   if (coupon && coupon.ok) {
     await sbRpc('ty_coupon_use', { p_code: coupon.code, p_phone: String(fields['휴대폰'] || '').replace(/\D/g, ''), p_name: fields['이름'] || '',
-      p_wines: fields['와인'] || '', p_member_total: memberTotal, p_discount: coupon.discount }, bearer(req)).catch(() => null);
+      p_wines: fields['와인'] || '', p_member_total: coupon.base, p_discount: coupon.discount }, bearer(req)).catch(() => null);
   }
   res.status(200).json({ ok: true });
 };

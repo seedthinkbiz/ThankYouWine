@@ -200,10 +200,11 @@
         const priced=v.filter(it=>PRICES[it.k]), rest=v.length-priced.length;
         const tot=priced.reduce((a,it)=>a+lineTotal(it,PRICES[it.k],WI[it.k]||{}),0);
         if(priced.length&&COUPON&&!rest){
-          if(tot>=COUPON.min_total){ const off=cpnOff(COUPON,tot);
+          const ex=new Set(COUPON.exclude||[]), base=priced.filter(it=>!ex.has(it.k)).reduce((a,it)=>a+lineTotal(it,PRICES[it.k],WI[it.k]||{}),0);
+          if(base>=COUPON.min_total){ const off=cpnOff(COUPON,base);
             h+=`<div><span>회원 특가 합계</span><b>${won(tot)}</b></div><div class="cpnline"><span>쿠폰 ${esc(COUPON.code)} (${COUPON.pct}%)</span><b>−${won(off)}</b></div><div class="big"><span>쿠폰 적용 예상 금액</span><b>${won(tot-off)}</b></div>`;
           } else {
-            h+=`<div class="big"><span>회원 특가 합계</span><b>${won(tot)}</b></div><p class="small cpnwarn">쿠폰은 ${won(COUPON.min_total)} 이상부터 써요. ${won(COUPON.min_total-tot)} 더 담으면 ${COUPON.pct}% 할인돼요.</p>`;
+            h+=`<div class="big"><span>회원 특가 합계</span><b>${won(tot)}</b></div><p class="small cpnwarn">쿠폰은 ${won(COUPON.min_total)} 이상부터 써요${base<tot?'(쿠폰 제외 와인 빼고)':''}. ${won(COUPON.min_total-base)} 더 담으면 ${COUPON.pct}% 할인돼요.</p>`;
           }
         } else if(priced.length) h+=`<div class="big"><span>회원 특가 합계${rest?` (${priced.length}종)`:''}</span><b>${won(tot)}</b></div>`;
         if(rest) h+=`<p class="muted small">${rest}종은 가격을 확인해서 연락드릴 때 알려 드려요.${COUPON?` 쿠폰은 최종 금액이 정해지면 그때 빼 드려요.`:''}</p>`;
@@ -213,6 +214,8 @@
       } else {
         h+=`<p class="muted small">가격은 재고를 확인하고 연락드릴 때 알려 드려요.</p>`;
       }
+      if(COUPON){ const ex=new Set(COUPON.exclude||[]), exIn=v.filter(it=>ex.has(it.k));
+        if(exIn.length) h+=`<p class="small cpnwarn">쿠폰 할인에서 빠지는 와인: ${exIn.map(it=>esc((WI[it.k]&&WI[it.k].k)||it.name)).join(', ')} (이미 크게 할인된 특가예요)</p>`; }
       if(COUPON&&!(MEMBER==='ok'&&PRICES)) h+=`<div class="cpnline"><span>쿠폰 ${esc(COUPON.code)}</span><b>${COUPON.pct}% 할인</b></div><p class="muted small">확인 연락 때 최종 금액에서 빼 드려요(${won(COUPON.min_total)} 이상 주문, 최대 ${won(COUPON.max_off)}).</p>`;
       sumEl.innerHTML=h;
       if(loginEl) loginEl.hidden=!!MEMBER;

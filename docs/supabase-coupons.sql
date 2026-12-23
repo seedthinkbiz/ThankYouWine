@@ -20,8 +20,10 @@ create table if not exists public.ty_coupons (
   per_phone int not null default 1 check (per_phone between 1 and 99),      -- 번호 하나당 쓸 수 있는 횟수
   active boolean not null default true,
   note text not null default '' check (char_length(note) <= 200),           -- 누구에게 드린 쿠폰인지 메모(관리자만 봐요)
+  exclude_keys text[] not null default '{}',                                -- 쿠폰을 안 쓰는 와인(사이트 와인 키). 할인 뒤 마진이 15% 밑으로 가는 와인
   created_at timestamptz not null default now()
 );
+alter table public.ty_coupons add column if not exists exclude_keys text[] not null default '{}';
 alter table public.ty_coupons enable row level security;
 revoke all on public.ty_coupons from anon;
 drop policy if exists ty_coupons_admin on public.ty_coupons;
@@ -67,7 +69,7 @@ begin
     if n >= c.per_phone then return jsonb_build_object('ok', false, 'reason', 'used'); end if;
   end if;
   return jsonb_build_object('ok', true, 'code', c.code, 'title', c.title, 'pct', c.pct, 'max_off', c.max_off,
-                            'min_total', c.min_total, 'ends_on', c.ends_on);
+                            'min_total', c.min_total, 'ends_on', c.ends_on, 'exclude', to_jsonb(c.exclude_keys));
 end $$;
 revoke all on function public.ty_coupon_check(text, text) from public;
 grant execute on function public.ty_coupon_check(text, text) to anon, authenticated;
@@ -96,6 +98,10 @@ revoke all on function public.ty_coupon_use(text, text, text, text, int, int) fr
 grant execute on function public.ty_coupon_use(text, text, text, text, int, int) to anon, authenticated;
 
 -- ⑤ 첫 쿠폰(12/23 도하): 10% 할인, 최대 5만원, 5만원 이상 주문, 2027-01-31까지, 번호당 1번
-insert into public.ty_coupons(code, title, pct, max_off, min_total, ends_on, per_phone, note)
-values ('THANKYOU10', '땡큐와인 감사 쿠폰 10%', 10, 50000, 50000, '2027-01-31', 1, '나인톡 소식 받는 분 · 구매 이력 있는 분께 (2026-12-23 도하)')
-on conflict (code) do nothing;
+--    제외 9종: 쿠폰을 쓰면 마진이 15% 밑으로 가는 와인(12/23 장부 원가 기준 계산)
+--    디디에 아미오 끌로 드 라 로쉬 GC · 포지오 레 볼피 로마 로쏘 · 프리시전 네비게이터 까쇼 · 클라우디 베이 펠로루스 · 텍스트북 까쇼
+--    샤또 보빌라쥬 · 테라스 가우다 리아스 바이샤스 · 클라우디 베이 SB · 샹동 브뤼 야라 밸리
+insert into public.ty_coupons(code, title, pct, max_off, min_total, ends_on, per_phone, note, exclude_keys)
+values ('THANKYOU10', '땡큐와인 감사 쿠폰 10%', 10, 50000, 50000, '2027-01-31', 1, '나인톡 소식 받는 분 · 구매 이력 있는 분께 (2026-12-23 도하)',
+        array['we34f1ae2a7','w8ef45148ed','w39d6eb9b6f','w019133d43e','w78cd239d0d','w1f0d998e63','w9b60526489','w907729c01a','w189c094ac2'])
+on conflict (code) do update set exclude_keys = excluded.exclude_keys;
