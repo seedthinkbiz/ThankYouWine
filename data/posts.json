@@ -3,6 +3,17 @@
  "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 네이버 새 글은 tools/import_naver_new.py가 3시간마다 사이트 글로 옮겨요.",
  "posts": [
   {
+   "logNo": "tw20261223xmascake",
+   "title": "크리스마스 케이크 와인 추천 | 생크림·초코·치즈케이크별 와인 고르는 법",
+   "path": "posts/christmas-cake-wine/",
+   "url": "https://thankyouwine.com/posts/christmas-cake-wine/",
+   "naver": "",
+   "date": "2026-12-23",
+   "category": "와인 이야기",
+   "lead": "크리스마스 케이크와 와인을 함께 즐기는 법. 와인은 케이크보다 같거나 더 달아야 한다는 원칙과 함께 생크림은 모스카토, 초코는 토니 포트, 치즈케이크는 토카이, 과일 타르트는 아이스바인, 건배는 샴페인, 술 안 드시는 가족과는 논알콜 스파클링까지 정리",
+   "image": "assets/posts/tw20261223xmascake_0.jpg"
+  },
+  {
    "logNo": "224526086843",
    "title": "여경협 송년회 와인 후기 | 여성 CEO 송년의 밤, 논알콜까지 함께 건배한 60병 와인 리스트",
    "path": "posts/n224526086843/",
