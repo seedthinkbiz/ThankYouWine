@@ -38,6 +38,33 @@ async function memberInfo(token, items) {
 }
 const MAX_FIELDS = 40, MAX_LEN = 2000;
 
+// 주문 쿠폰(2026-12-23 도하, docs/supabase-coupons.sql): 결제는 사이트에서 안 받으니까, 쿠폰은 주문 요청에 붙여서 도하에게 알려요.
+// 할인 금액은 승인 회원이라 모든 와인의 특가 합계가 계산될 때만 미리 적어요. 그 밖엔 '확인 연락 때 최종 금액에서' 빼도록 조건만 적어요.
+const won = (n) => Number(n).toLocaleString('ko-KR') + '원';
+const offOf = (c, total) => { const d = Math.floor(total * c.pct / 100 / 10) * 10; return c.max_off ? Math.min(d, c.max_off) : d; };
+const couponRule = (c) => `${c.pct}% 할인${c.max_off ? `(최대 ${won(c.max_off)})` : ''}${c.min_total ? ` · ${won(c.min_total)} 이상 주문` : ''} · ${String(c.ends_on).slice(5).replace('-', '/').replace(/^0/, '')}까지`;
+async function couponFor(raw, fields, memberTotal) {
+  const code = String(raw || '').toUpperCase().replace(/\s/g, '').slice(0, 20);
+  if (!code) return null;
+  const phone = String(fields['휴대폰'] || '').replace(/\D/g, '');
+  let c;
+  try { c = await sbRpc('ty_coupon_check', { p_code: code, p_phone: phone }, ''); }
+  catch (e) { fields['쿠폰'] = `${code} · 서버에서 확인 못 함(직접 확인해 주세요)`; return null; }
+  if (!c || !c.ok) {
+    const why = { none: '없는 코드', early: '아직 시작 전', expired: '기간 끝남', used: '이 번호로 이미 사용함' }[c && c.reason] || '확인 실패';
+    fields['쿠폰'] = `${code} · 적용 안 됨(${why})`;
+    return null;
+  }
+  fields['쿠폰'] = `${c.code} ${c.title} · ${couponRule(c)}`;
+  if (memberTotal != null) {
+    if (memberTotal < c.min_total) { fields['쿠폰 할인'] = `회원 특가 합계 ${won(memberTotal)}이 ${won(c.min_total)} 미만이라 아직 적용 안 됨`; c.discount = 0; }
+    else { c.discount = offOf(c, memberTotal); fields['쿠폰 할인'] = `-${won(c.discount)} → 쿠폰 적용 ${won(memberTotal - c.discount)}`; }
+  } else {
+    fields['쿠폰 할인'] = `최종 금액 확인 후 적용(${won(c.min_total)} 이상이면 ${c.pct}%${c.max_off ? `, 최대 ${won(c.max_off)}` : ''})`;
+  }
+  return c;
+}
+
 // 도하에게 알림: SUBMIT_WEBHOOK_URL(구글 앱스 스크립트 → 시트+메일)과, 있으면 Resend 메일. 돌려주는 값: 보낸 길 수와 실패 목록.
 async function notify(record) {
   const hook = process.env.SUBMIT_WEBHOOK_URL;
@@ -160,6 +187,7 @@ module.exports = async (req, res) => {
   }
   if (!Object.keys(fields).length) { res.status(400).json({ ok: false, reason: 'empty' }); return; }
 
+  let coupon = null, memberTotal = null;
   if (kind === 'order') {
     const items = (Array.isArray(body.items) ? body.items : []).slice(0, 60)
       .map(it => ({ k: String((it && it.k) || '').slice(0, 80), n: Math.max(1, Math.min(99, parseInt(it && it.n, 10) || 1)) }))
@@ -172,16 +200,23 @@ module.exports = async (req, res) => {
         const mi = await memberInfo(token, items);
         if (mi) {
           who = (mi.linked ? '승인 회원' : '승인 대기 회원') + (mi.email ? ' ' + mi.email : '');
+          if (mi.linked && mi.priced && !mi.missing.length) memberTotal = mi.total;
           if (mi.linked && mi.priced) fields['회원 특가 합계'] = mi.total.toLocaleString('ko-KR') + '원' + (mi.missing.length ? ` (${mi.priced}종, 가격 없는 ${mi.missing.length}종 제외)` : '') + (mi.sets && mi.sets.length ? ` · 2+1 행사: ${mi.sets.join(', ')}` : '');
         }
       } catch (e) { who = '로그인 확인 실패'; }
     }
     fields['회원'] = who;
+    coupon = await couponFor(body.coupon, fields, memberTotal);
   }
 
   const record = { kind, kindLabel: KINDS[kind], fields, ...meta(req, body) };
   const n = await notify(record);
   if (!n.configured) { res.status(503).json({ ok: false, reason: 'not-configured' }); return; }
   if (n.errors.length >= n.sent) { res.status(502).json({ ok: false, reason: n.errors.join(',') }); return; }
+  // 쿠폰 사용 기록은 주문 요청이 도하에게 전달된 뒤에만 남겨요(전달이 안 되면 손님이 문자로 다시 보내니까 쿠폰이 날아가지 않게)
+  if (coupon && coupon.ok) {
+    await sbRpc('ty_coupon_use', { p_code: coupon.code, p_phone: String(fields['휴대폰'] || '').replace(/\D/g, ''), p_name: fields['이름'] || '',
+      p_wines: fields['와인'] || '', p_member_total: memberTotal, p_discount: coupon.discount }, bearer(req)).catch(() => null);
+  }
   res.status(200).json({ ok: true });
 };
