@@ -9,6 +9,7 @@ const SB_KEY = 'sb_publishable_Ep0Axlpg3mvLQuA1a4BFzw_orvuNKob'; // 공개돼도
 // 장바구니 주문 요청(2026-11-30): 로그인한 손님이면 그 사람 토큰으로 Supabase 에 물어봐요.
 // ty_prices 는 승인(연결)된 회원만 읽을 수 있어서, 비회원·승인 대기 손님에겐 특가가 계산되지 않아요.
 // 계산한 합계는 도하에게 가는 알림에만 넣고, 손님에게 돌려주지 않아요.
+let SETS = {}; try { SETS = require('./_sets.json'); } catch (e) { SETS = {}; }
 async function memberInfo(token, items) {
   const h = { apikey: SB_KEY, authorization: 'Bearer ' + token };
   const get = async (path) => { const r = await fetch(SB + path, { headers: h }); if (!r.ok) throw new Error('sb-' + r.status); return r.json(); };
@@ -19,9 +20,20 @@ async function memberInfo(token, items) {
   out.linked = Array.isArray(link) && link.length > 0;
   if (!out.linked || !items.length) return out;
   const keys = items.map(it => '"' + it.k.replace(/"/g, '') + '"').join(',');
-  const rows = await get('/rest/v1/ty_prices?select=wine_key,price&wine_key=in.(' + encodeURIComponent(keys) + ')').catch(() => []);
-  const m = {}; (rows || []).forEach(r => { m[r.wine_key] = +r.price || 0; });
-  items.forEach(it => { if (m[it.k]) { out.total += m[it.k] * it.n; out.priced++; } else out.missing.push(it.k); });
+  const rows = await get('/rest/v1/ty_prices?select=wine_key,price,list_price&wine_key=in.(' + encodeURIComponent(keys) + ')').catch(() => []);
+  const m = {}, lp = {}; (rows || []).forEach(r => { m[r.wine_key] = +r.price || 0; lp[r.wine_key] = +r.list_price || 0; });
+  out.sets = [];
+  items.forEach(it => {
+    if (!m[it.k]) { out.missing.push(it.k); return; }
+    out.priced++;
+    // 2+1·1+1 행사 와인(12/17 도하): 세트 단위로 담은 병만 특가, 남는 병은 정가
+    const b = SETS[it.k] || 0;
+    if (b > 1) {
+      const inSet = Math.floor(it.n / b) * b, rest = it.n - inSet;
+      out.total += inSet * m[it.k] + rest * (lp[it.k] || m[it.k]);
+      if (rest) out.sets.push(`${rest}병은 ${b}병 단위가 아니라 정가`);
+    } else out.total += m[it.k] * it.n;
+  });
   return out;
 }
 const MAX_FIELDS = 40, MAX_LEN = 2000;
@@ -160,7 +172,7 @@ module.exports = async (req, res) => {
         const mi = await memberInfo(token, items);
         if (mi) {
           who = (mi.linked ? '승인 회원' : '승인 대기 회원') + (mi.email ? ' ' + mi.email : '');
-          if (mi.linked && mi.priced) fields['회원 특가 합계'] = mi.total.toLocaleString('ko-KR') + '원' + (mi.missing.length ? ` (${mi.priced}종, 가격 없는 ${mi.missing.length}종 제외)` : '');
+          if (mi.linked && mi.priced) fields['회원 특가 합계'] = mi.total.toLocaleString('ko-KR') + '원' + (mi.missing.length ? ` (${mi.priced}종, 가격 없는 ${mi.missing.length}종 제외)` : '') + (mi.sets && mi.sets.length ? ` · 2+1 행사: ${mi.sets.join(', ')}` : '');
         }
       } catch (e) { who = '로그인 확인 실패'; }
     }
