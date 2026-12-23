@@ -42,7 +42,7 @@ const MAX_FIELDS = 40, MAX_LEN = 2000;
 // 할인 금액은 승인 회원이라 모든 와인의 특가 합계가 계산될 때만 미리 적어요. 그 밖엔 '확인 연락 때 최종 금액에서' 빼도록 조건만 적어요.
 const won = (n) => Number(n).toLocaleString('ko-KR') + '원';
 const offOf = (c, total) => { const d = Math.floor(total * c.pct / 100 / 10) * 10; return c.max_off ? Math.min(d, c.max_off) : d; };
-const couponRule = (c) => `${c.pct}% 할인${c.max_off ? `(최대 ${won(c.max_off)})` : ''}${c.min_total ? ` · ${won(c.min_total)} 이상 주문` : ''} · ${String(c.ends_on).slice(5).replace('-', '/').replace(/^0/, '')}까지`;
+const couponRule = (c) => `${c.pct}% 할인${c.max_off ? `(최대 ${won(c.max_off)})` : ''}${c.min_total ? ` · ${won(c.min_total)} 이상 주문` : ''}${(c.exclude || []).length ? ' · 일부 품목 제외' : ''} · ${String(c.ends_on).slice(5).replace('-', '/').replace(/^0/, '')}까지`;
 async function couponFor(raw, fields, memberLines, items) {
   const code = String(raw || '').toUpperCase().replace(/\s/g, '').slice(0, 20);
   if (!code) return null;

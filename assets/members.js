@@ -137,7 +137,7 @@
        승인 회원이라 모든 와인 특가가 보이면 할인 금액을 미리 보여 줘요. 번호 하나당 한 번(서버가 다시 확인해요). */
     let COUPON=null;
     const cpnIn=$('#o-coupon',form), cpnMsg=$('[data-coupon-msg]',form), cpnBtn=$('[data-coupon-apply]',form);
-    const cpnRule=c=>`${c.pct}% 할인${c.max_off?`(최대 ${won(c.max_off)})`:''}${c.min_total?` · ${won(c.min_total)} 이상 주문`:''} · ${+String(c.ends_on).slice(5,7)}/${+String(c.ends_on).slice(8,10)}까지`;
+    const cpnRule=c=>`${c.pct}% 할인${c.max_off?`(최대 ${won(c.max_off)})`:''}${c.min_total?` · ${won(c.min_total)} 이상 주문`:''}${(c.exclude||[]).length?' · 일부 품목 제외':''} · ${+String(c.ends_on).slice(5,7)}/${+String(c.ends_on).slice(8,10)}까지`;
     const cpnOff=(c,t)=>{const d=Math.floor(t*c.pct/100/10)*10; return c.max_off?Math.min(d,c.max_off):d};
     const cpnCode=()=>String(cpnIn&&cpnIn.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);
     async function cpnCheck(code,phone){
@@ -216,7 +216,7 @@
       }
       if(COUPON){ const ex=new Set(COUPON.exclude||[]), exIn=v.filter(it=>ex.has(it.k));
         if(exIn.length) h+=`<p class="small cpnwarn">쿠폰 할인에서 빠지는 와인: ${exIn.map(it=>esc((WI[it.k]&&WI[it.k].k)||it.name)).join(', ')} (이미 크게 할인된 특가예요)</p>`; }
-      if(COUPON&&!(MEMBER==='ok'&&PRICES)) h+=`<div class="cpnline"><span>쿠폰 ${esc(COUPON.code)}</span><b>${COUPON.pct}% 할인</b></div><p class="muted small">확인 연락 때 최종 금액에서 빼 드려요(${won(COUPON.min_total)} 이상 주문, 최대 ${won(COUPON.max_off)}).</p>`;
+      if(COUPON&&!(MEMBER==='ok'&&PRICES)) h+=`<div class="cpnline"><span>쿠폰 ${esc(COUPON.code)}</span><b>${COUPON.pct}% 할인</b></div><p class="muted small">확인 연락 때 최종 금액에서 빼 드려요(${won(COUPON.min_total)} 이상 주문, 최대 ${won(COUPON.max_off)}${(COUPON.exclude||[]).length?', 일부 품목 제외':''}).</p>`;
       sumEl.innerHTML=h;
       if(loginEl) loginEl.hidden=!!MEMBER;
     }
