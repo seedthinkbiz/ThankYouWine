@@ -371,7 +371,7 @@ def home_now_html(rel):
         if datetime.date.fromisoformat(x['until'])<t: continue
         out.append(f'<a class="hnow" href="{rel}{x["href"]}"><span class="hk">{esc(x["k"])}</span><b>{esc(x["t"])}</b><span class="hd">{esc(x["d"])}</span><span class="more">보기 →</span></a>')
     return ''.join(out)
-HOME_SHORTCUTS=[('연말 특가','연말 특가'),('스파클링·샴페인','스파클링'),('화이트','화이트'),('레드','레드'),('무알콜','무알콜')]
+HOME_SHORTCUTS=[('연말 특가','연말 특가'),('스파클링·샴페인','스파클링'),('화이트','화이트'),('레드','레드'),('논알콜','논알콜')]
 def home_cuts_html(rel):
     from urllib.parse import quote
     return ''.join(f'<a class="chip" href="{rel}wines/?q={quote(q)}">{esc(l)}</a>' for l,q in HOME_SHORTCUTS)+f'<a class="chip strong" href="{rel}wines/">와인 전체 보기 →</a>'
@@ -848,6 +848,7 @@ def page_shop(rel):
       <div class="step"><span class="n">2</span><h3>방문 예약</h3><p>땡큐와인은 방문 전 예약이 꼭 필요해요. 오실 시간을 카톡으로 정해 주세요.</p></div>
       <div class="step"><span class="n">3</span><h3>결제하고 받기</h3><p>미리 결제하고 매장에서 받아 가셔도 되고, 오셔서 결제하셔도 돼요. 매장에서 결제하신 와인은 원하시는 곳으로 퀵으로 보내 드려요. 배송비는 따로 안내드려요.</p></div>
     </div>
+    <p class="note" style="margin-top:18px">논알콜 와인(알코올 1% 미만)은 매장 방문 없이 결제하고 택배나 퀵으로 받아 보실 수 있어요. 배송비는 따로 안내드려요.</p>
   </div>
 </section>
 
@@ -1665,7 +1666,7 @@ def preview_head_inline(html):
 
 # ---------------- 와인 목록 (2026-11-23 도하: 판매 중·판매했던 와인 전부, 검색, 가격은 문의) ----------------
 # 목록은 tools/wines.json 한 곳에서 고쳐요. now=true 면 '지금 매장에', order=true 면 '주문 가능'(수입사 주문), 아니면 '재입고 문의'. 가격 칸은 일부러 없어요.
-STYLE_ORDER=['레드','화이트','로제','스파클링','스위트','포트·셰리','무알콜','기타']
+STYLE_ORDER=['레드','화이트','로제','스파클링','스위트','포트·셰리','논알콜','기타']
 def load_wines():
     fn=os.path.join(HERE,'wines.json')
     if not os.path.exists(fn): return []
@@ -1676,6 +1677,7 @@ def load_wines():
             w['img']+='?v='+_hl.md5(open(p,'rb').read()).hexdigest()[:8]
     for w in W:   # 2026-11-30 도하: 특가 숫자는 저장소(공개)에 두지 않아요. special=true 면 '특가 있음' 표시만(값은 Supabase ty_prices)
         if w.get('special'): w['price']=1
+        elif w.get('list_only') and w.get('list_price'): w['price']=w['list_price']   # 2026-12-22 도하: 특가 없이 정가만 보이는 와인
     W.sort(key=lambda w:(not w['now'],not w.get('promo'),w.get('rank') or 9999,bool(w.get('disc')),not w.get('order'),not w.get('img'),STYLE_ORDER.index(w['style']) if w['style'] in STYLE_ORDER else 99,w['ko']))
     return W
 # 실제 장부 구매 기록에서 뽑은 숫자(tools/wine_buys.py). 가짜 평점은 만들지 않아요.
@@ -1781,6 +1783,9 @@ def price_html(w,cls='wprice',link=None):
     HTML·구조화 데이터·llms.txt 어디에도 특가 숫자를 넣지 않아요. 정가만 두고, 특가는 로그인한 회원 브라우저가
     Supabase ty_prices(로그인한 사람만 읽기, docs/supabase-prices.sql)에서 받아 채워요(assets/members.js).
     보일 때는 늘 '정가 X원 N% Y원'(2026-11-24 도하: 최대 정가 대비 할인율)."""
+    if w.get('list_only') and not w.get('special'):   # 2026-12-22 도하: 정가만 표시(회원 특가 없음)
+        ask_=' <small class="wask">회원 특가는 문의해 주세요</small>' if w.get('ask_special') else ''   # 2026-12-22 도하(오트레 쉬라)
+        return f'<p class="{cls}">정가 {w["list_price"]:,}원{ask_}</p>'
     p=w['price']; lp=w.get('list_price') or 0
     head_=f'<s class="wlist">정가 {lp:,}원</s> ' if lp>p else ''
     return (f'<p class="{cls} locked" data-price="{wine_key(w["ko"])}">{head_}'
@@ -1809,6 +1814,8 @@ def wine_desc(w):
         head_=f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '')
         st2=('성수동 땡큐와인 매장에 있어요'+(f"(지금 {w['left']}병 남았어요)" if w.get('left') else '')) if w['now'] else '지금은 품절이에요' if w.get('soldout') else '주문하면 받아 드려요' if w.get('order') else '다시 구해 드릴 수 있는지 알아봐 드려요'
         return head_+f". 가격은 문의해 주세요. {st2}."
+    if w.get('list_only') and not w.get('special'):
+        return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + f". 정가 {w['list_price']:,}원.{' 회원 특가는 문의해 주세요.' if w.get('ask_special') else ''} {st}."
     return f"{w['ko']}{' '+w['vintage'] if w.get('vintage') and w['vintage'] not in w['ko'] else ''}" + (f" ({', '.join(bits)})" if bits else '') + (f". 정가 {w['list_price']:,}원, 땡큐와인 특가는 로그인하면 보여요. {st}." if (w.get('list_price') or 0)>w['price'] else f". 땡큐와인 특가는 로그인하면 보여요. {st}.")
 def _grapes(w): return {g.strip() for g in _re.split(r'[·,/]| 블렌드',w.get('grape') or '') if g.strip()}
 _STYLE_NEAR={'스위트':{'스위트','스파클링'},'포트·셰리':{'포트·셰리','스위트'}}
@@ -1871,9 +1878,10 @@ def page_wine(rel,w):
         {price_html(w,cls='wprice big') if w.get('price') else ''}
         <table class="wfacts">{rows}</table>
         <p>{esc(wine_desc(w))} <a class="textlink" href="{rel}shop/#order">픽업·배송 안내 →</a><a class="textlink" style="margin-left:18px" href="{rel}shop/#members">멤버 혜택 →</a></p>
+        {'<p class="note">논알콜 와인이라 매장 방문 없이 결제하고 택배나 퀵으로 받아 보실 수 있어요. 배송비는 따로 안내드려요.</p>' if w.get('style')=='논알콜' else ''}
         <div class="wacts">{cart_btn(w)}<a class="btn {'line ' if not w.get('disc') else ''}sm" href="#contact" data-contact data-wine="{esc(w['ko'])}" data-ask="{wine_key(w['ko'])}">{ask}</a><button class="btn line sm wshare" type="button" data-share="{BASE}/{wine_path(w)}" data-title="{esc(w['ko'])}">링크 보내기</button>{(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기"><svg viewBox="10 8 130 120" aria-hidden="true"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></svg><span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')}{post}</div>
         <p class="savenote" data-save-note hidden></p>
-        {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 이후 가격은 달라질 수 있어요.</p>' if w.get('price') else ''}
+        {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 이후 가격은 달라질 수 있어요.</p>' if w.get('special') else ''}
       </div>
     </div>
     {similar_html(rel,w)}
@@ -1998,7 +2006,7 @@ TASTE_T={
  'sweet':('다정한 달콤파','곁에 있으면 기분이 좋아지는 사람',
    '작은 일에도 잘 웃고, 주변 사람을 먼저 챙기는 다정한 타입이에요. 힘든 하루 끝에는 나를 위한 달콤한 보상을 아끼지 않아요.',
    '모스카토, 아이스바인, 토카이처럼 달콤한 와인','케이크·과일·치즈, 매콤한 음식 뒤 입가심','든든한 리더',{'S':1.2},
-   lambda w,t:t[1]=='s' and w['style']!='무알콜'),
+   lambda w,t:t[1]=='s' and w['style']!='논알콜'),
  'bubbly':('반짝이는 분위기 메이커','자리가 시작되면 제일 먼저 건배를 외치는 사람',
    '사람들과 함께할 때 에너지가 차오르는 타입이에요. 평범한 날도 작은 이벤트로 만드는 재주가 있어요.',
    '샴페인, 크레망, 스푸만테 같은 스파클링 와인','튀김·전, 회, 가벼운 안주','호기심 많은 탐험가',{'P':1.2,'B':-0.1},
@@ -2182,6 +2190,7 @@ def page_login(rel):
       <li>찜한 와인을 휴대폰·컴퓨터 어디서든 모아 볼 수 있어요</li>
       <li>선불권이 있으면 남은 금액과 사용 내역도 볼 수 있어요</li>
       <li>별점·메모는 직접 산 와인에만 남길 수 있고, 나만 봐요</li>
+      <li>회원 특가는 매장 구매 기록이 확인된 회원에게 열려요 (가입 후 번호로 확인해 승인해 드려요)</li>
       <li>가입비 없고, 언제든 탈퇴할 수 있어요</li>
       <li>구매 내역이 있는 회원이 지인을 소개하면, 그분이 첫 구매를 할 때 5,000원을 선불권으로 드려요</li>
     </ul>
@@ -2903,7 +2912,7 @@ def build(preview=False):
         emit(out,html,'post')
     for w in WINES:
         path=wine_path(w); rel=rel_for(path); out=os.path.join(ROOT,path,'index.html')
-        page=dict(path=path,title=(f"{w['ko']} 특가 · 성수 땡큐와인" if w.get('price') else f"{w['ko']} · 성수 땡큐와인"),desc=short(wine_desc(w),150))
+        page=dict(path=path,title=(f"{w['ko']} 특가 · 성수 땡큐와인" if w.get('special') else f"{w['ko']} · 성수 땡큐와인"),desc=short(wine_desc(w),150))
         html=head('wine',rel,page=page,ld=ld_wine(w),og=dict(image=(BASE+'/'+w['img']) if w.get('img') else None))+header(rel,'wines')+'<main>'+page_wine(rel,w)+'</main>\n'+footer(rel,gb=True)
         emit(out,html,'wine')
     write_taste_share()
