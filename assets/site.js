@@ -176,7 +176,7 @@
     const score=(li,np)=>{
       const [body,sw,food,flags='']=(li.dataset.tags||'').split(' ');
       const st=li.dataset.style, occ=sel.occ, f=sel.food, t=sel.taste;
-      if(occ==='N'){ if(st!=='무알콜') return -99; } else if(st==='무알콜') return -99;
+      if(occ==='N'){ if(st!=='논알콜') return -99; } else if(st==='논알콜') return -99;
       if(t==='s'&&sw==='d') return -99;
       let s=0;
       if(occ==='G'&&flags.includes('G')) s+=4;
