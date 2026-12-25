@@ -312,7 +312,14 @@
     const sync=()=>{const ok=req.every(b=>b.checked);
       $$('[data-login-provider]',lp).forEach(b=>b.disabled=!ok);
       $('[data-login-hint]',lp).hidden=ok; all.checked=boxes.every(b=>b.checked);
-      if(ok) store.set(AGREE_KEY,{at:new Date().toISOString()});};
+      const nl=$('[data-agree="newsletter"]',lp);
+      if(ok) store.set(AGREE_KEY,{at:new Date().toISOString(),nl:!!(nl&&nl.checked)});};
+    /* 홈의 뉴스레터 칸에서 이메일을 등록하고 넘어온 경우(?nl=done): 안내를 보여 주고 뉴스레터 받기를 미리 체크 */
+    if(new URLSearchParams(location.search).get('nl')==='done'){
+      const d=$('[data-nl-done]',lp); if(d) d.hidden=false;
+      const h=$('h1',lp); if(h) h.innerHTML='이어서 1분 회원가입하고<br>회원 특가를 보세요';
+      const nl=$('[data-agree="newsletter"]',lp); if(nl) nl.checked=true;
+    }
     all.addEventListener('change',()=>{boxes.forEach(b=>b.checked=all.checked);sync()});
     boxes.forEach(b=>b.addEventListener('change',sync)); sync();
     onAuth(u=>{ if(u&&profile&&profile.agreed_at) location.replace(safeNext(new URLSearchParams(location.search).get('next')||'')||REL+'me/'); });
@@ -428,6 +435,7 @@
       if(!profile||!profile.agreed_at){
         const ag=store.get(AGREE_KEY);
         if(ag){ await saveProfile({name:nameOf(u),agreed_at:ag.at||new Date().toISOString()}); store.del(AGREE_KEY);
+          if(ag.nl){ if(u.email) await nlSub(u.email,'signup'); else nlWant=true; }   // 가입 화면에서 [선택] 뉴스레터를 골랐으면 받기 등록
           $('[data-me-welcome]',mp).hidden=false;
           const n=safeNext(new URLSearchParams(location.search).get('next')||''); if(n&&n!==location.pathname&&!needsFinish()){location.replace(n);return} }
       }
@@ -436,8 +444,24 @@
       $('[data-me-hello]',mp).textContent=`${nameOf(u)}님의 와인`;
       $('[data-me-sub]',mp).textContent=`${providerOf(u)} 계정으로 로그인했어요${u.email?' · '+u.email:''}`;
       form.name.value=(profile&&profile.name)||nameOf(u); form.phone.value=(profile&&profile.phone)||'';
-      fillSource(); setFinishing();
+      fillSource(); setFinishing(); await loadNl(u);
       if(agreed) await loadWines(); else {wait.hidden=true; box.hidden=true}
+    }
+    /* 뉴스레터 받기(2026-12-22 도하). SQL(docs/supabase-newsletter.sql) 실행 전이면 칸을 숨겨요 */
+    const nlBox=$('[data-me-nl]',mp), nlEmailBox=$('[data-me-nl-email]',mp);
+    let nlWant=false, NL=null;   // NL: {email, on} 지금 서버 상태
+    const syncNl=()=>{nlEmailBox.hidden=!form.nl.checked||(!!(user&&user.email)&&!(NL&&NL.on&&NL.email!==String(user.email).toLowerCase()))};
+    form.nl.addEventListener('change',syncNl);
+    async function nlSub(email,src){ const {data,error}=await client.rpc('ty_nl_subscribe',{p_email:email,p_source:src}); return !error&&data===true; }
+    async function loadNl(u){
+      const {data,error}=await client.rpc('ty_nl_mine');
+      if(error){nlBox.hidden=true;return}
+      nlBox.hidden=false;
+      const on=(data||[]).find(r=>r.subscribed);
+      NL=on?{email:on.email,on:true}:null;
+      form.nl.checked=!!on||nlWant;
+      form.nl_email.value=(on&&on.email)||u.email||'';
+      syncNl();
     }
     const SRC=[...form.source.options].map(o=>o.value).filter(Boolean), etcBox=$('[data-me-src-etc]',mp);
     const syncEtc=()=>{etcBox.hidden=form.source.value!=='기타'};
@@ -467,8 +491,18 @@
       if(r4&&r4.length!==4){msg.textContent='추천인 휴대폰 뒷자리는 4자리로 적어 주세요.';form.ref_phone4.focus();return}
       if(r4&&!rn){msg.textContent='추천인 이름도 같이 적어 주세요.';form.ref_name.focus();return}
       Object.assign(upd,{name:form.name.value.trim().slice(0,50),phone:fmtPhone(ph),source:src,referrer:rn?(r4?`${rn} · ${r4}`:rn):''});
+      let nlTo='';
+      if(!nlBox.hidden&&form.nl.checked){
+        nlTo=(nlEmailBox.hidden?(user.email||''):form.nl_email.value).trim().toLowerCase();
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(nlTo)){msg.textContent='뉴스레터 받을 이메일을 확인해 주세요.';nlEmailBox.hidden=false;form.nl_email.focus();return}
+      }
       msg.textContent='저장하는 중…';
       const ok=await saveProfile(upd);
+      if(ok&&!nlBox.hidden){
+        if(nlTo&&!(NL&&NL.email===nlTo)){ if(NL) await client.rpc('ty_nl_stop_mine'); await nlSub(nlTo,'me'); }
+        else if(!form.nl.checked&&NL) await client.rpc('ty_nl_stop_mine');
+        nlWant=false; await loadNl(user);
+      }
       msg.textContent=ok?'저장했어요.':'저장하지 못했어요. 잠시 뒤 다시 해 주세요.';
       if(ok){consent.hidden=true; const was=mp.classList.contains('finishing'); setFinishing(); loadWines();
         if(was){ $('[data-me-welcome]',mp).hidden=false; const n=safeNext(new URLSearchParams(location.search).get('next')||''); if(n&&n!==location.pathname){location.replace(n);return} window.scrollTo({top:0,behavior:'smooth'}); }}
