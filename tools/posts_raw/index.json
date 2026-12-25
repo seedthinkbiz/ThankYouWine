@@ -1,8 +1,168 @@
 {
  "blogId": "middaynight109",
- "count": 254,
+ "count": 274,
  "fails": [],
  "posts": [
+  {
+   "logNo": "tw20261225primitivo",
+   "title": "풀리아 프리미티보 3종 비교｜두카 디 사라냐노 알키미아·막살레 아파시멘토·엠포리움 프리미티보 디 만두리아",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 30,
+   "images": 2
+  },
+  {
+   "logNo": "tw20261225moldova",
+   "title": "몰도바 와인 2종｜카르페 디엠 페테아스카 네아그라와 푸카리 피노 누아, 세계 최대 와인 저장고의 나라",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 30,
+   "images": 2
+  },
+  {
+   "logNo": "tw20261225rrvchardonnay",
+   "title": "러시안 리버 밸리 샤도네이 2종｜게리 패럴 러시안 리버 셀렉션 2023·월터 한셀 뀌베 알리스",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 29,
+   "images": 2
+  },
+  {
+   "logNo": "tw20261225dessertwine",
+   "title": "디저트 와인 2종｜라인헤센 아이스바인 2016·미션 에스테이트 레이트 하비스트, 얼어서 달고 늦게 따서 단 와인",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 28,
+   "images": 2
+  },
+  {
+   "logNo": "tw20261225calired",
+   "title": "캘리포니아 레드 2종｜루이 M. 마티니 소노마 카운티 까베르네 소비뇽·메이오미 피노 누아",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 27,
+   "images": 2
+  },
+  {
+   "logNo": "tw20261225italianrose",
+   "title": "이탈리아 로제 2종｜로델리아 로사토·아퀘지 로자토, 분홍빛 와인 고르는 법",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 27,
+   "images": 2
+  },
+  {
+   "logNo": "tw20261225bdbsparkling",
+   "title": "블랑 드 블랑 스파클링 2종｜뵈브 알반·폴 고르그, 샴페인 말고 가볍게 터뜨리는 연말 버블",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 27,
+   "images": 2
+  },
+  {
+   "logNo": "tw20261225bimbadgen",
+   "title": "빔바젠 샤도네이·세미용｜호주 헌터 밸리를 대표하는 두 화이트",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 26,
+   "images": 1
+  },
+  {
+   "logNo": "tw20261225portsherry",
+   "title": "포트·셰리 입문 3종｜바도사 화이트 포트·핑크 포트와 티오 페페 피노, 토닉에 섞어도 맛있는 와인",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 30,
+   "images": 1
+  },
+  {
+   "logNo": "tw20261225seguinclos",
+   "title": "조나단 세갱 '끌로 드 샤리에르' 2023｜돌담 안 포도밭에서 온 부르고뉴 피노 누아",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 27,
+   "images": 2
+  },
+  {
+   "logNo": "tw20261225wirra12thman",
+   "title": "위라위라 트웰프스 맨 샤도네이 2025｜크리켓을 사랑한 창업자가 남긴 애들레이드 힐스 화이트",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 24,
+   "images": 2
+  },
+  {
+   "logNo": "tw20261225southamerica",
+   "title": "남미 레드 2종｜1865 셀렉티드 빈야드 까베르네 소비뇽·테라사스 데 로스 안데스 레세르바 말벡",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 28,
+   "images": 2
+  },
+  {
+   "logNo": "tw20261225edizioneveroce",
+   "title": "이탈리아 레드 2종｜에디찌오네 친퀘 아우토크토니 No.22 2020·베로체 로쏘",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 27,
+   "images": 2
+  },
+  {
+   "logNo": "tw20261225bockroyal",
+   "title": "복 로얄 뀌베 2019｜헝가리 빌라니의 대표 생산자 복이 만든 레드 블렌드",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 26,
+   "images": 1
+  },
+  {
+   "logNo": "tw20261225koehlerruprecht",
+   "title": "쾰러 루프레히트 칼슈타터 자우마겐 리슬링 카비네트 트로켄｜독일 팔츠의 전설적인 드라이 리슬링",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 28,
+   "images": 1
+  },
+  {
+   "logNo": "tw20261225mrconsistent",
+   "title": "미스터 컨시스턴트 논알콜 칵테일 믹스 6종｜마르가리타·리치 마티니·피냐 콜라다, 집에서 칵테일 바 만들기",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 43,
+   "images": 8
+  },
+  {
+   "logNo": "tw20261225barnesbrown",
+   "title": "반스 앤 브라운 논알콜 스피릿 3종｜진 느낌 레이디 주니퍼·데킬라 느낌 미스 아가베·럼 느낌 세뇨리타 비앙코",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 34,
+   "images": 5
+  },
+  {
+   "logNo": "tw20261225miravento",
+   "title": "미라벤토 모스카토 스푸만테·모스카토 핑크 로제｜달콤한 이탈리아 스파클링, 케이크와 첫 와인으로",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 32,
+   "images": 4
+  },
+  {
+   "logNo": "tw20261225moetimperial",
+   "title": "모엣 & 샹동 임페리얼 브뤼 3L·레드 에디션｜송년회를 한 번에 밝히는 큰 병 샴페인과 연말 한정판",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 31,
+   "images": 3
+  },
+  {
+   "logNo": "tw20261225krupp",
+   "title": "크룹 브라더스 '더 휠맨'·'더 프로페서'｜의사가 일군 나파 밸리 스테이지코치 포도밭의 레드 와인",
+   "date": "2026. 12. 25.",
+   "category": "",
+   "blocks": 31,
+   "images": 2
+  },
   {
    "logNo": "tw20261223xmascake",
    "title": "크리스마스 케이크 와인 추천｜생크림·초코·치즈케이크별 와인 고르는 법",
