@@ -56,6 +56,9 @@
   };
   window.TYCart=Cart;
   Cart.paint();
+  /* 쿠폰 링크(2026-12-23 도하): ?coupon=코드 로 들어오면 이 브라우저에 기억해 두고, 장바구니 주문 요청 때 자동으로 넣어요 */
+  try{ const c0=(new URLSearchParams(location.search).get('coupon')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);
+    if(c0) localStorage.setItem('ty-coupon',JSON.stringify(c0)); }catch(e){}
   window.addEventListener('storage',e=>{if(e.key===CART_KEY) Cart.paint()});
   let toastT=null;
   function cartToast(name){
