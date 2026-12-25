@@ -2205,7 +2205,7 @@
   },
   {
    "ko": "하셀그로브 캣린 쉬라즈 매그넘",
-   "en": "Haselgrove Catlin Shiraz Magnum",
+   "en": "Haselgrove Catkin Shiraz Magnum",
    "vintage": "",
    "country": "호주",
    "region": "맥라렌 베일",
@@ -2214,7 +2214,8 @@
    "now": false,
    "post": "",
    "special": true,
-   "list_price": 99000
+   "list_price": 99000,
+   "slug_en": "Haselgrove Catlin Shiraz Magnum"
   },
   {
    "ko": "다렌버그 싱글 빈야드 쉬라즈 '리틀 베니스'",
@@ -2699,7 +2700,7 @@
   },
   {
    "ko": "트레드 소프틀리 로제",
-   "en": "Tread Softly Rose",
+   "en": "Tread Softly Rosé",
    "vintage": "",
    "country": "호주",
    "region": "",
@@ -4633,7 +4634,7 @@
   },
   {
    "ko": "롤랑 갈라레타 끌로 당 페랑 (프리오랏)",
-   "en": "Roland Galarreta Clos d'en Ferran",
+   "en": "Rolland Galarreta Clos d'en Ferran",
    "vintage": "2017",
    "country": "스페인",
    "region": "프리오랏",
@@ -4644,11 +4645,12 @@
    "order": true,
    "special": true,
    "list_price": 116000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Roland Galarreta Clos d'en Ferran"
   },
   {
    "ko": "롤랑 갈라레타 리베라 델 두에로",
-   "en": "Roland Galarreta Ribera del Duero",
+   "en": "Rolland Galarreta Ribera del Duero",
    "vintage": "2020",
    "country": "스페인",
    "region": "리베라 델 두에로",
@@ -4659,11 +4661,12 @@
    "order": true,
    "special": true,
    "list_price": 60000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Roland Galarreta Ribera del Duero"
   },
   {
    "ko": "롤랑 갈라레타 리오하",
-   "en": "Roland Galarreta Rioja",
+   "en": "Rolland Galarreta Rioja",
    "vintage": "2018",
    "country": "스페인",
    "region": "리오하",
@@ -4674,11 +4677,12 @@
    "order": true,
    "special": true,
    "list_price": 45000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Roland Galarreta Rioja"
   },
   {
    "ko": "롤랑 갈라레타 루에다",
-   "en": "Roland Galarreta Rueda",
+   "en": "Rolland Galarreta Rueda",
    "vintage": "2018",
    "country": "스페인",
    "region": "루에다",
@@ -4689,11 +4693,12 @@
    "order": true,
    "special": true,
    "list_price": 50000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Roland Galarreta Rueda"
   },
   {
    "ko": "롤랑 갈라레타 아이코닉",
-   "en": "Roland Galarreta Iconic",
+   "en": "Rolland Galarreta Iconic",
    "vintage": "2016",
    "country": "스페인",
    "region": "",
@@ -4704,11 +4709,12 @@
    "order": true,
    "special": true,
    "list_price": 800000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Roland Galarreta Iconic"
   },
   {
    "ko": "롤랑 갈라레타 엘 도세",
-   "en": "Roland Galarreta El Doce",
+   "en": "Rolland Galarreta El Doce",
    "vintage": "2017",
    "country": "스페인",
    "region": "",
@@ -4719,7 +4725,8 @@
    "order": true,
    "special": true,
    "list_price": 72000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Roland Galarreta El Doce"
   },
   {
    "ko": "에스꼬리후엘라 가스콘 파밀리아 가스콘 말벡",
@@ -6639,7 +6646,7 @@
   },
   {
    "ko": "라 리오하 알타 핀카 산 마르틴 크리안자",
-   "en": "La Rioja Alta S.A. Finca San Martin Crianza",
+   "en": "La Rioja Alta S.A. Finca San Martín Crianza",
    "vintage": "2021",
    "country": "스페인",
    "region": "리오하",
@@ -6653,7 +6660,7 @@
   },
   {
    "ko": "라 리오하 알타 비냐 알베르디 리제르바",
-   "en": "La Rioja Alta S.A. Vina Alberdi Reserva",
+   "en": "La Rioja Alta S.A. Viña Alberdi Reserva",
    "vintage": "2020",
    "country": "스페인",
    "region": "리오하",
@@ -6681,7 +6688,7 @@
   },
   {
    "ko": "라 리오하 알타 비냐 아르단자 리제르바",
-   "en": "La Rioja Alta S.A. Vina Ardanza Reserva",
+   "en": "La Rioja Alta S.A. Viña Ardanza Reserva",
    "vintage": "2019",
    "country": "스페인",
    "region": "리오하",
@@ -6695,7 +6702,7 @@
   },
   {
    "ko": "라 리오하 알타 비냐 아르단자 리제르바 1500ml",
-   "en": "La Rioja Alta S.A. Vina Ardanza Reserva 1500ml",
+   "en": "La Rioja Alta S.A. Viña Ardanza Reserva 1500ml",
    "vintage": "2015",
    "country": "스페인",
    "region": "리오하",
@@ -6709,7 +6716,7 @@
   },
   {
    "ko": "라 리오하 알타 비냐 아라나 그란 리제르바",
-   "en": "La Rioja Alta S.A. Vina Arana Gran Reserva",
+   "en": "La Rioja Alta S.A. Viña Arana Gran Reserva",
    "vintage": "2016",
    "country": "스페인",
    "region": "리오하",
@@ -6723,7 +6730,7 @@
   },
   {
    "ko": "라 리오하 알타 아스터 핀카 엘 오테로 리베라델두에로",
-   "en": "La Rioja Alta S.A. Aster Finca El Otero Ribera Del Duero",
+   "en": "La Rioja Alta S.A. Aster Finca El Otero Ribera del Duero",
    "vintage": "2019",
    "country": "스페인",
    "region": "리베라 델 두에로",
@@ -6751,7 +6758,7 @@
   },
   {
    "ko": "라 리오하 알타 비냐 아라나 그란 리제르바 1500ml",
-   "en": "La Rioja Alta S.A. Vina Arana Gran Reserva 1500ml",
+   "en": "La Rioja Alta S.A. Viña Arana Gran Reserva 1500ml",
    "vintage": "2015",
    "country": "스페인",
    "region": "리오하",
@@ -6807,7 +6814,7 @@
   },
   {
    "ko": "에센티아 오가닉 비건 프로세코",
-   "en": "PALADIN Essenthia Prosecco DOC Organic Vegan",
+   "en": "Paladin Essenthia Prosecco DOC Organic Vegan",
    "vintage": "",
    "country": "이탈리아",
    "region": "",
@@ -6821,7 +6828,7 @@
   },
   {
    "ko": "팔라딘 프로세코 엑스트라 드라이 밀레지마토",
-   "en": "PALADIN Prosecco Extra Dry Millesimato DOC",
+   "en": "Paladin Prosecco Extra Dry Millesimato DOC",
    "vintage": "2025",
    "country": "이탈리아",
    "region": "",
@@ -6835,7 +6842,7 @@
   },
   {
    "ko": "팔라딘 프로세코 로제 브뤼 밀레지마토",
-   "en": "PALADIN Prosecco Rosé Brut Millesimato DOC",
+   "en": "Paladin Prosecco Rosé Brut Millesimato DOC",
    "vintage": "2025",
    "country": "이탈리아",
    "region": "",
@@ -6849,7 +6856,7 @@
   },
   {
    "ko": "사이어 시라",
-   "en": "SIRE Syrah",
+   "en": "Sire Syrah",
    "vintage": "2022",
    "country": "이탈리아",
    "region": "",
@@ -6863,7 +6870,7 @@
   },
   {
    "ko": "사이어 샤도네이",
-   "en": "SIRE Chardonnay",
+   "en": "Sire Chardonnay",
    "vintage": "2025",
    "country": "이탈리아",
    "region": "",
@@ -6877,7 +6884,7 @@
   },
   {
    "ko": "블라든 에이트 로우즈 리슬링",
-   "en": "BLADEN Eight Rows Riesling",
+   "en": "Bladen Eight Rows Riesling",
    "vintage": "2024",
    "country": "뉴질랜드",
    "region": "말보로",
@@ -11940,7 +11947,7 @@
   },
   {
    "ko": "도멘 루페 숄레 부르고뉴 샤르도네",
-   "en": "Domaine Lupe-Cholet Bourgogne Chardonnay",
+   "en": "Domaine Lupé-Cholet Bourgogne Chardonnay",
    "vintage": "2020",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -12094,7 +12101,7 @@
   },
   {
    "ko": "샤또 비비앙 오메독 크뤼 부르주아",
-   "en": "Chateau Bibian Haut-Medoc Cru Bourgeois",
+   "en": "Château Bibian Haut-Médoc Cru Bourgeois",
    "vintage": "2017",
    "country": "프랑스",
    "region": "보르도 오메독",
@@ -12150,7 +12157,7 @@
   },
   {
    "ko": "도멘 루페 숄레 쥬브레 샹베르탱",
-   "en": "Domaine Lupe-Cholet Gevrey-Chambertin",
+   "en": "Domaine Lupé-Cholet Gevrey-Chambertin",
    "vintage": "2018",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -12164,7 +12171,7 @@
   },
   {
    "ko": "도멘 루페 숄레 뉘 생 조르주 1er 레 크로",
-   "en": "Domaine Lupe-Cholet Nuits-Saint-Georges 1er Cru Les Crots",
+   "en": "Domaine Lupé-Cholet Nuits-Saint-Georges 1er Cru Les Crots",
    "vintage": "2016",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -12178,7 +12185,7 @@
   },
   {
    "ko": "도멘 루페 숄레 본 로마네",
-   "en": "Domaine Lupe-Cholet Vosne-Romanee",
+   "en": "Domaine Lupé-Cholet Vosne-Romanée",
    "vintage": "2020",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -12858,7 +12865,7 @@
   },
   {
    "ko": "그로 프레르 에 쇠르 리슈부르 그랑 크뤼",
-   "en": "Domaine Gros Frere & Sœur Richebourg Grand Cru",
+   "en": "Domaine Gros Frère et Sœur Richebourg Grand Cru",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -12869,11 +12876,12 @@
    "order": true,
    "special": true,
    "list_price": 3214000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Domaine Gros Frere & Sœur Richebourg Grand Cru"
   },
   {
    "ko": "그로 프레르 에 쇠르 본 로마네",
-   "en": "Domaine Gros Frere & Sœur Vosne-Romanee",
+   "en": "Domaine Gros Frère et Sœur Vosne-Romanée",
    "vintage": "2022",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -12884,11 +12892,12 @@
    "order": true,
    "special": true,
    "list_price": 402000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Domaine Gros Frere & Sœur Vosne-Romanee"
   },
   {
    "ko": "그로 프레르 에 쇠르 부르고뉴 오트 코트 드 뉘 루즈",
-   "en": "Domaine Gros Frere & Sœur Bourgogne Hautes Cotes de Nuits Rouge",
+   "en": "Domaine Gros Frère et Sœur Bourgogne Hautes-Côtes de Nuits Rouge",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -12899,11 +12908,12 @@
    "order": true,
    "special": true,
    "list_price": 168000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Domaine Gros Frere & Sœur Bourgogne Hautes Cotes de Nuits Rouge"
   },
   {
    "ko": "그로 프레르 에 쇠르 슈망 데 무안 드 베르지",
-   "en": "SCEA Gros Frere & Sœur Chemin des Moines de Vergy",
+   "en": "Domaine Gros Frère et Sœur Chemin des Moines de Vergy",
    "vintage": "2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -12914,11 +12924,12 @@
    "order": true,
    "special": true,
    "list_price": 330000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "SCEA Gros Frere & Sœur Chemin des Moines de Vergy"
   },
   {
    "ko": "그로 프레르 에 쇠르 에셰조 그랑 크뤼",
-   "en": "Domaine Gros Frere & Sœur Echezeaux Grand Cru",
+   "en": "Domaine Gros Frère et Sœur Échézeaux Grand Cru",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -12929,11 +12940,12 @@
    "order": true,
    "special": true,
    "list_price": 1156000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Domaine Gros Frere & Sœur Echezeaux Grand Cru"
   },
   {
    "ko": "그로 프레르 에 쇠르 클로 드 부조 그랑 크뤼",
-   "en": "Domaine Gros Frere & Sœur Clos de Vougeot Grand Cru",
+   "en": "Domaine Gros Frère et Sœur Clos de Vougeot Grand Cru",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -12944,7 +12956,8 @@
    "order": true,
    "special": true,
    "list_price": 1156000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Domaine Gros Frere & Sœur Clos de Vougeot Grand Cru"
   },
   {
    "ko": "도멘 데 몽뤼상 모레 생 드니 앙 피에르 비랑",
@@ -12993,7 +13006,7 @@
   },
   {
    "ko": "도멘 데 몽뤼상 모레 생 드니 1er 레 쥬나브리에르",
-   "en": "Domaine des Monts Luisants Morey-Saint-Denis 1er Cru Les Genavrieres",
+   "en": "Domaine des Monts Luisants Morey-Saint-Denis 1er Cru Les Genavrières",
    "vintage": "2017/2018/2019/2020/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13053,7 +13066,7 @@
   },
   {
    "ko": "도멘 드 몽티유 본 로마네 1er 레 말콩소 매그넘(1.5L)",
-   "en": "Domaine de Montille Vosne-Romanee 1er Cru Les Malconsorts Magnum",
+   "en": "Domaine de Montille Vosne-Romanée 1er Cru Aux Malconsorts Magnum",
    "vintage": "2005",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13064,11 +13077,12 @@
    "order": true,
    "special": true,
    "list_price": 5644000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Domaine de Montille Vosne-Romanee 1er Cru Les Malconsorts Magnum"
   },
   {
    "ko": "도멘 드 몽티유 본 로마네 1er 오 말콩소 매그넘(1.5L)",
-   "en": "Domaine de Montille Vosne-Romanee 1er Cru Aux Malconsorts Magnum",
+   "en": "Domaine de Montille Vosne-Romanée 1er Cru Aux Malconsorts Magnum",
    "vintage": "2011",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13083,7 +13097,7 @@
   },
   {
    "ko": "도멘 드 몽티유 본 로마네 1er 오 말콩소",
-   "en": "Domaine de Montille Vosne-Romanee 1er Cru Aux Malconsorts",
+   "en": "Domaine de Montille Vosne-Romanée 1er Cru Aux Malconsorts",
    "vintage": "2021/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13098,7 +13112,7 @@
   },
   {
    "ko": "도멘 드 몽티유 본 1er 레 그레브 매그넘(1.5L)",
-   "en": "Domaine de Montille Beaune 1er Cru Les Greves Magnum",
+   "en": "Domaine de Montille Beaune 1er Cru Les Grèves Magnum",
    "vintage": "2005",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13113,7 +13127,7 @@
   },
   {
    "ko": "도멘 드 몽티유 본 1er 레 그레브",
-   "en": "Domaine de Montille Beaune 1er Cru Les Greves",
+   "en": "Domaine de Montille Beaune 1er Cru Les Grèves",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13218,7 +13232,7 @@
   },
   {
    "ko": "도멘 드 몽티유 포마르 1er 레 그랑제프노 매그넘(1.5L)",
-   "en": "Domaine de Montille Pommard 1er Cru Les Grands Epenots Magnum",
+   "en": "Domaine de Montille Pommard 1er Cru Les Grands Épenots Magnum",
    "vintage": "2002/2005",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13233,7 +13247,7 @@
   },
   {
    "ko": "도멘 드 몽티유 포마르 1er 레 그랑제프노",
-   "en": "Domaine de Montille Pommard 1er Cru Les Grands Epenots",
+   "en": "Domaine de Montille Pommard 1er Cru Les Grands Épenots",
    "vintage": "1999",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13323,7 +13337,7 @@
   },
   {
    "ko": "드루앙 라로즈 라 로즈 드 드루앙 부르고뉴 코트 도르 샤르도네",
-   "en": "Laroze de Drouhin Bourgogne Cote d'Or Chardonnay",
+   "en": "Laroze de Drouhin Bourgogne Côte d'Or Chardonnay",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13338,7 +13352,7 @@
   },
   {
    "ko": "드루앙 라로즈 라 로즈 드 드루앙 부르고뉴 코트 도르 피노 누아",
-   "en": "Laroze de Drouhin Bourgogne Cote d'Or Pinot Noir",
+   "en": "Laroze de Drouhin Bourgogne Côte d'Or Pinot Noir",
    "vintage": "2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13353,7 +13367,7 @@
   },
   {
    "ko": "드루앙 라로즈 라트리시에르 샹베르탱 그랑 크뤼",
-   "en": "Domaine Drouhin-Laroze Latricieres-Chambertin Grand Cru",
+   "en": "Domaine Drouhin-Laroze Latricières-Chambertin Grand Cru",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13368,7 +13382,7 @@
   },
   {
    "ko": "드루앙 라로즈 모레 생 드니 트레지라르",
-   "en": "Domaine Drouhin-Laroze Morey-Saint-Denis Tres Girard",
+   "en": "Domaine Drouhin-Laroze Morey-Saint-Denis Très Girard",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13413,7 +13427,7 @@
   },
   {
    "ko": "드루앙 라로즈 샹베르탱 클로 드 베즈 그랑 크뤼",
-   "en": "Domaine Drouhin-Laroze Chambertin-Clos de Beze Grand Cru",
+   "en": "Domaine Drouhin-Laroze Chambertin-Clos de Bèze Grand Cru",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13458,7 +13472,7 @@
   },
   {
    "ko": "드루앙 라로즈 쥬브레 샹베르탱 1er 라보 생 자크",
-   "en": "Domaine Drouhin-Laroze Gevrey-Chambertin 1er Cru Lavaut Saint Jacques",
+   "en": "Domaine Drouhin-Laroze Gevrey-Chambertin 1er Cru Lavaut Saint-Jacques",
    "vintage": "2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13518,7 +13532,7 @@
   },
   {
    "ko": "르네 르클레르 그리오트 샹베르탱 그랑 크뤼",
-   "en": "Domaine Rene Leclerc Griotte Chambertin Grand Cru",
+   "en": "Domaine René Leclerc Griotte-Chambertin Grand Cru",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13533,7 +13547,7 @@
   },
   {
    "ko": "르네 르캥 콜랭 바타르 몽라쉐 그랑 크뤼",
-   "en": "Rene Lequin-Colin Batard-Montrachet Grand Cru",
+   "en": "René Lequin-Colin Bâtard-Montrachet Grand Cru",
    "vintage": "2022",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13548,7 +13562,7 @@
   },
   {
    "ko": "르네 르캥 콜랭 부르고뉴 샤르도네 백 투 더 루츠",
-   "en": "Rene Lequin-Colin Bourgogne Chardonnay Back To The Roots",
+   "en": "René Lequin-Colin Bourgogne Chardonnay Back To The Roots",
    "vintage": "2022",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13563,7 +13577,7 @@
   },
   {
    "ko": "르네 르캥 콜랭 부르고뉴 알리고테",
-   "en": "Rene Lequin-Colin Bourgogne Aligote",
+   "en": "René Lequin-Colin Bourgogne Aligoté",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13578,7 +13592,7 @@
   },
   {
    "ko": "르네 르캥 콜랭 부르고뉴 피노 누아",
-   "en": "Rene Lequin-Colin Bourgogne Pinot Noir",
+   "en": "René Lequin-Colin Bourgogne Pinot Noir",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13593,7 +13607,7 @@
   },
   {
    "ko": "르네 르캥 콜랭 상뜨네 레 샤름",
-   "en": "Rene Lequin-Colin Santenay Les Charmes",
+   "en": "René Lequin-Colin Santenay Les Charmes",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13608,7 +13622,7 @@
   },
   {
    "ko": "르네 르캥 콜랭 상뜨네 레 아트",
-   "en": "Rene Lequin-Colin Santenay Les Hates",
+   "en": "René Lequin-Colin Santenay Les Hâtes",
    "vintage": "2022",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13623,7 +13637,7 @@
   },
   {
    "ko": "르네 르캥 콜랭 상뜨네 비에이 비뉴",
-   "en": "Rene Lequin-Colin Santenay Vieille Vignes",
+   "en": "René Lequin-Colin Santenay Vieilles Vignes",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13634,11 +13648,12 @@
    "order": true,
    "special": true,
    "list_price": 128000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Rene Lequin-Colin Santenay Vieille Vignes"
   },
   {
    "ko": "르네 르캥 콜랭 상뜨네 1er 라 콤므",
-   "en": "Rene Lequin-Colin Santenay 1er Cru La Comme",
+   "en": "René Lequin-Colin Santenay 1er Cru La Comme",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13653,7 +13668,7 @@
   },
   {
    "ko": "르네 르캥 콜랭 상뜨네 1er 르 빠스텅",
-   "en": "Rene Lequin-Colin Santenay 1er Cru Le Passe-Temps",
+   "en": "René Lequin-Colin Santenay 1er Cru Le Passe-Temps",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13668,7 +13683,7 @@
   },
   {
    "ko": "르네 르캥 콜랭 샤르도네 레 그랑 떼루아",
-   "en": "Rene Lequin-Colin Chardonnay Les Grands Terroirs",
+   "en": "René Lequin-Colin Chardonnay Les Grands Terroirs",
    "vintage": "2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13683,7 +13698,7 @@
   },
   {
    "ko": "르네 르캥 콜랭 코르통 샤를마뉴 그랑 크뤼",
-   "en": "Rene Lequin-Colin Corton-Charlemagne Grand Cru",
+   "en": "René Lequin-Colin Corton-Charlemagne Grand Cru",
    "vintage": "2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13698,7 +13713,7 @@
   },
   {
    "ko": "르네 르캥 콜랭 포마르 레 누아종",
-   "en": "Rene Lequin-Colin Pommard Les Noizons",
+   "en": "René Lequin-Colin Pommard Les Noizons",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13713,7 +13728,7 @@
   },
   {
    "ko": "메종 드 몽티유 몽타니 1er 레 코에르",
-   "en": "Maison de Montille Montagny 1er Cru Les Coeres",
+   "en": "Maison de Montille Montagny 1er Cru Les Coères",
    "vintage": "2021",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13758,7 +13773,7 @@
   },
   {
    "ko": "메종 드 몽티유 푸이 퓌세",
-   "en": "Maison de Montille Pouilly-Fuisse",
+   "en": "Maison de Montille Pouilly-Fuissé",
    "vintage": "2021",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13773,7 +13788,7 @@
   },
   {
    "ko": "메종 드 몽티유 푸이 퓌세 엉 베르지송",
-   "en": "Maison de Montille Pouilly-Fuisse En Vergisson",
+   "en": "Maison de Montille Pouilly-Fuissé En Vergisson",
    "vintage": "2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13803,7 +13818,7 @@
   },
   {
    "ko": "미쉘 그로 본 로마네 1er 모노폴 클로 데 레아",
-   "en": "Domaine Michel Gros Vosne Romanee 1er Cru Monopole Clos Des Reas",
+   "en": "Domaine Michel Gros Vosne-Romanée 1er Cru Monopole Clos des Réas",
    "vintage": "2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13818,7 +13833,7 @@
   },
   {
    "ko": "미쉘 그로 부르고뉴 오트 코트 드 뉘 루즈 모노폴 퐁텐 생 마르탱",
-   "en": "Domaine Michel Gros Bourgogne Hautes Cotes de Nuits Rouge Monopole Fontaine Saint Martin",
+   "en": "Domaine Michel Gros Bourgogne Hautes-Côtes de Nuits Rouge Monopole Fontaine Saint Martin",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13833,7 +13848,7 @@
   },
   {
    "ko": "미쉘 그로 부르고뉴 오트 코트 드 뉘 블랑 모노폴 퐁텐 생 마르탱",
-   "en": "Domaine Michel Gros Bourgogne Hautes Cotes de Nuits Blanc Monopole Fontaine Saint Martin",
+   "en": "Domaine Michel Gros Bourgogne Hautes-Côtes de Nuits Blanc Monopole Fontaine Saint Martin",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13878,7 +13893,7 @@
   },
   {
    "ko": "바셰 르그로 상뜨네 클로 데 아트 비에이 비뉴",
-   "en": "Domaine Bachey-Legros Santenay Clos des Hates Vieilles Vignes",
+   "en": "Domaine Bachey-Legros Santenay Clos des Hâtes Vieilles Vignes",
    "vintage": "2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13908,7 +13923,7 @@
   },
   {
    "ko": "베르토 제르베 부르고뉴 오트 코트 드 뉘",
-   "en": "Domaine Berthaut-Gerbet Bourgogne Hautes Cotes de Nuits",
+   "en": "Domaine Berthaut-Gerbet Bourgogne Hautes-Côtes de Nuits",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -13938,7 +13953,7 @@
   },
   {
    "ko": "베르토 제르베 코트 드 뉘 빌라주",
-   "en": "Domaine Berthaut-Gerbet Cote de Nuits-Villages",
+   "en": "Domaine Berthaut-Gerbet Côte de Nuits-Villages",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -14058,7 +14073,7 @@
   },
   {
    "ko": "장 모니에 에 피스 포마르 1er 그랑 제프노 클로 데 시토",
-   "en": "Domaine Jean Monnier & Fils Pommard Grands Epenots 1er Cru Clos De Citeaux",
+   "en": "Domaine Jean Monnier & Fils Pommard Grands Épenots 1er Cru Clos de Cîteaux",
    "vintage": "2018/2019/2020/2021/2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -14103,7 +14118,7 @@
   },
   {
    "ko": "토마스 모레 본 1er 그레브",
-   "en": "Domaine Thomas Morey Beaune-Greves 1er Cru",
+   "en": "Domaine Thomas Morey Beaune 1er Cru Les Grèves",
    "vintage": "2022/2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -14114,7 +14129,8 @@
    "order": true,
    "special": true,
    "list_price": 254000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug_en": "Domaine Thomas Morey Beaune-Greves 1er Cru"
   },
   {
    "ko": "토마스 모레 부르고뉴 샤르도네",
@@ -14223,7 +14239,7 @@
   },
   {
    "ko": "트라페 로샬랑데 부르고뉴 코트 도르",
-   "en": "Domaine Trapet Rochelandet Bourgogne Cote d'Or",
+   "en": "Domaine Trapet Rochelandet Bourgogne Côte d'Or",
    "vintage": "2021",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -14238,7 +14254,7 @@
   },
   {
    "ko": "트라페 로샬랑데 부르고뉴 코트 도르 비에이 비뉴",
-   "en": "Domaine Trapet Rochelandet Bourgogne Cote d'Or Vieilles Vignes",
+   "en": "Domaine Trapet Rochelandet Bourgogne Côte d'Or Vieilles Vignes",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -14253,7 +14269,7 @@
   },
   {
    "ko": "폴랭 아르벨레 로마네 생 비방 그랑 크뤼",
-   "en": "Maison Follin-Arbelet Romanee-Saint-Vivant Grand Cru",
+   "en": "Maison Follin-Arbelet Romanée-Saint-Vivant Grand Cru",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -14962,7 +14978,7 @@
   },
   {
    "ko": "샴페인 라보르드 페르페튀엘 블랑 드 블랑",
-   "en": "Champagne Laborde Perpetuelle Blanc de Blancs",
+   "en": "Champagne Laborde Perpétuelle Blanc de Blancs",
    "vintage": "NV",
    "country": "프랑스",
    "region": "샹파뉴",
@@ -15027,7 +15043,7 @@
   },
   {
    "ko": "도멘 J. 로랑 레 그레므누 크레망 드 리무",
-   "en": "Domaine J. Laurens Les Graimenous Cremant de Limoux",
+   "en": "Domaine J. Laurens Les Graimenous Crémant de Limoux",
    "vintage": "2023",
    "country": "프랑스",
    "region": "랑그독 리무",
@@ -15040,7 +15056,7 @@
   },
   {
    "ko": "마시아 오가닉 까바 그랑 퀴베",
-   "en": "Masia Organic Cava Gran Cuvee",
+   "en": "Masia Organic Cava Gran Cuvée",
    "vintage": "NV",
    "country": "스페인",
    "region": "페네데스",
@@ -15287,7 +15303,7 @@
   },
   {
    "ko": "도멘 데 쁘띠 샹 렝 부르고뉴 꼬뜨 도르 블랑",
-   "en": "Domaine des Petits Champs de Lins Bourgogne Cote d'Or Blanc",
+   "en": "Domaine des Petits Champs de Lins Bourgogne Côte d'Or Blanc",
    "vintage": "2024",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -15313,7 +15329,7 @@
   },
   {
    "ko": "도멘 데 쁘띠 샹 렝 뫼르소 숌 드 페리에",
-   "en": "Domaine des Petits Champs de Lins Meursault Chaumes des Perrieres",
+   "en": "Domaine des Petits Champs de Lins Meursault Chaumes des Perrières",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴 뫼르소",
@@ -15378,7 +15394,7 @@
   },
   {
    "ko": "도멘 데 쁘띠 샹 렝 꼬르똥 그랑 크뤼 끌로 데 피에트르",
-   "en": "Domaine des Petits Champs de Lins Corton Grand Cru Clos des Fietres",
+   "en": "Domaine des Petits Champs de Lins Corton Grand Cru Clos des Fiètres",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴 꼬르똥",
@@ -15456,7 +15472,7 @@
   },
   {
    "ko": "파미유 피카르 부르고뉴 오뜨 꼬뜨 드 본 루즈",
-   "en": "Famille Picard Bourgogne Hautes Cotes de Beaune Rouge",
+   "en": "Famille Picard Bourgogne Hautes-Côtes de Beaune Rouge",
    "vintage": "2017",
    "country": "프랑스",
    "region": "부르고뉴 오뜨 꼬뜨 드 본",
@@ -15534,7 +15550,7 @@
   },
   {
    "ko": "샤토 드 몽프린 라 뚜르 블랑",
-   "en": "Chateau de Montfrin La Tour Blanc",
+   "en": "Château de Montfrin La Tour Blanc",
    "vintage": "2021",
    "country": "프랑스",
    "region": "론 (IGP 꼬또 뒤 퐁 뒤 가르)",
@@ -15547,7 +15563,7 @@
   },
   {
    "ko": "샤토 드 몽프린 엉 꾸 드 데 블랑",
-   "en": "Chateau de Montfrin Un Coup de Des Blanc",
+   "en": "Château de Montfrin Un Coup de Dés Blanc",
    "vintage": "2021",
    "country": "프랑스",
    "region": "꼬뜨 뒤 론",
@@ -15560,7 +15576,7 @@
   },
   {
    "ko": "샤토 드 몽프린 라 뚜르 로제",
-   "en": "Chateau de Montfrin La Tour Rose",
+   "en": "Château de Montfrin La Tour Rosé",
    "vintage": "2021",
    "country": "프랑스",
    "region": "론 (IGP 꼬또 뒤 퐁 뒤 가르)",
@@ -15573,7 +15589,7 @@
   },
   {
    "ko": "샤토 드 몽프린 엉 꾸 드 데 루즈",
-   "en": "Chateau de Montfrin Un Coup de Des Rouge",
+   "en": "Château de Montfrin Un Coup de Dés Rouge",
    "vintage": "2020",
    "country": "프랑스",
    "region": "꼬뜨 뒤 론",
@@ -15599,7 +15615,7 @@
   },
   {
    "ko": "떼르 피델 펠리셋 그르나슈 로제",
-   "en": "Terre Fidele Felicette Grenache Rose",
+   "en": "Terre Fidele Felicette Grenache Rosé",
    "vintage": "2020",
    "country": "프랑스",
    "region": "랑그독 루시용",
@@ -15638,7 +15654,7 @@
   },
   {
    "ko": "레 프레 베르 피노 로제",
-   "en": "Les Pres Verts Pinot Rose",
+   "en": "Les Pres Verts Pinot Rosé",
    "vintage": "2021",
    "country": "프랑스",
    "region": "랑그독",
@@ -15742,7 +15758,7 @@
   },
   {
    "ko": "끌로 루슬리 땅 당스 로제",
-   "en": "Clos Roussely Temps Danse Rose",
+   "en": "Clos Roussely Temps Danse Rosé",
    "vintage": "2021",
    "country": "프랑스",
    "region": "루아르",
@@ -16080,7 +16096,7 @@
   },
   {
    "ko": "도멘 파트릭 페스트르 오뜨 꼬뜨 드 본",
-   "en": "Domaine Patrick Pestre Hautes Cotes de Beaune",
+   "en": "Domaine Patrick Pestre Hautes-Côtes de Beaune",
    "vintage": "2022",
    "country": "프랑스",
    "region": "부르고뉴 오뜨 꼬뜨 드 본",
