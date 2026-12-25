@@ -1037,3 +1037,13 @@ body.yk-atform .ykbar{display:none}
   .wmmap{height:420px}
   .wmside{max-height:70vh}
 }
+/* 장바구니 쿠폰(2026-12-23) */
+.cpnbox{display:grid;gap:6px;margin:4px 0 2px}
+.cpnbox>label{font-weight:600}
+.cpnrow{display:flex;gap:8px;align-items:stretch}
+.cpnrow input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.04em}
+.cpnrow .btn{flex:none;white-space:nowrap}
+.cpnbox [data-coupon-msg]{margin:0;color:var(--wine)}
+.cpnbox [data-coupon-msg].bad{color:#b42318}
+.cartsum>div.cpnline b{color:var(--wine)}
+.cpnwarn{margin:0;color:var(--wine)}

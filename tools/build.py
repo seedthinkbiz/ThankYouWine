@@ -41,7 +41,7 @@ MAP_KAKAO='https://map.kakao.com/?q='+quote(SITE['address'])
 import hashlib as _hl
 def _asset_v():
     h=_hl.md5()
-    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js','giftset.js','yeokyung.js','winemap.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
+    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js','coupon-admin.js','giftset.js','yeokyung.js','winemap.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
         try: h.update(open(os.path.join(SITEDIR,'assets',f),'rb').read())
         except OSError: pass
     return h.hexdigest()[:8]
@@ -268,6 +268,7 @@ FAQ_ALL=[
  ('매장에서 마셔 볼 수 있나요?','멤버 시음회와 모임을 매장에서 열어요. 일정은 카카오톡과 인스타그램으로 알려 드리고, 멤버에게 먼저 초대를 드려요.'),
  ('미리 주문하고 찾아갈 수 있나요?','네. 카톡으로 미리 주문해 두면 매장에서 바로 가져가실 수 있어요. 모임·행사 와인은 행사장으로 배송하고, 잔을 빌리셨으면 수거까지 해 드려요.'),
  ('매장에 안 가고 퀵으로 받을 수 있나요?','퀵 배송은 매장에서 결제하신 뒤에 보내 드려요. 미리 결제하신 와인은 예약한 시간에 매장에 오셔서 받아 가시면 돼요.'),
+ ('그냥 택배로 보내 주시면 안 되나요?','와인 같은 주류는 법(국세청 주류 통신판매 규정)으로 비대면 판매와 택배 발송이 막혀 있어요. 매장에서 결제하지 않은 와인을 택배로 그냥 보내 달라고 하시는 건 주류법 위반을 부탁하시는 것이라 받아 드릴 수 없어요. 매장에 오셔서 결제하시면 원하시는 곳으로 퀵으로 보내 드려요. 논알콜 와인(알코올 1% 미만)은 택배로 받으실 수 있어요.'),
  ('모이면 할인이 뭔가요?','좋은 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 그래서 예약을 먼저 받고, 목표 병 수가 모이면 할인가로 한 번에 발주하는 방식이에요. 모이면 할인 화면에서 와인별로 지금까지 모인 병 수를 보고 예약할 수 있고, 예약할 때는 결제하지 않아요. 목표가 모이면 확인 연락을 드려요.'),
  ('미성년자도 살 수 있나요?','아니요. 땡큐와인은 만 19세 이상만 이용할 수 있어요. 모임과 시음회 참석자도 모두 만 19세 이상이어야 해요.'),
 ]
@@ -848,7 +849,8 @@ def page_shop(rel):
       <div class="step"><span class="n">2</span><h3>방문 예약</h3><p>땡큐와인은 방문 전 예약이 꼭 필요해요. 오실 시간을 카톡으로 정해 주세요.</p></div>
       <div class="step"><span class="n">3</span><h3>결제하고 받기</h3><p>미리 결제하고 매장에서 받아 가셔도 되고, 오셔서 결제하셔도 돼요. 매장에서 결제하신 와인은 원하시는 곳으로 퀵으로 보내 드려요. 배송비는 따로 안내드려요.</p></div>
     </div>
-    <p class="note" style="margin-top:18px">논알콜 와인(알코올 1% 미만)은 매장 방문 없이 결제하고 택배나 퀵으로 받아 보실 수 있어요. 배송비는 따로 안내드려요.</p>
+    <p class="note" style="margin-top:18px"><b>와인은 비대면 판매·택배 발송을 할 수 없어요.</b> 주류는 법(국세청 주류 통신판매 규정)으로 매장 밖 비대면 판매가 막혀 있어요. 매장에서 결제하지 않은 와인을 "그냥 택배로 보내 달라"고 하시는 건 주류법 위반을 부탁하시는 것이라 받아 드릴 수 없어요. 양해 부탁드려요.</p>
+    <p class="note" style="margin-top:10px">논알콜 와인(알코올 1% 미만)은 매장 방문 없이 결제하고 택배나 퀵으로 받아 보실 수 있어요. 배송비는 따로 안내드려요.</p>
   </div>
 </section>
 
@@ -2299,6 +2301,11 @@ def page_cart(rel):
           </fieldset>
           <label>방문 희망 날짜·시간<input id="o-when" type="text" maxlength="60" placeholder="예: 12월 5일 금요일 저녁 7시쯤"></label>
           <label>남기실 말<textarea id="o-note" maxlength="500" placeholder="예: 선물 포장 부탁드려요, 없는 와인은 비슷한 걸로 추천해 주세요"></textarea></label>
+          <div class="cpnbox" data-coupon>
+            <label for="o-coupon">쿠폰 코드 <span class="muted small">(받으신 분만)</span></label>
+            <div class="cpnrow"><input id="o-coupon" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: THANKYOU10"><button class="btn line sm" type="button" data-coupon-apply>적용</button></div>
+            <p class="small" data-coupon-msg aria-live="polite" hidden></p>
+          </div>
           <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="consent">
             <label class="check"><input id="o-age" type="checkbox" required><span>[필수] 만 19세 이상이에요.</span></label>
@@ -2517,6 +2524,15 @@ def gb_admin_html():
         <script type="application/json" id="gb-wine-index">{wine_index_json()}</script>
         <script src="../assets/gb-admin.js?v={ASSET_V}" defer></script>
       </div>"""
+def coupon_admin_html():
+    """관리자 화면(/admin/) 5번 '쿠폰'(12/23 도하): 쿠폰 사용 기록 보기·되돌리기·켜고 끄기(assets/coupon-admin.js). 관리자만 보여요."""
+    return f"""<div class="formbox" id="coupon" data-cp-admin style="margin-top:40px" hidden>
+        <h2>5. 쿠폰 <span class="muted small" data-cp-count></span></h2>
+        <p class="muted small">장바구니 주문 요청에 쿠폰이 붙어 오면 여기에 쌓여요. 결제는 사이트에서 안 받으니까 확인 연락 때 최종 금액에서 빼 주세요. 주문이 취소되면 '되돌리기'를 누르면 그 번호로 다시 쓸 수 있어요.</p>
+        <p class="small" data-cp-msg aria-live="polite"></p>
+        <div data-cp-list></div>
+        <script src="../assets/coupon-admin.js?v={ASSET_V}" defer></script>
+      </div>"""
 def page_admin(rel):
     return f"""
 <section class="sec tight">
@@ -2540,6 +2556,7 @@ def page_admin(rel):
       <div data-admin-linked></div>
       {push_admin_html()}
       {gb_admin_html()}
+      {coupon_admin_html()}
     </div>
   </div>
 </section>"""
