@@ -1842,7 +1842,8 @@ def viv_html(w):
     return f'<p class="wviv">{inner}</p>'
 def wine_slug(w):
     import unicodedata
-    en=unicodedata.normalize('NFKD',w.get('en') or '').encode('ascii','ignore').decode()
+    # 2026-12-25 도하: 영문명을 공식 표기로 고쳐도 페이지 주소는 그대로(slug_en=고치기 전 영문명)
+    en=unicodedata.normalize('NFKD',w.get('slug_en') or w.get('en') or '').encode('ascii','ignore').decode()
     base=_re.sub(r'[^a-z0-9]+','-',en.lower().replace("'",'')).strip('-')
     if not base: return 'w'+_hl.md5(w['ko'].encode()).hexdigest()[:8]   # 영문 이름 없는 와인
     if w.get('vintage') and w['vintage'] not in base: base=(base+'-'+_re.sub(r'[^0-9a-z]+','-',w['vintage'].lower())).strip('-')
