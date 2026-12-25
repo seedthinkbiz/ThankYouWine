@@ -3859,7 +3859,7 @@
   },
   {
    "ko": "오트레 쉬라",
-   "en": "",
+   "en": "Teanum Otre Syrah",
    "vintage": "",
    "country": "이탈리아",
    "region": "",
@@ -3869,11 +3869,12 @@
    "post": "",
    "list_only": true,
    "ask_special": true,
-   "list_price": 42000
+   "list_price": 42000,
+   "slug": "wb562eff1"
   },
   {
    "ko": "오트레 프리미티보",
-   "en": "",
+   "en": "Teanum Otre Primitivo",
    "vintage": "",
    "country": "이탈리아",
    "region": "",
@@ -3883,11 +3884,12 @@
    "post": "",
    "list_only": true,
    "ask_special": true,
-   "list_price": 42000
+   "list_price": 42000,
+   "slug": "w793604f3"
   },
   {
    "ko": "오트레 피아노",
-   "en": "",
+   "en": "Teanum Otre Fiano",
    "vintage": "",
    "country": "이탈리아",
    "region": "",
@@ -3897,7 +3899,8 @@
    "post": "",
    "list_only": true,
    "ask_special": true,
-   "list_price": 42000
+   "list_price": 42000,
+   "slug": "w0cfbf89a"
   },
   {
    "ko": "마리 로즈 샤르도네",
@@ -4648,7 +4651,7 @@
   },
   {
    "ko": "파니에 벨루아 브뤼 블랑",
-   "en": "Pannier Egérie de Pannier Brut Blanc",
+   "en": "Pannier Velours Brut Blanc",
    "vintage": "",
    "country": "프랑스",
    "region": "샹파뉴",
@@ -4660,7 +4663,8 @@
    "special": true,
    "list_price": 260400,
    "promo": "연말 특가",
-   "img": "assets/wines/w7df33454.jpg"
+   "img": "assets/wines/w7df33454.jpg",
+   "slug_en": "Pannier Egérie de Pannier Brut Blanc"
   },
   {
    "ko": "파니에 빈티지 브뤼",
@@ -7305,7 +7309,7 @@
   },
   {
    "ko": "사첸테 브루넬로 디 몬탈치노",
-   "en": "",
+   "en": "Corte dei Pazzi Saccente Brunello di Montalcino",
    "vintage": "2020",
    "country": "이탈리아",
    "region": "몬탈치노",
@@ -7316,7 +7320,8 @@
    "order": true,
    "special": true,
    "list_price": 126000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "wc46a89f4"
   },
   {
    "ko": "메니쿠치 키안티 고베르노 알루소 토스카노",
@@ -10138,7 +10143,7 @@
   },
   {
    "ko": "에스트레모즈 카베르네소비뇽",
-   "en": "",
+   "en": "Estremoz Signature Cabernet Sauvignon",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -10148,11 +10153,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 30000
+   "list_price": 30000,
+   "slug": "w0dcc0b12"
   },
   {
    "ko": "에스트레모즈 알리칸테부셰",
-   "en": "",
+   "en": "Estremoz Signature Alicante Bouschet",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -10162,7 +10168,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 31000
+   "list_price": 31000,
+   "slug": "w92b77e32"
   },
   {
    "ko": "1808 투리가나시오날",
@@ -11304,7 +11311,7 @@
   },
   {
    "ko": "바론 드 레이 꼬또 블랑코",
-   "en": "",
+   "en": "El Coto Blanco",
    "vintage": "2024",
    "country": "스페인",
    "region": "",
@@ -11314,7 +11321,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 23000
+   "list_price": 23000,
+   "slug": "wc85fc3bb"
   },
   {
    "ko": "샴페인 가스통 드꼴로",
@@ -11363,7 +11371,7 @@
   },
   {
    "ko": "브라더스 인 암즈 테린지 골드 쉬라즈",
-   "en": "",
+   "en": "Brothers in Arms Terange Gold Shiraz",
    "vintage": "2014",
    "country": "",
    "region": "",
@@ -11373,7 +11381,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 36000
+   "list_price": 36000,
+   "slug": "w6f32ddf6"
   },
   {
    "ko": "라 푸리시마 모나스트렐",
@@ -11483,7 +11492,7 @@
   },
   {
    "ko": "빌라퓨라 피노 그리지오",
-   "en": "",
+   "en": "Salva Terra Villa Fura Pinot Grigio",
    "vintage": "2024",
    "country": "",
    "region": "",
@@ -11493,7 +11502,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 29000
+   "list_price": 29000,
+   "slug": "we7364ad8"
   },
   {
    "ko": "카룬도 코나라 레드",
