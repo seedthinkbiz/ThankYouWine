@@ -1576,7 +1576,8 @@
    },
    "order": true,
    "special": true,
-   "list_price": 42000
+   "list_price": 42000,
+   "promo": "연말 특가"
   },
   {
    "ko": "카르페 디엠 페테아스카 알바",
@@ -1590,7 +1591,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 34000
+   "list_price": 34000,
+   "promo": "연말 특가"
   },
   {
    "ko": "카르페 디엠 팜므 파탈",
@@ -1604,7 +1606,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 34000
+   "list_price": 34000,
+   "promo": "연말 특가"
   },
   {
    "ko": "카르페 디엠 비오리카",
@@ -1618,7 +1621,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 34000
+   "list_price": 34000,
+   "promo": "연말 특가"
   },
   {
    "ko": "카르페 디엠 팜므 인크레더블",
@@ -1632,7 +1636,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 34000
+   "list_price": 34000,
+   "promo": "연말 특가"
   },
   {
    "ko": "카르페 디엠 소비뇽 블랑",
@@ -1646,7 +1651,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 40000
+   "list_price": 40000,
+   "promo": "연말 특가"
   },
   {
    "ko": "카르페 디엠 까베르네 소비뇽",
@@ -1660,7 +1666,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 55000
+   "list_price": 55000,
+   "promo": "연말 특가"
   },
   {
    "ko": "카르페 디엠 퀴베 19/11",
@@ -1674,7 +1681,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 59000
+   "list_price": 59000,
+   "promo": "연말 특가"
   },
   {
    "ko": "캄피 데안테라 아레 피아노",
@@ -2746,6 +2754,18 @@
    "style": "레드",
    "now": false,
    "post": ""
+  },
+  {
+   "ko": "써 딸보",
+   "en": "Sir Talbot",
+   "vintage": "2024",
+   "country": "프랑스",
+   "region": "보르도 생쥘리앙",
+   "grape": "",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true
   },
   {
    "ko": "샤또 록 드 캉달 생떼밀리옹 그랑 크뤼",
@@ -4878,7 +4898,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 40400
+   "list_price": 44000
   },
   {
    "ko": "19 크라임스 레드 블렌드",
@@ -4892,7 +4912,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 40400
+   "list_price": 44000
   },
   {
    "ko": "19 크라임스 말벡",
@@ -4906,7 +4926,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 44000
+   "list_price": 50000
   },
   {
    "ko": "19 크라임스 바니쉬드 레드",
@@ -4920,7 +4940,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 38300
+   "list_price": 48000
   },
   {
    "ko": "19 크라임스 블랑 드 블랑",
@@ -4934,7 +4954,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 35000
+   "list_price": 44000
   },
   {
    "ko": "19 크라임스 소비뇽 블록",
@@ -4948,7 +4968,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 35100
+   "list_price": 44000
   },
   {
    "ko": "미스터 컨시스턴트 마르가리타 논알콜 칵테일 믹스",
@@ -5088,7 +5108,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 40400
+   "list_price": 44000
   },
   {
    "ko": "19 크라임스 업라이징 레드",
@@ -5102,7 +5122,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 40400
+   "list_price": 44000
   },
   {
    "ko": "19 크라임스 피노 누아",
@@ -5116,7 +5136,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 37000
+   "list_price": 44000
   },
   {
    "ko": "19 크라임스 하드 샤도네이",
@@ -5130,7 +5150,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 35100
+   "list_price": 44000
   },
   {
    "ko": "프레이밍햄 F-시리즈 피노 누아",
@@ -5144,7 +5164,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 96000
+   "list_price": 138000
   },
   {
    "ko": "프레이밍햄 F-시리즈 소비뇽 블랑",
@@ -5158,7 +5178,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 79000
+   "list_price": 114000
   },
   {
    "ko": "프레이밍햄 피노 누아",
@@ -5172,7 +5192,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 75000
+   "list_price": 106000
   },
   {
    "ko": "프레이밍햄 클래식 리슬링",
@@ -5186,7 +5206,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 71500
+   "list_price": 78000
   },
   {
    "ko": "프레이밍햄 소비뇽 블랑",
@@ -5214,7 +5234,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 51000
+   "list_price": 78000
   },
   {
    "ko": "리본우드 소비뇽 블랑",
@@ -5228,7 +5248,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 40000
+   "list_price": 50000
   },
   {
    "ko": "아르지올라스 투리가",
@@ -5242,7 +5262,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 334000
+   "list_price": 424000
   },
   {
    "ko": "아르지올라스 코렘",
@@ -5256,7 +5276,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 176500
+   "list_price": 224000
   },
   {
    "ko": "아르지올라스 코스테라",
@@ -5270,7 +5290,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 63800
+   "list_price": 80000
   },
   {
    "ko": "아르지올라스 이셀리스 나스코",
@@ -5284,7 +5304,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 55000
+   "list_price": 78000
   },
   {
    "ko": "아르지올라스 세네스",
@@ -5298,7 +5318,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 90000
+   "list_price": 114000
   },
   {
    "ko": "아르지올라스 뻬르데라",
@@ -5312,7 +5332,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 46000
+   "list_price": 58000
   },
   {
    "ko": "아르지올라스 셀레가스",
@@ -5326,7 +5346,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 44000
+   "list_price": 56000
   },
   {
    "ko": "아르지올라스 코스타몰리노",
@@ -5340,7 +5360,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 51000
+   "list_price": 64000
   },
   {
    "ko": "아르지올라스 셀라 로리",
@@ -5354,7 +5374,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 44000
+   "list_price": 56000
   },
   {
    "ko": "아르지올라스 이셀리스 모니카",
@@ -5368,7 +5388,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 44000
+   "list_price": 86000
   },
   {
    "ko": "아르지올라스 이즈 쏠리나스",
@@ -5382,7 +5402,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 52000
+   "list_price": 106000
   },
   {
    "ko": "제이 로어 싸이프레스 까베르네 소비뇽",
@@ -5396,7 +5416,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 46000
+   "list_price": 52000
   },
   {
    "ko": "제이 로어 싸이프레스 샤르도네",
@@ -5410,7 +5430,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 37000
+   "list_price": 52000
   },
   {
    "ko": "제이 로어 와일드 플라워 발디귀에",
@@ -5424,7 +5444,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 36000
+   "list_price": 72000
   },
   {
    "ko": "제이 로어 베이 미스트 화이트 리슬링",
@@ -5438,7 +5458,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 39000
+   "list_price": 72000
   },
   {
    "ko": "제이 로어 리버스톤 샤르도네",
@@ -5452,7 +5472,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 73400
+   "list_price": 80000
   },
   {
    "ko": "제이 로어 로스 오소스 멜롯",
@@ -5466,7 +5486,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 60000
+   "list_price": 86000
   },
   {
    "ko": "제이 로어 사우스 릿지 쉬라",
@@ -5480,7 +5500,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 60000
+   "list_price": 86000
   },
   {
    "ko": "제이 로어 세븐 오크 까베르네 소비뇽",
@@ -5494,7 +5514,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 84400
+   "list_price": 92000
   },
   {
    "ko": "제이 로어 팔콘스 퍼치 피노 누아",
@@ -5508,7 +5528,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 65000
+   "list_price": 92000
   },
   {
    "ko": "제이 로어 아로요 비스타 샤르도네",
@@ -5522,7 +5542,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 69900
+   "list_price": 118000
   },
   {
    "ko": "제이 로어 퓨어 파소",
@@ -5536,7 +5556,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 99000
+   "list_price": 142000
   },
   {
    "ko": "제이 로어 힐탑 까베르네 소비뇽",
@@ -5550,7 +5570,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 126000
+   "list_price": 180000
   },
   {
    "ko": "제이 로어 뀌베 PAU",
@@ -5564,7 +5584,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 182000
+   "list_price": 260000
   },
   {
    "ko": "제이 로어 캐롤스 빈야드 까베르네 소비뇽",
@@ -5578,7 +5598,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 231000
+   "list_price": 330000
   },
   {
    "ko": "마셋 리오하 셀렉시온 크리안자",
@@ -7292,7 +7312,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 28000
+   "list_price": 34000
   },
   {
    "ko": "부그리에 퓨어 발레 피노 누아",
@@ -7306,7 +7326,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 28000
+   "list_price": 34000
   },
   {
    "ko": "도멘 드 라 슈페트 부르고뉴 샤르도네",
@@ -7320,7 +7340,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 135000
+   "list_price": 142000
   },
   {
    "ko": "도멘 드 라 슈페트 퓔리니 몽라쉐 비에이 비뉴",
@@ -7346,7 +7366,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 98000
+   "list_price": 108000
   },
   {
    "ko": "소피 스프리츠 벨리니",
@@ -9366,7 +9386,9 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "special": true,
+   "list_price": 138000
   },
   {
    "ko": "도멘 드 라 슈페트 상뜨네 '꼼 데쉬'",
@@ -9380,7 +9402,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 137000
+   "list_price": 152000
   },
   {
    "ko": "도멘 드 라 슈페트 상뜨네 1er '끌로 루쏘'",
@@ -9394,7 +9416,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 168000
+   "list_price": 186000
   },
   {
    "ko": "도멘 드 라 슈페트 샤샤뉴 몽라쉐 '라 플라티에르'",
@@ -9408,7 +9430,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 198000
+   "list_price": 220000
   },
   {
    "ko": "도멘 데 베르셰르 부르고뉴 피노누아",
@@ -11252,7 +11274,7 @@
    "post": "",
    "order": true,
    "img": "assets/wines/w7f1fa95b.jpg",
-   "list_price": 36000,
+   "list_price": 44000,
    "vivino": {
     "r": 3.7,
     "n": 277,
@@ -11399,6 +11421,20 @@
    "post": "",
    "order": true,
    "special": true,
+   "list_price": 918000
+  },
+  {
+   "ko": "디디에 아미오 끌로 드 라 로쉬 그랑 크뤼 2023",
+   "en": "Didier Amiot Clos de la Roche Grand Cru",
+   "vintage": "2023",
+   "country": "프랑스",
+   "region": "부르고뉴",
+   "grape": "피노 누아",
+   "style": "레드",
+   "now": false,
+   "post": "",
+   "order": true,
+   "special": true,
    "list_price": 714000
   },
   {
@@ -11527,7 +11563,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 72000
+   "list_price": 84000
   },
   {
    "ko": "장 마리 부즈로 부르고뉴 꼬뜨도르 샤르도네",
@@ -11541,7 +11577,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 84000
+   "list_price": 98000
   },
   {
    "ko": "장 마리 부즈로 뫼르소",
@@ -11555,7 +11591,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 251000
+   "list_price": 278000
   },
   {
    "ko": "장 마리 부즈로 뫼르소 1er '샴'",
@@ -11569,7 +11605,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 359000
+   "list_price": 398000
   },
   {
    "ko": "장 마리 부즈로 뫼르소 1er '포뤼조'",
@@ -11583,7 +11619,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 359000
+   "list_price": 398000
   },
   {
    "ko": "르네 르캥 콜랭 부르고뉴 샤르도네",
@@ -11642,7 +11678,8 @@
    "post": "",
    "order": true,
    "list_price": 46000,
-   "special": true
+   "special": true,
+   "promo": "연말 특가"
   },
   {
    "ko": "쎄로 아논 크리안자",
@@ -11656,7 +11693,8 @@
    "post": "",
    "order": true,
    "list_price": 38000,
-   "special": true
+   "special": true,
+   "promo": "연말 특가"
   },
   {
    "ko": "쎄로 아논 리제르바",
@@ -11670,7 +11708,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 57000
+   "list_price": 57000,
+   "promo": "연말 특가"
   },
   {
    "ko": "쎄로 아논 그랑 리제르바",
@@ -11684,7 +11723,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 79000
+   "list_price": 79000,
+   "promo": "연말 특가"
   },
   {
    "ko": "이스트 인디아 마데이라 파인 미디엄 드라이 3년",
@@ -11698,7 +11738,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 43000
+   "list_price": 43000,
+   "promo": "연말 특가"
   },
   {
    "ko": "이스트 인디아 마데이라 파인 미디엄 드라이 리저브 5년",
@@ -11712,7 +11753,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 60000
+   "list_price": 60000,
+   "promo": "연말 특가"
   },
   {
    "ko": "슬로 사데 발 솔레이 브뤼 블랑 드 블랑",
