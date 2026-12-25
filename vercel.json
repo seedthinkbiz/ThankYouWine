@@ -97,6 +97,56 @@
       "source": "/posts/:slug(n224240070422|n224100251200|n224240112168)/",
       "destination": "/blog/",
       "permanent": true
+    },
+    {
+      "source": "/wines/chateau-la-faurie-maison-neuve-2019",
+      "destination": "/wines/chateau-la-faurie-maison-neuve-2020/",
+      "permanent": true
+    },
+    {
+      "source": "/wines/chateau-la-faurie-maison-neuve-2019/",
+      "destination": "/wines/chateau-la-faurie-maison-neuve-2020/",
+      "permanent": true
+    },
+    {
+      "source": "/wines/didier-amiot-clos-de-la-roche-grand-cru-2023",
+      "destination": "/wines/didier-amiot-clos-de-la-roche-grand-cru-2024/",
+      "permanent": true
+    },
+    {
+      "source": "/wines/didier-amiot-clos-de-la-roche-grand-cru-2023/",
+      "destination": "/wines/didier-amiot-clos-de-la-roche-grand-cru-2024/",
+      "permanent": true
+    },
+    {
+      "source": "/wines/totara-marlborough-sauvignon-blanc",
+      "destination": "/wines/totara-marlborough-sauvignon-blanc-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/wines/totara-marlborough-sauvignon-blanc/",
+      "destination": "/wines/totara-marlborough-sauvignon-blanc-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/wines/w3a95de75",
+      "destination": "/wines/bougrier-pure-vallee-sauvignon-blanc-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/wines/w3a95de75/",
+      "destination": "/wines/bougrier-pure-vallee-sauvignon-blanc-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/wines/w5a947fee",
+      "destination": "/wines/bougrier-pure-vallee-pinot-noir-2023-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/wines/w5a947fee/",
+      "destination": "/wines/bougrier-pure-vallee-pinot-noir-2023-2025/",
+      "permanent": true
     }
   ],
   "git": {

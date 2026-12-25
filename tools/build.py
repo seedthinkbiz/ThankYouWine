@@ -3,6 +3,7 @@
 python3 tools/build.py            → 저장소 루트(사이트 폴더)에 HTML 생성 (Vercel이 그대로 배포)
 python3 tools/build.py --preview  → tools/preview/ 에 아티팩트 미리보기용 HTML 생성
 문구·주소·영업시간은 아래 SITE 블록만 고치고 다시 실행하면 돼요."""
+import collections
 import os, json, datetime, re as _re, shutil
 from urllib.parse import quote
 
@@ -53,6 +54,9 @@ HEART_PATHS=('<path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 1
              '<line x1="75" y1="118" x2="75" y2="170" stroke="#1a1a1a" stroke-width="6"/>'
              '<line x1="48" y1="174" x2="102" y2="174" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>')
 HEART_SVG='<svg class="mark" viewBox="10 8 130 172" aria-hidden="true">'+HEART_PATHS+'</svg>'
+# 찜 하트: 카드마다 path를 반복하지 않고 머리글의 심볼 하나를 씀(12/25 페이지 용량 줄이기)
+SAVE_HEART='<svg viewBox="10 8 130 120" aria-hidden="true"><use href="#hz"/></svg>'
+HEART_SYMBOL='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hz" viewBox="10 8 130 120"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></symbol></svg>'
 WORDMARK='<span class="wordmark"><span class="en">THANK YOU WINE</span><span class="ko">땡큐와인</span></span>'
 # 검색엔진 소유 확인 태그 (구글 서치콘솔 2026-11-19; 네이버 서치어드바이저는 등록 시 추가)
 VERIFY_META=['<meta name="google-site-verification" content="AcdmXdyKv493Pcbqy103hmzLdd3vwIC6El_rb6pzydE">']
@@ -199,7 +203,7 @@ def header(rel, current):
         cur=' aria-current="page"' if k==current else ''
         return f'<a href="{href}"{cur}>{label}</a>'
     home=rel if rel else './'
-    return f'''<header class="top">
+    return f'''{HEART_SYMBOL}<header class="top">
   <div class="wrap wide">
     <a class="logo" href="{home}" aria-label="땡큐와인 홈">{HEART_SVG}{WORDMARK}</a>
     <button class="sharebtn" type="button" data-pageshare aria-label="이 페이지 공유·링크 복사" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>공유</span></button>
@@ -1753,14 +1757,14 @@ def wine_card(rel,w):
     post=(f'<a class="textlink" href="{purl}" target="_blank" rel="noopener">소개 글 →</a>' if purl.startswith('http')
           else f'<a class="textlink" href="{rel}{purl}">소개 글 →</a>' if purl else '')
     pic=(f'<div class="wimg"><img src="{rel}{w["img"]}" alt="{esc(w["ko"])} 바틀" loading="lazy" width="300" height="480"></div>' if w.get('img')
-         else f'<div class="wimg none" aria-hidden="true">{HEART_SVG}</div>')
+         else '<div class="wimg none" aria-hidden="true"></div>')
     return (f'<li class="wine" data-key="{wine_key(w["ko"])}"'+f' data-page="{rel}{wine_path(w)}"'+f' data-style="{esc(w["style"])}" data-country="{esc(w["country"])}" data-now="{1 if w["now"] else 0}"'+(f' data-tags="{esc(w["tags"])}"' if w.get('tags') else '')+(f' data-push="{w["push"]}"' if w.get('push') else '')+f' data-q="{esc(hay)}">'
             f'{pic}<div class="wbody"><div class="wtop"><span class="wstyle">{esc(w["style"])}</span>{promo_badge(w)}{status}</div>'+
             f'<h3><button class="wname" type="button" data-wcard aria-haspopup="dialog">{esc(w["ko"])}</button></h3>'+(f'<p class="wen" lang="en">{esc(w["en"])}</p>' if w['en'] else '')+
             (f'<p class="wmeta">{esc(meta)}</p>' if meta else '')+viv_html(w)+buys_html(w)+
             (f'<div class="wsocial" data-stats="{wine_key(w["ko"])}" hidden></div>' if MEMBERS_OPEN else '')+
             (price_html(w,link=rel+wine_path(w)) if w.get('price') else '')+
-            f'<div class="wacts">{cart_btn(w)}<a class="btn line sm" href="#contact" data-contact data-wine="{esc(w["ko"])}" data-ask="{wine_key(w["ko"])}">{"주문 문의" if w.get("price") else "가격 문의"}</a>'+(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기"><svg viewBox="10 8 130 120" aria-hidden="true"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></svg><span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')+f'{post}</div></div></li>')
+            f'<div class="wacts">{cart_btn(w)}<a class="btn line sm" href="#contact" data-contact data-wine="{esc(w["ko"])}" data-ask="{wine_key(w["ko"])}">{"주문 문의" if w.get("price") else "가격 문의"}</a>'+(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기">{SAVE_HEART}<span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')+f'{post}</div></div></li>')
 # ── 가격 공개 와인 개별 페이지 (2026-11-24 도하: 1개월 내 받은 단가 + 데일리샷 최저가 비교, 마진 30% 이상만) ──
 def viv_html(w):
     """Vivino 평점(2026-11-25 도하: 카드 눌러 들어가면 비비노 평점도 보이게). wines.json vivino={r,n,url}."""
@@ -1881,7 +1885,7 @@ def page_wine(rel,w):
         <table class="wfacts">{rows}</table>
         <p>{esc(wine_desc(w))} <a class="textlink" href="{rel}shop/#order">픽업·배송 안내 →</a><a class="textlink" style="margin-left:18px" href="{rel}shop/#members">멤버 혜택 →</a></p>
         {'<p class="note">논알콜 와인이라 매장 방문 없이 결제하고 택배나 퀵으로 받아 보실 수 있어요. 배송비는 따로 안내드려요.</p>' if w.get('style')=='논알콜' else ''}
-        <div class="wacts">{cart_btn(w)}<a class="btn {'line ' if not w.get('disc') else ''}sm" href="#contact" data-contact data-wine="{esc(w['ko'])}" data-ask="{wine_key(w['ko'])}">{ask}</a><button class="btn line sm wshare" type="button" data-share="{BASE}/{wine_path(w)}" data-title="{esc(w['ko'])}">링크 보내기</button>{(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기"><svg viewBox="10 8 130 120" aria-hidden="true"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></svg><span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')}{post}</div>
+        <div class="wacts">{cart_btn(w)}<a class="btn {'line ' if not w.get('disc') else ''}sm" href="#contact" data-contact data-wine="{esc(w['ko'])}" data-ask="{wine_key(w['ko'])}">{ask}</a><button class="btn line sm wshare" type="button" data-share="{BASE}/{wine_path(w)}" data-title="{esc(w['ko'])}">링크 보내기</button>{(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기">{SAVE_HEART}<span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')}{post}</div>
         <p class="savenote" data-save-note hidden></p>
         {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 이후 가격은 달라질 수 있어요.</p>' if w.get('special') else ''}
       </div>
@@ -2912,9 +2916,11 @@ def build(preview=False):
         img=next((BASE+'/'+b['web'] for b in p['blocks'] if b.get('web')),None)
         html=head('post',rel,page=page,ld=ld_post(p,p.get('_faq')),og=dict(type='article',image=img,published=p['date'],modified=p['date'],section=p['category'],tags=p['tags']))+header(rel,'blog')+'<main>'+body+'</main>\n'+footer(rel)
         emit(out,html,'post')
+    _ko_n=collections.Counter(w['ko'] for w in WINES)   # 같은 이름 다른 빈티지는 제목에 빈티지까지(12/25, 검색 제목 겹침 방지)
     for w in WINES:
         path=wine_path(w); rel=rel_for(path); out=os.path.join(ROOT,path,'index.html')
-        page=dict(path=path,title=(f"{w['ko']} 특가 · 성수 땡큐와인" if w.get('special') else f"{w['ko']} · 성수 땡큐와인"),desc=short(wine_desc(w),150))
+        nm=w['ko']+(' '+w['vintage'] if _ko_n[w['ko']]>1 and w.get('vintage') and w['vintage'] not in w['ko'] else '')
+        page=dict(path=path,title=(f"{nm} 특가 · 성수 땡큐와인" if w.get('special') else f"{nm} · 성수 땡큐와인"),desc=short(wine_desc(w),150))
         html=head('wine',rel,page=page,ld=ld_wine(w),og=dict(image=(BASE+'/'+w['img']) if w.get('img') else None))+header(rel,'wines')+'<main>'+page_wine(rel,w)+'</main>\n'+footer(rel,gb=True)
         emit(out,html,'wine')
     write_taste_share()

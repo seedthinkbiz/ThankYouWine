@@ -997,7 +997,7 @@
    "grape": "",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/n224487656932/",
    "tags": "m d M",
    "push": 1,
    "rank": 23,
@@ -1032,7 +1032,7 @@
    "grape": "",
    "style": "레드",
    "now": false,
-   "post": "",
+   "post": "posts/n224487658431/",
    "img": "assets/wines/we5247f96.jpg",
    "special": true,
    "list_price": 46000
@@ -3111,7 +3111,7 @@
    "grape": "샤르도네",
    "style": "화이트",
    "now": false,
-   "post": "",
+   "post": "posts/n224487667491/",
    "img": "assets/wines/wbc2cadab.jpg",
    "special": true,
    "list_price": 60000
@@ -3740,7 +3740,7 @@
    "grape": "피노 누아",
    "style": "레드",
    "now": false,
-   "post": "",
+   "post": "posts/n224487667165/",
    "special": true,
    "list_price": 70000
   },
@@ -7356,7 +7356,7 @@
    "grape": "화이트 와인 베이스(백도·생강·로즈마리)",
    "style": "스파클링",
    "now": true,
-   "post": "",
+   "post": "posts/n224200414184/",
    "special": true,
    "list_price": 37000,
    "img": "assets/wines/w51df5d51.jpg"
@@ -11385,20 +11385,6 @@
    "order": true,
    "special": true,
    "list_price": 611000
-  },
-  {
-   "ko": "디디에 아미오 끌로 드 라 로쉬 그랑 크뤼",
-   "en": "Didier Amiot Clos de la Roche Grand Cru",
-   "vintage": "2024",
-   "country": "프랑스",
-   "region": "부르고뉴",
-   "grape": "피노 누아",
-   "style": "레드",
-   "now": false,
-   "post": "",
-   "order": true,
-   "special": true,
-   "list_price": 714000
   },
   {
    "ko": "디디에 아미오 끌로 드 라 로쉬 그랑 크뤼",
