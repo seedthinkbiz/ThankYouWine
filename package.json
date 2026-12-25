@@ -2,6 +2,11 @@
   "name": "thankyouwine-site",
   "private": true,
   "description": "땡큐와인 — 성수동 와인샵 웹사이트 (정적 페이지 + Vercel 접수·블로그·알림 API)",
-  "engines": { "node": ">=18" },
-  "dependencies": { "web-push": "3.6.7" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "nodemailer": "6.9.16",
+    "web-push": "3.6.7"
+  }
 }
