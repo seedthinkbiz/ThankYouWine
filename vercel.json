@@ -109,16 +109,6 @@
       "permanent": true
     },
     {
-      "source": "/wines/didier-amiot-clos-de-la-roche-grand-cru-2023",
-      "destination": "/wines/didier-amiot-clos-de-la-roche-grand-cru-2024/",
-      "permanent": true
-    },
-    {
-      "source": "/wines/didier-amiot-clos-de-la-roche-grand-cru-2023/",
-      "destination": "/wines/didier-amiot-clos-de-la-roche-grand-cru-2024/",
-      "permanent": true
-    },
-    {
       "source": "/wines/totara-marlborough-sauvignon-blanc",
       "destination": "/wines/totara-marlborough-sauvignon-blanc-2025/",
       "permanent": true

@@ -11,7 +11,7 @@ HERE=os.path.dirname(os.path.abspath(__file__))   # tools/
 SITEDIR=os.path.dirname(HERE)                   # 저장소 루트 = 사이트 폴더
 ROOT=SITEDIR
 TODAY=datetime.date(2026,11,3)
-PRIVACY_DATE=datetime.date(2026,12,5)    # 개인정보처리방침 내용을 바꿀 때만 고쳐요(11/24 회원 '내 와인', 11/26 앱 알림, 12/5 모이면 할인 예약 추가)
+PRIVACY_DATE=datetime.date(2026,12,22)    # 개인정보처리방침 내용을 바꿀 때만 고쳐요(11/24 회원 '내 와인', 11/26 앱 알림, 12/5 모이면 할인 예약, 12/22 뉴스레터 추가)
 
 # ───────────────── 여기만 고치면 돼요 ─────────────────
 SITE=dict(
@@ -42,7 +42,7 @@ MAP_KAKAO='https://map.kakao.com/?q='+quote(SITE['address'])
 import hashlib as _hl
 def _asset_v():
     h=_hl.md5()
-    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js','coupon-admin.js','giftset.js','yeokyung.js','winemap.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
+    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js','coupon-admin.js','nl-admin.js','giftset.js','yeokyung.js','winemap.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
         try: h.update(open(os.path.join(SITEDIR,'assets',f),'rb').read())
         except OSError: pass
     return h.hexdigest()[:8]
@@ -85,6 +85,7 @@ PAGES={
  'me':        dict(path='me/',        title='내 와인 · 땡큐와인', desc='땡큐와인에서 산 와인을 모아 보고 별점과 한 줄 메모를 남겨요.'),
  'cart':      dict(path='cart/',      title='장바구니 · 땡큐와인', desc='담아 둔 와인을 한 번에 주문 요청해요. 확인 연락 후 계좌이체 또는 매장 결제, 매장 픽업이나 퀵으로 받아요.'),
  'admin':     dict(path='admin/',     title='회원 연결 · 땡큐와인', desc='관리자 전용'),
+ 'newsletter':dict(path='newsletter/', date='2026-12-22', title='땡큐와인 뉴스레터 · 매주 한 번 새 와인·특가·행사 소식', desc='매주 한 번, 땡큐와인에 새로 들어온 와인과 회원 특가, 시음회·모임 소식을 메일로 보내 드려요. 이메일만 적으면 되고 언제든 수신거부할 수 있어요.'),
  'app':       dict(path='app/',       title='땡큐와인 앱 받기 · 특가·신규 입고 알림', desc='앱스토어 없이 땡큐와인을 휴대폰 홈 화면에 추가하고, 알림을 켜 두면 특가와 새로 들어온 와인 소식을 먼저 받아요. 무료, 로그인 없이 돼요.'),
  '404':       dict(path='404.html',   title='페이지를 찾을 수 없어요 · 땡큐와인', desc='땡큐와인'),
 }
@@ -250,7 +251,7 @@ def footer(rel, gb=False):
     <p class="warn">지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 임신 중 음주는 기형아 출생 위험을 높입니다.</p>
     <p>땡큐와인은 만 19세 이상만 이용할 수 있어요. 와인 가격은 와인 목록과 선물세트 예약에 적힌 것 말고는 카카오톡으로 1:1 안내해 드려요.</p>
     <p>상호 {SITE['owner']} · 대표 {SITE['ceo']} · 사업자등록번호 {SITE['regno']} · 통신판매업 신고번호 {SITE['mailorder']}<br>{SITE['address']} · {PHONE} · {SITE['email']}</p>
-    <p class="frow"><a href="{rel}gathering/">모임·행사 와인</a><a href="{rel}gift/">기업·명절 선물</a><a href="{rel}giftset/">설 선물세트 예약</a><a href="{rel}wines/">와인 목록</a><a href="{rel}together/">모이면 할인</a><a href="{rel}shop/">매장 안내</a><a href="{rel}occasions/">상황별 와인 고르기</a><a href="{rel}faq/">자주 묻는 질문</a><a href="{rel}app/">앱 받기·알림</a><a href="{rel}privacy/">개인정보처리방침</a><a href="{SITE['blog']}" target="_blank" rel="noopener">블로그</a><a href="{SITE['insta']}" target="_blank" rel="noopener">인스타그램</a><a href="{SITE['corkmatch']}" target="_blank" rel="noopener">코르크매치</a></p>
+    <p class="frow"><a href="{rel}gathering/">모임·행사 와인</a><a href="{rel}gift/">기업·명절 선물</a><a href="{rel}giftset/">설 선물세트 예약</a><a href="{rel}wines/">와인 목록</a><a href="{rel}together/">모이면 할인</a><a href="{rel}shop/">매장 안내</a><a href="{rel}occasions/">상황별 와인 고르기</a><a href="{rel}faq/">자주 묻는 질문</a><a href="{rel}newsletter/">뉴스레터 받기</a><a href="{rel}app/">앱 받기·알림</a><a href="{rel}privacy/">개인정보처리방침</a><a href="{SITE['blog']}" target="_blank" rel="noopener">블로그</a><a href="{SITE['insta']}" target="_blank" rel="noopener">인스타그램</a><a href="{SITE['corkmatch']}" target="_blank" rel="noopener">코르크매치</a></p>
     <p>© <span class="year">2026</span> 땡큐와인</p>
   </div>
 </footer>
@@ -311,6 +312,54 @@ def bottle(rel, key, caption):
 HERO_BOTTLES=[('sedici','세디치 브뤼 스푸만테'),('airen','라스 쿠아트로 에스타시오네스 아이렌'),('colombard','바롱 드 보삭 콜롬바드 소비뇽'),('beauvillage','샤또 보빌라쥬 메독'),('seguin-vv','조나단 세갱 부르고뉴 VV')]
 SET_BOTTLES=[('pinfleur','바론 도베른 · 그랑 크뤼 샴페인'),('macon','피에르 아르망 · 부르고뉴 화이트'),('seguin-vv','조나단 세갱 · 부르고뉴 피노 누아'),('loufrejau','루 프레조 · 샤토뇌프 뒤 파프'),('papillon','오린 스위프트 파피용 · 나파 밸리')]
 GIFT_BOTTLES=[('pinfleur','그랑 크뤼 샴페인'),('1865','칠레 까베르네 소비뇽'),('seguin-clos','부르고뉴 피노 누아'),('tarapaca','그란 리제르바 레드'),('auslese','독일 스위트 와인')]
+
+# ---------------- 주간 뉴스레터 (2026-12-22 도하: 일주일에 한 번 발송, 가입할 때 받을지 체크, 홈에 이메일 등록 칸, 등록하는 김에 회원가입) ----------------
+# 받는 사람은 Supabase ty_newsletter(docs/supabase-newsletter.sql). 등록은 assets/site.js 가 로그인 없이 ty_nl_subscribe 를 불러요.
+# 등록하면 바로 /login/?nl=done 으로 넘어가 회원가입을 이어서 하게 해요(뉴스레터 받기는 미리 체크).
+# 보내기: 관리자 화면 6번(assets/nl-admin.js) → api/newsletter.js(지메일). 수신거부: 메일 속 링크 → /newsletter/?unsub=…
+NL_POLICY='''<details class="policy"><summary>내용 보기</summary>
+            <p><b>수집 항목</b> 이메일, 수신 동의 일시<br><b>이용 목적</b> 땡큐와인 뉴스레터(새 와인·특가·행사 소식, 광고성 정보) 발송<br><b>보유 기간</b> 수신거부할 때까지(수신거부하면 바로 지워요)<br>동의하지 않을 수 있지만, 이 경우 뉴스레터를 받을 수 없어요. <a class="textlink" href="{rel}privacy/#newsletter" target="_blank" rel="noopener">개인정보처리방침</a></p>
+          </details>'''
+def newsletter_form(rel, src):
+    return f'''<form class="nlform" data-nl-form data-nl-src="{src}" novalidate>
+      <div class="nlrow"><label class="sr" for="nl-{src}">이메일</label><input id="nl-{src}" type="email" name="email" inputmode="email" autocomplete="email" maxlength="200" placeholder="이메일 주소" required><button class="btn wine" type="submit">뉴스레터 받기</button></div>
+      <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" name="ad" required><span>[필수] 땡큐와인 뉴스레터(새 와인·특가·행사 소식, 광고성 정보)를 메일로 받을게요.</span></label>
+      <label class="check"><input type="checkbox" name="privacy" required><span>[필수] 이메일 수집·이용에 동의해요.</span></label>
+      {NL_POLICY.format(rel=rel)}
+      <p class="small nlmsg" data-nl-msg aria-live="polite"></p>
+    </form>'''
+def newsletter_band(rel):
+    return f'''<section class="sec band nlband" id="newsletter">
+  <div class="wrap">
+    <div class="nlgrid">
+      <div>
+        <span class="kicker">뉴스레터</span>
+        <h2>매주 한 번,<br>새 와인 소식을 메일로 받아 보세요</h2>
+        <p>새로 들어온 와인, 회원 특가로 열린 와인, 시음회·모임 소식을 일주일에 한 번 모아 보내 드려요. 이메일을 등록하면 이어서 1분 회원가입으로 회원 특가까지 볼 수 있어요.</p>
+      </div>
+      {newsletter_form(rel,'home')}
+    </div>
+  </div>
+</section>'''
+def page_newsletter(rel):
+    return f'''
+<section class="sec tight">
+  <div class="wrap narrow" data-nl-page>
+    <div class="nlunsub" data-nl-unsub hidden role="status"></div>
+    <span class="kicker">뉴스레터</span>
+    <h1>매주 한 번,<br>땡큐와인 소식을 메일로</h1>
+    <p class="lead2">와인 컨설턴트 이도하가 일주일에 한 번, 땡큐와인에 새로 들어온 와인과 지금 열린 특가, 시음회·모임 소식을 모아 보내 드려요.</p>
+    <ul class="checks one" style="margin:18px 0 24px">
+      <li>이번 주 새로 소개하는 와인과 특가로 열린 와인</li>
+      <li>모이면 할인처럼 함께 모아서 사는 와인 소식</li>
+      <li>새 블로그 글과 시음회·모임 일정</li>
+      <li>일주일에 한 번만 보내고, 메일 아래 수신거부를 누르면 바로 멈춰요</li>
+    </ul>
+    <div class="formbox">{newsletter_form(rel,'page')}</div>
+    <p class="muted small" style="margin-top:16px">이미 회원이세요? <a class="textlink" href="{rel}me/">내 정보</a>에서 뉴스레터 받기를 켜고 끌 수 있어요.</p>
+  </div>
+</section>'''
 
 def members_section(rel):
     return f'''<section class="sec band" id="members">
@@ -416,6 +465,8 @@ def page_index(rel):
     <div class="hcuts" aria-label="와인 빠르게 찾기">{home_cuts_html(rel)}</div>
   </div>
 </section>
+
+{newsletter_band(rel)}
 
 <section class="sec" id="howbuy">
   <div class="wrap">
@@ -1575,6 +1626,7 @@ def page_privacy(rel):
         <tr><td>멤버 등록</td><td>이름, 연락처(휴대폰 번호 또는 카카오톡 ID), 구매 내역</td><td>멤버 등록 시</td></tr>
         <tr id="member"><td>회원 가입(내 와인)</td><td>이름, 이메일(카카오·구글 계정 정보), 휴대폰 번호, 땡큐와인을 알게 된 경로, 추천인 이름·휴대폰 뒷 4자리(적은 경우), 매장 구매 기록 중 와인 이름·구매 날짜·병 수, 선불권 충전·사용 내역과 잔액(선불권이 있는 경우), 별점·한 줄 메모</td><td>카카오·구글로 가입하고 내 정보를 저장할 때, 관리자가 구매 기록을 연결할 때</td></tr>
         <tr id="push"><td>앱 알림(선택)</td><td>알림 받을 주소(휴대폰·브라우저가 만든 값), 받을 소식 종류(특가·신규 입고), 수신 동의 일시, 기기 종류(브라우저 정보). 로그인한 상태로 켜면 회원 계정과 함께 저장</td><td>앱 알림을 켤 때</td></tr>
+        <tr id="newsletter"><td>뉴스레터(선택)</td><td>이메일, 수신 동의 일시, 신청한 곳(홈 화면·회원가입·내 정보). 로그인한 상태로 신청하면 회원 계정과 함께 저장</td><td>뉴스레터를 신청할 때, 회원가입·내 정보에서 받기를 고를 때</td></tr>
         <tr><td>자동 수집</td><td>접속 IP, 브라우저 정보, 접수 시각</td><td>폼 접수 시 자동 기록</td></tr>
       </tbody>
     </table></div>
@@ -1585,6 +1637,7 @@ def page_privacy(rel):
       <li>모이면 할인 예약 확인, 모인 병 수 세기, 발주·입고·결제 안내 연락 (화면에는 와인별 예약 병 수와 사람 수만 보이고, 이름·번호는 보이지 않음)</li>
       <li>멤버에게 입고 소식과 시음회·모임 안내 (원하지 않으면 언제든 중단)</li>
       <li>앱 알림을 켠 이용자에게 특가·신규 입고 소식(광고성 정보) 보내기. 밤 9시부터 아침 8시까지는 보내지 않음</li>
+      <li>뉴스레터를 신청한 이용자에게 일주일에 한 번 새 와인·특가·행사 소식(광고성 정보)을 메일로 보내기. 밤 9시부터 아침 8시까지는 보내지 않음</li>
       <li>회원이 산 와인을 모아 보여 주고, 산 와인에 별점·메모를 남기게 함 (구매 가격은 보여 주지 않음)</li>
       <li>부정 이용 방지, 서비스 개선</li>
     </ul>
@@ -1594,6 +1647,7 @@ def page_privacy(rel):
       <li>모이면 할인 예약 정보: 와인을 받으신 뒤 또는 발주하지 않기로 한 뒤 1년. 이용자가 삭제를 요청하면 즉시 삭제합니다.</li>
       <li>멤버 정보: 탈퇴 또는 삭제 요청 시 즉시 삭제합니다.</li>
       <li>회원(내 와인) 정보: 탈퇴하면 회원 정보·구매 기록 연결·별점·메모를 즉시 삭제합니다. 같은 로그인으로 코르크매치를 쓰지 않으면 로그인 계정도 함께 삭제합니다.</li>
+      <li>뉴스레터 정보: 메일 아래 수신거부를 누르거나 내 정보에서 받기를 끄면 즉시 삭제합니다.</li>
       <li>앱 알림 정보: 알림을 끄거나 홈 화면 앱을 지워 알림이 더 전달되지 않으면 즉시 삭제합니다.</li>
       <li>계약·결제 기록: 전자상거래 등에서의 소비자보호에 관한 법률에 따라 5년, 세법에 따른 거래 증빙은 5년 보관합니다.</li>
       <li>접속 기록: 통신비밀보호법에 따라 3개월 보관합니다.</li>
@@ -1606,8 +1660,8 @@ def page_privacy(rel):
       <thead><tr><th>수탁 업체</th><th>위탁 업무</th><th>이전 국가</th></tr></thead>
       <tbody>
         <tr><td>Vercel Inc.</td><td>웹사이트 호스팅, 폼 접수 처리</td><td>미국</td></tr>
-        <tr><td>Google LLC</td><td>접수 내용 저장(스프레드시트), 메일 알림</td><td>미국</td></tr>
-        <tr><td>Supabase Inc.</td><td>회원 계정, 내 와인(구매 기록 연결·별점·메모), 앱 알림 받을 주소, 모이면 할인 예약 저장</td><td>{SUPABASE_REGION}</td></tr>
+        <tr><td>Google LLC</td><td>접수 내용 저장(스프레드시트), 메일 알림, 뉴스레터 메일 발송(지메일)</td><td>미국</td></tr>
+        <tr><td>Supabase Inc.</td><td>회원 계정, 내 와인(구매 기록 연결·별점·메모), 앱 알림 받을 주소, 뉴스레터 받는 이메일, 모이면 할인 예약 저장</td><td>{SUPABASE_REGION}</td></tr>
       </tbody>
     </table></div>
     <p class="muted small">앱 알림은 이용자 휴대폰·브라우저 회사(구글·애플·모질라 등)의 알림 서버를 거쳐 전달됩니다. 알림 내용 말고 개인정보는 넘기지 않습니다.</p>
@@ -1686,6 +1740,18 @@ def load_wines():
         elif w.get('list_only') and w.get('list_price'): w['price']=w['list_price']   # 2026-12-22 도하: 특가 없이 정가만 보이는 와인
     W.sort(key=lambda w:(not w['now'],not w.get('promo'),w.get('rank') or 9999,bool(w.get('disc')),not w.get('order'),not w.get('img'),STYLE_ORDER.index(w['style']) if w['style'] in STYLE_ORDER else 99,w['ko']))
     return W
+ADDED_FILE=os.path.join(HERE,'wines_added.json')
+def stamp_added(W):
+    """뉴스레터 '이번 주 새로 소개하는 와인'(12/22): 와인이 목록에 처음 들어온 날(wines_added.json, 한 줄에 와인 하나).
+    처음 보는 와인은 빌드한 날(한국 시간)로 적어 둬요. 12/21까지는 저장소 기록(wines.json 이 바뀐 날)으로 채웠어요."""
+    try: A=json.load(open(ADDED_FILE,encoding='utf-8'))
+    except Exception: A={}
+    today=(datetime.datetime.utcnow()+datetime.timedelta(hours=9)).date().isoformat()
+    new=[w['ko'] for w in W if w['ko'] not in A]
+    for k in new: A[k]=today
+    if new and not PREVIEW:
+        with open(ADDED_FILE,'w',encoding='utf-8') as f: json.dump(dict(sorted(A.items())),f,ensure_ascii=False,indent=0); f.write('\n')
+    for w in W: w['added']=A.get(w['ko'],'')
 # 실제 장부 구매 기록에서 뽑은 숫자(tools/wine_buys.py). 가짜 평점은 만들지 않아요.
 def load_buys():
     fn=os.path.join(HERE,'wine_buys.json')
@@ -2188,6 +2254,7 @@ def page_login(rel):
     return f"""
 <section class="sec tight">
   <div class="wrap narrow" data-login-page>
+    <div class="nldone" data-nl-done hidden role="status"><b>뉴스레터 등록이 끝났어요.</b> 이어서 1분이면 회원가입도 끝나요. 회원이 되면 와인마다 회원 특가가 보이고, 그 가격으로 주문할 수 있어요.</div>
     <span class="kicker">내 와인</span>
     <h1>산 와인을 모아 보고<br>별점을 남겨 보세요</h1>
     <p class="lead2">땡큐와인에서 산 와인이 한곳에 모이고, 마셔 본 와인에 별점과 한 줄 메모를 남길 수 있어요. 다음에 무엇을 고를지, 지난번 그 와인이 뭐였는지 바로 찾을 수 있어요.</p>
@@ -2204,6 +2271,7 @@ def page_login(rel):
       <label class="check all"><input type="checkbox" data-agree-all><span><b>모두 동의해요</b></span></label>
       <label class="check"><input type="checkbox" data-agree="age" required><span>[필수] 만 19세 이상이에요.</span></label>
       <label class="check"><input type="checkbox" data-agree="privacy" required><span>[필수] 개인정보 수집·이용에 동의해요. <a class="textlink" href="{rel}privacy/#member" target="_blank" rel="noopener">내용 보기</a></span></label>
+      <label class="check"><input type="checkbox" data-agree="newsletter"><span>[선택] 땡큐와인 뉴스레터를 받을게요. 일주일에 한 번 새 와인·특가·행사 소식(광고성 정보)을 로그인한 계정 이메일로 보내 드려요. <a class="textlink" href="{rel}privacy/#newsletter" target="_blank" rel="noopener">내용 보기</a></span></label>
       <p class="muted small">수집: 이름, 이메일(카카오·구글 계정), 휴대폰 번호, 알게 된 경로·추천인(적은 경우), 매장 구매 기록(와인 이름·날짜), 선불권 내역(있는 경우), 별점·메모 · 목적: 산 와인 모아 보기와 기록 · 보유: 탈퇴할 때까지</p>
     </div>
     <div class="socials">{KAKAO_BTN}{GOOGLE_BTN}</div>
@@ -2262,6 +2330,10 @@ def page_me(rel):
           <label data-me-src-etc hidden>어디서 알게 되셨나요?<input name="source_etc" maxlength="30" placeholder="예: 와인 강의"></label></div>
         <div class="row"><label><span>추천인 이름 <span class="muted small">(선택)</span></span><input name="ref_name" maxlength="30" placeholder="예: 홍길동"></label>
           <label><span>추천인 휴대폰 뒷 4자리 <span class="muted small">(선택)</span></span><input name="ref_phone4" inputmode="numeric" maxlength="4" placeholder="1234"></label></div>
+        <div class="nlpref" data-me-nl>
+          <label class="check"><input type="checkbox" name="nl"><span><b>땡큐와인 뉴스레터 받기</b> (선택) · 일주일에 한 번 새 와인·특가·행사 소식(광고성 정보)을 메일로 받아요. <a class="textlink" href="{rel}privacy/#newsletter" target="_blank" rel="noopener">내용 보기</a></span></label>
+          <label data-me-nl-email hidden><span>받을 이메일</span><input name="nl_email" type="email" inputmode="email" maxlength="200" autocomplete="email" placeholder="you@example.com"></label>
+        </div>
         <p class="refevent">추천인 이벤트: 소개받은 분이 땡큐와인에서 첫 구매를 하면, 추천인께 5,000원을 선불권으로 넣어 드려요. 추천인은 땡큐와인 구매 내역이 있는 회원이어야 해요.</p>
         <div class="ctas" style="margin-top:12px"><button class="btn wine" type="submit">저장</button><span class="muted small" data-me-msg aria-live="polite"></span></div>
         <p class="meout"><button class="textlink" type="button" data-logout>로그아웃</button> · <button class="textlink" type="button" data-me-delete>회원 탈퇴</button></p>
@@ -2561,6 +2633,7 @@ def page_admin(rel):
       {push_admin_html()}
       {gb_admin_html()}
       {coupon_admin_html()}
+      {nl_admin_html()}
     </div>
   </div>
 </section>"""
@@ -2644,6 +2717,38 @@ def push_wines_json():
         u=('/'+wine_path(w)) if w.get('price') else '/wines/?w='+wine_key(w['ko'])
         rows.append({'k':w['ko'],'u':u,'i':('/'+w['img']) if w.get('img') else ''})
     return json.dumps(rows,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+def nl_data_json():
+    """관리자 뉴스레터 '이번 주 소식 채우기'에 쓰는 재료(최근 30일 새 와인·특가 와인·새 글·행사). 가격은 넣지 않아요."""
+    since=((datetime.datetime.utcnow()+datetime.timedelta(hours=9)).date()-datetime.timedelta(days=30)).isoformat()
+    def row(w): return {k:v for k,v in (('k',w['ko']),('e',w.get('en','')),('s',w['style']),('c',w['country']),('r',w.get('region','')),('u','/'+wine_path(w)),('i',('/'+w['img']) if w.get('img') else ''),('a',w.get('added','')),('p',w.get('promo','')),('n',1 if w['now'] else 0),('x',1 if w.get('special') else 0),('o',1 if w.get('soldout') else 0)) if v}
+    ws=[row(w) for w in WINES if (w.get('added','')>=since or w.get('promo')) and not w.get('disc')]
+    ps=[{'t':p['title'],'u':'/'+p['path'],'d':p['date'],'l':short(p['summary'],120),'i':next(('/'+b['web'] for b in p['blocks'] if b.get('web')),'')} for p in POSTS if p['date']>=since]
+    ev=[{'t':e['title'],'w':e['when'],'p':e['where'],'u':e['url']} for e in live_events()]
+    return json.dumps({'wines':ws,'posts':ps,'events':ev},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+def nl_admin_html():
+    return f"""<div class="formbox nladmin" data-nl-admin id="newsletter-admin" style="margin-top:40px" hidden>
+        <h2>6. 주간 뉴스레터 보내기 <span class="muted small" data-na-count></span></h2>
+        <p class="muted small">일주일에 한 번(목요일 오전 권장) 보내요. '이번 주 소식 채우기'를 누르면 최근 7일 새 와인·특가 와인·새 글·행사로 본문이 채워져요. 와인 체크를 바꾸고 인사말을 고친 뒤, '내 메일로 먼저 받아 보기'로 확인하고 보내세요. 제목 앞 '(광고)', 끝에 보낸 곳·수신거부 링크·수신 동의 날짜가 자동으로 붙고, 밤 9시~아침 8시엔 손님에게 보낼 수 없어요. 가격은 넣지 않아요(회원 특가는 로그인해야 보여요).</p>
+        <div class="ctas"><button class="btn line sm" type="button" data-na-fill>이번 주 소식 채우기</button><label class="small" style="display:inline-flex;gap:6px;align-items:center;white-space:nowrap">기간<select data-na-days style="width:auto"><option value="7" selected>최근 7일</option><option value="14">최근 14일</option><option value="30">최근 30일</option></select></label></div>
+        <label>제목<input data-na-subject maxlength="80" placeholder="예: 이번 주 땡큐와인: 새로 들어온 와인 6종"></label>
+        <label>인사말<textarea data-na-intro rows="4" maxlength="1200"></textarea></label>
+        <div class="napick">
+          <div><h3>새로 소개하는 와인 <span class="muted small" data-na-nnew></span></h3><ul data-na-new></ul></div>
+          <div><h3>특가 와인 <span class="muted small" data-na-npromo></span></h3><ul data-na-promo></ul></div>
+          <div><h3>새 글</h3><ul data-na-posts></ul></div>
+          <div><h3>행사</h3><ul data-na-events></ul></div>
+        </div>
+        <label>맺음말<textarea data-na-outro rows="2" maxlength="600"></textarea></label>
+        <p class="small" style="margin:14px 0 6px"><b>손님 메일에 이렇게 보여요</b></p>
+        <iframe class="napreview" data-na-preview title="뉴스레터 미리보기"></iframe>
+        <div class="ctas"><button class="btn line sm" type="button" data-na-test>내 메일로 먼저 받아 보기</button><button class="btn wine sm" type="button" data-na-send>구독자에게 보내기</button></div>
+        <p class="small" data-na-msg aria-live="polite"></p>
+        <h3 style="margin-top:22px">보낸 뉴스레터</h3>
+        <ul class="pushlog" data-na-log></ul>
+        <details style="margin-top:14px"><summary class="small">받는 사람 보기</summary><ul class="pushlog" data-na-subs></ul></details>
+        <script type="application/json" id="nl-data">{nl_data_json()}</script>
+        <script src="../assets/nl-admin.js?v={ASSET_V}" defer></script>
+      </div>"""
 def push_admin_html():
     return f"""<div class="formbox pushadmin" data-push-admin style="margin-top:40px">
         <h2>3. 앱 알림 보내기 <span class="muted small" data-pa-count></span></h2>
@@ -2825,7 +2930,7 @@ def page_giftset(rel):
 <div class="gsbar" data-gs-bar hidden><span data-gs-bar-t></span><a class="btn wine sm" href="#rsv">견적 받기</a></div>
 <script src="{rel}assets/giftset.js?v={ASSET_V}" defer></script>'''
 
-BUILDERS={'yeokyung':page_yeokyung,'ebook':page_ebook,'giftset':page_giftset,'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'winemap':page_winemap,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
+BUILDERS={'newsletter':page_newsletter,'yeokyung':page_yeokyung,'ebook':page_ebook,'giftset':page_giftset,'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'winemap':page_winemap,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
 
 PREVIEW=False
 AI_BOTS=['GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','anthropic-ai','Google-Extended','Googlebot','Bingbot','PerplexityBot','Perplexity-User','Yeti','Applebot','Applebot-Extended','DuckAssistBot','meta-externalagent','Amazonbot','CCBot']
@@ -2899,7 +3004,7 @@ def build(preview=False):
     global PREVIEW, ROOT, POSTS
     PREVIEW=preview; ROOT=SITEDIR
     POSTS=load_posts()
-    global WINES; WINES=load_wines()
+    global WINES; WINES=load_wines(); stamp_added(WINES)
     prepare_images(POSTS)
     write_posts_json(POSTS)
     if preview:

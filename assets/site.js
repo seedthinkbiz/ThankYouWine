@@ -356,4 +356,47 @@
       }finally{btn.disabled=false;btn.textContent=old}
     });
   });
+  /* ---------- 주간 뉴스레터 (2026-12-22 도하) ----------
+     홈·/newsletter/ 의 이메일 칸 → Supabase ty_nl_subscribe(로그인 없이) → 바로 회원가입 화면(/login/?nl=done)으로 이어져요.
+     /newsletter/?unsub=… 는 메일 속 수신거부 링크예요. */
+  const NL={url:'https://bgkignhdshaclcgxrsbp.supabase.co',key:'sb_publishable_Ep0Axlpg3mvLQuA1a4BFzw_orvuNKob'};
+  const nlRpc=(fn,body)=>fetch(NL.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:NL.key,authorization:'Bearer '+NL.key,'content-type':'application/json'},body:JSON.stringify(body)})
+    .then(async r=>{const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){} if(!r.ok) throw new Error('rpc '+r.status); return j});
+  $$('[data-nl-form]').forEach(f=>{
+    const msg=$('[data-nl-msg]',f), btn=$('button[type=submit]',f);
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const email=f.email.value.trim().toLowerCase();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='이메일 주소를 확인해 주세요.';f.email.focus();return}
+      if(!f.ad.checked||!f.privacy.checked){msg.textContent='필수 항목 두 개에 동의해 주세요.';return}
+      if(f.website&&f.website.value){msg.textContent='등록했어요.';return}
+      btn.disabled=true; msg.textContent='등록하는 중…';
+      try{
+        const ok=await nlRpc('ty_nl_subscribe',{p_email:email,p_source:f.dataset.nlSrc||'home'});
+        if(ok!==true) throw new Error('bad');
+        try{localStorage.setItem('ty-nl-email',email)}catch(err){}
+        msg.textContent='등록했어요. 이어서 회원가입 화면으로 갈게요…';
+        setTimeout(()=>{location.href=REL+'login/'+PAGE+'?nl=done'},900);
+      }catch(err){
+        msg.innerHTML=`지금은 등록하지 못했어요. 잠시 뒤 다시 해 주시거나 <a class="textlink" href="sms:${PHONE}">문자</a>로 이메일을 보내 주세요.`;
+        btn.disabled=false;
+      }
+    });
+  });
+  const nlPage=$('[data-nl-page]');
+  if(nlPage){
+    const t=new URLSearchParams(location.search).get('unsub'), box=$('[data-nl-unsub]',nlPage);
+    if(t){
+      box.hidden=false;
+      if(t==='test'){box.innerHTML='<b>시험 메일의 수신거부 링크예요.</b><p>실제 메일에서는 누르면 바로 받지 않게 돼요.</p>';}
+      else if(!/^[0-9a-f-]{36}$/i.test(t)){box.innerHTML='<b>수신거부 주소가 올바르지 않아요.</b><p>메일 속 링크를 다시 눌러 주시거나, 문자('+esc(PHONE)+')로 알려 주시면 바로 빼 드릴게요.</p>';}
+      else{
+        box.innerHTML='<p>수신거부하는 중…</p>';
+        nlRpc('ty_nl_unsubscribe',{p_token:t}).then(m=>{
+          box.innerHTML=m?`<b>수신거부했어요.</b><p>${esc(m)} 으로 더 이상 뉴스레터를 보내지 않아요. 수신거부는 ${new Date().toLocaleDateString('ko-KR')}에 처리됐어요. 그동안 읽어 주셔서 고마웠어요.</p>`
+            :'<b>이미 수신거부된 주소예요.</b><p>더 이상 뉴스레터가 가지 않아요.</p>';
+        }).catch(()=>{box.innerHTML='<b>지금은 처리하지 못했어요.</b><p>잠시 뒤 다시 눌러 주시거나, 문자('+esc(PHONE)+')로 알려 주시면 바로 빼 드릴게요.</p>';});
+      }
+    }
+  }
 })();

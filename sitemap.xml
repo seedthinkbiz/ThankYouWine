@@ -15,6 +15,7 @@
   <url><loc>https://thankyouwine.com/faq/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://thankyouwine.com/ebook/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://thankyouwine.com/privacy/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://thankyouwine.com/newsletter/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://thankyouwine.com/app/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://thankyouwine.com/posts/wirra-wirra-12th-man-chardonnay-2025/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://thankyouwine.com/posts/1865-selected-vineyards-cabernet-terrazas-reserva-malbec/</loc><lastmod>2026-12-25</lastmod></url>
@@ -288,6 +289,7 @@
   <url><loc>https://thankyouwine.com/wines/wdfcf4934/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/jonathan-seguin-chaussois-clos-de-charrieres-2023/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/le-moulin-rose-de-malescasse-2020/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/carpe-diem-feteasca-neagra-2020/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w265e50d8/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/weec8cc68/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/moet-chandon-imperial-brut-3l-jeroboam/</loc><lastmod>2026-11-30</lastmod></url>
@@ -323,7 +325,6 @@
   <url><loc>https://thankyouwine.com/wines/centorri-moscato-di-pavia-2025/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/bolle-blanc-de-blancs-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/bolle-sparkling-rose-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/carpe-diem-feteasca-neagra-2020/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/tarongino/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/san-pedro-1865-selected-vineyards-cabernet-sauvignon/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/neroperso-appassimento-2021/</loc><lastmod>2026-11-30</lastmod></url>
@@ -499,6 +500,9 @@
   <url><loc>https://thankyouwine.com/wines/chateau-haut-tropchaud-2022/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/chateau-cabos-bordeaux-red-2024/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/stipulation-howell-mountain-cabernet-sauvignon-2020/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/bodegas-olarra-cerro-anon-gran-reserva-2018/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/bodegas-olarra-cerro-anon-reserva-2018/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/bodegas-olarra-cerro-anon-crianza-2021/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/alain-corcia-bourgogne-pinot-noir-2022-2023/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/alain-corcia-givry-1er-cru-le-medenchot-monopole-2022-2023-2024/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/alain-corcia-givry-rouge-2022-2023-2024/</loc><lastmod>2026-11-30</lastmod></url>
@@ -513,6 +517,8 @@
   <url><loc>https://thankyouwine.com/wines/escorihuela-gascon-pequenas-producciones-cabernet-sauvignon-2021/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/escorihuela-gascon-pequenas-producciones-malbec-2021/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/domaine-jean-monnier-fils-pommard-grands-epenots-1er-cru-clos-de-citeaux-2018-2019-2020-2021-2022-2023/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/carpe-diem-cabernet-sauvignon-2019/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/carpe-diem-cuvee-19-11-2019/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/quinta-da-corte-grande-reserva-2016/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/q-reserva-cabernet-sauvignon-2022/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/q-reserva-merlot-2022/</loc><lastmod>2026-11-30</lastmod></url>
@@ -595,6 +601,11 @@
   <url><loc>https://thankyouwine.com/wines/juliet-victor-dry-furmint-bomboly-2019/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/juliet-victor-dry-furmint-uragya-2019/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/juliet-victor-dry-furmint-szent-tamas-2019/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/carpe-diem-viorica-2023/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/carpe-diem-sauvignon-blanc-2023/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/carpe-diem-femme-incredible-2021/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/carpe-diem-femme-fatale-2023/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/carpe-diem-feteasca-alba-2022/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/castlebrae-marlborough-sauvignon-blanc/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w718c2daf/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/cremaschi-furlotti-gran-reserva-chardonnay-2024/</loc><lastmod>2026-11-30</lastmod></url>
@@ -625,6 +636,7 @@
   <url><loc>https://thankyouwine.com/wines/szaszi-cabernet-sauvignon-pet-nat-2020/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/jaillance-grande-reserve-cremant-de-die-brut/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/juliet-victor-brut-nature-2021/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/gianni-doglia-moscato-dasti-docg-giostra-2024/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/tread-softly-blanc-de-blancs-nv/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/pannier-egerie-de-pannier-brut-blanc/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/pannier-brut-vintage-2018/</loc><lastmod>2026-11-30</lastmod></url>
@@ -650,6 +662,8 @@
   <url><loc>https://thankyouwine.com/wines/burmester-jockey-club-reserve-tawny-port/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/burmester-tawny-port/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/burmester-white-port/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/east-india-madeira-fine-medium-dry-3-years-old-nv/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/east-india-madeira-fine-medium-dry-reserve-5-years-old-nv/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/aldea-0-0-frizzante-rose-nv/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/aldea-0-0-frizzante-white-nv/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/giacobazzi-dealcolato-merlot-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
@@ -722,6 +736,7 @@
   <url><loc>https://thankyouwine.com/wines/duo-des-mets-2022/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/didier-amiot-coteaux-bourguignons-2024/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/didier-amiot-clos-de-la-roche-grand-cru-2024/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/didier-amiot-clos-de-la-roche-grand-cru-2023/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/didier-amiot-morey-saint-denis-2024/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/didier-amiot-morey-saint-denis-1er-cru-les-chenevery-2024/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/didier-amiot-morey-saint-denis-1er-cru-aux-charmes-2024/</loc><lastmod>2026-11-30</lastmod></url>
@@ -850,9 +865,7 @@
   <url><loc>https://thankyouwine.com/wines/shelter-pinot-noir/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/sgarzi-luigi-perla-rossa-nero/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/sgarzi-luigi-perla-rossa-prego/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/bodegas-olarra-cerro-anon-gran-reserva-2018/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/bodegas-olarra-cerro-anon-reserva-2018/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/bodegas-olarra-cerro-anon-crianza-2021/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/sir-talbot-2024/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/three-bridges-barossa-shiraz-2018/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/argiolas-perdera-2020/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/argiolas-senes-2017/</loc><lastmod>2026-11-30</lastmod></url>
@@ -898,8 +911,6 @@
   <url><loc>https://thankyouwine.com/wines/j-lohr-pure-paso-2021/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/j-lohr-hilltop-cabernet-sauvignon-2021/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/wc1edf643/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/carpe-diem-cabernet-sauvignon-2019/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/carpe-diem-cuvee-19-11-2019/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/wc861ec76/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w647178b8/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/covalli-chianti-docg-2024/</loc><lastmod>2026-11-30</lastmod></url>
@@ -1081,11 +1092,6 @@
   <url><loc>https://thankyouwine.com/wines/szolo-viz-2024/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/szolo-thesis-2018/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/szolo-tuz-2023/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/carpe-diem-viorica-2023/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/carpe-diem-sauvignon-blanc-2023/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/carpe-diem-femme-incredible-2021/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/carpe-diem-femme-fatale-2023/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/carpe-diem-feteasca-alba-2022/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/wa77a7b9b/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w983663a6/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/contrada-rivella-gavi-2025/</loc><lastmod>2026-11-30</lastmod></url>
@@ -1159,7 +1165,6 @@
   <url><loc>https://thankyouwine.com/wines/slaur-sadet-val-soleil-brut-blanc-de-blancs/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/paladin-essenthia-prosecco-doc-organic-vegan/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/szolo-boogie-pet-nat-2024/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/gianni-doglia-moscato-dasti-docg-giostra-2024/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w09599960/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/paladin-prosecco-rose-brut-millesimato-doc-2025/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/paladin-prosecco-extra-dry-millesimato-doc-2025/</loc><lastmod>2026-11-30</lastmod></url>
@@ -1189,8 +1194,6 @@
   <url><loc>https://thankyouwine.com/wines/wc8c63a00/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/wd8ff443f/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/wbfcbc822/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/east-india-madeira-fine-medium-dry-3-years-old-nv/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/east-india-madeira-fine-medium-dry-reserve-5-years-old-nv/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w9608b738/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/wc6acdaca/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w47ef657c/</loc><lastmod>2026-11-30</lastmod></url>
