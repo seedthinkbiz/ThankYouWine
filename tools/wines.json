@@ -24,7 +24,7 @@
    "grape": "까베르네 소비뇽",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/1865-selected-vineyards-cabernet-terrazas-reserva-malbec/",
    "tags": "f d MK P",
    "push": 2,
    "img": "assets/wines/wd7c2c040.jpg",
@@ -58,7 +58,7 @@
    "grape": "샤도네이",
    "style": "화이트",
    "now": true,
-   "post": "",
+   "post": "posts/russian-river-chardonnay-gary-farrell-walter-hansel/",
    "tags": "m d SC G",
    "vivino": {
     "r": 4.0,
@@ -352,7 +352,7 @@
    "grape": "",
    "style": "스위트",
    "now": true,
-   "post": "",
+   "post": "posts/rheinhessen-eiswein-mission-estate-late-harvest/",
    "tags": "m s D G",
    "push": 1,
    "special": true,
@@ -397,7 +397,7 @@
    "grape": "까베르네 소비뇽",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/louis-m-martini-sonoma-cabernet-meiomi-pinot-noir/",
    "tags": "f d M G",
    "push": 1,
    "vivino": {
@@ -450,7 +450,7 @@
    "grape": "프리미티보",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/puglia-primitivo-alchymia-appassimento-manduria/",
    "tags": "f o MK P",
    "rank": 26,
    "vivino": {
@@ -470,7 +470,7 @@
    "grape": "피노 누아",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/louis-m-martini-sonoma-cabernet-meiomi-pinot-noir/",
    "tags": "m o MKC",
    "rank": 35,
    "vivino": {
@@ -490,7 +490,7 @@
    "grape": "",
    "style": "스파클링",
    "now": true,
-   "post": "",
+   "post": "posts/moet-imperial-3l-red-edition/",
    "img": "assets/wines/w75eb9f97.jpg",
    "tags": "l d SC GP",
    "rank": 0.5,
@@ -528,7 +528,7 @@
    "grape": "",
    "style": "스파클링",
    "now": true,
-   "post": "",
+   "post": "posts/moet-imperial-3l-red-edition/",
    "img": "assets/wines/w61da403b.jpg",
    "tags": "l d SC GP",
    "rank": 2
@@ -582,7 +582,7 @@
    "grape": "모스카토",
    "style": "스파클링",
    "now": true,
-   "post": "",
+   "post": "posts/miravento-moscato-spumante-pink/",
    "tags": "l s DCK P",
    "vivino": {
     "r": 3.7,
@@ -601,7 +601,7 @@
    "grape": "모스카토",
    "style": "스파클링",
    "now": true,
-   "post": "",
+   "post": "posts/miravento-moscato-spumante-pink/",
    "tags": "l s DCK P",
    "special": true,
    "list_price": 24000
@@ -629,7 +629,7 @@
    "grape": "",
    "style": "스위트",
    "now": true,
-   "post": "",
+   "post": "posts/rheinhessen-eiswein-mission-estate-late-harvest/",
    "tags": "m s D",
    "vivino": {
     "r": 3.8,
@@ -646,7 +646,7 @@
    "grape": "",
    "style": "포트·셰리",
    "now": true,
-   "post": "",
+   "post": "posts/white-port-pink-port-tio-pepe-fino/",
    "tags": "m s DC",
    "special": true,
    "list_price": 40000
@@ -660,7 +660,7 @@
    "grape": "",
    "style": "포트·셰리",
    "now": true,
-   "post": "",
+   "post": "posts/white-port-pink-port-tio-pepe-fino/",
    "tags": "m s DC",
    "special": true,
    "list_price": 40000
@@ -707,7 +707,7 @@
    "grape": "",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/edizione-cinque-autoctoni-no22-veroce-rosso/",
    "tags": "m d MC P",
    "special": true,
    "list_price": 24000
@@ -764,7 +764,7 @@
    "grape": "",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/bock-royal-cuvee-2019-villany/",
    "tags": "m d MC",
    "vivino": {
     "r": 4.0,
@@ -781,7 +781,7 @@
    "grape": "샤르도네",
    "style": "스파클링",
    "now": true,
-   "post": "",
+   "post": "posts/blanc-de-blancs-sparkling-veuve-alban-paul-gorge/",
    "img": "assets/wines/wc02074d8.jpg",
    "tags": "l d SC P",
    "vivino": {
@@ -1255,7 +1255,7 @@
    "grape": "",
    "style": "로제",
    "now": true,
-   "post": "",
+   "post": "posts/italian-rosato-rodelia-acquesi/",
    "tags": "l d SCK",
    "vivino": {
     "r": 3.7,
@@ -1272,7 +1272,7 @@
    "grape": "프리미티보",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/puglia-primitivo-alchymia-appassimento-manduria/",
    "tags": "f o MK",
    "img": "assets/wines/wdc042716.jpg",
    "vivino": {
@@ -1288,7 +1288,7 @@
    "grape": "",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/edizione-cinque-autoctoni-no22-veroce-rosso/",
    "tags": "f o M G",
    "push": 1,
    "img": "assets/wines/w397809cb.jpg",
@@ -1304,7 +1304,7 @@
    "grape": "프리미티보",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/puglia-primitivo-alchymia-appassimento-manduria/",
    "tags": "f o MK",
    "vivino": {
     "r": 4.0,
@@ -1386,7 +1386,7 @@
    "grape": "샤도네이",
    "style": "화이트",
    "now": true,
-   "post": "",
+   "post": "posts/russian-river-chardonnay-gary-farrell-walter-hansel/",
    "tags": "m d SC G",
    "vivino": {
     "r": 4.2,
@@ -1425,7 +1425,7 @@
    "grape": "샤도네이",
    "style": "화이트",
    "now": true,
-   "post": "",
+   "post": "posts/wirra-wirra-12th-man-chardonnay-2025/",
    "tags": "m d SC",
    "rank": 38,
    "vivino": {
@@ -1504,7 +1504,7 @@
    "grape": "피노 누아",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/jonathan-seguin-clos-de-charrieres-2023/",
    "img": "assets/wines/w5e5a16a1.jpg",
    "tags": "l d MSC G",
    "rank": 36,
@@ -1566,7 +1566,7 @@
    "grape": "페테아스카 네아그라",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/moldova-wine-carpe-diem-feteasca-neagra-purcari-pinot-noir/",
    "tags": "m d MK",
    "vivino": {
     "r": 3.9,
@@ -1741,7 +1741,7 @@
    "grape": "리슬링",
    "style": "화이트",
    "now": true,
-   "post": "",
+   "post": "posts/koehler-ruprecht-kallstadter-saumagen-riesling-kabinett-trocken/",
    "tags": "l d SKC",
    "vivino": {
     "r": 4.0,
@@ -1774,7 +1774,7 @@
    "grape": "",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/krupp-brothers-wheelman-professor/",
    "tags": "f d M G",
    "vivino": {
     "r": 4.3,
@@ -1793,7 +1793,7 @@
    "grape": "",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/krupp-brothers-wheelman-professor/",
    "tags": "f d M G",
    "vivino": {
     "r": 4.3,
@@ -1874,7 +1874,7 @@
    "grape": "말벡",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/1865-selected-vineyards-cabernet-terrazas-reserva-malbec/",
    "tags": "f d M",
    "vivino": {
     "r": 3.8,
@@ -1910,7 +1910,7 @@
    "grape": "팔로미노",
    "style": "포트·셰리",
    "now": true,
-   "post": "",
+   "post": "posts/white-port-pink-port-tio-pepe-fino/",
    "tags": "l d SC",
    "special": true,
    "list_price": 40000
@@ -2058,7 +2058,7 @@
    "grape": "",
    "style": "스파클링",
    "now": true,
-   "post": "",
+   "post": "posts/blanc-de-blancs-sparkling-veuve-alban-paul-gorge/",
    "tags": "l d SC P"
   },
   {
@@ -2137,7 +2137,7 @@
    "grape": "피노 누아",
    "style": "레드",
    "now": true,
-   "post": "",
+   "post": "posts/moldova-wine-carpe-diem-feteasca-neagra-purcari-pinot-noir/",
    "tags": "l d MKC",
    "vivino": {
     "r": 3.9,
@@ -2599,7 +2599,7 @@
    "grape": "샤도네이",
    "style": "화이트",
    "now": true,
-   "post": "",
+   "post": "posts/bimbadgen-hunter-valley-chardonnay-semillon/",
    "tags": "m d SC",
    "vivino": {
     "r": 3.7,
@@ -2618,7 +2618,7 @@
    "grape": "세미용",
    "style": "화이트",
    "now": true,
-   "post": "",
+   "post": "posts/bimbadgen-hunter-valley-chardonnay-semillon/",
    "tags": "l d SC",
    "vivino": {
     "r": 3.6,
@@ -4958,7 +4958,7 @@
    "grape": "논알콜 칵테일 믹스",
    "style": "논알콜",
    "now": true,
-   "post": "",
+   "post": "posts/mr-consistent-non-alcoholic-cocktail-mix/",
    "special": true,
    "list_price": 44900,
    "img": "assets/wines/wa1716c63.jpg"
@@ -4972,7 +4972,7 @@
    "grape": "논알콜 칵테일 믹스",
    "style": "논알콜",
    "now": true,
-   "post": "",
+   "post": "posts/mr-consistent-non-alcoholic-cocktail-mix/",
    "special": true,
    "list_price": 44900,
    "img": "assets/wines/w96028b25.jpg"
@@ -4986,7 +4986,7 @@
    "grape": "논알콜 칵테일 믹스",
    "style": "논알콜",
    "now": true,
-   "post": "",
+   "post": "posts/mr-consistent-non-alcoholic-cocktail-mix/",
    "special": true,
    "list_price": 44900,
    "img": "assets/wines/w42302346.jpg"
@@ -5000,7 +5000,7 @@
    "grape": "논알콜 칵테일 믹스",
    "style": "논알콜",
    "now": true,
-   "post": "",
+   "post": "posts/mr-consistent-non-alcoholic-cocktail-mix/",
    "special": true,
    "list_price": 44900,
    "img": "assets/wines/w2d062deb.jpg"
@@ -5014,7 +5014,7 @@
    "grape": "논알콜 칵테일 믹스",
    "style": "논알콜",
    "now": true,
-   "post": "",
+   "post": "posts/mr-consistent-non-alcoholic-cocktail-mix/",
    "special": true,
    "list_price": 44900,
    "img": "assets/wines/waf1edd50.jpg"
@@ -5028,7 +5028,7 @@
    "grape": "논알콜 칵테일 믹스",
    "style": "논알콜",
    "now": true,
-   "post": "",
+   "post": "posts/mr-consistent-non-alcoholic-cocktail-mix/",
    "special": true,
    "list_price": 44900,
    "img": "assets/wines/wf23e03a4.jpg"
@@ -5042,7 +5042,7 @@
    "grape": "논알콜 스피릿(진 느낌)",
    "style": "논알콜",
    "now": true,
-   "post": "",
+   "post": "posts/barnes-and-brown-non-alcoholic-spirits/",
    "special": true,
    "list_price": 74300,
    "img": "assets/wines/w21b0c813.jpg"
@@ -5056,7 +5056,7 @@
    "grape": "논알콜 스피릿(테킬라 느낌)",
    "style": "논알콜",
    "now": true,
-   "post": "",
+   "post": "posts/barnes-and-brown-non-alcoholic-spirits/",
    "special": true,
    "list_price": 74300,
    "img": "assets/wines/wc2200659.jpg"
@@ -5070,7 +5070,7 @@
    "grape": "논알콜 스피릿(화이트 럼 느낌)",
    "style": "논알콜",
    "now": true,
-   "post": "",
+   "post": "posts/barnes-and-brown-non-alcoholic-spirits/",
    "special": true,
    "list_price": 74300,
    "img": "assets/wines/w38d5e67d.jpg"
@@ -7370,7 +7370,7 @@
    "grape": "피노 그리, 피노 누아, 레포스코",
    "style": "로제",
    "now": true,
-   "post": "",
+   "post": "posts/italian-rosato-rodelia-acquesi/",
    "special": true,
    "list_price": 15000,
    "img": "assets/wines/wd64dece9.jpg"
