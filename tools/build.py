@@ -1843,6 +1843,7 @@ def viv_html(w):
 def wine_slug(w):
     import unicodedata
     # 2026-12-25 도하: 영문명을 공식 표기로 고쳐도 페이지 주소는 그대로(slug_en=고치기 전 영문명)
+    if w.get('slug'): return w['slug']   # 영문명이 없던 와인에 영문명을 새로 채운 경우: 원래 주소(w+해시) 유지
     en=unicodedata.normalize('NFKD',w.get('slug_en') or w.get('en') or '').encode('ascii','ignore').decode()
     base=_re.sub(r'[^a-z0-9]+','-',en.lower().replace("'",'')).strip('-')
     if not base: return 'w'+_hl.md5(w['ko'].encode()).hexdigest()[:8]   # 영문 이름 없는 와인
