@@ -268,6 +268,7 @@ FAQ_ALL=[
  ('매장에서 마셔 볼 수 있나요?','멤버 시음회와 모임을 매장에서 열어요. 일정은 카카오톡과 인스타그램으로 알려 드리고, 멤버에게 먼저 초대를 드려요.'),
  ('미리 주문하고 찾아갈 수 있나요?','네. 카톡으로 미리 주문해 두면 매장에서 바로 가져가실 수 있어요. 모임·행사 와인은 행사장으로 배송하고, 잔을 빌리셨으면 수거까지 해 드려요.'),
  ('매장에 안 가고 퀵으로 받을 수 있나요?','퀵 배송은 매장에서 결제하신 뒤에 보내 드려요. 미리 결제하신 와인은 예약한 시간에 매장에 오셔서 받아 가시면 돼요.'),
+ ('그냥 택배로 보내 주시면 안 되나요?','와인 같은 주류는 법(국세청 주류 통신판매 규정)으로 비대면 판매와 택배 발송이 막혀 있어요. 매장에서 결제하지 않은 와인을 택배로 그냥 보내 달라고 하시는 건 주류법 위반을 부탁하시는 것이라 받아 드릴 수 없어요. 매장에 오셔서 결제하시면 원하시는 곳으로 퀵으로 보내 드려요. 논알콜 와인(알코올 1% 미만)은 택배로 받으실 수 있어요.'),
  ('모이면 할인이 뭔가요?','좋은 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 그래서 예약을 먼저 받고, 목표 병 수가 모이면 할인가로 한 번에 발주하는 방식이에요. 모이면 할인 화면에서 와인별로 지금까지 모인 병 수를 보고 예약할 수 있고, 예약할 때는 결제하지 않아요. 목표가 모이면 확인 연락을 드려요.'),
  ('미성년자도 살 수 있나요?','아니요. 땡큐와인은 만 19세 이상만 이용할 수 있어요. 모임과 시음회 참석자도 모두 만 19세 이상이어야 해요.'),
 ]
@@ -371,7 +372,7 @@ def home_now_html(rel):
         if datetime.date.fromisoformat(x['until'])<t: continue
         out.append(f'<a class="hnow" href="{rel}{x["href"]}"><span class="hk">{esc(x["k"])}</span><b>{esc(x["t"])}</b><span class="hd">{esc(x["d"])}</span><span class="more">보기 →</span></a>')
     return ''.join(out)
-HOME_SHORTCUTS=[('연말 특가','연말 특가'),('스파클링·샴페인','스파클링'),('화이트','화이트'),('레드','레드'),('무알콜','무알콜')]
+HOME_SHORTCUTS=[('연말 특가','연말 특가'),('스파클링·샴페인','스파클링'),('화이트','화이트'),('레드','레드'),('논알콜','논알콜')]
 def home_cuts_html(rel):
     from urllib.parse import quote
     return ''.join(f'<a class="chip" href="{rel}wines/?q={quote(q)}">{esc(l)}</a>' for l,q in HOME_SHORTCUTS)+f'<a class="chip strong" href="{rel}wines/">와인 전체 보기 →</a>'
@@ -848,6 +849,8 @@ def page_shop(rel):
       <div class="step"><span class="n">2</span><h3>방문 예약</h3><p>땡큐와인은 방문 전 예약이 꼭 필요해요. 오실 시간을 카톡으로 정해 주세요.</p></div>
       <div class="step"><span class="n">3</span><h3>결제하고 받기</h3><p>미리 결제하고 매장에서 받아 가셔도 되고, 오셔서 결제하셔도 돼요. 매장에서 결제하신 와인은 원하시는 곳으로 퀵으로 보내 드려요. 배송비는 따로 안내드려요.</p></div>
     </div>
+    <p class="note" style="margin-top:18px"><b>와인은 비대면 판매·택배 발송을 할 수 없어요.</b> 주류는 법(국세청 주류 통신판매 규정)으로 매장 밖 비대면 판매가 막혀 있어요. 매장에서 결제하지 않은 와인을 "그냥 택배로 보내 달라"고 하시는 건 주류법 위반을 부탁하시는 것이라 받아 드릴 수 없어요. 양해 부탁드려요.</p>
+    <p class="note" style="margin-top:10px">논알콜 와인(알코올 1% 미만)은 매장 방문 없이 결제하고 택배나 퀵으로 받아 보실 수 있어요. 배송비는 따로 안내드려요.</p>
   </div>
 </section>
 
@@ -1665,7 +1668,7 @@ def preview_head_inline(html):
 
 # ---------------- 와인 목록 (2026-11-23 도하: 판매 중·판매했던 와인 전부, 검색, 가격은 문의) ----------------
 # 목록은 tools/wines.json 한 곳에서 고쳐요. now=true 면 '지금 매장에', order=true 면 '주문 가능'(수입사 주문), 아니면 '재입고 문의'. 가격 칸은 일부러 없어요.
-STYLE_ORDER=['레드','화이트','로제','스파클링','스위트','포트·셰리','무알콜','기타']
+STYLE_ORDER=['레드','화이트','로제','스파클링','스위트','포트·셰리','논알콜','기타']
 def load_wines():
     fn=os.path.join(HERE,'wines.json')
     if not os.path.exists(fn): return []
@@ -1877,6 +1880,7 @@ def page_wine(rel,w):
         {price_html(w,cls='wprice big') if w.get('price') else ''}
         <table class="wfacts">{rows}</table>
         <p>{esc(wine_desc(w))} <a class="textlink" href="{rel}shop/#order">픽업·배송 안내 →</a><a class="textlink" style="margin-left:18px" href="{rel}shop/#members">멤버 혜택 →</a></p>
+        {'<p class="note">논알콜 와인이라 매장 방문 없이 결제하고 택배나 퀵으로 받아 보실 수 있어요. 배송비는 따로 안내드려요.</p>' if w.get('style')=='논알콜' else ''}
         <div class="wacts">{cart_btn(w)}<a class="btn {'line ' if not w.get('disc') else ''}sm" href="#contact" data-contact data-wine="{esc(w['ko'])}" data-ask="{wine_key(w['ko'])}">{ask}</a><button class="btn line sm wshare" type="button" data-share="{BASE}/{wine_path(w)}" data-title="{esc(w['ko'])}">링크 보내기</button>{(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기"><svg viewBox="10 8 130 120" aria-hidden="true"><path d="M75 118 C 30 88 14 62 22 38 C 30 14 62 12 75 36 C 88 12 120 14 128 38 C 136 62 120 88 75 118 Z"/></svg><span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')}{post}</div>
         <p class="savenote" data-save-note hidden></p>
         {f'<p class="note" data-price-note hidden>특가는 {price_date().month}월 {price_date().day}일 기준이에요. 이후 가격은 달라질 수 있어요.</p>' if w.get('special') else ''}
@@ -2004,7 +2008,7 @@ TASTE_T={
  'sweet':('다정한 달콤파','곁에 있으면 기분이 좋아지는 사람',
    '작은 일에도 잘 웃고, 주변 사람을 먼저 챙기는 다정한 타입이에요. 힘든 하루 끝에는 나를 위한 달콤한 보상을 아끼지 않아요.',
    '모스카토, 아이스바인, 토카이처럼 달콤한 와인','케이크·과일·치즈, 매콤한 음식 뒤 입가심','든든한 리더',{'S':1.2},
-   lambda w,t:t[1]=='s' and w['style']!='무알콜'),
+   lambda w,t:t[1]=='s' and w['style']!='논알콜'),
  'bubbly':('반짝이는 분위기 메이커','자리가 시작되면 제일 먼저 건배를 외치는 사람',
    '사람들과 함께할 때 에너지가 차오르는 타입이에요. 평범한 날도 작은 이벤트로 만드는 재주가 있어요.',
    '샴페인, 크레망, 스푸만테 같은 스파클링 와인','튀김·전, 회, 가벼운 안주','호기심 많은 탐험가',{'P':1.2,'B':-0.1},
@@ -2188,6 +2192,7 @@ def page_login(rel):
       <li>찜한 와인을 휴대폰·컴퓨터 어디서든 모아 볼 수 있어요</li>
       <li>선불권이 있으면 남은 금액과 사용 내역도 볼 수 있어요</li>
       <li>별점·메모는 직접 산 와인에만 남길 수 있고, 나만 봐요</li>
+      <li>회원 특가는 매장 구매 기록이 확인된 회원에게 열려요 (가입 후 번호로 확인해 승인해 드려요)</li>
       <li>가입비 없고, 언제든 탈퇴할 수 있어요</li>
       <li>구매 내역이 있는 회원이 지인을 소개하면, 그분이 첫 구매를 할 때 5,000원을 선불권으로 드려요</li>
     </ul>
