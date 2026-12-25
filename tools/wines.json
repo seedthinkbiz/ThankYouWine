@@ -1297,7 +1297,8 @@
     "n": 412,
     "url": "https://www.vivino.com/w/2022819"
    },
-   "slug": "w3b6d4f62"
+   "slug": "w3b6d4f62",
+   "img": "assets/wines/w3b6d4f62.jpg"
   },
   {
    "ko": "두카 디 사라냐노 알키미아 프리미티보",
@@ -10482,7 +10483,8 @@
    "order": true,
    "special": true,
    "list_price": 325000,
-   "slug": "w82ee93d0"
+   "slug": "w82ee93d0",
+   "img": "assets/wines/w82ee93d0.jpg"
   },
   {
    "ko": "아차발 페레 핀카 미라도",
@@ -10497,7 +10499,8 @@
    "order": true,
    "special": true,
    "list_price": 325000,
-   "slug": "w10338acc"
+   "slug": "w10338acc",
+   "img": "assets/wines/w10338acc.jpg"
   },
   {
    "ko": "아차발 페레 키메라",
@@ -11488,7 +11491,8 @@
    "order": true,
    "special": true,
    "list_price": 44000,
-   "slug": "w09599960"
+   "slug": "w09599960",
+   "img": "assets/wines/w09599960.jpg"
   },
   {
    "ko": "빌라퓨라 피노 그리지오",
