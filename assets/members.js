@@ -133,6 +133,33 @@
     const loginEl=$('[data-cart-login]',cp), form=$('[data-cart-form]',cp), doneEl=$('[data-cart-done]',cp);
     const won=n=>Number(n).toLocaleString('ko-KR')+'원';
     let PRICES=null, MEMBER='';   // MEMBER: ''(로그인 안 함) | 'wait'(승인 대기) | 'ok'
+    /* 쿠폰(2026-12-23 도하, docs/supabase-coupons.sql): 결제는 여기서 안 하니까 할인은 확인 연락 때 최종 금액에서 빼요.
+       승인 회원이라 모든 와인 특가가 보이면 할인 금액을 미리 보여 줘요. 번호 하나당 한 번(서버가 다시 확인해요). */
+    let COUPON=null;
+    const cpnIn=$('#o-coupon',form), cpnMsg=$('[data-coupon-msg]',form), cpnBtn=$('[data-coupon-apply]',form);
+    const cpnRule=c=>`${c.pct}% 할인${c.max_off?`(최대 ${won(c.max_off)})`:''}${c.min_total?` · ${won(c.min_total)} 이상 주문`:''}${(c.exclude||[]).length?' · 일부 품목 제외':''} · ${+String(c.ends_on).slice(5,7)}/${+String(c.ends_on).slice(8,10)}까지`;
+    const cpnOff=(c,t)=>{const d=Math.floor(t*c.pct/100/10)*10; return c.max_off?Math.min(d,c.max_off):d};
+    const cpnCode=()=>String(cpnIn&&cpnIn.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);
+    async function cpnCheck(code,phone){
+      const r=await fetch(CFG.url+'/rest/v1/rpc/ty_coupon_check',{method:'POST',headers:{apikey:CFG.key,'content-type':'application/json'},body:JSON.stringify({p_code:code,p_phone:phone||''})});
+      if(!r.ok) throw new Error('sb-'+r.status); return r.json();
+    }
+    const CPN_WHY={none:'없는 쿠폰 코드예요. 다시 한번 확인해 주세요.',early:'아직 쓸 수 없는 쿠폰이에요.',expired:'사용 기간이 끝난 쿠폰이에요.',used:'이 휴대폰 번호로 이미 쓴 쿠폰이에요.'};
+    function cpnSay(t,bad){ if(!cpnMsg) return; cpnMsg.hidden=!t; cpnMsg.textContent=t||''; cpnMsg.classList.toggle('bad',!!bad); }
+    async function applyCoupon(quiet){
+      const code=cpnCode(); if(cpnIn) cpnIn.value=code;
+      if(!code){ COUPON=null; store.del('ty-coupon'); cpnSay(''); paint(); return; }
+      if(cpnBtn) cpnBtn.disabled=true;
+      try{
+        const j=await cpnCheck(code,'');
+        if(j&&j.ok){ COUPON=j; store.set('ty-coupon',code); cpnSay(`✓ ${j.title} · ${cpnRule(j)}`); }
+        else { COUPON=null; if(!quiet||(j&&j.reason!=='none')) cpnSay(CPN_WHY[j&&j.reason]||'쿠폰을 확인하지 못했어요.',true); if(j&&(j.reason==='none'||j.reason==='expired')) store.del('ty-coupon'); }
+      }catch(e){ COUPON=null; cpnSay('지금은 쿠폰을 확인하지 못했어요. 그대로 주문 요청을 보내 주시면 확인 연락 때 적용해 드려요.',true); }
+      finally{ if(cpnBtn) cpnBtn.disabled=false; }
+      paint();
+    }
+    if(cpnBtn) cpnBtn.addEventListener('click',()=>applyCoupon(false));
+    if(cpnIn) cpnIn.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); applyCoupon(false); } });
     const items=()=>Cart?Cart.get():[];
     function lineTotal(it,r,w){   // 2+1·1+1 행사 와인은 세트 단위 병만 특가, 남는 병은 정가(서버 api/submit.js 와 같은 계산)
       const p=+r.price, lp=+r.list_price||+w.l||p, b=+w.b||0;
@@ -172,14 +199,24 @@
       if(MEMBER==='ok'&&PRICES){
         const priced=v.filter(it=>PRICES[it.k]), rest=v.length-priced.length;
         const tot=priced.reduce((a,it)=>a+lineTotal(it,PRICES[it.k],WI[it.k]||{}),0);
-        if(priced.length) h+=`<div class="big"><span>회원 특가 합계${rest?` (${priced.length}종)`:''}</span><b>${won(tot)}</b></div>`;
-        if(rest) h+=`<p class="muted small">${rest}종은 가격을 확인해서 연락드릴 때 알려 드려요.</p>`;
+        if(priced.length&&COUPON&&!rest){
+          const ex=new Set(COUPON.exclude||[]), base=priced.filter(it=>!ex.has(it.k)).reduce((a,it)=>a+lineTotal(it,PRICES[it.k],WI[it.k]||{}),0);
+          if(base>=COUPON.min_total){ const off=cpnOff(COUPON,base);
+            h+=`<div><span>회원 특가 합계</span><b>${won(tot)}</b></div><div class="cpnline"><span>쿠폰 ${esc(COUPON.code)} (${COUPON.pct}%)</span><b>−${won(off)}</b></div><div class="big"><span>쿠폰 적용 예상 금액</span><b>${won(tot-off)}</b></div>`;
+          } else {
+            h+=`<div class="big"><span>회원 특가 합계</span><b>${won(tot)}</b></div><p class="small cpnwarn">쿠폰은 ${won(COUPON.min_total)} 이상부터 써요${base<tot?'(쿠폰 제외 와인 빼고)':''}. ${won(COUPON.min_total-base)} 더 담으면 ${COUPON.pct}% 할인돼요.</p>`;
+          }
+        } else if(priced.length) h+=`<div class="big"><span>회원 특가 합계${rest?` (${priced.length}종)`:''}</span><b>${won(tot)}</b></div>`;
+        if(rest) h+=`<p class="muted small">${rest}종은 가격을 확인해서 연락드릴 때 알려 드려요.${COUPON?` 쿠폰은 최종 금액이 정해지면 그때 빼 드려요.`:''}</p>`;
         h+=`<p class="muted small">특가는 수입사 가격에 따라 달라질 수 있어요. 확인 연락 때 최종 금액을 알려 드려요.</p>`;
       } else if(MEMBER==='wait'){
         h+=`<p class="muted small">가입 승인 대기 중이라 지금은 특가가 안 보여요. 가격은 확인 연락 때 알려 드려요.</p>`;
       } else {
         h+=`<p class="muted small">가격은 재고를 확인하고 연락드릴 때 알려 드려요.</p>`;
       }
+      if(COUPON){ const ex=new Set(COUPON.exclude||[]), exIn=v.filter(it=>ex.has(it.k));
+        if(exIn.length) h+=`<p class="small cpnwarn">쿠폰 할인에서 빠지는 와인: ${exIn.map(it=>esc((WI[it.k]&&WI[it.k].k)||it.name)).join(', ')} (이미 크게 할인된 특가예요)</p>`; }
+      if(COUPON&&!(MEMBER==='ok'&&PRICES)) h+=`<div class="cpnline"><span>쿠폰 ${esc(COUPON.code)}</span><b>${COUPON.pct}% 할인</b></div><p class="muted small">확인 연락 때 최종 금액에서 빼 드려요(${won(COUPON.min_total)} 이상 주문, 최대 ${won(COUPON.max_off)}${(COUPON.exclude||[]).length?', 일부 품목 제외':''}).</p>`;
       sumEl.innerHTML=h;
       if(loginEl) loginEl.hidden=!!MEMBER;
     }
@@ -192,6 +229,7 @@
     });
     window.addEventListener('storage',e=>{if(e.key==='ty-cart') paint()});
     paint();
+    { const saved=store.get('ty-coupon'); if(saved&&cpnIn&&!cpnIn.value){ cpnIn.value=String(saved); applyCoupon(true); } }
 
     onAuth(async u=>{
       if(!u||!client){ MEMBER=''; PRICES=null; paint(); return; }
@@ -223,22 +261,29 @@
       if(!form.checkValidity()){ form.reportValidity(); return; }
       const phone=digits($('#o-phone',form).value);
       if(phone.length<9){ $('#o-phone',form).setCustomValidity('휴대폰 번호를 확인해 주세요'); form.reportValidity(); $('#o-phone',form).setCustomValidity(''); return; }
+      const code=cpnCode();
+      if(code){   // 이 번호로 이미 쓴 쿠폰인지 보내기 전에 한 번 더(서버도 다시 봐요)
+        try{ const j=await cpnCheck(code,phone);
+          if(j&&!j.ok){ COUPON=null; paint(); cpnSay((CPN_WHY[j.reason]||'쓸 수 없는 쿠폰이에요.')+' 쿠폰 칸을 비우면 쿠폰 없이 주문할 수 있어요.',true); cpnIn.focus(); return; }
+          if(j&&j.ok&&!COUPON){ COUPON=j; cpnSay(`✓ ${j.title} · ${cpnRule(j)}`); paint(); }
+        }catch(_){}
+      }
       const btn=$('[type="submit"]',form), old=btn.textContent; btn.disabled=true; btn.textContent='보내는 중…';
       const val=id=>($('#'+id,form).value||'').trim();
       const get=$('input[name="o-get"]:checked',form).value, pay=$('input[name="o-pay"]:checked',form).value;
       const wineLines=v.map(it=>`${(WI[it.k]&&WI[it.k].k)||it.name} × ${it.n}병`).join('\n');
       const fields={'이름':val('o-name'),'휴대폰':fmtPhone(phone),'와인':wineLines,'병 수':`${v.length}종 ${v.reduce((a,x)=>a+x.n,0)}병`,
         '받는 방법':get,'결제 방법':pay,'방문 희망':val('o-when'),'남기실 말':val('o-note')};
-      const text='[땡큐와인 주문 요청]\n'+Object.entries(fields).filter(([,x])=>x).map(([k,x])=>`${k}: ${x}`).join('\n');
+      const text='[땡큐와인 주문 요청]\n'+Object.entries(Object.assign({},fields,code?{'쿠폰':code}:{})).filter(([,x])=>x).map(([k,x])=>`${k}: ${x}`).join('\n');
       const headers={'content-type':'application/json'};
       try{ if(client){ const {data}=await client.auth.getSession(); const t=data&&data.session&&data.session.access_token; if(t) headers.authorization='Bearer '+t; } }catch(_){}
       try{
-        const r=await fetch(REL+'api/submit',{method:'POST',headers,body:JSON.stringify({kind:'order',fields,items:v.map(it=>({k:it.k,n:it.n})),website:($('.hp input',form)||{}).value||'',page:location.pathname})});
+        const r=await fetch(REL+'api/submit',{method:'POST',headers,body:JSON.stringify({kind:'order',fields,coupon:code,items:v.map(it=>({k:it.k,n:it.n})),website:($('.hp input',form)||{}).value||'',page:location.pathname})});
         let j=null; try{j=await r.json()}catch(_){}
         if(!r.ok||!j||!j.ok) throw new Error((j&&j.reason)||'http-'+r.status);
-        Cart.set([]);
+        Cart.set([]); if(code) store.del('ty-coupon');
         form.hidden=true;
-        doneEl.innerHTML=`<b>주문 요청을 받았어요</b><p>재고와 가격을 확인해서 ${esc(fmtPhone(phone))}(으)로 카톡이나 문자로 연락드릴게요. 결제와 방문 시간은 그때 같이 정해요.</p><pre class="donelist"></pre><div class="ctas" style="margin-top:4px"><a class="btn line sm" href="${REL}wines/">와인 더 보기</a></div>`;
+        doneEl.innerHTML=`<b>주문 요청을 받았어요</b><p>재고와 가격을 확인해서 ${esc(fmtPhone(phone))}(으)로 카톡이나 문자로 연락드릴게요. 결제와 방문 시간은 그때 같이 정해요.${code&&COUPON?` 쿠폰(${esc(code)})은 최종 금액에서 빼 드려요.`:''}</p><pre class="donelist"></pre><div class="ctas" style="margin-top:4px"><a class="btn line sm" href="${REL}wines/">와인 더 보기</a></div>`;
         $('.donelist',doneEl).textContent=wineLines;
         doneEl.hidden=false; $('.cartgrid > div:first-child',cp).hidden=true; doneEl.scrollIntoView({behavior:'smooth',block:'center'});
       }catch(err){

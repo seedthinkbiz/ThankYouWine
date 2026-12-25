@@ -42,7 +42,7 @@ MAP_KAKAO='https://map.kakao.com/?q='+quote(SITE['address'])
 import hashlib as _hl
 def _asset_v():
     h=_hl.md5()
-    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js','giftset.js','yeokyung.js','winemap.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
+    for f in ('site.css','site.js','app.js','members.js','together.js','gb-admin.js','push-admin.js','coupon-admin.js','giftset.js','yeokyung.js','winemap.js'):   # members.js 도 넣어야 고친 게 바로 보여요(11/30)
         try: h.update(open(os.path.join(SITEDIR,'assets',f),'rb').read())
         except OSError: pass
     return h.hexdigest()[:8]
@@ -2305,6 +2305,11 @@ def page_cart(rel):
           </fieldset>
           <label>방문 희망 날짜·시간<input id="o-when" type="text" maxlength="60" placeholder="예: 12월 5일 금요일 저녁 7시쯤"></label>
           <label>남기실 말<textarea id="o-note" maxlength="500" placeholder="예: 선물 포장 부탁드려요, 없는 와인은 비슷한 걸로 추천해 주세요"></textarea></label>
+          <div class="cpnbox" data-coupon>
+            <label for="o-coupon">쿠폰 코드 <span class="muted small">(받으신 분만)</span></label>
+            <div class="cpnrow"><input id="o-coupon" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: THANKYOU10"><button class="btn line sm" type="button" data-coupon-apply>적용</button></div>
+            <p class="small" data-coupon-msg aria-live="polite" hidden></p>
+          </div>
           <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="consent">
             <label class="check"><input id="o-age" type="checkbox" required><span>[필수] 만 19세 이상이에요.</span></label>
@@ -2523,6 +2528,15 @@ def gb_admin_html():
         <script type="application/json" id="gb-wine-index">{wine_index_json()}</script>
         <script src="../assets/gb-admin.js?v={ASSET_V}" defer></script>
       </div>"""
+def coupon_admin_html():
+    """관리자 화면(/admin/) 5번 '쿠폰'(12/23 도하): 쿠폰 사용 기록 보기·되돌리기·켜고 끄기(assets/coupon-admin.js). 관리자만 보여요."""
+    return f"""<div class="formbox" id="coupon" data-cp-admin style="margin-top:40px" hidden>
+        <h2>5. 쿠폰 <span class="muted small" data-cp-count></span></h2>
+        <p class="muted small">장바구니 주문 요청에 쿠폰이 붙어 오면 여기에 쌓여요. 결제는 사이트에서 안 받으니까 확인 연락 때 최종 금액에서 빼 주세요. 주문이 취소되면 '되돌리기'를 누르면 그 번호로 다시 쓸 수 있어요.</p>
+        <p class="small" data-cp-msg aria-live="polite"></p>
+        <div data-cp-list></div>
+        <script src="../assets/coupon-admin.js?v={ASSET_V}" defer></script>
+      </div>"""
 def page_admin(rel):
     return f"""
 <section class="sec tight">
@@ -2546,6 +2560,7 @@ def page_admin(rel):
       <div data-admin-linked></div>
       {push_admin_html()}
       {gb_admin_html()}
+      {coupon_admin_html()}
     </div>
   </div>
 </section>"""
