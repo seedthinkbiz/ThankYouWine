@@ -56,6 +56,9 @@
   };
   window.TYCart=Cart;
   Cart.paint();
+  /* 쿠폰 링크(2026-12-23 도하): ?coupon=코드 로 들어오면 이 브라우저에 기억해 두고, 장바구니 주문 요청 때 자동으로 넣어요 */
+  try{ const c0=(new URLSearchParams(location.search).get('coupon')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);
+    if(c0) localStorage.setItem('ty-coupon',JSON.stringify(c0)); }catch(e){}
   window.addEventListener('storage',e=>{if(e.key===CART_KEY) Cart.paint()});
   let toastT=null;
   function cartToast(name){
@@ -176,7 +179,7 @@
     const score=(li,np)=>{
       const [body,sw,food,flags='']=(li.dataset.tags||'').split(' ');
       const st=li.dataset.style, occ=sel.occ, f=sel.food, t=sel.taste;
-      if(occ==='N'){ if(st!=='무알콜') return -99; } else if(st==='무알콜') return -99;
+      if(occ==='N'){ if(st!=='논알콜') return -99; } else if(st==='논알콜') return -99;
       if(t==='s'&&sw==='d') return -99;
       let s=0;
       if(occ==='G'&&flags.includes('G')) s+=4;
