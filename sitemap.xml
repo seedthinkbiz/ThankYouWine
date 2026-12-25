@@ -288,8 +288,8 @@
   <url><loc>https://thankyouwine.com/wines/chateau-la-pirouette/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/wdfcf4934/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/jonathan-seguin-chaussois-clos-de-charrieres-2023/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/carpe-diem-feteasca-neagra-2020/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/le-moulin-rose-de-malescasse-2020/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/carpe-diem-feteasca-neagra-2020/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w265e50d8/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/weec8cc68/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/moet-chandon-imperial-brut-3l-jeroboam/</loc><lastmod>2026-11-30</lastmod></url>
@@ -331,6 +331,7 @@
   <url><loc>https://thankyouwine.com/wines/darenberg-little-venice-shiraz-2011/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/domaine-lou-frejau-chateauneuf-du-pape-rouge/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/duca-di-saragnano-alchymia-primitivo/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/la-closerie-de-malescasse-2019/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/louis-m-martini-sonoma-county-cabernet-sauvignon/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/luis-felipe-edwards-dona-bernarda-2020/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/veloce-rosso/</loc><lastmod>2026-11-30</lastmod></url>
@@ -345,6 +346,8 @@
   <url><loc>https://thankyouwine.com/wines/gary-farrell-russian-river-selection-chardonnay-2023/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/baron-de-baussac-colombard-sauvignon-2023/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/bric-cenciurio-langhe-riesling-2023/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/bimbadgen-chardonnay/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://thankyouwine.com/wines/bimbadgen-semillon/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/campi-deantera-are-fiano-2024/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/domaine-des-quatre-saisons-bourgogne-epineuil-rose-2022/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/rodelia-rosato/</loc><lastmod>2026-11-30</lastmod></url>
@@ -370,7 +373,6 @@
   <url><loc>https://thankyouwine.com/wines/barnes-brown-miss-agave-non-alcoholic-spirit/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/barnes-brown-senorita-bianco-non-alcoholic-spirit/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/tread-softly-pinot-grigio-non-alcoholic/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/la-closerie-de-malescasse-2019/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/bock-royal-cuvee-2019/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/emporium-primitivo-di-manduria/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/condado-de-oriza-gran-reserva-2014/</loc><lastmod>2026-11-30</lastmod></url>
@@ -378,8 +380,6 @@
   <url><loc>https://thankyouwine.com/wines/terrazas-de-los-andes-reserva-malbec/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/purcari-pinot-noir/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/domaine-lou-frejau-chateauneuf-du-pape-blanc/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/bimbadgen-chardonnay/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/bimbadgen-semillon/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/chateau-de-maligny-chablis-2023/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/walter-hansel-cuvee-alyce-chardonnay/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/koehler-ruprecht-kallstadter-saumagen-riesling-kabinett-trocken/</loc><lastmod>2026-11-30</lastmod></url>

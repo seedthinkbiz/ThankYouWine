@@ -298,7 +298,8 @@
     "r": 3.9,
     "n": 1701,
     "url": "https://www.vivino.com/w/1810658"
-   }
+   },
+   "img": "assets/wines/w6daccf93.jpg"
   },
   {
    "ko": "르 물랭 로즈 드 말에스까스",
@@ -319,7 +320,8 @@
    "special": true,
    "promo": "연말 특가",
    "order": true,
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "img": "assets/wines/w71390ebb.jpg"
   },
   {
    "ko": "라스 쿠아트로 에스타시오네스 아이렌",
@@ -2676,7 +2678,8 @@
     "url": "https://www.vivino.com/w/1639696"
    },
    "special": true,
-   "list_price": 71000
+   "list_price": 71000,
+   "img": "assets/wines/w8cb13f4c.jpg"
   },
   {
    "ko": "빔바젠 세미용",
@@ -2695,7 +2698,8 @@
     "url": "https://www.vivino.com/w/1807936"
    },
    "special": true,
-   "list_price": 71000
+   "list_price": 71000,
+   "img": "assets/wines/w524748cd.jpg"
   },
   {
    "ko": "빔바젠 쉬라즈",
