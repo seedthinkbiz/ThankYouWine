@@ -443,7 +443,7 @@
   },
   {
    "ko": "막살레 아파시멘토 프리미티보",
-   "en": "",
+   "en": "MaXale Appassimento Primitivo",
    "vintage": "2024",
    "country": "이탈리아",
    "region": "풀리아",
@@ -459,7 +459,8 @@
     "url": "https://www.vivino.com/w/5567158"
    },
    "special": true,
-   "list_price": 54000
+   "list_price": 54000,
+   "slug": "w5ac15435"
   },
   {
    "ko": "메이오미 피노 누아",
@@ -641,7 +642,7 @@
   },
   {
    "ko": "바도사 핑크 포트",
-   "en": "",
+   "en": "Badoxa Pink Port",
    "vintage": "",
    "country": "포르투갈",
    "region": "도우루",
@@ -651,11 +652,12 @@
    "post": "posts/white-port-pink-port-tio-pepe-fino/",
    "tags": "m s DC",
    "special": true,
-   "list_price": 40000
+   "list_price": 40000,
+   "slug": "wa7fa0512"
   },
   {
    "ko": "바도사 화이트 포트",
-   "en": "",
+   "en": "Badoxa White Port",
    "vintage": "",
    "country": "포르투갈",
    "region": "도우루",
@@ -665,7 +667,8 @@
    "post": "posts/white-port-pink-port-tio-pepe-fino/",
    "tags": "m s DC",
    "special": true,
-   "list_price": 40000
+   "list_price": 40000,
+   "slug": "wcf9f17e5"
   },
   {
    "ko": "바론 도베른 핀 플레르 그랑 크뤼 블랑 드 누아",
@@ -848,7 +851,7 @@
   },
   {
    "ko": "빌라 골프 블렌드 셀렉션",
-   "en": "",
+   "en": "Villagolf Blend Selection",
    "vintage": "",
    "country": "",
    "region": "",
@@ -857,7 +860,8 @@
    "now": false,
    "post": "",
    "special": true,
-   "list_price": 18000
+   "list_price": 18000,
+   "slug": "w1f54ea99"
   },
   {
    "ko": "르 쁘띠 베레 블랑 드 블랑 스파클링 (무알콜)",
@@ -2068,7 +2072,7 @@
   },
   {
    "ko": "폴 고르그 블랑 드 블랑",
-   "en": "",
+   "en": "Paul Goerg Blanc de Blancs Brut",
    "vintage": "",
    "country": "",
    "region": "",
@@ -2076,7 +2080,8 @@
    "style": "스파클링",
    "now": true,
    "post": "posts/blanc-de-blancs-sparkling-veuve-alban-paul-gorge/",
-   "tags": "l d SC P"
+   "tags": "l d SC P",
+   "slug": "wd8583401"
   },
   {
    "ko": "폴레츠키 토카이 사모로드니 (500ml)",
@@ -3245,18 +3250,19 @@
   },
   {
    "ko": "아풀리아 팔랑기나",
-   "en": "",
+   "en": "Apulia Falanghina",
    "vintage": "",
    "country": "이탈리아",
    "region": "",
    "grape": "팔랑기나",
    "style": "화이트",
    "now": false,
-   "post": ""
+   "post": "",
+   "slug": "wf922500a"
   },
   {
    "ko": "아풀리아 프리미티보",
-   "en": "",
+   "en": "Apulia Primitivo",
    "vintage": "",
    "country": "이탈리아",
    "region": "풀리아",
@@ -3265,7 +3271,8 @@
    "now": false,
    "post": "",
    "special": true,
-   "list_price": 60000
+   "list_price": 60000,
+   "slug": "we11e71bd"
   },
   {
    "ko": "카스텔로 로드리고 투리가 나시오날",
@@ -3311,14 +3318,15 @@
   },
   {
    "ko": "오메나헤 아 돈키호테 로블레",
-   "en": "",
+   "en": "Homenaje a Don Quijote Roble",
    "vintage": "",
    "country": "스페인",
    "region": "라 만차",
    "grape": "",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "slug": "wa05a42a2"
   },
   {
    "ko": "크랙 블랑 드 블랑 브뤼 나뛰르 젝트",
@@ -3492,14 +3500,15 @@
   },
   {
    "ko": "베도바 사페라비",
-   "en": "",
+   "en": "Bedoba Saperavi",
    "vintage": "",
    "country": "조지아",
    "region": "",
    "grape": "사페라비",
    "style": "레드",
    "now": false,
-   "post": "posts/n224289579359/"
+   "post": "posts/n224289579359/",
+   "slug": "w2c0791e7"
   },
   {
    "ko": "페카비 샤도네이",
@@ -3721,14 +3730,15 @@
   },
   {
    "ko": "말리 에스테이트 까베르네 소비뇽 · 쉬라즈",
-   "en": "",
+   "en": "Mallee Estate Cabernet Sauvignon Shiraz",
    "vintage": "",
    "country": "호주",
    "region": "",
    "grape": "",
    "style": "레드",
    "now": false,
-   "post": "posts/n224390870120/"
+   "post": "posts/n224390870120/",
+   "slug": "wcfde9fc5"
   },
   {
    "ko": "엘 아부엘로",
@@ -6819,7 +6829,7 @@
   },
   {
    "ko": "케이머스 진판델",
-   "en": "",
+   "en": "Caymus California Zinfandel",
    "vintage": "2022",
    "country": "미국",
    "region": "",
@@ -6829,7 +6839,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 97800
+   "list_price": 97800,
+   "slug": "w647178b8"
   },
   {
    "ko": "에센티아 오가닉 비건 프로세코",
@@ -7155,7 +7166,7 @@
   },
   {
    "ko": "메니쿠치 솔호 토스카나",
-   "en": "",
+   "en": "Menicucci Solho Toscana",
    "vintage": "2021",
    "country": "이탈리아",
    "region": "토스카나",
@@ -7166,7 +7177,8 @@
    "order": true,
    "special": true,
    "list_price": 119000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "w7ae0c49b"
   },
   {
    "ko": "사첸테 브루넬로 디 몬탈치노",
@@ -7262,7 +7274,7 @@
   },
   {
    "ko": "디그니타트 까바 브뤼",
-   "en": "",
+   "en": "Dignitat Cava Brut",
    "vintage": "NV",
    "country": "스페인",
    "region": "",
@@ -7273,11 +7285,12 @@
    "order": true,
    "special": true,
    "list_price": 33000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "webb2ee37"
   },
   {
    "ko": "더 핍스 쿼터",
-   "en": "",
+   "en": "The Fifth Quarter Vinho Verde",
    "vintage": "2025",
    "country": "",
    "region": "",
@@ -7288,7 +7301,8 @@
    "order": true,
    "special": true,
    "list_price": 30000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "we9f5dea0"
   },
   {
    "ko": "바스티오니 델라 로카 피아노",
@@ -9653,7 +9667,7 @@
   },
   {
    "ko": "비스 알렌테주 로제",
-   "en": "",
+   "en": "BIS Alentejano Rosé",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9663,11 +9677,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 15000
+   "list_price": 15000,
+   "slug": "w75920bb9"
   },
   {
    "ko": "비스 알렌테주 레드",
-   "en": "",
+   "en": "BIS Alentejano Red",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9677,11 +9692,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 18000
+   "list_price": 18000,
+   "slug": "w83893dc1"
   },
   {
    "ko": "비스 알렌테주 화이트",
-   "en": "",
+   "en": "BIS Alentejano White",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9691,11 +9707,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 18000
+   "list_price": 18000,
+   "slug": "wd72b962e"
   },
   {
    "ko": "세스테이라 알렌테주 레드",
-   "en": "",
+   "en": "Cesteira Alentejo Red",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9705,11 +9722,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 18000
+   "list_price": 18000,
+   "slug": "w8dd8de5a"
   },
   {
    "ko": "데스탈로 비뉴베르드 루레이루",
-   "en": "",
+   "en": "Destalo Vinho Verde Loureiro",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9719,7 +9737,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 18000
+   "list_price": 18000,
+   "slug": "w79626f82"
   },
   {
    "ko": "에스트레모즈 아르길라 아마벨라",
@@ -9737,7 +9756,7 @@
   },
   {
    "ko": "비스 알렌테주 와인메이커 셀렉션 레드",
-   "en": "",
+   "en": "BIS Winemaker Selection Alentejano Red",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9747,11 +9766,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 21000
+   "list_price": 21000,
+   "slug": "wb30d91a1"
   },
   {
    "ko": "알리바스 콜헤이타 도루 화이트",
-   "en": "",
+   "en": "Arribas Colheita Douro White",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9761,11 +9781,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 21000
+   "list_price": 21000,
+   "slug": "wefc25cad"
   },
   {
    "ko": "세스테이라 리스보아 레드",
-   "en": "",
+   "en": "Cesteira Lisboa Red",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9775,11 +9796,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 22000
+   "list_price": 22000,
+   "slug": "w6f7a27e5"
   },
   {
    "ko": "세스테이라 리스보아 화이트",
-   "en": "",
+   "en": "Cesteira Lisboa White",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9789,11 +9811,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 22000
+   "list_price": 22000,
+   "slug": "w3dfe2224"
   },
   {
    "ko": "오파 프라이빗셀렉션 알렌테주 화이트",
-   "en": "",
+   "en": "Ossa Private Selection Alentejo White",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9803,11 +9826,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 22000
+   "list_price": 22000,
+   "slug": "w61d3666f"
   },
   {
    "ko": "바도사 소비뇽블랑 화이트",
-   "en": "",
+   "en": "Badoxa Sauvignon Blanc White",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9817,11 +9841,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 24000
+   "list_price": 24000,
+   "slug": "w54fd2d6a"
   },
   {
    "ko": "세그라도 도루 레드",
-   "en": "",
+   "en": "Sagrado Douro Red",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9831,7 +9856,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 24000
+   "list_price": 24000,
+   "slug": "w43ba3466"
   },
   {
    "ko": "몬테카스카스 콜헤이타 바이오 베이라 화이트",
@@ -9850,7 +9876,7 @@
   },
   {
    "ko": "세그라도 포트 토니 파인",
-   "en": "",
+   "en": "Sagrado Tawny Fine Port",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9860,11 +9886,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 26000
+   "list_price": 26000,
+   "slug": "wbfcbc822"
   },
   {
    "ko": "바도사 포트 루비/토니",
-   "en": "",
+   "en": "Badoxa Ruby / Tawny Port",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9874,11 +9901,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 33000
+   "list_price": 33000,
+   "slug": "wc8c63a00"
   },
   {
    "ko": "세그라도 리제르바 루비 포트",
-   "en": "",
+   "en": "Sagrado Reserve Ruby Port",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9888,11 +9916,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 35000
+   "list_price": 35000,
+   "slug": "wd8ff443f"
   },
   {
    "ko": "포트테이블 토니/화이트 포트",
-   "en": "",
+   "en": "Porttable Tawny / White Port",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9902,7 +9931,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 36000
+   "list_price": 36000,
+   "slug": "w9608b738"
   },
   {
    "ko": "에스트레모즈 카베르네소비뇽",
@@ -9963,7 +9993,7 @@
   },
   {
    "ko": "오파 리제르바 아린투 화이트",
-   "en": "",
+   "en": "Ossa Reserva Arinto White",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9973,7 +10003,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 33000
+   "list_price": 33000,
+   "slug": "w043d87bd"
   },
   {
    "ko": "카보다로카 리제르바 부셀라스 화이트",
@@ -10052,7 +10083,7 @@
   },
   {
    "ko": "세그라도 리제르바 도루 레드",
-   "en": "",
+   "en": "Sagrado Reserva Douro Red",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -10062,7 +10093,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 46000
+   "list_price": 46000,
+   "slug": "w68d24cc7"
   },
   {
    "ko": "카보다로카 그랑리제르바 리스보아 레드 카베르네소비뇽",
@@ -10110,7 +10142,7 @@
   },
   {
    "ko": "바도사 도루 레드",
-   "en": "",
+   "en": "Badoxa Douro Red",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -10120,11 +10152,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 33000
+   "list_price": 33000,
+   "slug": "wf6407787"
   },
   {
    "ko": "바도사 도루 화이트",
-   "en": "",
+   "en": "Badoxa Douro White",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -10134,7 +10167,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 33000
+   "list_price": 33000,
+   "slug": "w71426657"
   },
   {
    "ko": "포티 루비 포트",
@@ -10180,7 +10214,7 @@
   },
   {
    "ko": "데스탈로 비뉴베르드 화이트/로제 375ml",
-   "en": "",
+   "en": "Destalo Vinho Verde White / Rosé 375ml",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -10190,7 +10224,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 10000
+   "list_price": 10000,
+   "slug": "wb00b1f2a"
   },
   {
    "ko": "몬테카스카스 콜헤이타 알렌테주 레드 375ml",
