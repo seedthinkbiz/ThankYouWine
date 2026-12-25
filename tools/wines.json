@@ -9486,7 +9486,7 @@
   },
   {
    "ko": "도멘 데 베르셰르 부르고뉴 피노누아",
-   "en": "",
+   "en": "Domaine des Verchères Bourgogne Pinot Noir",
    "vintage": "2024",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -9498,7 +9498,8 @@
    "special": true,
    "list_price": 53000,
    "promo": "연말 특가",
-   "supplier_note": "밀레짐와인 가성비 부르고뉴 4종 연말 프로모션(4종 6병 이상 발주 시 10% 할인, VAT 별도, 12/8 안내)"
+   "supplier_note": "밀레짐와인 가성비 부르고뉴 4종 연말 프로모션(4종 6병 이상 발주 시 10% 할인, VAT 별도, 12/8 안내)",
+   "slug": "w534ddcb3"
   },
   {
    "ko": "도멘 푸흐레 샤블리",
@@ -9742,7 +9743,7 @@
   },
   {
    "ko": "에스트레모즈 아르길라 아마벨라",
-   "en": "",
+   "en": "Estremoz Argila Amarela",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9752,7 +9753,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 20000
+   "list_price": 20000,
+   "slug": "wbde95ee0"
   },
   {
    "ko": "비스 알렌테주 와인메이커 셀렉션 레드",
@@ -9979,7 +9981,7 @@
   },
   {
    "ko": "플루트 브뤼 에스판테 바가",
-   "en": "",
+   "en": "Flutt Brut Espumante Baga",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9989,7 +9991,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 32000
+   "list_price": 32000,
+   "slug": "wac5cc3a9"
   },
   {
    "ko": "오파 리제르바 아린투 화이트",
@@ -10172,7 +10175,7 @@
   },
   {
    "ko": "포티 루비 포트",
-   "en": "",
+   "en": "Portie Fine Ruby Port",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -10182,7 +10185,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 77000
+   "list_price": 77000,
+   "slug": "wc6acdaca"
   },
   {
    "ko": "빌라 자임 화이트",
@@ -11079,7 +11083,7 @@
   },
   {
    "ko": "죠셉드라멘 아이스바인",
-   "en": "",
+   "en": "Josef Drathen Eiswein",
    "vintage": "2018",
    "country": "독일",
    "region": "",
@@ -11089,7 +11093,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 77000
+   "list_price": 77000,
+   "slug": "w1daa2b1b"
   },
   {
    "ko": "바론 드 레이 꼬또 블랑코",
@@ -11107,7 +11112,7 @@
   },
   {
    "ko": "샴페인 가스통 드꼴로",
-   "en": "",
+   "en": "Champagne Gaston Declos Brut",
    "vintage": "NV",
    "country": "프랑스",
    "region": "",
@@ -11117,7 +11122,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 80000
+   "list_price": 80000,
+   "slug": "w3e19b77f"
   },
   {
    "ko": "메종 샹피 본 비에이 비뉴",
@@ -11389,7 +11395,7 @@
   },
   {
    "ko": "테레 소비지 샤르도네",
-   "en": "",
+   "en": "Terre Sauvage Chardonnay",
    "vintage": "2025",
    "country": "",
    "region": "",
@@ -11399,7 +11405,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 42000
+   "list_price": 42000,
+   "slug": "w675f4fab"
   },
   {
    "ko": "마르께스 데 콜베르 리제르바",
@@ -14563,7 +14570,7 @@
   },
   {
    "ko": "프레스티지 르 세르",
-   "en": "",
+   "en": "Prestige Le Serre Côtes du Rhône",
    "vintage": "2023",
    "country": "프랑스",
    "region": "론 꼬뜨 뒤 론",
@@ -14574,11 +14581,12 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "w0defc872"
   },
   {
    "ko": "플러 데 당텔르 꼬뜨 뒤 론 빌라주 세규레",
-   "en": "",
+   "en": "Côtes du Rhône Villages Séguret Fleurs des Dentelles",
    "vintage": "2023",
    "country": "프랑스",
    "region": "론 꼬뜨 뒤 론 세규레",
@@ -14589,7 +14597,8 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "w22e198bf"
   },
   {
    "ko": "트리움 데 발므",
@@ -14759,7 +14768,7 @@
   },
   {
    "ko": "도멘 푸르동 생 오뱅 1er 레 프리오네",
-   "en": "",
+   "en": "Domaine Henri Prudhon Saint-Aubin 1er Cru Les Frionnes",
    "vintage": "2022",
    "country": "프랑스",
    "region": "부르고뉴 생 오뱅",
@@ -14770,7 +14779,8 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "wa39c9dc8"
   },
   {
    "ko": "클로저리 데 알리지에 쥬브레 샹베르탱",
@@ -14898,7 +14908,7 @@
   },
   {
    "ko": "펀 키스 블랑 드 블랑 브룻",
-   "en": "",
+   "en": "Fun Kiss Blanc de Blancs Brut",
    "vintage": "NV",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -14909,7 +14919,8 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "w8e8b013c"
   },
   {
    "ko": "도멘 페리에 시냥 베르제롱",
@@ -14929,7 +14940,7 @@
   },
   {
    "ko": "소뮈르 에르보쥬",
-   "en": "",
+   "en": "Saumur Herbauges",
    "vintage": "2023",
    "country": "프랑스",
    "region": "루아르 소뮈르",
@@ -14940,7 +14951,8 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "w019d1b75"
   },
   {
    "ko": "베르나르 비죠따 브룻 트라디숑 매그넘",
