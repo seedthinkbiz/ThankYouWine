@@ -575,7 +575,7 @@
   },
   {
    "ko": "미라벤토 모스카토 스푸만테",
-   "en": "",
+   "en": "Miravento Moscato Spumante",
    "vintage": "",
    "country": "이탈리아",
    "region": "",
@@ -590,11 +590,12 @@
     "url": "https://www.vivino.com/w/8948583"
    },
    "special": true,
-   "list_price": 20000
+   "list_price": 20000,
+   "slug": "w7e0dd07d"
   },
   {
    "ko": "미라벤토 모스카토 핑크 로제",
-   "en": "",
+   "en": "Miravento Moscato Pink",
    "vintage": "",
    "country": "이탈리아",
    "region": "",
@@ -604,7 +605,8 @@
    "post": "posts/miravento-moscato-spumante-pink/",
    "tags": "l s DCK P",
    "special": true,
-   "list_price": 24000
+   "list_price": 24000,
+   "slug": "w62a541bd"
   },
   {
    "ko": "미션 에스테이트 게뷔르츠트라미너",
@@ -774,7 +776,7 @@
   },
   {
    "ko": "뵈브 알반 블랑 드 블랑",
-   "en": "",
+   "en": "Veuve Alban Blanc de Blancs Brut",
    "vintage": "",
    "country": "프랑스",
    "region": "",
@@ -790,11 +792,12 @@
     "url": "https://www.vivino.com/w/1662860"
    },
    "special": true,
-   "list_price": 39700
+   "list_price": 39700,
+   "slug": "wc02074d8"
   },
   {
    "ko": "부 샤르무아 소비뇽 블랑-비오니에",
-   "en": "",
+   "en": "Beau-Charmois Sauvignon Blanc-Viognier",
    "vintage": "2025",
    "country": "프랑스",
    "region": "남부",
@@ -808,11 +811,12 @@
    "rank": 3,
    "special": true,
    "list_price": 36000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "w11838321"
   },
   {
    "ko": "부 샤르무아 피노 누아",
-   "en": "",
+   "en": "Beau-Charmois Pinot Noir",
    "vintage": "2024",
    "country": "프랑스",
    "region": "남부",
@@ -822,7 +826,8 @@
    "post": "",
    "special": true,
    "list_price": 33000,
-   "img": "assets/wines/w03f5b0b3.jpg"
+   "img": "assets/wines/w03f5b0b3.jpg",
+   "slug": "w03f5b0b3"
   },
   {
    "ko": "도멘 데 꺄트르 세종 부르고뉴 에피뇌이 로제",
@@ -1107,7 +1112,7 @@
   },
   {
    "ko": "세라믹 모나스트렐",
-   "en": "",
+   "en": "Vicente Gandía Ceramic Monastrell",
    "vintage": "",
    "country": "스페인",
    "region": "",
@@ -1116,7 +1121,8 @@
    "now": false,
    "post": "",
    "special": true,
-   "list_price": 23000
+   "list_price": 23000,
+   "slug": "we4d39abf"
   },
   {
    "ko": "세븐 데들리 레드",
@@ -1201,7 +1207,7 @@
   },
   {
    "ko": "스타즈 브뤼 유기농 빈티지 까바",
-   "en": "",
+   "en": "Perelada Stars Organic Brut Vintage Cava",
    "vintage": "",
    "country": "스페인",
    "region": "까바",
@@ -1211,7 +1217,8 @@
    "post": "",
    "img": "assets/wines/w9f363ee7.jpg",
    "special": true,
-   "list_price": 26000
+   "list_price": 26000,
+   "slug": "w9f363ee7"
   },
   {
    "ko": "아니마 네그라 AN/2",
@@ -1248,7 +1255,7 @@
   },
   {
    "ko": "아퀘지 로자토",
-   "en": "",
+   "en": "Acquesi Rosato",
    "vintage": "",
    "country": "이탈리아",
    "region": "",
@@ -1261,7 +1268,8 @@
     "r": 3.7,
     "n": 412,
     "url": "https://www.vivino.com/w/2022819"
-   }
+   },
+   "slug": "w3b6d4f62"
   },
   {
    "ko": "두카 디 사라냐노 알키미아 프리미티보",
@@ -2072,7 +2080,7 @@
   },
   {
    "ko": "폴레츠키 토카이 사모로드니 (500ml)",
-   "en": "",
+   "en": "Poletski Tokaji Szamorodni",
    "vintage": "2020",
    "country": "헝가리",
    "region": "토카이",
@@ -2084,11 +2092,12 @@
    "push": 1,
    "special": true,
    "list_price": 38200,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "w265e50d8"
   },
   {
    "ko": "폴레츠키 토카이 아쑤 5 푸토뇨스 (500ml)",
-   "en": "",
+   "en": "Poletski Tokaji Aszú 5 Puttonyos",
    "vintage": "2018",
    "country": "헝가리",
    "region": "토카이",
@@ -2099,11 +2108,12 @@
    "tags": "m s DC G",
    "special": true,
    "list_price": 75000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "weec8cc68"
   },
   {
    "ko": "폴레츠키 토카이 아쑤 6 푸토뇨스 (500ml)",
-   "en": "",
+   "en": "Poletski Tokaji Aszú 6 Puttonyos",
    "vintage": "2018",
    "country": "헝가리",
    "region": "토카이",
@@ -2115,7 +2125,8 @@
    "rank": 33,
    "special": true,
    "list_price": 108000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "wdfcf4934"
   },
   {
    "ko": "프로두토리 델 바르바레스코",
@@ -2379,7 +2390,7 @@
   },
   {
    "ko": "나헤 리슬링 파인헤르브",
-   "en": "",
+   "en": "Nahe Riesling Feinherb",
    "vintage": "",
    "country": "독일",
    "region": "나헤",
@@ -2387,7 +2398,8 @@
    "style": "화이트",
    "now": false,
    "post": "posts/n224473829320/",
-   "img": "assets/wines/wf75c7207.jpg"
+   "img": "assets/wines/wf75c7207.jpg",
+   "slug": "wf75c7207"
   },
   {
    "ko": "르네 르캥 콜랭 상뜨네 '수 라 로슈'",
@@ -2825,7 +2837,7 @@
   },
   {
    "ko": "샤또 비유 라베르뉴 생떼밀리옹 그랑 크뤼",
-   "en": "",
+   "en": "Château Vieux Labarthe Saint-Émilion Grand Cru",
    "vintage": "2020",
    "country": "프랑스",
    "region": "보르도 생떼밀리옹",
@@ -2834,7 +2846,8 @@
    "now": false,
    "post": "",
    "special": true,
-   "list_price": 69000
+   "list_price": 69000,
+   "slug": "w26d18ff6"
   },
   {
    "ko": "드 브노쥬 루이 15세 브뤼",
@@ -3152,7 +3165,7 @@
   },
   {
    "ko": "홀라쇼 소비뇽 블랑",
-   "en": "",
+   "en": "Seifried Haulashore Sauvignon Blanc",
    "vintage": "2024",
    "country": "뉴질랜드",
    "region": "넬슨",
@@ -3172,7 +3185,8 @@
    "list_price": 44000,
    "order": true,
    "promo": "연말 특가",
-   "supplier_note": "밀레짐와인 홀라쇼 쇼비뇽 블랑 특별 프로모션(12병 이상 발주 시 14,900, 정상 20,000, VAT 별도, 12/8 안내)"
+   "supplier_note": "밀레짐와인 홀라쇼 쇼비뇽 블랑 특별 프로모션(12병 이상 발주 시 14,900, 정상 20,000, VAT 별도, 12/8 안내)",
+   "slug": "w2bc963fe"
   },
   {
    "ko": "앙리 르블랑 블랑 드 블랑",
@@ -3255,7 +3269,7 @@
   },
   {
    "ko": "카스텔로 로드리고 투리가 나시오날",
-   "en": "",
+   "en": "Castelo Rodrigo Touriga Nacional",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -3264,7 +3278,8 @@
    "now": false,
    "post": "",
    "special": true,
-   "list_price": 30000
+   "list_price": 30000,
+   "slug": "w228ad1ae"
   },
   {
    "ko": "꼬또 데 이마스 그란 레세르바",
@@ -3353,7 +3368,7 @@
   },
   {
    "ko": "디뱅 오리진 소비뇽 블랑 스파클링 0.0",
-   "en": "",
+   "en": "Divin Origine Sauvignon Blanc Sparkling 0.0",
    "vintage": "",
    "country": "프랑스",
    "region": "루아르",
@@ -3365,7 +3380,8 @@
    "order": true,
    "supplier_note": "콤마와인(Comma Wine) 업장 카탈로그 2026.08, 12/9 등록(가격 문의)",
    "special": true,
-   "list_price": 48000
+   "list_price": 48000,
+   "slug": "w65ee8ffd"
   },
   {
    "ko": "장 페리에 사부아 샤르도네",
@@ -3727,7 +3743,7 @@
   },
   {
    "ko": "화이트 피크 리슬링",
-   "en": "",
+   "en": "White Peak Riesling",
    "vintage": "2024",
    "country": "",
    "region": "",
@@ -3737,11 +3753,12 @@
    "post": "",
    "img": "assets/wines/wa09f3e6a.jpg",
    "special": true,
-   "list_price": 30000
+   "list_price": 30000,
+   "slug": "wa09f3e6a"
   },
   {
    "ko": "해리스 파커 샤도네이",
-   "en": "",
+   "en": "Harris Parker Chardonnay",
    "vintage": "",
    "country": "",
    "region": "",
@@ -3751,11 +3768,12 @@
    "post": "",
    "img": "assets/wines/w928aab6b.jpg",
    "special": true,
-   "list_price": 60000
+   "list_price": 60000,
+   "slug": "w928aab6b"
   },
   {
    "ko": "해리스 파커 피노 누아",
-   "en": "",
+   "en": "Harris Parker Pinot Noir",
    "vintage": "",
    "country": "",
    "region": "",
@@ -3764,7 +3782,8 @@
    "now": false,
    "post": "posts/n224487667165/",
    "special": true,
-   "list_price": 70000
+   "list_price": 70000,
+   "slug": "wae8b3213"
   },
   {
    "ko": "오트레 쉬라",
@@ -6954,7 +6973,7 @@
   },
   {
    "ko": "투썩점퍼 말벡 187ml",
-   "en": "",
+   "en": "Tussock Jumper Malbec 187ml",
    "vintage": "",
    "country": "아르헨티나",
    "region": "투쿠만 밸리/산후안(표기)",
@@ -6964,11 +6983,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 8000
+   "list_price": 8000,
+   "slug": "w7905cd60"
   },
   {
    "ko": "투썩점퍼 피노누아 187ml",
-   "en": "",
+   "en": "Tussock Jumper Pinot Noir 187ml",
    "vintage": "",
    "country": "프랑스",
    "region": "Vin de France",
@@ -6976,11 +6996,12 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "slug": "w32c2a276"
   },
   {
    "ko": "투썩점퍼 샤르도네 187ml",
-   "en": "",
+   "en": "Tussock Jumper Chardonnay 187ml",
    "vintage": "",
    "country": "프랑스",
    "region": "Vin de France",
@@ -6988,7 +7009,8 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "slug": "w8567152d"
   },
   {
    "ko": "쉘터 스파클링 브뤼 나뛰르",
@@ -7048,7 +7070,7 @@
   },
   {
    "ko": "비노쿠스 713 더 레드",
-   "en": "",
+   "en": "Vinocus 713 The Red",
    "vintage": "2015",
    "country": "프랑스",
    "region": "마디랑(남서부)",
@@ -7058,7 +7080,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 11000
+   "list_price": 11000,
+   "slug": "w70c3b4cf"
   },
   {
    "ko": "돌제 볼로 크리스마스 에디션",
@@ -7162,7 +7185,7 @@
   },
   {
    "ko": "메니쿠치 키안티 고베르노 알루소 토스카노",
-   "en": "",
+   "en": "Menicucci Chianti Governo all'Uso Toscano",
    "vintage": "",
    "country": "이탈리아",
    "region": "토스카나",
@@ -7172,11 +7195,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 35000
+   "list_price": 35000,
+   "slug": "w264841d5"
   },
   {
    "ko": "메니쿠치 키안티 클라시코",
-   "en": "",
+   "en": "Menicucci Chianti Classico",
    "vintage": "2015",
    "country": "이탈리아",
    "region": "토스카나",
@@ -7186,11 +7210,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 55000
+   "list_price": 55000,
+   "slug": "w82b9208c"
   },
   {
    "ko": "메니쿠치 키안티 클라시코 리제르바",
-   "en": "",
+   "en": "Menicucci Chianti Classico Riserva",
    "vintage": "2014",
    "country": "이탈리아",
    "region": "토스카나",
@@ -7200,11 +7225,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 69000
+   "list_price": 69000,
+   "slug": "w193e0c3e"
   },
   {
    "ko": "바스티오니 델라 로카 아파씨멘토 풀리아",
-   "en": "",
+   "en": "Bastioni della Rocca Appassimento Puglia",
    "vintage": "",
    "country": "이탈리아",
    "region": "풀리아",
@@ -7215,11 +7241,12 @@
    "order": true,
    "special": true,
    "list_price": 28000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "w99f9ef19"
   },
   {
    "ko": "바스티오니 델라 로카 프리미티보 디 만두리아",
-   "en": "",
+   "en": "Bastioni della Rocca Primitivo di Manduria",
    "vintage": "",
    "country": "이탈리아",
    "region": "풀리아",
@@ -7230,7 +7257,8 @@
    "order": true,
    "special": true,
    "list_price": 45900,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "w15d70c7f"
   },
   {
    "ko": "디그니타트 까바 브뤼",
@@ -7264,7 +7292,7 @@
   },
   {
    "ko": "바스티오니 델라 로카 피아노",
-   "en": "",
+   "en": "Bastioni della Rocca Fiano",
    "vintage": "2025",
    "country": "이탈리아",
    "region": "풀리아",
@@ -7275,11 +7303,12 @@
    "order": true,
    "special": true,
    "list_price": 31000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "wb881a002"
   },
   {
    "ko": "크라우디드 하우스 말보로 소비뇽 블랑",
-   "en": "",
+   "en": "Crowded House Marlborough Sauvignon Blanc",
    "vintage": "2025",
    "country": "뉴질랜드",
    "region": "말보로",
@@ -7290,11 +7319,12 @@
    "order": true,
    "special": true,
    "list_price": 42000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "w718c2daf"
   },
   {
    "ko": "락클린 랜치 샤르도네",
-   "en": "",
+   "en": "Rocklin Ranch Chardonnay",
    "vintage": "2024",
    "country": "미국",
    "region": "몬터레이",
@@ -7305,7 +7335,8 @@
    "order": true,
    "special": true,
    "list_price": 49000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "slug": "w9055e159"
   },
   {
    "ko": "부그리에 퓨어 발레 쇼비뇽 블랑",
@@ -9457,7 +9488,7 @@
   },
   {
    "ko": "도멘 푸흐레 샤블리",
-   "en": "",
+   "en": "Domaine Fourrey Chablis",
    "vintage": "2025",
    "country": "프랑스",
    "region": "",
@@ -9467,11 +9498,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 59000
+   "list_price": 59000,
+   "slug": "wee75ce30"
   },
   {
    "ko": "도멘 푸흐레 샤블리 1er 꼬뜨 드 레셰",
-   "en": "",
+   "en": "Domaine Fourrey Chablis 1er Cru Côte de Léchet",
    "vintage": "2023",
    "country": "프랑스",
    "region": "",
@@ -9481,11 +9513,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 107000
+   "list_price": 107000,
+   "slug": "wcc4b629e"
   },
   {
    "ko": "르 포트 알티우스 포투스",
-   "en": "",
+   "en": "Domaine Le Fort Altius Fortius",
    "vintage": "2022",
    "country": "프랑스",
    "region": "",
@@ -9495,11 +9528,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 71000
+   "list_price": 71000,
+   "slug": "w1c19ca1f"
   },
   {
    "ko": "르 포트 뀌베 블랑슈",
-   "en": "",
+   "en": "Domaine Le Fort Cuvée Blanche",
    "vintage": "2024",
    "country": "프랑스",
    "region": "",
@@ -9509,11 +9543,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 53000
+   "list_price": 53000,
+   "slug": "w637c75c5"
   },
   {
    "ko": "르 포트 말레페레",
-   "en": "",
+   "en": "Domaine Le Fort Malepère",
    "vintage": "2022",
    "country": "프랑스",
    "region": "",
@@ -9523,11 +9558,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 53000
+   "list_price": 53000,
+   "slug": "wa932d7f8"
   },
   {
    "ko": "장 망샤 마콩",
-   "en": "",
+   "en": "Jean Manciat Mâcon",
    "vintage": "2024",
    "country": "프랑스",
    "region": "",
@@ -9537,11 +9573,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 58000
+   "list_price": 58000,
+   "slug": "w3d0e90b2"
   },
   {
    "ko": "장 망샤 마콩-샤르네-레-마콩",
-   "en": "",
+   "en": "Jean Manciat Mâcon-Charnay-lès-Mâcon",
    "vintage": "2024",
    "country": "프랑스",
    "region": "",
@@ -9551,11 +9588,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 62000
+   "list_price": 62000,
+   "slug": "wfdfe63cd"
   },
   {
    "ko": "장 망샤 마콩-샤르네-레-마콩 VV",
-   "en": "",
+   "en": "Jean Manciat Mâcon-Charnay-lès-Mâcon Vieilles Vignes",
    "vintage": "2024",
    "country": "프랑스",
    "region": "",
@@ -9565,11 +9603,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 98000
+   "list_price": 98000,
+   "slug": "wdfb66151"
   },
   {
    "ko": "프레지덴셜 포트 화이트",
-   "en": "",
+   "en": "C. da Silva Presidential White Port",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9579,11 +9618,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 32000
+   "list_price": 32000,
+   "slug": "w0d776998"
   },
   {
    "ko": "프레지덴셜 포트 타우니",
-   "en": "",
+   "en": "C. da Silva Presidential Tawny Port",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9593,11 +9633,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 37000
+   "list_price": 37000,
+   "slug": "wb8198a78"
   },
   {
    "ko": "프레지덴셜 포트 스페셜 타우니 리저브",
-   "en": "",
+   "en": "C. da Silva Presidential Special Tawny Reserve Port",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9607,7 +9648,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 62400
+   "list_price": 62400,
+   "slug": "w47ef657c"
   },
   {
    "ko": "비스 알렌테주 로제",
@@ -9793,7 +9835,7 @@
   },
   {
    "ko": "몬테카스카스 콜헤이타 바이오 베이라 화이트",
-   "en": "",
+   "en": "Monte Cascas Biológico Beira Interior Branco",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9803,7 +9845,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 27000
+   "list_price": 27000,
+   "slug": "wf47ed7a7"
   },
   {
    "ko": "세그라도 포트 토니 파인",
@@ -9891,7 +9934,7 @@
   },
   {
    "ko": "1808 투리가나시오날",
-   "en": "",
+   "en": "1808 Touriga Nacional",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9901,7 +9944,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 31000
+   "list_price": 31000,
+   "slug": "w7174cc7a"
   },
   {
    "ko": "플루트 브뤼 에스판테 바가",
@@ -9933,7 +9977,7 @@
   },
   {
    "ko": "카보다로카 리제르바 부셀라스 화이트",
-   "en": "",
+   "en": "Cabo da Roca Reserva Bucelas Branco",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9943,11 +9987,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 35000
+   "list_price": 35000,
+   "slug": "w983663a6"
   },
   {
    "ko": "몬테카스카스 리제르바 도루",
-   "en": "",
+   "en": "Monte Cascas Reserva Douro",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9957,11 +10002,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 36000
+   "list_price": 36000,
+   "slug": "w4e48730e"
   },
   {
    "ko": "몬테카스카스 비냐스벨랴스 알렌테주 레드",
-   "en": "",
+   "en": "Monte Cascas Vinhas Velhas Alentejo Tinto",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9971,11 +10017,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 40000
+   "list_price": 40000,
+   "slug": "wa0eb4f67"
   },
   {
    "ko": "1808 소비뇽블랑 화이트",
-   "en": "",
+   "en": "1808 Sauvignon Blanc",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9985,11 +10032,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 40000
+   "list_price": 40000,
+   "slug": "wf87e5913"
   },
   {
    "ko": "1808 샤도네이 화이트",
-   "en": "",
+   "en": "1808 Chardonnay",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -9999,7 +10047,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 41000
+   "list_price": 41000,
+   "slug": "wcaa9d482"
   },
   {
    "ko": "세그라도 리제르바 도루 레드",
@@ -10017,7 +10066,7 @@
   },
   {
    "ko": "카보다로카 그랑리제르바 리스보아 레드 카베르네소비뇽",
-   "en": "",
+   "en": "Cabo da Roca Grande Reserva Lisboa Cabernet Sauvignon",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -10027,11 +10076,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 46000
+   "list_price": 46000,
+   "slug": "wc861ec76"
   },
   {
    "ko": "카보다로카 리스보아 화이트",
-   "en": "",
+   "en": "Cabo da Roca Lisboa Branco",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -10041,7 +10091,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 31000
+   "list_price": 31000,
+   "slug": "wa77a7b9b"
   },
   {
    "ko": "빌라 자임 레드",
@@ -10143,7 +10194,7 @@
   },
   {
    "ko": "몬테카스카스 콜헤이타 알렌테주 레드 375ml",
-   "en": "",
+   "en": "Monte Cascas Colheita Alentejo Tinto 375ml",
    "vintage": "",
    "country": "포르투갈",
    "region": "",
@@ -10153,11 +10204,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 10000
+   "list_price": 10000,
+   "slug": "w1f3fb60c"
   },
   {
    "ko": "아차발 페레 핀카 벨라 비스타",
-   "en": "",
+   "en": "Achaval Ferrer Finca Bella Vista",
    "vintage": "2018/2019/2020",
    "country": "아르헨티나",
    "region": "멘도자",
@@ -10167,11 +10219,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 325000
+   "list_price": 325000,
+   "slug": "we916a862"
   },
   {
    "ko": "아차발 페레 핀카 알타미라",
-   "en": "",
+   "en": "Achaval Ferrer Finca Altamira",
    "vintage": "2019/2020",
    "country": "아르헨티나",
    "region": "멘도자",
@@ -10181,11 +10234,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 325000
+   "list_price": 325000,
+   "slug": "w82ee93d0"
   },
   {
    "ko": "아차발 페레 핀카 미라도",
-   "en": "",
+   "en": "Achaval Ferrer Finca Mirador",
    "vintage": "2016/2018/2020",
    "country": "아르헨티나",
    "region": "멘도자",
@@ -10195,11 +10249,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 325000
+   "list_price": 325000,
+   "slug": "w10338acc"
   },
   {
    "ko": "아차발 페레 키메라",
-   "en": "",
+   "en": "Achaval Ferrer Quimera",
    "vintage": "2017/2018/2019",
    "country": "아르헨티나",
    "region": "멘도자",
@@ -10209,11 +10264,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 90000
+   "list_price": 90000,
+   "slug": "wcdedba5c"
   },
   {
    "ko": "아차발 페레 키메리노",
-   "en": "",
+   "en": "Achaval Ferrer Quimerino",
    "vintage": "2024",
    "country": "아르헨티나",
    "region": "멘도자",
@@ -10223,11 +10279,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 62000
+   "list_price": 62000,
+   "slug": "wd003cf8c"
   },
   {
    "ko": "아차발 페레 멘도자 말벡",
-   "en": "",
+   "en": "Achaval Ferrer Mendoza Malbec",
    "vintage": "2022",
    "country": "아르헨티나",
    "region": "멘도자",
@@ -10237,11 +10294,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 78900
+   "list_price": 78900,
+   "slug": "w9177d898"
   },
   {
    "ko": "프랑수와 미쿨스키 뫼르소 1C 샤름 비에이비뉴",
-   "en": "",
+   "en": "François Mikulski Meursault 1er Cru Charmes Vieilles Vignes",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10251,11 +10309,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1179000
+   "list_price": 1179000,
+   "slug": "w0e855a51"
   },
   {
    "ko": "프랑수와 미쿨스키 뫼르소 1C 쥬네브리에",
-   "en": "",
+   "en": "François Mikulski Meursault 1er Cru Genevrières",
    "vintage": "2024",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10265,11 +10324,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1032000
+   "list_price": 1032000,
+   "slug": "w24f63623"
   },
   {
    "ko": "프랑수와 미쿨스키 뫼르소 1C 샤름",
-   "en": "",
+   "en": "François Mikulski Meursault 1er Cru Charmes",
    "vintage": "2024",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10279,11 +10339,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 779000
+   "list_price": 779000,
+   "slug": "wfac8bd75"
   },
   {
    "ko": "프랑수와 미쿨스키 뫼르소",
-   "en": "",
+   "en": "François Mikulski Meursault",
    "vintage": "2024",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10293,11 +10354,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 440000
+   "list_price": 440000,
+   "slug": "wa6d7f236"
   },
   {
    "ko": "프랑수와 미쿨스키 볼네 1C 상뜨 뒤 밀리외",
-   "en": "",
+   "en": "François Mikulski Volnay 1er Cru Santenots du Milieu",
    "vintage": "2022/2021",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10307,11 +10369,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 340000
+   "list_price": 340000,
+   "slug": "w922270bd"
   },
   {
    "ko": "프랑수와 미쿨스키 뽀마르",
-   "en": "",
+   "en": "François Mikulski Pommard",
    "vintage": "2021",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10321,11 +10384,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 199000
+   "list_price": 199000,
+   "slug": "w1639ffda"
   },
   {
    "ko": "프랑수와 미쿨스키 꼬뜨도르 블랑",
-   "en": "",
+   "en": "François Mikulski Bourgogne Côte d'Or Blanc",
    "vintage": "2024",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10335,11 +10399,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 207000
+   "list_price": 207000,
+   "slug": "wa009ac01"
   },
   {
    "ko": "프랑수와 미쿨스키 꼬뜨도르 루즈",
-   "en": "",
+   "en": "François Mikulski Bourgogne Côte d'Or Rouge",
    "vintage": "2024",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10349,11 +10414,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 190000
+   "list_price": 190000,
+   "slug": "w1654951c"
   },
   {
    "ko": "프랑수와 미쿨스키 크레망 드 부르고뉴",
-   "en": "",
+   "en": "François Mikulski Crémant de Bourgogne",
    "vintage": "2024",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10363,11 +10429,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 85000
+   "list_price": 85000,
+   "slug": "wd006ec67"
   },
   {
    "ko": "브루노 끌레르 샹베르땡 끌로 드 베즈 GC",
-   "en": "",
+   "en": "Domaine Bruno Clair Chambertin-Clos de Bèze Grand Cru",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10377,11 +10444,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 2274000
+   "list_price": 2274000,
+   "slug": "w9da62ccf"
   },
   {
    "ko": "브루노 끌레르 꼬르똥 샤를마뉴 GC",
-   "en": "",
+   "en": "Domaine Bruno Clair Corton-Charlemagne Grand Cru",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10391,11 +10459,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1053000
+   "list_price": 1053000,
+   "slug": "w48f03a63"
   },
   {
    "ko": "브루노 끌레르 모레 생드니 엉라뤼드 베르지",
-   "en": "",
+   "en": "Domaine Bruno Clair Morey-Saint-Denis En la Rue de Vergy",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10405,11 +10474,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 525000
+   "list_price": 525000,
+   "slug": "w8384494a"
   },
   {
    "ko": "브루노 끌레르 사비니 레 본 1C 레 자롱",
-   "en": "",
+   "en": "Domaine Bruno Clair Savigny-lès-Beaune 1er Cru Les Jarrons",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10419,11 +10489,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 379000
+   "list_price": 379000,
+   "slug": "w01c2999b"
   },
   {
    "ko": "브루노 끌레르 알록스 꼬르똥",
-   "en": "",
+   "en": "Domaine Bruno Clair Aloxe-Corton",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10433,11 +10504,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 329000
+   "list_price": 329000,
+   "slug": "wa5610798"
   },
   {
    "ko": "브루노 끌레르 마르사네 블랑",
-   "en": "",
+   "en": "Domaine Bruno Clair Marsannay Blanc",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10447,11 +10519,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 209000
+   "list_price": 209000,
+   "slug": "w72d91604"
   },
   {
    "ko": "메오 까뮤제 꼬르똥 그랑크뤼 페리에르",
-   "en": "",
+   "en": "Méo-Camuzet Corton Les Perrières Grand Cru",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10461,11 +10534,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1505000
+   "list_price": 1505000,
+   "slug": "w523f6baa"
   },
   {
    "ko": "메오 까뮤제 뉘생 조르쥬 1C 오 부도",
-   "en": "",
+   "en": "Méo-Camuzet Nuits-Saint-Georges 1er Cru Aux Boudots",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10475,11 +10549,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 906000
+   "list_price": 906000,
+   "slug": "w12614f9a"
   },
   {
    "ko": "메오 까뮤제 끌로 부조 프레르 셀리에 GC",
-   "en": "",
+   "en": "Méo-Camuzet Frère & Sœurs Clos de Vougeot Grand Cru",
    "vintage": "2023",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -10489,11 +10564,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1600000
+   "list_price": 1600000,
+   "slug": "wa8b57f18"
   },
   {
    "ko": "피나 케브릴라 그릴로",
-   "en": "",
+   "en": "Cantine Fina Kebrilla Grillo",
    "vintage": "2023",
    "country": "이탈리아",
    "region": "시칠리아",
@@ -10503,11 +10579,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 33000
+   "list_price": 33000,
+   "slug": "w2c174ee8"
   },
   {
    "ko": "피나 케브릴라 네로다볼라",
-   "en": "",
+   "en": "Cantine Fina Kebrilla Nero d'Avola",
    "vintage": "2023",
    "country": "이탈리아",
    "region": "시칠리아",
@@ -10517,11 +10594,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 31000
+   "list_price": 31000,
+   "slug": "w3e88169b"
   },
   {
    "ko": "몸므쌍 보졸레 블랑",
-   "en": "",
+   "en": "Mommessin Beaujolais Blanc",
    "vintage": "2021",
    "country": "프랑스",
    "region": "보졸레",
@@ -10531,11 +10609,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 42000
+   "list_price": 42000,
+   "slug": "w2bfd0ccf"
   },
   {
    "ko": "도시오 바롤로 포사티",
-   "en": "",
+   "en": "Dosio Barolo Fossati",
    "vintage": "2017",
    "country": "이탈리아",
    "region": "피에몬테",
@@ -10545,11 +10624,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 142000
+   "list_price": 142000,
+   "slug": "wbd551e02"
   },
   {
    "ko": "F.X. 피흘러 캘러베르그 리슬링",
-   "en": "",
+   "en": "F.X. Pichler Riesling Kellerberg",
    "vintage": "2024",
    "country": "오스트리아",
    "region": "바하우",
@@ -10559,11 +10639,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 464000
+   "list_price": 464000,
+   "slug": "w00802e20"
   },
   {
    "ko": "F.X. 피흘러 리벤베르그 그뤼너 벨트리너",
-   "en": "",
+   "en": "F.X. Pichler Grüner Veltliner Liebenberg",
    "vintage": "2024",
    "country": "오스트리아",
    "region": "바하우",
@@ -10573,11 +10654,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 316000
+   "list_price": 316000,
+   "slug": "w76d2d633"
   },
   {
    "ko": "F.X. 피흘러 로이벤베르그 리슬링",
-   "en": "",
+   "en": "F.X. Pichler Riesling Loibenberg",
    "vintage": "2024",
    "country": "오스트리아",
    "region": "바하우",
@@ -10587,7 +10669,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 274000
+   "list_price": 274000,
+   "slug": "wa0d75752"
   },
   {
    "ko": "F.X. 피흘러 브루크슈탈 리슬링",
@@ -10605,7 +10688,7 @@
   },
   {
    "ko": "F.X. 피흘러 클로스터자츠 그뤼너 벨트리너",
-   "en": "",
+   "en": "F.X. Pichler Grüner Veltliner Klostersatz",
    "vintage": "2024",
    "country": "오스트리아",
    "region": "바하우",
@@ -10615,11 +10698,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 131000
+   "list_price": 131000,
+   "slug": "w1045b0a4"
   },
   {
    "ko": "바론 드 레이 꼬또 마요 크리안자",
-   "en": "",
+   "en": "Barón de Ley Coto Mayor Crianza",
    "vintage": "2022",
    "country": "스페인",
    "region": "",
@@ -10629,11 +10713,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 28000
+   "list_price": 28000,
+   "slug": "w87ee81a0"
   },
   {
    "ko": "바론 드 레이 꼬또 마요 그란 레세르바",
-   "en": "",
+   "en": "Barón de Ley Coto Mayor Gran Reserva",
    "vintage": "2019",
    "country": "스페인",
    "region": "",
@@ -10643,11 +10728,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 70000
+   "list_price": 70000,
+   "slug": "w4995fc1d"
   },
   {
    "ko": "페렐라다 하르딘 블랑 카탈루냐",
-   "en": "",
+   "en": "Perelada Jardins Blanc",
    "vintage": "2024",
    "country": "스페인",
    "region": "",
@@ -10657,11 +10743,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 31000
+   "list_price": 31000,
+   "slug": "w6fa835d5"
   },
   {
    "ko": "페렐라다 하르딘 네그레 엠포르다",
-   "en": "",
+   "en": "Perelada Jardins Negre",
    "vintage": "2024",
    "country": "스페인",
    "region": "",
@@ -10671,11 +10758,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 31000
+   "list_price": 31000,
+   "slug": "wd1f2b574"
   },
   {
    "ko": "페렐라다 페스티벌 까바 브뤼",
-   "en": "",
+   "en": "Perelada Cava Festival Brut",
    "vintage": "NV",
    "country": "스페인",
    "region": "",
@@ -10685,11 +10773,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 32000
+   "list_price": 32000,
+   "slug": "w0b336d01"
   },
   {
    "ko": "안드레아 오스터 영 아이콘 리슬링",
-   "en": "",
+   "en": "Andreas Oster Young Icons Riesling",
    "vintage": "2025",
    "country": "독일",
    "region": "",
@@ -10699,11 +10788,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 23000
+   "list_price": 23000,
+   "slug": "w092c0a3b"
   },
   {
    "ko": "안드레아 오스터 영 아이콘 바쿠스",
-   "en": "",
+   "en": "Andreas Oster Young Icons Bacchus",
    "vintage": "2025",
    "country": "독일",
    "region": "",
@@ -10713,11 +10803,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 23000
+   "list_price": 23000,
+   "slug": "w8a85f30a"
   },
   {
    "ko": "안드레아 오스터 리슬링 스틸라지 슈페트레제",
-   "en": "",
+   "en": "Andreas Oster Riesling Steillage Spätlese",
    "vintage": "2025",
    "country": "독일",
    "region": "",
@@ -10727,11 +10818,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 42000
+   "list_price": 42000,
+   "slug": "w60fcd96b"
   },
   {
    "ko": "안드레아 오스터 리슬링 스틸라지 알테 레벤",
-   "en": "",
+   "en": "Andreas Oster Riesling Steillage Alte Reben",
    "vintage": "2025",
    "country": "독일",
    "region": "",
@@ -10741,11 +10833,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 47000
+   "list_price": 47000,
+   "slug": "w038426a8"
   },
   {
    "ko": "안드레아 오스터 리슬링 네퍼 프라우엔베르크",
-   "en": "",
+   "en": "Andreas Oster Riesling Steillage Neefer Frauenberg",
    "vintage": "2025",
    "country": "독일",
    "region": "",
@@ -10755,11 +10848,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 80000
+   "list_price": 80000,
+   "slug": "w850e9526"
   },
   {
    "ko": "빌라 아노네 비앙코",
-   "en": "",
+   "en": "Villa Annone Bianco Verona",
    "vintage": "2024",
    "country": "이탈리아",
    "region": "",
@@ -10767,11 +10861,12 @@
    "style": "화이트",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "slug": "w3f5e02d5"
   },
   {
    "ko": "빌라 아노네 로쏘",
-   "en": "",
+   "en": "Villa Annone Rosso Verona",
    "vintage": "2023",
    "country": "이탈리아",
    "region": "",
@@ -10779,11 +10874,12 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "slug": "wa20f582a"
   },
   {
    "ko": "빌라 체르나 프리모꼴레 끼안티 클라시코 DOCG",
-   "en": "",
+   "en": "Villa Cerna Primocolle Chianti Classico",
    "vintage": "2023",
    "country": "이탈리아",
    "region": "",
@@ -10793,11 +10889,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 48000
+   "list_price": 48000,
+   "slug": "w3752e01c"
   },
   {
    "ko": "빌라 체르나 끼안티 클라시코 리제르바 DOCG",
-   "en": "",
+   "en": "Villa Cerna Chianti Classico Riserva",
    "vintage": "2021",
    "country": "이탈리아",
    "region": "",
@@ -10807,11 +10904,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 88000
+   "list_price": 88000,
+   "slug": "w991a28e1"
   },
   {
    "ko": "산타 트리니타 토스카나 비앙코",
-   "en": "",
+   "en": "Santa Trinita Toscana Bianco",
    "vintage": "NV",
    "country": "이탈리아",
    "region": "",
@@ -10821,11 +10919,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 18000
+   "list_price": 18000,
+   "slug": "waa0684f5"
   },
   {
    "ko": "산타 트리니타 토스카나 로쏘",
-   "en": "",
+   "en": "Santa Trinita Toscana Rosso",
    "vintage": "NV",
    "country": "이탈리아",
    "region": "",
@@ -10835,11 +10934,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 18000
+   "list_price": 18000,
+   "slug": "wbe769f25"
   },
   {
    "ko": "산타 트리니타 끼안티 DOCG",
-   "en": "",
+   "en": "Santa Trinita Chianti",
    "vintage": "2024",
    "country": "이탈리아",
    "region": "",
@@ -10849,11 +10949,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 21000
+   "list_price": 21000,
+   "slug": "wc0eb5006"
   },
   {
    "ko": "산타 트리니타 끼안티 리제르바 DOCG",
-   "en": "",
+   "en": "Santa Trinita Chianti Riserva",
    "vintage": "2020",
    "country": "이탈리아",
    "region": "",
@@ -10863,11 +10964,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 29000
+   "list_price": 29000,
+   "slug": "w9f78c411"
   },
   {
    "ko": "산타 트리니타 끼안티 클라시코 DOCG",
-   "en": "",
+   "en": "Santa Trinita Chianti Classico",
    "vintage": "2022",
    "country": "이탈리아",
    "region": "",
@@ -10877,11 +10979,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 37000
+   "list_price": 37000,
+   "slug": "w8b33352a"
   },
   {
    "ko": "샤또 로베스 뒤 센",
-   "en": "",
+   "en": "Château Laubès Élevé en Fût de Chêne",
    "vintage": "2021",
    "country": "프랑스",
    "region": "",
@@ -10891,11 +10994,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 30000
+   "list_price": 30000,
+   "slug": "w9cd63133"
   },
   {
    "ko": "샤또 로베스 블랑",
-   "en": "",
+   "en": "Château Laubès Blanc",
    "vintage": "2025",
    "country": "프랑스",
    "region": "",
@@ -10905,11 +11009,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 30000
+   "list_price": 30000,
+   "slug": "we7529dc8"
   },
   {
    "ko": "프레이 리슬링 카비넷",
-   "en": "",
+   "en": "Frey Riesling Kabinett",
    "vintage": "2018/2019/2025",
    "country": "독일",
    "region": "",
@@ -10919,11 +11024,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 39000
+   "list_price": 39000,
+   "slug": "wdba4a05e"
   },
   {
    "ko": "프레이 피노누아",
-   "en": "",
+   "en": "Frey Pinot Noir",
    "vintage": "2021",
    "country": "독일",
    "region": "",
@@ -10933,7 +11039,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 55900
+   "list_price": 55900,
+   "slug": "w8ccc56fc"
   },
   {
    "ko": "죠셉드라멘 아이스바인",
@@ -10979,7 +11086,7 @@
   },
   {
    "ko": "메종 샹피 본 비에이 비뉴",
-   "en": "",
+   "en": "Maison Champy Beaune Vieilles Vignes",
    "vintage": "2018",
    "country": "프랑스",
    "region": "",
@@ -10989,11 +11096,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 144000
+   "list_price": 144000,
+   "slug": "w7d2c4579"
   },
   {
    "ko": "프리마 피에트라 소아베",
-   "en": "",
+   "en": "Prima Pietra Soave",
    "vintage": "2025",
    "country": "",
    "region": "",
@@ -11003,7 +11111,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 27000
+   "list_price": 27000,
+   "slug": "wdfad7b25"
   },
   {
    "ko": "브라더스 인 암즈 테린지 골드 쉬라즈",
@@ -11021,7 +11130,7 @@
   },
   {
    "ko": "라 푸리시마 모나스트렐",
-   "en": "",
+   "en": "La Purísima Monastrell",
    "vintage": "2024",
    "country": "",
    "region": "",
@@ -11031,11 +11140,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 29000
+   "list_price": 29000,
+   "slug": "w2819ee80"
   },
   {
    "ko": "킬리빙빙 스니키",
-   "en": "",
+   "en": "Killibinbin Sneaky",
    "vintage": "2022/2023",
    "country": "",
    "region": "",
@@ -11045,11 +11155,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 35000
+   "list_price": 35000,
+   "slug": "web915959"
   },
   {
    "ko": "트라웃 밸리 쇼비뇽 블랑",
-   "en": "",
+   "en": "Trout Valley Sauvignon Blanc",
    "vintage": "2025",
    "country": "",
    "region": "",
@@ -11059,11 +11170,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 44000
+   "list_price": 44000,
+   "slug": "w0298d543"
   },
   {
    "ko": "라 푸리시마 캄풀러스 엘 모레노 레드",
-   "en": "",
+   "en": "La Purísima Campules El Moreno Red",
    "vintage": "NV",
    "country": "",
    "region": "",
@@ -11073,11 +11185,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 17000
+   "list_price": 17000,
+   "slug": "w588897e7"
   },
   {
    "ko": "라 푸리시마 캄풀러스 라 루비아 화이트",
-   "en": "",
+   "en": "La Purísima Campules La Rubia White",
    "vintage": "NV",
    "country": "",
    "region": "",
@@ -11087,11 +11200,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 17000
+   "list_price": 17000,
+   "slug": "wc410937a"
   },
   {
    "ko": "프리마 피에트라 피노 그리지오",
-   "en": "",
+   "en": "Prima Pietra Pinot Grigio",
    "vintage": "2025",
    "country": "",
    "region": "",
@@ -11101,11 +11215,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 27000
+   "list_price": 27000,
+   "slug": "w85429121"
   },
   {
    "ko": "파펫 델 마스 카바 브뤼 나뚜레",
-   "en": "",
+   "en": "Papet del Mas Cava Brut Nature",
    "vintage": "NV",
    "country": "",
    "region": "",
@@ -11115,7 +11230,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 44000
+   "list_price": 44000,
+   "slug": "w09599960"
   },
   {
    "ko": "빌라퓨라 피노 그리지오",
@@ -11133,7 +11249,7 @@
   },
   {
    "ko": "카룬도 코나라 레드",
-   "en": "",
+   "en": "Brothers in Arms Carundo Conara Red",
    "vintage": "2013",
    "country": "",
    "region": "",
@@ -11143,11 +11259,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 13000
+   "list_price": 13000,
+   "slug": "wc1edf643"
   },
   {
    "ko": "민친버리 쇼비뇽 블랑",
-   "en": "",
+   "en": "Minchinbury Sauvignon Blanc",
    "vintage": "2025",
    "country": "",
    "region": "",
@@ -11157,11 +11274,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 26000
+   "list_price": 26000,
+   "slug": "wd90c8405"
   },
   {
    "ko": "라 푸리시마 시라",
-   "en": "",
+   "en": "La Purísima Syrah",
    "vintage": "2022/2023",
    "country": "",
    "region": "",
@@ -11171,11 +11289,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 29000
+   "list_price": 29000,
+   "slug": "w36787d81"
   },
   {
    "ko": "라 푸리시마 아줄러스 레드",
-   "en": "",
+   "en": "La Purísima Azules Red",
    "vintage": "2023/2025",
    "country": "",
    "region": "",
@@ -11185,11 +11304,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 20000
+   "list_price": 20000,
+   "slug": "w1d7a8c40"
   },
   {
    "ko": "민친버리 카베르네 쇼비뇽",
-   "en": "",
+   "en": "Minchinbury Cabernet Sauvignon",
    "vintage": "2025",
    "country": "",
    "region": "",
@@ -11199,11 +11319,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 26000
+   "list_price": 26000,
+   "slug": "w2259cb0f"
   },
   {
    "ko": "민친버리 메를로",
-   "en": "",
+   "en": "Minchinbury Merlot",
    "vintage": "2023/2025",
    "country": "",
    "region": "",
@@ -11213,11 +11334,12 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 26000
+   "list_price": 26000,
+   "slug": "w7793abc6"
   },
   {
    "ko": "민친버리 샤르도네",
-   "en": "",
+   "en": "Minchinbury Chardonnay",
    "vintage": "2025",
    "country": "",
    "region": "",
@@ -11227,7 +11349,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 26000
+   "list_price": 26000,
+   "slug": "w123d623f"
   },
   {
    "ko": "테레 소비지 샤르도네",
@@ -12343,7 +12466,7 @@
   },
   {
    "ko": "앱솔루트 제로 드라이 (무알콜)",
-   "en": "",
+   "en": "Van Loveren Absolute Zero Dry",
    "vintage": "",
    "country": "남아프리카공화국",
    "region": "",
@@ -12354,7 +12477,8 @@
    "order": true,
    "special": true,
    "list_price": 32900,
-   "img": "assets/wines/w5ffb36ab.jpg"
+   "img": "assets/wines/w5ffb36ab.jpg",
+   "slug": "w5ffb36ab"
   },
   {
    "ko": "까사엠마 지로 로쏘 (무알콜)",
@@ -14479,7 +14603,7 @@
   },
   {
    "ko": "드 브라네르 뒤크리",
-   "en": "",
+   "en": "Le Haut-Médoc de Branaire-Ducru",
    "vintage": "2016",
    "country": "프랑스",
    "region": "보르도 오메독",
@@ -14490,7 +14614,8 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "w9ec31ea4"
   },
   {
    "ko": "샤또 말에스까스 크뤼 부르주아 익셉셔널",
@@ -14614,7 +14739,7 @@
   },
   {
    "ko": "클로저리 데 알리지에 쥬브레 샹베르탱",
-   "en": "",
+   "en": "Closerie des Alisiers Gevrey-Chambertin",
    "vintage": "2021",
    "country": "프랑스",
    "region": "부르고뉴 쥬브레 샹베르탱",
@@ -14625,11 +14750,12 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "wb4cb1981"
   },
   {
    "ko": "도멘 뒤 샤르보니에 뚜렌 가메",
-   "en": "",
+   "en": "Domaine du Charbonnier Touraine Gamay",
    "vintage": "2023",
    "country": "프랑스",
    "region": "루아르 뚜렌",
@@ -14640,7 +14766,8 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "wbff02f45"
   },
   {
    "ko": "퀸타 다 코르테 그랑데 레제바",
@@ -14672,7 +14799,7 @@
   },
   {
    "ko": "샤또 페이라솔 퀴베 데 코멘더 화이트",
-   "en": "",
+   "en": "Château Peyrassol Cuvée des Commandeurs Blanc",
    "vintage": "2023",
    "country": "프랑스",
    "region": "프로방스",
@@ -14683,11 +14810,12 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "w614def11"
   },
   {
    "ko": "갈리시앙 프레스티지 블랑",
-   "en": "",
+   "en": "Gallician Prestige Blanc",
    "vintage": "2025",
    "country": "프랑스",
    "region": "론 코스티에르 드 님",
@@ -14698,11 +14826,12 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "waa451034"
   },
   {
    "ko": "몽즈 그라농",
-   "en": "",
+   "en": "Monge Granon Clairette de Die Tradition",
    "vintage": "NV",
    "country": "프랑스",
    "region": "론",
@@ -14713,11 +14842,12 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "w56fe7772"
   },
   {
    "ko": "폴 드 코스트 블랑 드 블랑 브룻",
-   "en": "",
+   "en": "Paul de Coste Blanc de Blancs Brut",
    "vintage": "NV",
    "country": "프랑스",
    "region": "부르고뉴",
@@ -14728,7 +14858,8 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "w8cd09b15"
   },
   {
    "ko": "펀 키스 블랑 드 블랑 브룻",
@@ -14747,7 +14878,7 @@
   },
   {
    "ko": "도멘 페리에 시냥 베르제롱",
-   "en": "",
+   "en": "Jean Perrier Chignin-Bergeron",
    "vintage": "2024",
    "country": "프랑스",
    "region": "사부아",
@@ -14758,7 +14889,8 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "wae51352a"
   },
   {
    "ko": "소뮈르 에르보쥬",
@@ -14777,7 +14909,7 @@
   },
   {
    "ko": "베르나르 비죠따 브룻 트라디숑 매그넘",
-   "en": "",
+   "en": "Champagne Bernard Bijotat Brut Tradition Magnum",
    "vintage": "NV",
    "country": "프랑스",
    "region": "샹파뉴",
@@ -14788,11 +14920,12 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "wd18a6330"
   },
   {
    "ko": "베르나르 비죠따 로제",
-   "en": "",
+   "en": "Champagne Bernard Bijotat Rosé",
    "vintage": "NV",
    "country": "프랑스",
    "region": "샹파뉴",
@@ -14803,11 +14936,12 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "w4c371127"
   },
   {
    "ko": "베르나르 비죠따 트와 쎄빠쥐",
-   "en": "",
+   "en": "Champagne Bernard Bijotat 3 Cépages",
    "vintage": "NV",
    "country": "프랑스",
    "region": "샹파뉴",
@@ -14818,7 +14952,8 @@
    "order": true,
    "special": true,
    "promo": "연말 특가",
-   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
+   "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
+   "slug": "wde7a7180"
   },
   {
    "ko": "그레이트 레전드 오브 포르투갈 레드",
