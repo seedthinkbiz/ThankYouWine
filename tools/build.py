@@ -103,7 +103,7 @@ KNOWS=["와인","와인 추천","모임 와인","송년회 와인","기업 선�
 def ld_org():
     same=[SITE['blog'],SITE['insta']]+([SITE['naver_place']] if SITE['naver_place'] else [])
     return {"@context":"https://schema.org","@type":["LiquorStore","LocalBusiness"],"@id":ORG_ID,"name":"땡큐와인","alternateName":["Thank You Wine"],
-      "url":BASE+'/',"logo":BASE+'/assets/logo.png',"image":[BASE+'/assets/og.png',BASE+'/assets/logo.png'],
+      "url":BASE+'/',"logo":BASE+'/assets/logo.png',"image":[BASE+'/assets/og.png?v=20261225',BASE+'/assets/logo.png'],
       "description":"서울 성수동의 와인 토탈 서비스. 모임·행사 와인과 기업·명절 선물 와인을 인원과 예산에 맞춰 구성하고, 와인잔 대여와 와인 강의·시음회까지 해 드려요. 와인 컨설턴트 이도하가 운영해요.",
       "telephone":"+82-"+PHONE[1:],"email":SITE['email'],"priceRange":"₩₩",
       "address":{"@type":"PostalAddress","streetAddress":"성덕정길 109 2층","addressLocality":"성동구","addressRegion":"서울","addressCountry":"KR"},
@@ -153,7 +153,7 @@ def head(key, rel, page=None, ld=None, og=None):
     elif key=='about': lds=[ld_org(),ld_person()]+lds
     elif key=='faq': lds=[ld_faq(FAQ_ALL)]+lds
     og=og or {}
-    img=og.get('image') or BASE+'/assets/og.png'
+    img=og.get('image') or BASE+'/assets/og.png?v=20261225'
     extra=''
     if og.get('type')=='article':
         extra=''.join(f'<meta property="article:{k}" content="{v}">\n' for k,v in (('published_time',og.get('published')),('modified_time',og.get('modified')),('author',BASE+'/about/'),('section',og.get('section'))) if v)
@@ -1376,12 +1376,12 @@ def ld_post(p,faq):
          "datePublished":p['date'],"dateModified":p['date'],"inLanguage":"ko-KR","isAccessibleForFree":True,
          "author":{"@type":"Person","@id":PERSON_ID,"name":"이도하","jobTitle":"와인 컨설턴트","url":BASE+'/about/'},
          "publisher":{"@type":"Organization","@id":ORG_ID,"name":"땡큐와인","logo":{"@type":"ImageObject","url":BASE+'/assets/logo.png',"width":800,"height":800}},
-         "image":imgs or [BASE+'/assets/og.png'],"keywords":", ".join(p['tags']),"articleSection":p['category'],
+         "image":imgs or [BASE+'/assets/og.png?v=20261225'],"keywords":", ".join(p['tags']),"articleSection":p['category'],
          "isPartOf":{"@type":"Blog","@id":BASE+'/blog/#blog',"name":"땡큐와인 블로그"},"wordCount":p['words']}
     out=[art,ld_breadcrumb([('홈',BASE+'/'),('블로그',BASE+'/blog/'),(p['main'],url)])]
     if buyable(p):
         prod={"@context":"https://schema.org","@type":"Product","@id":url+'#product',"name":wine_name(p),"description":p['summary'],"url":url,"category":"와인",
-              "image":imgs or [BASE+'/assets/og.png'],
+              "image":imgs or [BASE+'/assets/og.png?v=20261225'],
               "offers":{"@type":"Offer","url":url+'#buy',"availability":"https://schema.org/InStoreOnly","itemCondition":"https://schema.org/NewCondition","priceCurrency":"KRW",
                         "seller":{"@id":ORG_ID},"availableAtOrFrom":{"@id":ORG_ID},"areaServed":{"@type":"City","name":"서울"},"description":"가격은 카카오톡으로 1:1 안내. 매장 픽업 또는 미리 주문."}}
         art["about"]={"@id":url+'#product'}
@@ -1869,7 +1869,7 @@ def price_date():
     return datetime.date.fromisoformat(d) if d else datetime.date.today()
 def ld_wine(w):
     url=BASE+'/'+wine_path(w)
-    img=BASE+'/'+w['img'] if w.get('img') else BASE+'/assets/og.png'
+    img=BASE+'/'+w['img'] if w.get('img') else BASE+'/assets/og.png?v=20261225'
     valid=(price_date()+datetime.timedelta(days=30)).isoformat()
     prod={"@context":"https://schema.org","@type":"Product","@id":url+'#product',"name":w['ko'],"alternateName":w.get('en') or None,"url":url,"image":[img],"category":"와인",
           "description":wine_desc(w),"brand":None,
