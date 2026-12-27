@@ -180,7 +180,9 @@ def head(key, rel, page=None, ld=None, og=None):
 {extra}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 {"".join(VERIFY_META)}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="{rel}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/app/icon-192.png" sizes="192x192" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1877,7 +1879,14 @@ def ld_wine(w):
           "description":wine_desc(w),"brand":None,
           "offers":{"@type":"Offer","url":url,"availability":"https://schema.org/InStock" if w['now'] else "https://schema.org/BackOrder","itemCondition":"https://schema.org/NewCondition",
                     "seller":{"@id":ORG_ID},"availableAtOrFrom":{"@id":ORG_ID},"areaServed":{"@type":"City","name":"서울"}}}
-    prod.pop('offers')   # 2026-11-30 도하: 특가는 로그인 회원만 → 구조화 데이터에 가격(Offer) 넣지 않음
+    # 2026-11-30 도하: 특가는 로그인 회원만 → 구조화 데이터에 특가 숫자는 절대 넣지 않음.
+    # 2026-12-27 도하 '구글 검색 최적화': 화면에 누구나 보이는 정가만 Offer 가격으로 넣어 구글 제품 결과(가격·재고 표시) 자격을 얻음.
+    lp=w.get('list_price') or 0
+    if lp and (not w.get('price') or lp>=w['price'] or w.get('list_only')):
+        o=prod['offers']; o['price']=lp; o['priceCurrency']='KRW'; o['priceValidUntil']=(datetime.date.today()+datetime.timedelta(days=90)).isoformat()   # 빌드할 때마다 90일 뒤로(가격 유효기간 지나 경고 뜨지 않게)
+        if not w['now']: o['availability']='https://schema.org/'+('SoldOut' if w.get('soldout') else 'Discontinued' if w.get('disc') else 'BackOrder' if (w.get('order') or w.get('eta')) else 'OutOfStock')
+    else:
+        prod.pop('offers')
     prod={k:v for k,v in prod.items() if v is not None}
     return [prod,ld_breadcrumb([('홈',BASE+'/'),('와인 목록',BASE+'/wines/'),(w['ko'],url)])]
 def wine_desc(w):
@@ -2952,7 +2961,13 @@ def write_extras():
     pages=[(BASE+'/'+p['path'],p.get('date') or TODAY.isoformat()) for k,p in PAGES.items() if p['path']!='404.html' and k not in NOINDEX_PAGES]   # date: 나중에 생긴 화면은 만든 날
     posts=[(BASE+'/'+p['path'],p['date']) for p in POSTS]
     posts+=[(BASE+'/'+wine_path(w),price_date().isoformat()) for w in WINES]
-    sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u,d in pages+posts)+'</urlset>\n'
+    # 2026-12-27: 와인 병 사진을 이미지 사이트맵으로 알려 구글 이미지 검색에도 걸리게
+    wimg={BASE+'/'+wine_path(w):(BASE+'/'+w['img'],w['ko']) for w in WINES if w.get('img')}
+    def _u(u,d):
+        im=wimg.get(u)
+        x=f'<image:image><image:loc>{esc(im[0])}</image:loc></image:image>' if im else ''
+        return f'  <url><loc>{u}</loc><lastmod>{d}</lastmod>{x}</url>\n'
+    sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+''.join(_u(u,d) for u,d in pages+posts)+'</urlset>\n'
     write_text(os.path.join(ROOT,'sitemap.xml'),sm)
     NO='Disallow: /api/\nDisallow: /tools/\nDisallow: /docs/\nDisallow: /login/\nDisallow: /me/\nDisallow: /admin/\n'
     rb='# 땡큐와인 — 검색엔진과 AI 어시스턴트 크롤러 모두 환영해요. 가격이 확실한 와인은 와인 페이지에 적고, 나머지는 카카오톡으로 1:1 안내해요.\n\nUser-agent: *\nAllow: /\n'+NO+'\n'
