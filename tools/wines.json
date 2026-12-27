@@ -2258,7 +2258,8 @@
     "url": "https://www.vivino.com/w/4166322"
    },
    "special": true,
-   "list_price": 95000
+   "list_price": 95000,
+   "img": "assets/wines/wc5a468a8.jpg"
   },
   {
    "ko": "하셀그로브 캣킨 쉬라즈 매그넘",
@@ -2628,7 +2629,8 @@
    "grape": "까베르네 소비뇽",
    "style": "레드",
    "now": false,
-   "post": ""
+   "post": "",
+   "img": "assets/wines/w14cb83b8.jpg"
   },
   {
    "ko": "브루넬로 디 몬탈치노",
@@ -2726,7 +2728,8 @@
    "special": true,
    "promo": "연말 특가",
    "list_price": 132000,
-   "supplier_note": "밀레짐와인 램버트 에스테이트 2종 연말 프로모션(수량 제한 없이 20% 할인, 재고 소진 시 종료, VAT 별도, 12/15 안내). 정상 공급가 66,000 → 52,800. 5~30년 숙성 타우니 주정강화 와인에 다크 초콜릿 블렌딩. 데일리샷 80,000(혜택가 79,000)이 회원 특가 83,000보다 낮아 정가=정상 공급가×2"
+   "supplier_note": "밀레짐와인 램버트 에스테이트 2종 연말 프로모션(수량 제한 없이 20% 할인, 재고 소진 시 종료, VAT 별도, 12/15 안내). 정상 공급가 66,000 → 52,800. 5~30년 숙성 타우니 주정강화 와인에 다크 초콜릿 블렌딩. 데일리샷 80,000(혜택가 79,000)이 회원 특가 83,000보다 낮아 정가=정상 공급가×2",
+   "img": "assets/wines/wc38d35f1.jpg"
   },
   {
    "ko": "램버트 에스테이트 퍼스트 챕터 쉬라즈",
@@ -2831,7 +2834,8 @@
    "style": "레드",
    "now": false,
    "post": "",
-   "order": true
+   "order": true,
+   "img": "assets/wines/w157ce722.jpg"
   },
   {
    "ko": "샤또 록 드 캉달 생떼밀리옹 그랑 크뤼",
@@ -3748,7 +3752,8 @@
    "grape": "피노 누아",
    "style": "레드",
    "now": false,
-   "post": "posts/n224125854965/"
+   "post": "posts/n224125854965/",
+   "img": "assets/wines/w797be099.jpg"
   },
   {
    "ko": "내니 고트 빈야드 피노 누아",
@@ -4418,7 +4423,8 @@
     "n": 3455,
     "url": "https://www.vivino.com/w/8559285"
    },
-   "special": true
+   "special": true,
+   "img": "assets/wines/wd7f4f8c0.jpg"
   },
   {
    "ko": "엘 미라클 No.3 화이트",
@@ -5358,7 +5364,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 90000
+   "list_price": 90000,
+   "img": "assets/wines/wf294cf93.jpg"
   },
   {
    "ko": "리본우드 피노 누아",
@@ -6092,7 +6099,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 53000
+   "list_price": 53000,
+   "img": "assets/wines/w2aa744eb.jpg"
   },
   {
    "ko": "마르치구 엘 까베르네 소비뇽 리제르바",
@@ -6134,7 +6142,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 132000
+   "list_price": 132000,
+   "img": "assets/wines/w3df675db.jpg"
   },
   {
    "ko": "마르치구 엠 쉬라 프라이빗 컬렉션",
@@ -6868,7 +6877,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 248000
+   "list_price": 248000,
+   "img": "assets/wines/wb07a4d17.jpg"
   },
   {
    "ko": "라 리오하 알타 비냐 아라나 그란 리제르바",
@@ -6926,7 +6936,8 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 308000
+   "list_price": 308000,
+   "img": "assets/wines/wd1f92907.jpg"
   },
   {
    "ko": "라 리오하 알타 그란 리제르바 904 1500ml",
@@ -7224,7 +7235,8 @@
    "order": true,
    "special": true,
    "list_price": 11000,
-   "slug": "w70c3b4cf"
+   "slug": "w70c3b4cf",
+   "img": "assets/wines/w70c3b4cf.jpg"
   },
   {
    "ko": "돌제 볼로 크리스마스 에디션",
@@ -7627,7 +7639,8 @@
    "now": false,
    "post": "posts/most-searched-wines-100/",
    "find": true,
-   "supplier_note": "12/17 많이 찾는 와인 100 조사로 등록(공급처·가격 미확인, 가격 문의)"
+   "supplier_note": "12/17 많이 찾는 와인 100 조사로 등록(공급처·가격 미확인, 가격 문의)",
+   "img": "assets/wines/w10f79209.jpg"
   },
   {
    "ko": "몬테스 퍼플 엔젤",
@@ -7943,7 +7956,8 @@
    "now": false,
    "post": "posts/most-searched-wines-100/",
    "find": true,
-   "supplier_note": "12/17 많이 찾는 와인 100 조사로 등록(공급처·가격 미확인, 가격 문의)"
+   "supplier_note": "12/17 많이 찾는 와인 100 조사로 등록(공급처·가격 미확인, 가격 문의)",
+   "img": "assets/wines/w59463848.jpg"
   },
   {
    "ko": "샤또 생 미셸 리슬링",
@@ -9873,7 +9887,8 @@
    "order": true,
    "special": true,
    "list_price": 62400,
-   "slug": "w47ef657c"
+   "slug": "w47ef657c",
+   "img": "assets/wines/w47ef657c.jpg"
   },
   {
    "ko": "비스 알렌테주 로제",
@@ -10098,7 +10113,8 @@
    "order": true,
    "special": true,
    "list_price": 26000,
-   "slug": "wbfcbc822"
+   "slug": "wbfcbc822",
+   "img": "assets/wines/wbfcbc822.jpg"
   },
   {
    "ko": "바도사 포트 루비/토니",
@@ -10687,7 +10703,8 @@
    "order": true,
    "special": true,
    "list_price": 85000,
-   "slug": "wd006ec67"
+   "slug": "wd006ec67",
+   "img": "assets/wines/wd006ec67.jpg"
   },
   {
    "ko": "브루노 끌레르 샹베르땡 끌로 드 베즈 GC",
@@ -13776,7 +13793,8 @@
    "order": true,
    "special": true,
    "list_price": 142000,
-   "promo": "연말 특가"
+   "promo": "연말 특가",
+   "img": "assets/wines/wa229199a.jpg"
   },
   {
    "ko": "드루앙 라로즈 라트리시에르 샹베르탱 그랑 크뤼",
@@ -15701,7 +15719,8 @@
    "now": false,
    "post": "",
    "order": true,
-   "supplier_note": "콤마와인(Comma Wine) 업장 카탈로그 2026.08, 12/9 등록(가격 문의)"
+   "supplier_note": "콤마와인(Comma Wine) 업장 카탈로그 2026.08, 12/9 등록(가격 문의)",
+   "img": "assets/wines/w6cacb1c0.jpg"
   },
   {
    "ko": "반 헝크스 스파클링 (무알콜)",
@@ -16145,7 +16164,8 @@
    "now": false,
    "post": "",
    "order": true,
-   "supplier_note": "콤마와인(Comma Wine) 업장 카탈로그 2026.08, 12/9 등록(가격 문의)"
+   "supplier_note": "콤마와인(Comma Wine) 업장 카탈로그 2026.08, 12/9 등록(가격 문의)",
+   "img": "assets/wines/w88cc08a7.jpg"
   },
   {
    "ko": "레 프레 베르 피노 누아",
