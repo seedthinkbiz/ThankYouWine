@@ -18,3 +18,22 @@ create policy ty_prices_member_read on public.ty_prices for select to authentica
 drop policy if exists ty_prices_admin on public.ty_prices;
 create policy ty_prices_admin on public.ty_prices for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
+
+-- 준회원가 (2026-12-27 도하): 가입은 했지만 구매 기록이 아직 확인 안 된(ty_links 없음) 회원을 '준회원'으로 보고,
+-- 회원 특가에 10%를 더한 값(천원 단위 올림, 정가보다 높으면 정가)을 보여 줘요. 회원 특가 원본은 이 함수 밖으로 나가지 않아요.
+-- 휴대폰 번호까지 남겨 가입을 마친 사람만(ty_profiles.phone). 한 번에 와인 200개까지.
+create or replace function public.ty_assoc_prices(p_keys text[])
+returns table (wine_key text, price int, list_price int)
+language sql stable security definer set search_path = public as $$
+  select p.wine_key,
+         case when coalesce(p.list_price, 0) > 0
+              then least(p.list_price, (ceil(p.price * 1.1 / 1000.0) * 1000)::int)
+              else (ceil(p.price * 1.1 / 1000.0) * 1000)::int end,
+         p.list_price
+  from public.ty_prices p
+  where auth.uid() is not null
+    and p.wine_key = any (p_keys[1:200])
+    and exists (select 1 from public.ty_profiles f where f.id = auth.uid() and f.phone <> '');
+$$;
+revoke all on function public.ty_assoc_prices(text[]) from public, anon;
+grant execute on function public.ty_assoc_prices(text[]) to authenticated;
