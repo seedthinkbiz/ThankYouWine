@@ -22,11 +22,14 @@ create policy ty_prices_admin on public.ty_prices for all to authenticated
 -- 준회원가 (2026-12-27 도하): 가입은 했지만 구매 기록이 아직 확인 안 된(ty_links 없음) 회원을 '준회원'으로 보고,
 -- 회원 특가에 10%를 더한 값(천원 단위 올림, 정가보다 높으면 정가)을 보여 줘요. 회원 특가 원본은 이 함수 밖으로 나가지 않아요.
 -- 휴대폰 번호까지 남겨 가입을 마친 사람만(ty_profiles.phone). 한 번에 와인 200개까지.
+-- 와인별로 도하가 준회원가를 따로 정하면 assoc_price 에 넣어요(예: 12/28 볼레 두 종 52,000). 비어 있으면 위 계산식.
+alter table public.ty_prices add column if not exists assoc_price int check (assoc_price between 0 and 100000000);
 create or replace function public.ty_assoc_prices(p_keys text[])
 returns table (wine_key text, price int, list_price int)
 language sql stable security definer set search_path = public as $$
   select p.wine_key,
-         case when coalesce(p.list_price, 0) > 0
+         case when p.assoc_price is not null then p.assoc_price
+              when coalesce(p.list_price, 0) > 0
               then least(p.list_price, (ceil(p.price * 1.1 / 1000.0) * 1000)::int)
               else (ceil(p.price * 1.1 / 1000.0) * 1000)::int end,
          p.list_price
