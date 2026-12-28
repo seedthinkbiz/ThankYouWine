@@ -3,6 +3,17 @@
  "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 네이버 새 글은 tools/import_naver_new.py가 3시간마다 사이트 글로 옮겨요.",
  "posts": [
   {
+   "logNo": "tw20261228yearend",
+   "title": "연말 마무리 와인 추천 5병 | 건배부터 디저트까지, 한 해를 닫는 순서대로 고른 와인",
+   "path": "posts/year-end-closing-wine-5/",
+   "url": "https://thankyouwine.com/posts/year-end-closing-wine-5/",
+   "naver": "",
+   "date": "2026-12-28",
+   "category": "모임·선물",
+   "lead": "연말 자리는 건배로 시작해 디저트로 끝나요. 그 순서대로 바론 도베른 핀 플레르 샴페인, 러시안 잭 소비뇽 블랑, 다렌버그 리틀 베니스 2011, 폴레츠키 토카이, 무알콜 디뱅 오리진 0.0까지 땡큐와인이 엄선한 연말 마무리 와인 다섯 병을 소개해요.",
+   "image": "assets/posts/tw20261228yearend_0.jpg"
+  },
+  {
    "logNo": "tw20261225wirra12thman",
    "title": "위라위라 트웰프스 맨 샤도네이 2025 | 크리켓을 사랑한 창업자가 남긴 애들레이드 힐스 화이트",
    "path": "posts/wirra-wirra-12th-man-chardonnay-2025/",
