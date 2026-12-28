@@ -3488,7 +3488,9 @@
    "now": false,
    "post": "posts/n224375198392/",
    "order": true,
-   "supplier_note": "12/17 도하: 아영 재출시, 단종 표시 해제"
+   "supplier_note": "삼정주류 12/28 공급가 40,300(VAT 별도). 데일리샷 상품 없음 → 정가=공급가×2. 12/17 도하: 아영 재출시, 단종 표시 해제",
+   "special": true,
+   "list_price": 81000
   },
   {
    "ko": "프렌치 블룸 르 로제",
@@ -3501,7 +3503,9 @@
    "now": false,
    "post": "posts/n224375011552/",
    "order": true,
-   "supplier_note": "12/17 도하: 아영 재출시, 단종 표시 해제"
+   "supplier_note": "삼정주류 12/28 공급가 41,200(VAT 별도). 데일리샷 상품 없음 → 정가=공급가×2. 12/17 도하: 아영 재출시, 단종 표시 해제",
+   "special": true,
+   "list_price": 83000
   },
   {
    "ko": "앙리 지로 에스프리 나뛰르 브뤼",
