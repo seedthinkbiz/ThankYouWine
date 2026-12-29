@@ -107,7 +107,8 @@
   {
    "ko": "네로페르소 아파시멘토",
    "en": "Neroperso Appassimento",
-   "vintage": "2021",
+   "vintage": "2024",
+   "slug": "neroperso-appassimento-2021",
    "country": "이탈리아",
    "region": "베네토",
    "grape": "",
@@ -120,7 +121,10 @@
     "r": 4.2,
     "n": 1498,
     "url": "https://www.vivino.com/w/9808235"
-   }
+   },
+   "supplier_note": "와이브라더스 12/29 마켓방 할인 공급가(도하 캡처). 데일리샷 상품 없음 → 정가=정상 공급가×2",
+   "special": true,
+   "list_price": 52000
   },
   {
    "ko": "폰토디 플라치아넬로 델라 피에베",
