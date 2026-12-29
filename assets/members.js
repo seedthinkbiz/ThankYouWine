@@ -93,7 +93,7 @@
     return linkP; };
   /* 가격 읽기: 회원 → ty_prices, 준회원 → ty_assoc_prices(+10%). 돌려주는 값 {tier, rows} (tier: 'ok'|'assoc'|'wait') */
   async function readPrices(u,keys){
-    if(await isLinked(u)){ const {data,error}=await client.from('ty_prices').select('wine_key,price,list_price').in('wine_key',keys); if(error) throw error; return {tier:'ok',rows:data||[]}; }
+    if(await isLinked(u)){ const {data,error}=await client.from('ty_prices').select('wine_key,price,list_price,bulk_qty,bulk_price,bulk_group').in('wine_key',keys); if(error) throw error; return {tier:'ok',rows:data||[]}; }
     if(!(profile&&profile.phone)) return {tier:'wait',rows:[]};   // 휴대폰 번호 남기기 전(가입 마무리 전)
     const {data,error}=await client.rpc('ty_assoc_prices',{p_keys:keys}); if(error) throw error;
     return {tier:'assoc',rows:data||[]};
@@ -113,6 +113,12 @@
       const p=+r.price, lp=+r.list_price||0;
       let h=lp>p?`<s class="wlist">정가 ${won(lp)}</s> <b class="woff">${Math.floor((lp-p)*100/lp)}%</b> <span class="wsale">${tag}</span> ${won(p)}`
         :(got.tier==='ok'?`<span class="wsale">특가</span> ${won(p)}`:`정가 ${won(p)}`);
+      /* 12병 이상 특가(2026-12-29 도하): 1병 특가와 N병 이상 특가를 따로 보여 줘요 */
+      const bq=+r.bulk_qty||0, bp=+r.bulk_price||0;
+      if(bq>1&&bp>0&&bp<p){ const mix=r.bulk_group?' · 표시된 와인끼리 섞어도 돼요':'';
+        h=el.classList.contains('big')
+          ?`<span class="wtier"><span class="wtl">1병</span> ${h}</span><span class="wtier bulk"><span class="wtl">${bq}병 이상</span> <span class="wsale">${bq}병 ${tag}</span> ${won(bp)} <span class="wtn">병당 · ${Math.floor((p-bp)*100/p)}% 더 할인${mix}</span></span>`
+          :`${h}<span class="wbulk">${bq}병↑ 병당 ${won(bp)}</span>`; }
       if(got.tier==='assoc'&&el.classList.contains('big')) h+=`<small class="wassoc">구매 기록이 확인되면 회원 특가로 보여요</small>`;
       const card=el.closest('.wine[data-page]');
       if(card&&!el.classList.contains('big')) h=`<a href="${esc(card.dataset.page)}">${h}</a>`;
@@ -173,9 +179,16 @@
     if(cpnBtn) cpnBtn.addEventListener('click',()=>applyCoupon(false));
     if(cpnIn) cpnIn.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); applyCoupon(false); } });
     const items=()=>Cart?Cart.get():[];
+    /* 12병 이상 특가(2026-12-29 도하): 같은 와인(bulk_group 이 있으면 그 묶음끼리 섞어서) 병 수가 bulk_qty 이상이면 병당 bulk_price.
+       서버 api/submit.js bulkCount 와 같은 계산이에요. 2+1 행사 와인은 세지 않아요. */
+    const bgOf=(k,r)=>r.bulk_group?'g:'+r.bulk_group:'w:'+k;
+    const hasBulk=(r,w)=>r&&+r.bulk_qty>1&&+r.bulk_price>0&&+r.bulk_price<+r.price&&!(+((w||{}).b)>1);
+    function bulkCount(){ const c={}; items().forEach(it=>{const r=PRICES&&PRICES[it.k]; if(hasBulk(r,WI[it.k])){const g=bgOf(it.k,r); c[g]=(c[g]||0)+it.n;}}); return c; }
+    const bulkOn=(it,r,w)=>hasBulk(r,w)&&(bulkCount()[bgOf(it.k,r)]||0)>=+r.bulk_qty;
     function lineTotal(it,r,w){   // 2+1·1+1 행사 와인은 세트 단위 병만 특가, 남는 병은 정가(서버 api/submit.js 와 같은 계산)
       const p=+r.price, lp=+r.list_price||+w.l||p, b=+w.b||0;
       if(b>1){ const inSet=Math.floor(it.n/b)*b; return inSet*p+(it.n-inSet)*lp; }
+      if(bulkOn(it,r,w)) return +r.bulk_price*it.n;
       return p*it.n;
     }
     function line(it){
@@ -190,7 +203,13 @@
           price=(lp>p?`<s class="wlist">${won(lp)}</s> `:'')+`<span class="wsale">${tag} ${SL()}</span> <b>${won(p)}</b> <span class="muted small">(${b}병 단위로 담으면)</span>`+
             `<br><span class="muted small">${inSet?`${inSet}병 특가 ${won(p*inSet)}`:''}${inSet&&rest?' + ':''}${rest?`${rest}병 정가 ${won((lp||p)*rest)}`:''} = ${won(lineTotal(it,r,w))}${rest?` · ${b-rest}병 더 담으면 모두 특가`:''}</span>`;
         } else
-        price=(lp>p?`<s class="wlist">${won(lp)}</s> <span class="wsale">${SL()}</span> `:(MEMBER==='assoc'?'정가 ':'<span class="wsale">특가</span> '))+`<b>${won(p)}</b>`+(it.n>1?` <span class="muted small">× ${it.n} = ${won(p*it.n)}</span>`:''); }
+        if(bulkOn(it,r,w)){ const bp=+r.bulk_price, bq=+r.bulk_qty;
+          price=(lp>p?`<s class="wlist">${won(lp)}</s> `:'')+`<s class="wlist">1병 ${won(p)}</s> <span class="wsale">${bq}병 이상 ${SL()}</span> <b>${won(bp)}</b>`+(it.n>1?` <span class="muted small">× ${it.n} = ${won(bp*it.n)}</span>`:'');
+        } else {
+        price=(lp>p?`<s class="wlist">${won(lp)}</s> <span class="wsale">${SL()}</span> `:(MEMBER==='assoc'?'정가 ':'<span class="wsale">특가</span> '))+`<b>${won(p)}</b>`+(it.n>1?` <span class="muted small">× ${it.n} = ${won(p*it.n)}</span>`:'');
+          if(hasBulk(r,w)){ const have=bulkCount()[bgOf(it.k,r)]||0, need=+r.bulk_qty-have;
+            price+=`<br><span class="muted small">${r.bulk_qty}병 이상이면 병당 <b>${won(r.bulk_price)}</b>${r.bulk_group?'(표시된 와인끼리 섞어도 돼요)':''} · ${need}병 더 담으면 적용돼요</span>`; }
+        } }
       else if(w.l) price=`<span class="muted">정가 ${won(w.l)}</span>`;
       else price=`<span class="muted">가격은 확인 후 안내</span>`;
       const st=w.n?'<span class="wbadge now">지금 매장에</span>':'<span class="wbadge order">입고 확인 필요</span>';
@@ -212,14 +231,16 @@
         const priced=v.filter(it=>PRICES[it.k]), rest=v.length-priced.length;
         const tot=priced.reduce((a,it)=>a+lineTotal(it,PRICES[it.k],WI[it.k]||{}),0);
         if(priced.length&&COUPON&&!rest){
-          const ex=new Set(COUPON.exclude||[]), base=priced.filter(it=>!ex.has(it.k)).reduce((a,it)=>a+lineTotal(it,PRICES[it.k],WI[it.k]||{}),0);
+          // 12병 이상 특가가 붙은 와인은 쿠폰에서 빼요(2026-12-29, 이미 수량 할인)
+          const ex=new Set(COUPON.exclude||[]), base=priced.filter(it=>!ex.has(it.k)&&!bulkOn(it,PRICES[it.k],WI[it.k])).reduce((a,it)=>a+lineTotal(it,PRICES[it.k],WI[it.k]||{}),0);
           if(base>=COUPON.min_total){ const off=cpnOff(COUPON,base);
             h+=`<div><span>${SUM()}</span><b>${won(tot)}</b></div><div class="cpnline"><span>쿠폰 ${esc(COUPON.code)} (${COUPON.pct}%)</span><b>−${won(off)}</b></div><div class="big"><span>쿠폰 적용 예상 금액</span><b>${won(tot-off)}</b></div>`;
           } else {
-            h+=`<div class="big"><span>${SUM()}</span><b>${won(tot)}</b></div><p class="small cpnwarn">쿠폰은 ${won(COUPON.min_total)} 이상부터 써요${base<tot?'(쿠폰 제외 와인 빼고)':''}. ${won(COUPON.min_total-base)} 더 담으면 ${COUPON.pct}% 할인돼요.</p>`;
+            h+=`<div class="big"><span>${SUM()}</span><b>${won(tot)}</b></div><p class="small cpnwarn">쿠폰은 ${won(COUPON.min_total)} 이상부터 써요${base<tot?'(쿠폰 제외 와인·12병 이상 특가 와인 빼고)':''}. ${won(COUPON.min_total-base)} 더 담으면 ${COUPON.pct}% 할인돼요.</p>`;
           }
         } else if(priced.length) h+=`<div class="big"><span>${SUM()}${rest?` (${priced.length}종)`:''}</span><b>${won(tot)}</b></div>`;
         if(rest) h+=`<p class="muted small">${rest}종은 가격을 확인해서 연락드릴 때 알려 드려요.${COUPON?` 쿠폰은 최종 금액이 정해지면 그때 빼 드려요.`:''}</p>`;
+        { const bIn=priced.filter(it=>bulkOn(it,PRICES[it.k],WI[it.k])); if(bIn.length) h+=`<p class="small cpnok">${bIn.length}종은 병 수 조건이 차서 묶음 특가(병당 더 싼 값)로 계산했어요.${COUPON?' 이 와인은 쿠폰 할인에서 빠져요.':''}</p>`; }
         if(MEMBER==='assoc') h+=`<p class="muted small">지금은 준회원이라 회원 특가보다 10% 높은 준회원가로 보여요. 매장 구매 기록이 확인되면 회원 특가로 바뀌어요.</p>`;
         h+=`<p class="muted small">${SL()}는 수입사 가격에 따라 달라질 수 있어요. 확인 연락 때 최종 금액을 알려 드려요.</p>`;
       } else if(MEMBER==='wait'){
