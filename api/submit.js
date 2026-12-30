@@ -23,15 +23,21 @@ async function memberInfo(token, items) {
   let rows;
   if (out.linked) {
     const keys = items.map(it => '"' + it.k.replace(/"/g, '') + '"').join(',');
-    rows = await get('/rest/v1/ty_prices?select=wine_key,price,list_price&wine_key=in.(' + encodeURIComponent(keys) + ')').catch(() => []);
+    rows = await get('/rest/v1/ty_prices?select=wine_key,price,list_price,bulk_qty,bulk_price,bulk_group&wine_key=in.(' + encodeURIComponent(keys) + ')').catch(() => []);
   } else {
     // 준회원(2026-12-27 도하): 회원 특가 +10%. 휴대폰 번호까지 남긴 회원만 값이 나와요(아니면 빈 목록)
     rows = await sbRpc('ty_assoc_prices', { p_keys: items.map(it => it.k) }, token).catch(() => []);
     out.assoc = Array.isArray(rows) && rows.length > 0;
     if (!out.assoc) return out;
   }
-  const m = {}, lp = {}; (rows || []).forEach(r => { m[r.wine_key] = +r.price || 0; lp[r.wine_key] = +r.list_price || 0; });
+  const m = {}, lp = {}, R = {}; (rows || []).forEach(r => { m[r.wine_key] = +r.price || 0; lp[r.wine_key] = +r.list_price || 0; R[r.wine_key] = r; });
   out.sets = [];
+  // 12병 이상 특가(2026-12-29 도하): 같은 와인(bulk_group 이 있으면 그 묶음끼리 섞어서) bulk_qty 병 이상이면 병당 bulk_price.
+  // 장바구니(assets/members.js bulkCount)와 같은 계산. 2+1 행사 와인은 세지 않아요. 쿠폰은 이 와인에 안 붙어요(out.bulk).
+  const hasBulk = (k) => { const r = R[k]; return r && +r.bulk_qty > 1 && +r.bulk_price > 0 && +r.bulk_price < m[k] && !((SETS[k] || 0) > 1); };
+  const bg = (k) => (R[k].bulk_group ? 'g:' + R[k].bulk_group : 'w:' + k);
+  const cnt = {}; items.forEach(it => { if (hasBulk(it.k)) cnt[bg(it.k)] = (cnt[bg(it.k)] || 0) + it.n; });
+  out.bulk = {}; out.bulkNotes = [];
   items.forEach(it => {
     if (!m[it.k]) { out.missing.push(it.k); return; }
     out.priced++;
@@ -41,6 +47,10 @@ async function memberInfo(token, items) {
       const inSet = Math.floor(it.n / b) * b, rest = it.n - inSet;
       out.lines[it.k] = inSet * m[it.k] + rest * (lp[it.k] || m[it.k]); out.total += out.lines[it.k];
       if (rest) out.sets.push(`${rest}병은 ${b}병 단위가 아니라 정가`);
+    } else if (hasBulk(it.k) && cnt[bg(it.k)] >= +R[it.k].bulk_qty) {
+      out.bulk[it.k] = true;
+      out.lines[it.k] = +R[it.k].bulk_price * it.n; out.total += out.lines[it.k];
+      out.bulkNotes.push(`${R[it.k].bulk_qty}병 이상 특가 병당 ${(+R[it.k].bulk_price).toLocaleString('ko-KR')}원 적용(1병 특가 ${m[it.k].toLocaleString('ko-KR')}원)`);
     } else { out.lines[it.k] = m[it.k] * it.n; out.total += out.lines[it.k]; }
   });
   return out;
@@ -70,7 +80,10 @@ async function couponFor(raw, fields, memberLines, items) {
   const exIn = items.filter(it => ex.has(it.k));
   const names = String(fields['와인'] || '').split('\n');   // 장바구니가 items 와 같은 순서로 보내요
   if (exIn.length) fields['쿠폰 제외 와인'] = exIn.map(it => (names[items.indexOf(it)] || it.k).replace(/ × \d+병$/, '')).join(', ') + ' · 이 와인은 쿠폰 할인에서 빼 주세요';
-  const memberTotal = memberLines ? items.filter(it => !ex.has(it.k)).reduce((a, it) => a + (memberLines[it.k] || 0), 0) : null;
+  const bulk = (memberLines && memberLines.__bulk) || {};   // 12병 이상 특가가 붙은 와인도 쿠폰에서 빼요(2026-12-29)
+  const bIn = items.filter(it => bulk[it.k] && !ex.has(it.k));
+  if (bIn.length) fields['쿠폰 제외(묶음 특가)'] = bIn.map(it => (names[items.indexOf(it)] || it.k).replace(/ × \d+병$/, '')).join(', ') + ' · 병 수 특가가 붙어 쿠폰 할인에서 빼요';
+  const memberTotal = memberLines ? items.filter(it => !ex.has(it.k) && !bulk[it.k]).reduce((a, it) => a + (memberLines[it.k] || 0), 0) : null;
   c.base = memberTotal;
   if (memberTotal != null) {
     if (memberTotal < c.min_total) { fields['쿠폰 할인'] = `쿠폰 적용 와인 회원 특가 합계 ${won(memberTotal)}이 ${won(c.min_total)} 미만이라 아직 적용 안 됨`; c.discount = 0; }
@@ -216,8 +229,8 @@ module.exports = async (req, res) => {
         const mi = await memberInfo(token, items);
         if (mi) {
           who = (mi.linked ? '회원' : '준회원') + (mi.email ? ' ' + mi.email : '');
-          if ((mi.linked || mi.assoc) && mi.priced && !mi.missing.length) memberLines = mi.lines;
-          if ((mi.linked || mi.assoc) && mi.priced) fields[mi.linked ? '회원 특가 합계' : '준회원가 합계(특가+10%)'] = mi.total.toLocaleString('ko-KR') + '원' + (mi.missing.length ? ` (${mi.priced}종, 가격 없는 ${mi.missing.length}종 제외)` : '') + (mi.sets && mi.sets.length ? ` · 2+1 행사: ${mi.sets.join(', ')}` : '');
+          if ((mi.linked || mi.assoc) && mi.priced && !mi.missing.length) memberLines = Object.assign({ __bulk: mi.bulk || {} }, mi.lines);
+          if ((mi.linked || mi.assoc) && mi.priced) fields[mi.linked ? '회원 특가 합계' : '준회원가 합계(특가+10%)'] = mi.total.toLocaleString('ko-KR') + '원' + (mi.missing.length ? ` (${mi.priced}종, 가격 없는 ${mi.missing.length}종 제외)` : '') + (mi.sets && mi.sets.length ? ` · 2+1 행사: ${mi.sets.join(', ')}` : '') + (mi.bulkNotes && mi.bulkNotes.length ? ` · 묶음 특가: ${mi.bulkNotes.length}종(${mi.bulkNotes[0]}${mi.bulkNotes.length > 1 ? ' 등' : ''})` : '');
         }
       } catch (e) { who = '로그인 확인 실패'; }
     }

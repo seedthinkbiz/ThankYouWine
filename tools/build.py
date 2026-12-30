@@ -92,7 +92,7 @@ PAGES={
 
 MEMBER_PAGES=('login','me','admin','cart')   # 검색에 안 나오고 사이트맵·llms.txt 에도 안 넣어요
 PAGE_OG={'yeokyung':dict(image=BASE+'/assets/yeokyung/og.jpg')}   # 페이지 전용 공유 썸네일(12/16 도하 '여경협 썸네일')
-HIDDEN_PAGES=('yeokyung',)   # 링크로만 들어오는 행사 페이지: 검색·사이트맵·llms.txt 에 안 넣어요(회원 스크립트는 안 붙임)
+HIDDEN_PAGES=('yeokyung','together')   # 링크로만 들어오는 행사 페이지: 검색·사이트맵·llms.txt 에 안 넣어요(회원 스크립트는 안 붙임)
 NOINDEX_PAGES=MEMBER_PAGES+HIDDEN_PAGES
 def rel_for(path):
     return '../'*path.count('/')
@@ -216,7 +216,6 @@ def header(rel, current):
       {a(rel+'gathering/','모임·행사 와인','gathering')}
       {a(rel+'gift/','기업·명절 선물','gift')}
       {a(rel+'wines/','와인 목록','wines')}
-      {a(rel+'together/','모이면 할인','together')}
       {a(rel+'shop/','매장 안내','shop')}
       {a(rel+'blog/','블로그','blog')}
       {a(rel+'about/','소개','about')}
@@ -245,7 +244,7 @@ def contact_dialog():
 
 # '모이면 할인'(2026-12-04 도하, 12/5 '모이면 발주'에서 이름 바꿈) 화면 스크립트: 홈·와인 목록·와인 페이지·모이면 할인 화면에서만 읽어요(build() 의 GB_PAGES)
 GB_SCRIPT='\n<script src="{rel}assets/together.js?v={v}" defer></script>'
-GB_PAGES=('index','wines','together')
+GB_PAGES=('together',)   # 2026-12-29 도하: 모이면 할인은 그만하고 '12병 이상 특가'로. 홈·와인 목록 띠는 끔(관리자·지난 예약 확인용 /together/ 만 남김)
 def footer(rel, gb=False):
     return f'''<footer>
   <div class="wrap">
@@ -253,7 +252,7 @@ def footer(rel, gb=False):
     <p class="warn">지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 임신 중 음주는 기형아 출생 위험을 높입니다.</p>
     <p>땡큐와인은 만 19세 이상만 이용할 수 있어요. 와인 가격은 와인 목록과 선물세트 예약에 적힌 것 말고는 카카오톡으로 1:1 안내해 드려요.</p>
     <p>상호 {SITE['owner']} · 대표 {SITE['ceo']} · 사업자등록번호 {SITE['regno']} · 통신판매업 신고번호 {SITE['mailorder']}<br>{SITE['address']} · {PHONE} · {SITE['email']}</p>
-    <p class="frow"><a href="{rel}gathering/">모임·행사 와인</a><a href="{rel}gift/">기업·명절 선물</a><a href="{rel}giftset/">설 선물세트 예약</a><a href="{rel}wines/">와인 목록</a><a href="{rel}together/">모이면 할인</a><a href="{rel}shop/">매장 안내</a><a href="{rel}occasions/">상황별 와인 고르기</a><a href="{rel}faq/">자주 묻는 질문</a><a href="{rel}newsletter/">뉴스레터 받기</a><a href="{rel}app/">앱 받기·알림</a><a href="{rel}privacy/">개인정보처리방침</a><a href="{SITE['blog']}" target="_blank" rel="noopener">블로그</a><a href="{SITE['insta']}" target="_blank" rel="noopener">인스타그램</a><a href="{SITE['corkmatch']}" target="_blank" rel="noopener">코르크매치</a></p>
+    <p class="frow"><a href="{rel}gathering/">모임·행사 와인</a><a href="{rel}gift/">기업·명절 선물</a><a href="{rel}giftset/">설 선물세트 예약</a><a href="{rel}wines/">와인 목록</a><a href="{rel}shop/">매장 안내</a><a href="{rel}occasions/">상황별 와인 고르기</a><a href="{rel}faq/">자주 묻는 질문</a><a href="{rel}newsletter/">뉴스레터 받기</a><a href="{rel}app/">앱 받기·알림</a><a href="{rel}privacy/">개인정보처리방침</a><a href="{SITE['blog']}" target="_blank" rel="noopener">블로그</a><a href="{SITE['insta']}" target="_blank" rel="noopener">인스타그램</a><a href="{SITE['corkmatch']}" target="_blank" rel="noopener">코르크매치</a></p>
     <p>© <span class="year">2026</span> 땡큐와인</p>
   </div>
 </footer>
@@ -276,7 +275,7 @@ FAQ_ALL=[
  ('미리 주문하고 찾아갈 수 있나요?','네. 카톡으로 미리 주문해 두면 매장에서 바로 가져가실 수 있어요. 모임·행사 와인은 행사장으로 배송하고, 잔을 빌리셨으면 수거까지 해 드려요.'),
  ('매장에 안 가고 퀵으로 받을 수 있나요?','퀵 배송은 매장에서 결제하신 뒤에 보내 드려요. 미리 결제하신 와인은 예약한 시간에 매장에 오셔서 받아 가시면 돼요.'),
  ('그냥 택배로 보내 주시면 안 되나요?','와인 같은 주류는 법(국세청 주류 통신판매 규정)으로 비대면 판매와 택배 발송이 막혀 있어요. 매장에서 결제하지 않은 와인을 택배로 그냥 보내 달라고 하시는 건 주류법 위반을 부탁하시는 것이라 받아 드릴 수 없어요. 매장에 오셔서 결제하시면 원하시는 곳으로 퀵으로 보내 드려요. 논알콜 와인(알코올 1% 미만)은 택배로 받으실 수 있어요.'),
- ('모이면 할인이 뭔가요?','좋은 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 그래서 예약을 먼저 받고, 목표 병 수가 모이면 할인가로 한 번에 발주하는 방식이에요. 모이면 할인 화면에서 와인별로 지금까지 모인 병 수를 보고 예약할 수 있고, 예약할 때는 결제하지 않아요. 목표가 모이면 확인 연락을 드려요.'),
+ ('12병 이상 특가가 뭔가요?','한 번에 여러 병을 사시면 병당 더 싸게 드리는 회원 가격이에요. 와인 페이지에 1병 특가와 12병 이상 특가(와인에 따라 6병 이상)를 따로 적어 두었어요. 같은 와인을 그 병 수만큼 담으면 장바구니에 바로 그 값으로 계산되고, 섞어서 담아도 되는 와인은 화면에 따로 알려 드려요. 이미 병 수 할인이 들어간 값이라 쿠폰은 함께 쓸 수 없어요.'),
  ('미성년자도 살 수 있나요?','아니요. 땡큐와인은 만 19세 이상만 이용할 수 있어요. 모임과 시음회 참석자도 모두 만 19세 이상이어야 해요.'),
 ]
 # '모이면 할인'(2026-12-04 도하) 화면의 질문. 결제·취소·받는 방법은 장바구니 주문 요청과 같은 원칙(확인 연락 뒤 계좌이체 또는 매장 결제, 방문 전 예약, 무료 배송 없음).
@@ -418,7 +417,6 @@ HOME_PICK_FORCE=('모엣 & 샹동 임페리얼 브뤼 3L',)
 HOME_NOW=[   # 지금 진행 중(홈 첫 화면 오른쪽). until 지나면 빌드 때 빠져요.
     dict(k='연말 특가',t='땡큐와인 연말 특가',d='12월 한 달만 특가로 드리는 와인이에요.',href='wines/?q=%EC%97%B0%EB%A7%90%20%ED%8A%B9%EA%B0%80',until='2026-12-31'),
     dict(k='설 선물',t='2027 설 선물세트 예약',d='오버추어부터 2병 세트까지 27종, 가격을 적어 두었어요.',href='giftset/',until='2027-02-10'),
-    dict(k='모이면 할인',t='함께 주문하면 할인되는 와인',d='지금 열려 있는 회차를 확인해 보세요.',href='together/',until='2099-12-31'),
 ]
 def home_now_html(rel):
     t=datetime.date.today()
@@ -2521,6 +2519,7 @@ def page_together(rel):
       <span class="kicker">모이면 할인</span>
       <h1>여럿이 예약하고,<br>모이면 할인받아요</h1>
       <p>좋은 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 한 분이 그만큼 다 사지 않아도 되게, 예약을 먼저 받고 목표 병 수가 모이면 할인가로 한 번에 발주해요. 예약할 때는 결제하지 않아요.</p>
+      <p class="gbend"><b>모이면 할인은 12월 예약분까지만 받고 끝나요.</b> 이제는 한 번에 12병(와인에 따라 6병) 이상 사시면 병당 더 싸게 드리는 <b>12병 이상 특가</b>로 바꿨어요. 와인 페이지에서 1병 특가와 12병 이상 특가를 따로 볼 수 있어요. <a class="textlink" href="{rel}wines/">와인 목록 보기</a></p>
     </div>
     <div class="gblist" data-gb-list aria-live="polite"><p class="gbload muted">지금 모으는 와인을 불러오는 중이에요…</p></div>
     <noscript><p class="muted">이 화면은 자바스크립트가 켜져 있어야 보여요. 카톡이나 문자({PHONE})로 물어봐 주셔도 돼요.</p></noscript>
@@ -2662,7 +2661,6 @@ MANIFEST={
           {"src":"/assets/app/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
           {"src":"/assets/app/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
  "shortcuts":[{"name":"와인 목록","url":"/wines/?source=app","icons":[{"src":"/assets/app/icon-192.png","sizes":"192x192"}]},
-              {"name":"모이면 할인","url":"/together/?source=app","icons":[{"src":"/assets/app/icon-192.png","sizes":"192x192"}]},
               {"name":"내 와인","url":"/me/?source=app","icons":[{"src":"/assets/app/icon-192.png","sizes":"192x192"}]}],
 }
 APP_FAQ=[('돈이 드나요?', '아니요. 설치도 알림도 무료예요. 앱스토어를 거치지 않아서 휴대폰 용량도 거의 차지하지 않아요.'),
@@ -2993,7 +2991,6 @@ def write_extras():
     for q,a in FAQ_ALL: L.append(f'- {q} {a}')
     L+=['','## 모임·행사 와인 질문','']+[f'- {q} {a}' for q,a in FAQ_GATHERING]
     L+=['','## 기업·명절 선물 와인 질문','']+[f'- {q} {a}' for q,a in FAQ_GIFT]
-    L+=['','## 모이면 할인 질문','']+[f'- {q} {a}' for q,a in FAQ_TOGETHER]
     L+=['','## Optional','',f'- [전체 본문(llms-full.txt)]({BASE}/llms-full.txt)',f'- [RSS]({BASE}/feed.xml)',f'- [사이트맵]({BASE}/sitemap.xml)','']
     write_text(os.path.join(ROOT,'llms.txt'),'\n'.join(L))
     F=['# 땡큐와인 전체 본문','',L[2],'',f"주소 {SITE['address']} · 연락 {PHONE} · {SITE['email']} · 블로그 {SITE['blog']} · 인스타그램 {SITE['insta']}",'',
@@ -3001,7 +2998,7 @@ def write_extras():
        '- 모임·행사 와인: 송년회, 동호회 정모, 회사 모임, 비즈니스 모임. 인원과 예산에 맞춰 스파클링·화이트·레드를 짜고, 와인잔 대여와 행사장 배송·수거까지 준비. 1인 1병과 2인 1병, 잔 포함과 잔 미포함으로 견적을 나란히 비교.',
        '- 기업·명절 선물: 거래처 명절 선물, 임직원 선물, 감사 인사 한 병. 보르도 5대 샤토부터 데일리 와인까지 예산에 맞춰 고르고 세금계산서 발행.',
        '- 오늘 마실 한 병: 성수동 매장에서 어떤 자리인지, 무엇과 드실지 듣고 골라 드림. 매장 픽업.',
-       '- 모이면 할인(/together/): 수입사 할인이 6병·12병 이상 같은 수량 조건일 때 예약을 먼저 받고, 목표 병 수가 모이면 할인가로 한 번에 발주. 와인별로 모인 병 수를 보여 주고, 예약할 때는 결제하지 않음.',
+       '- 12병 이상 특가: 회원 가격에 1병 특가와 12병 이상(와인에 따라 6병 이상) 특가를 따로 보여 줌. 한 번에 그 병 수 이상 사면 병당 더 낮은 값.',
        '- 멤버 시음회·모임을 매장에서 진행.',
        '- 신규 오픈 매장 와인리스트 컨설팅(유료): 와인샵·와인바·식당을 여는 사장님께 매장에 맞는 와인리스트를 구성. '+CONSULT_LINE+'. 안내: '+BASE+'/about/#consulting','',
        '## 병 수 가이드','','한 병(750ml)은 5~6잔. 식사 중심이면 2~3명에 1병, 식사와 대화가 길면 2명에 1병, 와인이 주인공인 모임이면 1명에 1병.','',
