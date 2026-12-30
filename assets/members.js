@@ -279,7 +279,7 @@
 
     /* 퀵은 매장에서 결제한 와인만(2026-11-29 도하) */
     const syncPay=()=>{
-      const quick=(($('input[name="o-get"]:checked',form)||{}).value||'')==='퀵 배송';
+      const quick=['퀵 배송','택배 배송'].includes(($('input[name="o-get"]:checked',form)||{}).value||'');
       const pre=$('input[name="o-pay"][value="미리 계좌이체"]',form), shop=$('input[name="o-pay"][value="매장에서 결제"]',form);
       if(quick){ shop.checked=true; pre.disabled=true; pre.closest('label').classList.add('off'); }
       else { pre.disabled=false; pre.closest('label').classList.remove('off'); }
