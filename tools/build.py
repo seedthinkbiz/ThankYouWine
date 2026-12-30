@@ -74,6 +74,7 @@ PAGES={
  'yeokyung':  dict(path='yeokyung/',  date='2026-12-16', title='여경협 송년회 와인 특가 · 땡큐와인', desc='12월 15일 한국여성경제인협회 서울지회 송년회에서 함께 마신 와인과 논알콜 칵테일을 모아서 주문할 수 있게 열었어요.'),
  'together':  dict(path='together/',  date='2026-12-05', title='모이면 할인 · 6병·12병이 모이면 할인받는 와인 예약 | 땡큐와인', desc='좋은 할인은 6병, 12병처럼 정해진 병 수 이상을 주문해야 받을 수 있는 경우가 많아요. 땡큐와인이 예약을 먼저 받고 목표 병 수가 모이면 할인가로 한 번에 발주해요. 와인별로 지금까지 모인 병 수를 보고 예약하세요. 예약할 때는 결제하지 않아요.'),
  'taste':     dict(path='taste/',     title='와인 심리테스트 · 나와 닮은 와인 유형 찾기 | 땡큐와인', desc='둘 중 하나만 고르는 8가지 질문으로 알아보는 나의 와인 유형. 결과에 맞춰 땡큐와인이 엄선한 추천 와인 3병을 알려 드려요.'),
+ 'delivery':  dict(path='delivery/', date='2026-12-30', title='배송 안내 · 와인은 왜 택배로 못 받나요? | 땡큐와인', desc='와인 같은 주류는 국세청 주류 통신판매 규정으로 택배·비대면 판매가 막혀 있어요. 땡큐와인에서 와인을 받는 방법(매장 픽업, 매장 결제 후 퀵)과 논알콜 와인 택배 안내.'),
  'shop':      dict(path='shop/',      title='매장 안내 · 땡큐와인', desc='서울 성동구 성덕정길 109 2층. 매장 픽업, 멤버 시음회·모임 안내.'),
  'about':     dict(path='about/',     title='소개 · 땡큐와인과 와인 컨설턴트 이도하', desc='땡큐와인은 모임·행사·기업 선물 와인부터 와인 강의·시음회까지 맡는 성수동의 와인 토탈 서비스예요. 운영하는 와인 컨설턴트 이도하 소개.'),
  'blog':      dict(path='blog/',      title='블로그 · 땡큐와인', desc='땡큐와인의 와인 소개·와인 이야기·모임·선물 글을 사이트에서 읽어요. 글마다 한 줄 요약부터.'),
@@ -137,6 +138,8 @@ def ld_page(key):
         return [ld_org(),bc]
     if key=='together':
         return [ld_faq(FAQ_TOGETHER),bc]
+    if key=='delivery':
+        return [ld_faq(FAQ_DELIVERY),bc]
     if key=='giftset':
         return [ld_giftset(),ld_faq(FAQ_GIFTSET),bc]
     if key=='ebook':
@@ -263,6 +266,13 @@ def footer(rel, gb=False):
 </html>
 '''
 
+FAQ_DELIVERY=[
+ ('와인을 택배로 받을 수 있나요?','아니요. 와인 같은 주류는 국세청 「주류의 통신판매에 관한 명령위임 고시」에 따라 전통주 등 일부를 빼고는 전화·인터넷으로 주문받아 택배로 보내는 판매가 금지돼 있어요. 땡큐와인도 와인은 택배로 보내 드릴 수 없어요.'),
+ ('그냥 택배로 보내 주시면 안 되나요?','매장에서 결제하지 않은 와인을 택배로 보내 달라고 하시는 건 법을 어겨 달라고 부탁하시는 것이라 받아 드릴 수 없어요. 판매한 매장이 처분을 받을 수 있는 일이라 단골 손님께도 똑같이 안내드리고 있어요.'),
+ ('온라인으로 결제하면 되지 않나요?','2020년부터 앱·온라인으로 미리 주문하고 결제하는 건 허용됐어요(스마트오더). 다만 와인은 매장에서 직접 받으셔야 해요. 미리 결제하시고 예약한 시간에 오셔서 받아 가시면 돼요.'),
+ ('매장에 못 가면 어떻게 하나요?','매장에서 결제하신 와인은 원하시는 곳으로 퀵으로 보내 드려요. 배송비는 거리에 따라 따로 안내드려요.'),
+ ('논알콜 와인도 택배가 안 되나요?','논알콜 와인(알코올 1% 미만)은 주류가 아니라서 매장 방문 없이 결제하고 택배나 퀵으로 받으실 수 있어요.'),
+]
 FAQ_ALL=[
  ('블로그에 소개한 와인을 사고 싶은데 어디서 살 수 있나요?','서울 성수동 땡큐와인 매장(성동구 성덕정길 109 2층)에서 살 수 있어요. 블로그에 소개한 와인은 대부분 매장에 있거나 주문할 수 있으니, 카카오톡으로 와인 이름을 보내 주시면 입고 상황과 가격을 바로 알려 드려요. 매장에서 바로 가져가시거나 미리 주문해 두실 수 있어요.'),
  ('와인 가격은 어디서 보나요?','가격이 정해진 와인은 와인 목록과 와인별 페이지에 가격을 적어 두었어요. 나머지는 입고 시기에 따라 자주 바뀌어서 카카오톡으로 1:1 안내해 드려요. 어떤 자리인지, 무엇과 드실지, 편한 가격대만 알려 주시면 맞는 와인을 골라 가격과 함께 보내 드릴게요.'),
@@ -274,7 +284,7 @@ FAQ_ALL=[
  ('매장에서 마셔 볼 수 있나요?','멤버 시음회와 모임을 매장에서 열어요. 일정은 카카오톡과 인스타그램으로 알려 드리고, 멤버에게 먼저 초대를 드려요.'),
  ('미리 주문하고 찾아갈 수 있나요?','네. 카톡으로 미리 주문해 두면 매장에서 바로 가져가실 수 있어요. 모임·행사 와인은 행사장으로 배송하고, 잔을 빌리셨으면 수거까지 해 드려요.'),
  ('매장에 안 가고 퀵으로 받을 수 있나요?','퀵 배송은 매장에서 결제하신 뒤에 보내 드려요. 미리 결제하신 와인은 예약한 시간에 매장에 오셔서 받아 가시면 돼요.'),
- ('그냥 택배로 보내 주시면 안 되나요?','와인 같은 주류는 법(국세청 주류 통신판매 규정)으로 비대면 판매와 택배 발송이 막혀 있어요. 매장에서 결제하지 않은 와인을 택배로 그냥 보내 달라고 하시는 건 주류법 위반을 부탁하시는 것이라 받아 드릴 수 없어요. 매장에 오셔서 결제하시면 원하시는 곳으로 퀵으로 보내 드려요. 논알콜 와인(알코올 1% 미만)은 택배로 받으실 수 있어요.'),
+ ('그냥 택배로 보내 주시면 안 되나요?','와인 같은 주류는 법(국세청 주류 통신판매 규정)으로 비대면 판매와 택배 발송이 막혀 있어요. 매장에서 결제하지 않은 와인을 택배로 그냥 보내 달라고 하시는 건 주류법 위반을 부탁하시는 것이라 받아 드릴 수 없어요. 매장에 오셔서 결제하시면 원하시는 곳으로 퀵으로 보내 드려요. 논알콜 와인(알코올 1% 미만)은 택배로 받으실 수 있어요. 자세한 내용은 thankyouwine.com/delivery/ 에 정리해 두었어요.'),
  ('12병 이상 특가가 뭔가요?','한 번에 여러 병을 사시면 병당 더 싸게 드리는 회원 가격이에요. 와인 페이지에 1병 특가와 12병 이상 특가(와인에 따라 6병 이상)를 따로 적어 두었어요. 같은 와인을 그 병 수만큼 담으면 장바구니에 바로 그 값으로 계산되고, 섞어서 담아도 되는 와인은 화면에 따로 알려 드려요. 이미 병 수 할인이 들어간 값이라 쿠폰은 함께 쓸 수 없어요.'),
  ('미성년자도 살 수 있나요?','아니요. 땡큐와인은 만 19세 이상만 이용할 수 있어요. 모임과 시음회 참석자도 모두 만 19세 이상이어야 해요.'),
 ]
@@ -870,6 +880,46 @@ def page_gift(rel):
 </section>'''
 
 # ---------------- 매장 안내 ----------------
+def page_delivery(rel):
+    return f'''
+<section class="sec tight" id="delivery">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">배송 안내</span>
+      <h1>와인은 택배로 보내 드릴 수 없어요</h1>
+      <p>와인 같은 주류는 법으로 택배·비대면 판매가 막혀 있어요. 땡큐와인에서는 아래 방법으로 받으실 수 있어요.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>매장 픽업</h3><p>카톡으로 주문하고 방문 시간을 예약해 주세요. 미리 결제하셔도 되고, 오셔서 결제하셔도 돼요.</p></div>
+      <div class="step"><span class="n">2</span><h3>매장 결제 후 퀵</h3><p>매장에서 결제하신 와인은 원하시는 곳으로 퀵으로 보내 드려요. 배송비는 따로 안내드려요.</p></div>
+      <div class="step"><span class="n">3</span><h3>논알콜 와인은 택배 가능</h3><p>알코올 1% 미만 논알콜 와인은 주류가 아니라서 방문 없이 결제하고 택배로 받으실 수 있어요. <a href="{rel}wines/?q=논알콜">논알콜 와인 보기 →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="law">
+  <div class="wrap doc">
+    <div class="head">
+      <span class="kicker">왜 안 되나요?</span>
+      <h2>주류 통신판매 규정</h2>
+    </div>
+    <p>국세청 「주류의 통신판매에 관한 명령위임 고시」는 전화·인터넷 등으로 주문받아 주류를 파는 통신판매를 전통주 등 일부만 허용하고 있어요. 와인, 위스키, 맥주 같은 일반 주류는 택배로 보내는 판매가 금지돼 있어요.</p>
+    <p>2020년 4월부터는 앱·온라인으로 미리 주문하고 결제하는 '스마트오더'가 허용됐어요. 하지만 이때도 주류는 손님이 매장에 와서 직접 받아야 해요. 판매자가 손님 얼굴을 보고 성인인지 확인하라는 뜻이에요.</p>
+    <p class="note" style="margin-top:18px"><b>"그냥 택배로 보내 주세요"는 받아 드릴 수 없어요.</b> 매장에서 결제하지 않은 와인을 택배로 보내 달라고 하시는 건 법을 어겨 달라고 부탁하시는 것이에요. 판매한 매장이 처분을 받을 수 있는 일이라, 오래 거래한 손님께도 똑같이 안내드리고 있어요. 양해 부탁드려요.</p>
+  </div>
+</section>
+
+<section class="sec" id="delivery-faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">자주 묻는 질문</span>
+      <h2>배송 문의</h2>
+    </div>
+    {faq_html(FAQ_DELIVERY)}
+    <div class="ctas"><a class="btn wine" href="{rel}shop/">매장 위치·영업시간 보기</a><a class="btn line" href="#contact" data-contact>카톡으로 주문하기</a></div>
+  </div>
+</section>'''
+
 def page_shop(rel):
     return f'''
 <section class="sec tight" id="shop">
@@ -904,7 +954,7 @@ def page_shop(rel):
       <div class="step"><span class="n">2</span><h3>방문 예약</h3><p>땡큐와인은 방문 전 예약이 꼭 필요해요. 오실 시간을 카톡으로 정해 주세요.</p></div>
       <div class="step"><span class="n">3</span><h3>결제하고 받기</h3><p>미리 결제하고 매장에서 받아 가셔도 되고, 오셔서 결제하셔도 돼요. 매장에서 결제하신 와인은 원하시는 곳으로 퀵으로 보내 드려요. 배송비는 따로 안내드려요.</p></div>
     </div>
-    <p class="note" style="margin-top:18px"><b>와인은 비대면 판매·택배 발송을 할 수 없어요.</b> 주류는 법(국세청 주류 통신판매 규정)으로 매장 밖 비대면 판매가 막혀 있어요. 매장에서 결제하지 않은 와인을 "그냥 택배로 보내 달라"고 하시는 건 주류법 위반을 부탁하시는 것이라 받아 드릴 수 없어요. 양해 부탁드려요.</p>
+    <p class="note" style="margin-top:18px"><b>와인은 비대면 판매·택배 발송을 할 수 없어요.</b> 주류는 법(국세청 주류 통신판매 규정)으로 매장 밖 비대면 판매가 막혀 있어요. 매장에서 결제하지 않은 와인을 "그냥 택배로 보내 달라"고 하시는 건 주류법 위반을 부탁하시는 것이라 받아 드릴 수 없어요. 양해 부탁드려요. <a href="{rel}delivery/">배송 안내 자세히 보기 →</a></p>
     <p class="note" style="margin-top:10px">논알콜 와인(알코올 1% 미만)은 매장 방문 없이 결제하고 택배나 퀵으로 받아 보실 수 있어요. 배송비는 따로 안내드려요.</p>
   </div>
 </section>
@@ -2940,7 +2990,7 @@ def page_giftset(rel):
 <div class="gsbar" data-gs-bar hidden><span data-gs-bar-t></span><a class="btn wine sm" href="#rsv">견적 받기</a></div>
 <script src="{rel}assets/giftset.js?v={ASSET_V}" defer></script>'''
 
-BUILDERS={'newsletter':page_newsletter,'yeokyung':page_yeokyung,'ebook':page_ebook,'giftset':page_giftset,'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'winemap':page_winemap,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
+BUILDERS={'newsletter':page_newsletter,'yeokyung':page_yeokyung,'ebook':page_ebook,'giftset':page_giftset,'together':page_together,'cart':page_cart,'app':page_app,'login':page_login,'me':page_me,'admin':page_admin,'index':page_index,'wines':page_wines,'winemap':page_winemap,'taste':page_taste,'gathering':page_gathering,'gift':page_gift,'shop':page_shop,'delivery':page_delivery,'about':page_about,'blog':page_blog,'faq':page_faq,'occasions':page_occasions,'privacy':page_privacy,'404':page_404}
 
 PREVIEW=False
 AI_BOTS=['GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','anthropic-ai','Google-Extended','Googlebot','Bingbot','PerplexityBot','Perplexity-User','Yeti','Applebot','Applebot-Extended','DuckAssistBot','meta-externalagent','Amazonbot','CCBot']
