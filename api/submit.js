@@ -7,7 +7,8 @@ const SB = 'https://bgkignhdshaclcgxrsbp.supabase.co';
 const SB_KEY = 'sb_publishable_Ep0Axlpg3mvLQuA1a4BFzw_orvuNKob'; // 공개돼도 되는 키
 
 // 장바구니 주문 요청(2026-11-30): 로그인한 손님이면 그 사람 토큰으로 Supabase 에 물어봐요.
-// ty_prices 는 승인(연결)된 회원만 읽을 수 있어서, 비회원·승인 대기 손님에겐 특가가 계산되지 않아요.
+// ty_prices 는 승인(연결)된 회원만 읽을 수 있어요. 준회원(가입만 하고 구매 기록 확인 전, 2026-12-27 도하)은
+// ty_assoc_prices(회원 특가 +10%, 천원 올림)로 준회원가 합계를 계산해요. 비회원은 계산하지 않아요.
 // 계산한 합계는 도하에게 가는 알림에만 넣고, 손님에게 돌려주지 않아요.
 let SETS = {}; try { SETS = require('./_sets.json'); } catch (e) { SETS = {}; }
 async function memberInfo(token, items) {
@@ -15,12 +16,20 @@ async function memberInfo(token, items) {
   const get = async (path) => { const r = await fetch(SB + path, { headers: h }); if (!r.ok) throw new Error('sb-' + r.status); return r.json(); };
   const u = await fetch(SB + '/auth/v1/user', { headers: h }).then(r => (r.ok ? r.json() : null));
   if (!u || !u.id) return null;
-  const out = { email: u.email || '', linked: false, total: 0, priced: 0, missing: [], lines: {} };
+  const out = { email: u.email || '', linked: false, assoc: false, total: 0, priced: 0, missing: [], lines: {} };
   const link = await get('/rest/v1/ty_links?select=ref&user_id=eq.' + encodeURIComponent(u.id)).catch(() => []);
   out.linked = Array.isArray(link) && link.length > 0;
-  if (!out.linked || !items.length) return out;
-  const keys = items.map(it => '"' + it.k.replace(/"/g, '') + '"').join(',');
-  const rows = await get('/rest/v1/ty_prices?select=wine_key,price,list_price&wine_key=in.(' + encodeURIComponent(keys) + ')').catch(() => []);
+  if (!items.length) return out;
+  let rows;
+  if (out.linked) {
+    const keys = items.map(it => '"' + it.k.replace(/"/g, '') + '"').join(',');
+    rows = await get('/rest/v1/ty_prices?select=wine_key,price,list_price&wine_key=in.(' + encodeURIComponent(keys) + ')').catch(() => []);
+  } else {
+    // 준회원(2026-12-27 도하): 회원 특가 +10%. 휴대폰 번호까지 남긴 회원만 값이 나와요(아니면 빈 목록)
+    rows = await sbRpc('ty_assoc_prices', { p_keys: items.map(it => it.k) }, token).catch(() => []);
+    out.assoc = Array.isArray(rows) && rows.length > 0;
+    if (!out.assoc) return out;
+  }
   const m = {}, lp = {}; (rows || []).forEach(r => { m[r.wine_key] = +r.price || 0; lp[r.wine_key] = +r.list_price || 0; });
   out.sets = [];
   items.forEach(it => {
@@ -155,8 +164,8 @@ async function handleGroupBuy(req, res, body) {
       try {
         const mi = await memberInfo(token, [{ k: String(out.wine_key || ''), n: out.qty }]);
         if (mi) {
-          who = (mi.linked ? '승인 회원' : '승인 대기 회원') + (mi.email ? ' ' + mi.email : '');
-          if (mi.linked && mi.priced) fields['회원 특가'] = `${(mi.total / out.qty).toLocaleString('ko-KR')}원 × ${out.qty}병 = ${mi.total.toLocaleString('ko-KR')}원`;
+          who = (mi.linked ? '회원' : '준회원') + (mi.email ? ' ' + mi.email : '');
+          if ((mi.linked || mi.assoc) && mi.priced) fields[mi.linked ? '회원 특가' : '준회원가(특가+10%)'] = `${(mi.total / out.qty).toLocaleString('ko-KR')}원 × ${out.qty}병 = ${mi.total.toLocaleString('ko-KR')}원`;
         }
       } catch (e) { who = '로그인 확인 실패'; }
     }
@@ -206,9 +215,9 @@ module.exports = async (req, res) => {
       try {
         const mi = await memberInfo(token, items);
         if (mi) {
-          who = (mi.linked ? '승인 회원' : '승인 대기 회원') + (mi.email ? ' ' + mi.email : '');
-          if (mi.linked && mi.priced && !mi.missing.length) memberLines = mi.lines;
-          if (mi.linked && mi.priced) fields['회원 특가 합계'] = mi.total.toLocaleString('ko-KR') + '원' + (mi.missing.length ? ` (${mi.priced}종, 가격 없는 ${mi.missing.length}종 제외)` : '') + (mi.sets && mi.sets.length ? ` · 2+1 행사: ${mi.sets.join(', ')}` : '');
+          who = (mi.linked ? '회원' : '준회원') + (mi.email ? ' ' + mi.email : '');
+          if ((mi.linked || mi.assoc) && mi.priced && !mi.missing.length) memberLines = mi.lines;
+          if ((mi.linked || mi.assoc) && mi.priced) fields[mi.linked ? '회원 특가 합계' : '준회원가 합계(특가+10%)'] = mi.total.toLocaleString('ko-KR') + '원' + (mi.missing.length ? ` (${mi.priced}종, 가격 없는 ${mi.missing.length}종 제외)` : '') + (mi.sets && mi.sets.length ? ` · 2+1 행사: ${mi.sets.join(', ')}` : '');
         }
       } catch (e) { who = '로그인 확인 실패'; }
     }

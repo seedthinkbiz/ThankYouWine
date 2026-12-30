@@ -79,7 +79,9 @@
   /* ---------- 특가: 로그인한 회원에게만 (2026-11-30 도하) ----------
      HTML 에는 정가와 '로그인하고 특가 보기'만 있어요. 로그인하면 ty_prices(로그인한 사람만 읽기)에서 받아 채워요.
      fillPrices(칸들): 나중에 그려지는 칸('모이면 할인' 카드 등)도 같은 규칙으로 채우려고 함수로 뒀어요(2026-12-04).
-     돌려주는 값: ''(로그인 안 함) | 'wait'(가입 승인 대기) | 'ok'(특가를 읽음) | 'error' */
+     돌려주는 값: ''(로그인 안 함) | 'wait'(가입 마무리 전) | 'assoc'(준회원가를 읽음) | 'ok'(특가를 읽음) | 'error'
+     2026-12-27 도하: 구매 기록이 확인되기 전(ty_links 없음)은 '준회원' → 회원 특가 +10%(천원 올림) '준회원가'.
+     준회원가는 Supabase 함수 ty_assoc_prices 가 계산해 줘요. 준회원 브라우저는 회원 특가 원본(ty_prices)을 못 읽어요. */
   /* 로그인하고 돌아올 곳: 지금 화면. 칸에 data-price-hash 가 있으면 그 자리까지('모이면 할인' 카드 #g-…) */
   const priceBack=el=>REL+'login/?next='+encodeURIComponent(location.pathname+location.search+((el&&el.dataset.priceHash)||''));
   let linkFor='', linkP=null;
@@ -89,25 +91,33 @@
         .then(({data,error})=>{ if(error&&linkP===p) linkP=null; return !!data; },()=>{ if(linkP===p) linkP=null; return false; });
       linkP=p; }
     return linkP; };
+  /* 가격 읽기: 회원 → ty_prices, 준회원 → ty_assoc_prices(+10%). 돌려주는 값 {tier, rows} (tier: 'ok'|'assoc'|'wait') */
+  async function readPrices(u,keys){
+    if(await isLinked(u)){ const {data,error}=await client.from('ty_prices').select('wine_key,price,list_price').in('wine_key',keys); if(error) throw error; return {tier:'ok',rows:data||[]}; }
+    if(!(profile&&profile.phone)) return {tier:'wait',rows:[]};   // 휴대폰 번호 남기기 전(가입 마무리 전)
+    const {data,error}=await client.rpc('ty_assoc_prices',{p_keys:keys}); if(error) throw error;
+    return {tier:'assoc',rows:data||[]};
+  }
   async function fillPrices(els){
     els=[...(els||[])].filter(el=>el&&el.dataset&&el.dataset.price&&!el.classList.contains('open'));
     if(!els.length) return '';
     els.forEach(el=>{const a=$('[data-price-login]',el); if(a&&!a.classList.contains('wait')) a.href=priceBack(el);});
     const u=user; if(!u||!client) return '';
-    /* 2026-11-30 도하: 장부 구매 기록이 확인돼 승인(연결)된 회원만 특가. 아니면 '가입 승인 대기 중' */
-    if(!await isLinked(u)){ els.forEach(el=>{const a=$('[data-price-login]',el); if(a){a.textContent='가입 승인 대기 중'; a.href=REL+'me/'; a.classList.add('wait');}}); return 'wait'; }
     const keys=[...new Set(els.map(el=>el.dataset.price))];
-    const {data,error}=await client.from('ty_prices').select('wine_key,price,list_price').in('wine_key',keys);
-    if(error||!data){console.warn('prices',error&&error.message);return 'error'}
-    const m={}; data.forEach(r=>m[r.wine_key]=r);
+    let got; try{ got=await readPrices(u,keys); }catch(e){ console.warn('prices',e&&e.message); return 'error'; }
+    if(got.tier==='wait'){ els.forEach(el=>{const a=$('[data-price-login]',el); if(a){a.textContent='가입 마무리하고 준회원가 보기'; a.href=REL+'me/'; a.classList.add('wait');}}); return 'wait'; }
+    const m={}; got.rows.forEach(r=>m[r.wine_key]=r);
     const won=n=>n.toLocaleString('ko-KR')+'원';
+    const tag=got.tier==='ok'?'특가':'준회원가';
     els.forEach(el=>{const r=m[el.dataset.price]; if(!r) return;
       const p=+r.price, lp=+r.list_price||0;
-      let h=lp>p?`<s class="wlist">정가 ${won(lp)}</s> <b class="woff">${Math.floor((lp-p)*100/lp)}%</b> <span class="wsale">특가</span> ${won(p)}`:`<span class="wsale">특가</span> ${won(p)}`;
+      let h=lp>p?`<s class="wlist">정가 ${won(lp)}</s> <b class="woff">${Math.floor((lp-p)*100/lp)}%</b> <span class="wsale">${tag}</span> ${won(p)}`
+        :(got.tier==='ok'?`<span class="wsale">특가</span> ${won(p)}`:`정가 ${won(p)}`);
+      if(got.tier==='assoc'&&el.classList.contains('big')) h+=`<small class="wassoc">구매 기록이 확인되면 회원 특가로 보여요</small>`;
       const card=el.closest('.wine[data-page]');
       if(card&&!el.classList.contains('big')) h=`<a href="${esc(card.dataset.page)}">${h}</a>`;
       el.innerHTML=h; el.classList.add('open'); el.classList.toggle('locked',false);});
-    return 'ok';
+    return got.tier;
   }
   const PR=$$('[data-price]');
   if(PR.length){
@@ -115,7 +125,7 @@
     let done='';
     onAuth(async u=>{
       if(!u||!client||done===u.id) return; done=u.id;
-      if(await fillPrices(PR)==='ok') $$('[data-price-note]').forEach(n=>n.hidden=false);
+      if(['ok','assoc'].includes(await fillPrices(PR))) $$('[data-price-note]').forEach(n=>n.hidden=false);
     });
   }
 
@@ -132,7 +142,9 @@
     const listEl=$('[data-cart-list]',cp), sumEl=$('[data-cart-sum]',cp), emptyEl=$('[data-cart-empty]',cp), fullEl=$('[data-cart-full]',cp);
     const loginEl=$('[data-cart-login]',cp), form=$('[data-cart-form]',cp), doneEl=$('[data-cart-done]',cp);
     const won=n=>Number(n).toLocaleString('ko-KR')+'원';
-    let PRICES=null, MEMBER='';   // MEMBER: ''(로그인 안 함) | 'wait'(승인 대기) | 'ok'
+    let PRICES=null, MEMBER='';   // MEMBER: ''(로그인 안 함) | 'wait'(가입 마무리 전) | 'assoc'(준회원, 2026-12-27) | 'ok'(회원)
+    const PRICED=()=>(MEMBER==='ok'||MEMBER==='assoc')&&PRICES;
+    const SL=()=>MEMBER==='assoc'?'준회원가':'특가', SUM=()=>MEMBER==='assoc'?'준회원가 합계':'회원 특가 합계';
     /* 쿠폰(2026-12-23 도하, docs/supabase-coupons.sql): 결제는 여기서 안 하니까 할인은 확인 연락 때 최종 금액에서 빼요.
        승인 회원이라 모든 와인 특가가 보이면 할인 금액을 미리 보여 줘요. 번호 하나당 한 번(서버가 다시 확인해요). */
     let COUPON=null;
@@ -175,10 +187,10 @@
       if(r){ const p=+r.price, lp=+r.list_price||+w.l||0, b=+w.b||0;
         if(b>1){   // 2+1·1+1 행사(12/17 도하): b병 단위로 담을 때만 특가, 남는 병은 정가
           const inSet=Math.floor(it.n/b)*b, rest=it.n-inSet, tag=`${b-1}+1`;
-          price=(lp>p?`<s class="wlist">${won(lp)}</s> `:'')+`<span class="wsale">${tag} 특가</span> <b>${won(p)}</b> <span class="muted small">(${b}병 단위로 담으면)</span>`+
+          price=(lp>p?`<s class="wlist">${won(lp)}</s> `:'')+`<span class="wsale">${tag} ${SL()}</span> <b>${won(p)}</b> <span class="muted small">(${b}병 단위로 담으면)</span>`+
             `<br><span class="muted small">${inSet?`${inSet}병 특가 ${won(p*inSet)}`:''}${inSet&&rest?' + ':''}${rest?`${rest}병 정가 ${won((lp||p)*rest)}`:''} = ${won(lineTotal(it,r,w))}${rest?` · ${b-rest}병 더 담으면 모두 특가`:''}</span>`;
         } else
-        price=(lp>p?`<s class="wlist">${won(lp)}</s> `:'')+`<span class="wsale">특가</span> <b>${won(p)}</b>`+(it.n>1?` <span class="muted small">× ${it.n} = ${won(p*it.n)}</span>`:''); }
+        price=(lp>p?`<s class="wlist">${won(lp)}</s> <span class="wsale">${SL()}</span> `:(MEMBER==='assoc'?'정가 ':'<span class="wsale">특가</span> '))+`<b>${won(p)}</b>`+(it.n>1?` <span class="muted small">× ${it.n} = ${won(p*it.n)}</span>`:''); }
       else if(w.l) price=`<span class="muted">정가 ${won(w.l)}</span>`;
       else price=`<span class="muted">가격은 확인 후 안내</span>`;
       const st=w.n?'<span class="wbadge now">지금 매장에</span>':'<span class="wbadge order">입고 확인 필요</span>';
@@ -196,27 +208,28 @@
       if(!v.length){ return; }
       listEl.innerHTML=v.map(line).join('');
       let h=`<div><span>모두</span><b>${v.length}종 · ${n}병</b></div>`;
-      if(MEMBER==='ok'&&PRICES){
+      if(PRICED()){
         const priced=v.filter(it=>PRICES[it.k]), rest=v.length-priced.length;
         const tot=priced.reduce((a,it)=>a+lineTotal(it,PRICES[it.k],WI[it.k]||{}),0);
         if(priced.length&&COUPON&&!rest){
           const ex=new Set(COUPON.exclude||[]), base=priced.filter(it=>!ex.has(it.k)).reduce((a,it)=>a+lineTotal(it,PRICES[it.k],WI[it.k]||{}),0);
           if(base>=COUPON.min_total){ const off=cpnOff(COUPON,base);
-            h+=`<div><span>회원 특가 합계</span><b>${won(tot)}</b></div><div class="cpnline"><span>쿠폰 ${esc(COUPON.code)} (${COUPON.pct}%)</span><b>−${won(off)}</b></div><div class="big"><span>쿠폰 적용 예상 금액</span><b>${won(tot-off)}</b></div>`;
+            h+=`<div><span>${SUM()}</span><b>${won(tot)}</b></div><div class="cpnline"><span>쿠폰 ${esc(COUPON.code)} (${COUPON.pct}%)</span><b>−${won(off)}</b></div><div class="big"><span>쿠폰 적용 예상 금액</span><b>${won(tot-off)}</b></div>`;
           } else {
-            h+=`<div class="big"><span>회원 특가 합계</span><b>${won(tot)}</b></div><p class="small cpnwarn">쿠폰은 ${won(COUPON.min_total)} 이상부터 써요${base<tot?'(쿠폰 제외 와인 빼고)':''}. ${won(COUPON.min_total-base)} 더 담으면 ${COUPON.pct}% 할인돼요.</p>`;
+            h+=`<div class="big"><span>${SUM()}</span><b>${won(tot)}</b></div><p class="small cpnwarn">쿠폰은 ${won(COUPON.min_total)} 이상부터 써요${base<tot?'(쿠폰 제외 와인 빼고)':''}. ${won(COUPON.min_total-base)} 더 담으면 ${COUPON.pct}% 할인돼요.</p>`;
           }
-        } else if(priced.length) h+=`<div class="big"><span>회원 특가 합계${rest?` (${priced.length}종)`:''}</span><b>${won(tot)}</b></div>`;
+        } else if(priced.length) h+=`<div class="big"><span>${SUM()}${rest?` (${priced.length}종)`:''}</span><b>${won(tot)}</b></div>`;
         if(rest) h+=`<p class="muted small">${rest}종은 가격을 확인해서 연락드릴 때 알려 드려요.${COUPON?` 쿠폰은 최종 금액이 정해지면 그때 빼 드려요.`:''}</p>`;
-        h+=`<p class="muted small">특가는 수입사 가격에 따라 달라질 수 있어요. 확인 연락 때 최종 금액을 알려 드려요.</p>`;
+        if(MEMBER==='assoc') h+=`<p class="muted small">지금은 준회원이라 회원 특가보다 10% 높은 준회원가로 보여요. 매장 구매 기록이 확인되면 회원 특가로 바뀌어요.</p>`;
+        h+=`<p class="muted small">${SL()}는 수입사 가격에 따라 달라질 수 있어요. 확인 연락 때 최종 금액을 알려 드려요.</p>`;
       } else if(MEMBER==='wait'){
-        h+=`<p class="muted small">가입 승인 대기 중이라 지금은 특가가 안 보여요. 가격은 확인 연락 때 알려 드려요.</p>`;
+        h+=`<p class="muted small">휴대폰 번호를 남겨 가입을 마치면 준회원가가 보여요. <a class="textlink" href="${REL}me/">가입 마무리하기</a></p>`;
       } else {
         h+=`<p class="muted small">가격은 재고를 확인하고 연락드릴 때 알려 드려요.</p>`;
       }
       if(COUPON){ const ex=new Set(COUPON.exclude||[]), exIn=v.filter(it=>ex.has(it.k));
         if(exIn.length) h+=`<p class="small cpnwarn">쿠폰 할인에서 빠지는 와인: ${exIn.map(it=>esc((WI[it.k]&&WI[it.k].k)||it.name)).join(', ')} (이미 크게 할인된 특가예요)</p>`; }
-      if(COUPON&&!(MEMBER==='ok'&&PRICES)) h+=`<div class="cpnline"><span>쿠폰 ${esc(COUPON.code)}</span><b>${COUPON.pct}% 할인</b></div><p class="muted small">확인 연락 때 최종 금액에서 빼 드려요(${won(COUPON.min_total)} 이상 주문, 최대 ${won(COUPON.max_off)}${(COUPON.exclude||[]).length?', 일부 품목 제외':''}).</p>`;
+      if(COUPON&&!PRICED()) h+=`<div class="cpnline"><span>쿠폰 ${esc(COUPON.code)}</span><b>${COUPON.pct}% 할인</b></div><p class="muted small">확인 연락 때 최종 금액에서 빼 드려요(${won(COUPON.min_total)} 이상 주문, 최대 ${won(COUPON.max_off)}${(COUPON.exclude||[]).length?', 일부 품목 제외':''}).</p>`;
       sumEl.innerHTML=h;
       if(loginEl) loginEl.hidden=!!MEMBER;
     }
@@ -233,14 +246,11 @@
 
     onAuth(async u=>{
       if(!u||!client){ MEMBER=''; PRICES=null; paint(); return; }
-      const {data:link}=await client.from('ty_links').select('ref').eq('user_id',u.id).maybeSingle();
-      if(!link){ MEMBER='wait'; paint(); return; }
-      MEMBER='ok';
+      /* 2026-12-27 도하: 회원 → 회원 특가, 준회원(구매 기록 확인 전) → 준회원가(+10%), 가입 마무리 전 → 가격 없음 */
       const keys=[...new Set(items().map(x=>x.k))];
-      if(keys.length){
-        const {data}=await client.from('ty_prices').select('wine_key,price,list_price').in('wine_key',keys);
-        PRICES={}; (data||[]).forEach(r=>PRICES[r.wine_key]=r);
-      } else PRICES={};
+      let got; try{ got=await readPrices(u,keys.length?keys:['-']); }catch(e){ got={tier:'',rows:[]}; }
+      MEMBER=got.tier||'err';   // 잠깐 못 읽으면 가격 없이(확인 연락 때 안내)
+      PRICES={}; got.rows.forEach(r=>PRICES[r.wine_key]=r);
       const nm=$('#o-name',form); if(nm&&!nm.value) nm.value=(profile&&profile.name)||'';
       const ph=$('#o-phone',form); if(ph&&!ph.value&&profile&&profile.phone) ph.value=fmtPhone(profile.phone);
       paint();
@@ -413,8 +423,8 @@
         ORDERS=[...O.values()].sort((a,b)=>b.date.localeCompare(a.date)); }
       wait.hidden=!!link; box.hidden=!link;
       $('[data-me-wait-msg]',mp).textContent=profile&&profile.phone
-        ?`${fmtPhone(profile.phone)} 번호로 매장 구매 기록을 확인하고 있어요. 구매 기록이 확인되면 가입이 승인되고, 그때부터 땡큐와인 특가와 산 와인을 볼 수 있어요.`
-        :'휴대폰 번호를 남겨 주시면 매장 구매 기록을 확인한 뒤 가입을 승인해 드려요. 승인되면 땡큐와인 특가를 볼 수 있어요.';
+        ?`지금은 준회원이라 회원 특가보다 10% 높은 준회원가로 와인 가격을 볼 수 있어요. ${fmtPhone(profile.phone)} 번호로 매장 구매 기록이 확인되면 회원으로 바뀌고, 그때부터 회원 특가와 산 와인을 볼 수 있어요.`
+        :'휴대폰 번호를 남겨 가입을 마치면 준회원이 되어 준회원가(회원 특가 +10%)를 볼 수 있어요. 매장 구매 기록이 확인되면 회원 특가가 열려요.';
       if(link){ if(!WINES.length) list.innerHTML=link.since
           ?`<p class="muted">${fmtD(link.since)} 가입하셨어요. 이제부터 매장에서 사시는 와인이 여기에 차곡차곡 쌓여요.</p>`
           :'<p class="muted">연결됐어요. 아직 기록된 구매가 없어요.</p>'; else paint(); }

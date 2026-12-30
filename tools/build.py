@@ -103,7 +103,7 @@ KNOWS=["와인","와인 추천","모임 와인","송년회 와인","기업 선�
 def ld_org():
     same=[SITE['blog'],SITE['insta']]+([SITE['naver_place']] if SITE['naver_place'] else [])
     return {"@context":"https://schema.org","@type":["LiquorStore","LocalBusiness"],"@id":ORG_ID,"name":"땡큐와인","alternateName":["Thank You Wine"],
-      "url":BASE+'/',"logo":BASE+'/assets/logo.png',"image":[BASE+'/assets/og.png',BASE+'/assets/logo.png'],
+      "url":BASE+'/',"logo":BASE+'/assets/logo.png',"image":[BASE+'/assets/og.png?v=20261225',BASE+'/assets/logo.png'],
       "description":"서울 성수동의 와인 토탈 서비스. 모임·행사 와인과 기업·명절 선물 와인을 인원과 예산에 맞춰 구성하고, 와인잔 대여와 와인 강의·시음회까지 해 드려요. 와인 컨설턴트 이도하가 운영해요.",
       "telephone":"+82-"+PHONE[1:],"email":SITE['email'],"priceRange":"₩₩",
       "address":{"@type":"PostalAddress","streetAddress":"성덕정길 109 2층","addressLocality":"성동구","addressRegion":"서울","addressCountry":"KR"},
@@ -153,7 +153,7 @@ def head(key, rel, page=None, ld=None, og=None):
     elif key=='about': lds=[ld_org(),ld_person()]+lds
     elif key=='faq': lds=[ld_faq(FAQ_ALL)]+lds
     og=og or {}
-    img=og.get('image') or BASE+'/assets/og.png'
+    img=og.get('image') or BASE+'/assets/og.png?v=20261225'
     extra=''
     if og.get('type')=='article':
         extra=''.join(f'<meta property="article:{k}" content="{v}">\n' for k,v in (('published_time',og.get('published')),('modified_time',og.get('modified')),('author',BASE+'/about/'),('section',og.get('section'))) if v)
@@ -180,7 +180,9 @@ def head(key, rel, page=None, ld=None, og=None):
 {extra}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 {"".join(VERIFY_META)}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="{rel}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/app/icon-192.png" sizes="192x192" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -282,7 +284,7 @@ FAQ_TOGETHER=[
  ('예약하면 바로 결제되나요?','아니요. 예약은 사겠다는 뜻만 남기는 거예요. 목표 병 수가 모이면 카톡이나 문자로 확인 연락을 드리고, 결제는 그때 계좌이체나 매장 결제로 안내해 드려요.'),
  ('목표 병 수가 안 모이면 어떻게 되나요?','마감일까지 모이지 않으면 할인 조건이 되지 않아 발주하지 않을 수 있어요. 그때는 예약하신 분들께 따로 알려 드려요. 미리 결제한 것이 없으니 따로 하실 일은 없어요.'),
  ('예약을 바꾸거나 취소할 수 있나요?','주문 확정 전까지는 예약한 휴대폰이나 컴퓨터에서 병 수를 바꾸거나 취소할 수 있어요. 다른 기기에서는 카톡이나 문자로 알려 주시면 바꿔 드려요. 주문을 확정한 뒤에는 취소가 어려워요.'),
- ('가격은 어떻게 되나요?','와인마다 정가가 적혀 있고, 모였을 때 드리는 할인가(회원 특가)는 로그인한 승인 회원에게 함께 보여요. 로그인하지 않으셨거나 가격이 적혀 있지 않은 와인은 확인 연락 때 가격을 알려 드려요.'),
+ ('가격은 어떻게 되나요?','와인마다 정가가 적혀 있고, 모였을 때 드리는 할인가는 로그인한 회원에게 함께 보여요(구매 기록이 확인된 회원은 회원 특가, 가입만 한 준회원은 준회원가). 로그인하지 않으셨거나 가격이 적혀 있지 않은 와인은 확인 연락 때 가격을 알려 드려요.'),
  ('와인은 어떻게 받나요?','와인이 들어오면 연락드려요. 방문 시간을 예약하고 성수동 매장에서 받아 가시면 돼요. 매장에서 결제하신 와인은 원하시는 곳으로 퀵으로 보내 드리고, 배송비는 따로 안내드려요. 무료 배송은 없어요.'),
 ]
 FAQ_GATHERING=[
@@ -1376,12 +1378,12 @@ def ld_post(p,faq):
          "datePublished":p['date'],"dateModified":p['date'],"inLanguage":"ko-KR","isAccessibleForFree":True,
          "author":{"@type":"Person","@id":PERSON_ID,"name":"이도하","jobTitle":"와인 컨설턴트","url":BASE+'/about/'},
          "publisher":{"@type":"Organization","@id":ORG_ID,"name":"땡큐와인","logo":{"@type":"ImageObject","url":BASE+'/assets/logo.png',"width":800,"height":800}},
-         "image":imgs or [BASE+'/assets/og.png'],"keywords":", ".join(p['tags']),"articleSection":p['category'],
+         "image":imgs or [BASE+'/assets/og.png?v=20261225'],"keywords":", ".join(p['tags']),"articleSection":p['category'],
          "isPartOf":{"@type":"Blog","@id":BASE+'/blog/#blog',"name":"땡큐와인 블로그"},"wordCount":p['words']}
     out=[art,ld_breadcrumb([('홈',BASE+'/'),('블로그',BASE+'/blog/'),(p['main'],url)])]
     if buyable(p):
         prod={"@context":"https://schema.org","@type":"Product","@id":url+'#product',"name":wine_name(p),"description":p['summary'],"url":url,"category":"와인",
-              "image":imgs or [BASE+'/assets/og.png'],
+              "image":imgs or [BASE+'/assets/og.png?v=20261225'],
               "offers":{"@type":"Offer","url":url+'#buy',"availability":"https://schema.org/InStoreOnly","itemCondition":"https://schema.org/NewCondition","priceCurrency":"KRW",
                         "seller":{"@id":ORG_ID},"availableAtOrFrom":{"@id":ORG_ID},"areaServed":{"@type":"City","name":"서울"},"description":"가격은 카카오톡으로 1:1 안내. 매장 픽업 또는 미리 주문."}}
         art["about"]={"@id":url+'#product'}
@@ -1842,7 +1844,9 @@ def viv_html(w):
     return f'<p class="wviv">{inner}</p>'
 def wine_slug(w):
     import unicodedata
-    en=unicodedata.normalize('NFKD',w.get('en') or '').encode('ascii','ignore').decode()
+    # 2026-12-25 도하: 영문명을 공식 표기로 고쳐도 페이지 주소는 그대로(slug_en=고치기 전 영문명)
+    if w.get('slug'): return w['slug']   # 영문명이 없던 와인에 영문명을 새로 채운 경우: 원래 주소(w+해시) 유지
+    en=unicodedata.normalize('NFKD',w.get('slug_en') or w.get('en') or '').encode('ascii','ignore').decode()
     base=_re.sub(r'[^a-z0-9]+','-',en.lower().replace("'",'')).strip('-')
     if not base: return 'w'+_hl.md5(w['ko'].encode()).hexdigest()[:8]   # 영문 이름 없는 와인
     if w.get('vintage') and w['vintage'] not in base: base=(base+'-'+_re.sub(r'[^0-9a-z]+','-',w['vintage'].lower())).strip('-')
@@ -1869,13 +1873,20 @@ def price_date():
     return datetime.date.fromisoformat(d) if d else datetime.date.today()
 def ld_wine(w):
     url=BASE+'/'+wine_path(w)
-    img=BASE+'/'+w['img'] if w.get('img') else BASE+'/assets/og.png'
+    img=BASE+'/'+w['img'] if w.get('img') else BASE+'/assets/og.png?v=20261225'
     valid=(price_date()+datetime.timedelta(days=30)).isoformat()
     prod={"@context":"https://schema.org","@type":"Product","@id":url+'#product',"name":w['ko'],"alternateName":w.get('en') or None,"url":url,"image":[img],"category":"와인",
           "description":wine_desc(w),"brand":None,
           "offers":{"@type":"Offer","url":url,"availability":"https://schema.org/InStock" if w['now'] else "https://schema.org/BackOrder","itemCondition":"https://schema.org/NewCondition",
                     "seller":{"@id":ORG_ID},"availableAtOrFrom":{"@id":ORG_ID},"areaServed":{"@type":"City","name":"서울"}}}
-    prod.pop('offers')   # 2026-11-30 도하: 특가는 로그인 회원만 → 구조화 데이터에 가격(Offer) 넣지 않음
+    # 2026-11-30 도하: 특가는 로그인 회원만 → 구조화 데이터에 특가 숫자는 절대 넣지 않음.
+    # 2026-12-27 도하 '구글 검색 최적화': 화면에 누구나 보이는 정가만 Offer 가격으로 넣어 구글 제품 결과(가격·재고 표시) 자격을 얻음.
+    lp=w.get('list_price') or 0
+    if lp and (not w.get('price') or lp>=w['price'] or w.get('list_only')):
+        o=prod['offers']; o['price']=lp; o['priceCurrency']='KRW'; o['priceValidUntil']=(datetime.date.today()+datetime.timedelta(days=90)).isoformat()   # 빌드할 때마다 90일 뒤로(가격 유효기간 지나 경고 뜨지 않게)
+        if not w['now']: o['availability']='https://schema.org/'+('SoldOut' if w.get('soldout') else 'Discontinued' if w.get('disc') else 'BackOrder' if (w.get('order') or w.get('eta')) else 'OutOfStock')
+    else:
+        prod.pop('offers')
     prod={k:v for k,v in prod.items() if v is not None}
     return [prod,ld_breadcrumb([('홈',BASE+'/'),('와인 목록',BASE+'/wines/'),(w['ko'],url)])]
 def wine_desc(w):
@@ -2263,7 +2274,8 @@ def page_login(rel):
       <li>찜한 와인을 휴대폰·컴퓨터 어디서든 모아 볼 수 있어요</li>
       <li>선불권이 있으면 남은 금액과 사용 내역도 볼 수 있어요</li>
       <li>별점·메모는 직접 산 와인에만 남길 수 있고, 나만 봐요</li>
-      <li>회원 특가는 매장 구매 기록이 확인된 회원에게 열려요 (가입 후 번호로 확인해 승인해 드려요)</li>
+      <li>가입하면 바로 준회원이 되어 준회원가(회원 특가 +10%)를 볼 수 있어요</li>
+      <li>매장 구매 기록이 확인되면 회원이 되어 회원 특가가 열려요 (가입 때 남긴 번호로 확인해 드려요)</li>
       <li>가입비 없고, 언제든 탈퇴할 수 있어요</li>
       <li>구매 내역이 있는 회원이 지인을 소개하면, 그분이 첫 구매를 할 때 5,000원을 선불권으로 드려요</li>
     </ul>
@@ -2296,7 +2308,7 @@ def page_me(rel):
       <h1 data-me-hello>내 와인</h1>
       <p class="muted small" data-me-sub></p>
       <div class="mewait" data-me-wait hidden>
-        <b>가입 승인 대기 중이에요</b>
+        <b>지금은 준회원이에요</b>
         <p data-me-wait-msg></p>
       </div>
       <div class="prepaid" data-me-prepaid hidden>
@@ -2358,7 +2370,7 @@ def page_cart(rel):
       <div>
         <ul class="cartlist" data-cart-list></ul>
         <div class="cartsum" data-cart-sum></div>
-        <div class="cartjoin" data-cart-login hidden><b>회원으로 주문하면 회원 특가로 살 수 있어요</b><p>회원가입하고 승인되면 와인마다 회원 특가가 보이고, 그 가격으로 주문할 수 있어요. 이미 회원이면 로그인만 하세요.</p><div class="ctas"><a class="btn wine sm" href="{rel}login/?next=/cart/">회원가입·로그인하고 특가로 주문</a><a class="btn line sm" href="#f-order">비회원으로 주문하기</a></div></div>
+        <div class="cartjoin" data-cart-login hidden><b>회원으로 주문하면 회원 특가로 살 수 있어요</b><p>가입하면 바로 준회원가(회원 특가 +10%)가 보이고, 매장 구매 기록이 확인되면 회원 특가로 주문할 수 있어요. 이미 회원이면 로그인만 하세요.</p><div class="ctas"><a class="btn wine sm" href="{rel}login/?next=/cart/">회원가입·로그인하고 특가로 주문</a><a class="btn line sm" href="#f-order">비회원으로 주문하기</a></div></div>
       </div>
       <div class="formbox">
         <form id="f-order" data-cart-form novalidate="">
@@ -2950,7 +2962,13 @@ def write_extras():
     pages=[(BASE+'/'+p['path'],p.get('date') or TODAY.isoformat()) for k,p in PAGES.items() if p['path']!='404.html' and k not in NOINDEX_PAGES]   # date: 나중에 생긴 화면은 만든 날
     posts=[(BASE+'/'+p['path'],p['date']) for p in POSTS]
     posts+=[(BASE+'/'+wine_path(w),price_date().isoformat()) for w in WINES]
-    sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u,d in pages+posts)+'</urlset>\n'
+    # 2026-12-27: 와인 병 사진을 이미지 사이트맵으로 알려 구글 이미지 검색에도 걸리게
+    wimg={BASE+'/'+wine_path(w):(BASE+'/'+w['img'],w['ko']) for w in WINES if w.get('img')}
+    def _u(u,d):
+        im=wimg.get(u)
+        x=f'<image:image><image:loc>{esc(im[0])}</image:loc></image:image>' if im else ''
+        return f'  <url><loc>{u}</loc><lastmod>{d}</lastmod>{x}</url>\n'
+    sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+''.join(_u(u,d) for u,d in pages+posts)+'</urlset>\n'
     write_text(os.path.join(ROOT,'sitemap.xml'),sm)
     NO='Disallow: /api/\nDisallow: /tools/\nDisallow: /docs/\nDisallow: /login/\nDisallow: /me/\nDisallow: /admin/\n'
     rb='# 땡큐와인 — 검색엔진과 AI 어시스턴트 크롤러 모두 환영해요. 가격이 확실한 와인은 와인 페이지에 적고, 나머지는 카카오톡으로 1:1 안내해요.\n\nUser-agent: *\nAllow: /\n'+NO+'\n'
