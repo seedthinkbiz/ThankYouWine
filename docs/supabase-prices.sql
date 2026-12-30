@@ -40,3 +40,38 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.ty_assoc_prices(text[]) from public, anon;
 grant execute on function public.ty_assoc_prices(text[]) to authenticated;
+
+-- 12병 이상 특가 (2026-12-29 도하: '모이면 할인'(여러 손님 예약 모으기) 대신 한 번에 N병 이상 사면 할인, 1병 특가와 12병 특가를 따로 보여 주기)
+-- price = 1병 특가(한 병만 사도 받는 값). 수입사 단가가 6병·12병 이상 조건이면 그 값은 bulk_price 에 넣어요.
+-- bulk_qty: 몇 병부터인지(보통 12, 수입사 조건이 6병이면 6). bulk_price: 그 병 수 이상일 때 병당 특가.
+-- bulk_group: 비어 있으면 같은 와인만 세요. 수입사가 섞어도 된다고 한 와인은 같은 이름을 넣으면 그 묶음끼리 섞어서 세요(예: 칠락와인 'chillak').
+-- 장바구니·주문 알림(api/submit.js)이 같은 규칙으로 계산해요. 쿠폰은 12병 특가가 붙은 와인에는 안 붙어요(이미 수량 할인).
+alter table public.ty_prices add column if not exists bulk_qty int check (bulk_qty between 2 and 120);
+alter table public.ty_prices add column if not exists bulk_price int check (bulk_price between 0 and 100000000);
+alter table public.ty_prices add column if not exists bulk_group text check (char_length(bulk_group) <= 40);
+
+-- 준회원에게도 N병 이상 준회원가를 보여 줘요: bulk_price ×1.1 천원 올림(1병 준회원가보다 높으면 안 보여요).
+-- 돌려주는 칸이 늘어서 함수를 지우고 다시 만들어요(위 '준회원가' 블록 다음에 실행).
+drop function if exists public.ty_assoc_prices(text[]);
+create function public.ty_assoc_prices(p_keys text[])
+returns table (wine_key text, price int, list_price int, bulk_qty int, bulk_price int, bulk_group text)
+language sql stable security definer set search_path = public as $$
+  with b as (
+    select p.*,
+           case when p.assoc_price is not null then p.assoc_price
+                when coalesce(p.list_price, 0) > 0
+                then least(p.list_price, (ceil(p.price * 1.1 / 1000.0) * 1000)::int)
+                else (ceil(p.price * 1.1 / 1000.0) * 1000)::int end as ap
+    from public.ty_prices p
+    where auth.uid() is not null
+      and p.wine_key = any (p_keys[1:200])
+      and exists (select 1 from public.ty_profiles f where f.id = auth.uid() and f.phone <> '')
+  )
+  select b.wine_key, b.ap, b.list_price,
+         case when b.bulk_price > 0 and (ceil(b.bulk_price * 1.1 / 1000.0) * 1000)::int < b.ap then b.bulk_qty end,
+         case when b.bulk_price > 0 and (ceil(b.bulk_price * 1.1 / 1000.0) * 1000)::int < b.ap then (ceil(b.bulk_price * 1.1 / 1000.0) * 1000)::int end,
+         case when b.bulk_price > 0 and (ceil(b.bulk_price * 1.1 / 1000.0) * 1000)::int < b.ap then b.bulk_group end
+  from b;
+$$;
+revoke all on function public.ty_assoc_prices(text[]) from public, anon;
+grant execute on function public.ty_assoc_prices(text[]) to authenticated;
