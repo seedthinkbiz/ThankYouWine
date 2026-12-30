@@ -2008,7 +2008,7 @@ def page_wine(rel,w):
         {f'<div class="wsocial big" data-stats="{wine_key(w["ko"])}" hidden></div>' if MEMBERS_OPEN else ''}
         {price_html(w,cls='wprice big') if w.get('price') else ''}
         <table class="wfacts">{rows}</table>
-        <p>{esc(wine_desc(w))} <a class="textlink" href="{rel}shop/#order">픽업·배송 안내 →</a><a class="textlink" style="margin-left:18px" href="{rel}shop/#members">멤버 혜택 →</a></p>
+        <p>{esc(wine_desc(w))} <a class="textlink" href="{rel}delivery/">픽업·배송 안내(택배 불가) →</a><a class="textlink" style="margin-left:18px" href="{rel}shop/#members">멤버 혜택 →</a></p>
         {'<p class="note">논알콜 와인이라 매장 방문 없이 결제하고 택배나 퀵으로 받아 보실 수 있어요. 배송비는 따로 안내드려요.</p>' if w.get('style')=='논알콜' else ''}
         <div class="wacts">{cart_btn(w)}<a class="btn {'line ' if not w.get('disc') else ''}sm" href="#contact" data-contact data-wine="{esc(w['ko'])}" data-ask="{wine_key(w['ko'])}">{ask}</a><button class="btn line sm wshare" type="button" data-share="{BASE}/{wine_path(w)}" data-title="{esc(w['ko'])}">링크 보내기</button>{(f'<button class="wsave" type="button" data-save="{wine_key(w["ko"])}" aria-pressed="false" aria-label="찜하기">{SAVE_HEART}<span data-save-label>찜하기</span></button>' if MEMBERS_OPEN else '')}{post}</div>
         <p class="savenote" data-save-note hidden></p>
@@ -2430,6 +2430,7 @@ def page_cart(rel):
           <fieldset class="opts"><legend>받는 방법</legend>
             <label class="check"><input type="radio" name="o-get" value="매장 픽업" checked><span><b>매장에서 받기</b> 성수동 매장으로 오셔서 가져가요.</span></label>
             <label class="check"><input type="radio" name="o-get" value="퀵 배송"><span><b>퀵으로 받기</b> 매장에서 결제하신 뒤 원하시는 곳으로 보내 드려요. 배송비는 따로 안내드려요.</span></label>
+            <p class="muted small">와인은 법으로 택배 발송이 안 돼요. <a href="{rel}delivery/">왜 안 되나요? →</a></p>
           </fieldset>
           <fieldset class="opts"><legend>결제 방법</legend>
             <label class="check"><input type="radio" name="o-pay" value="미리 계좌이체" checked><span><b>미리 계좌이체</b> 확인 연락 때 계좌를 알려 드려요.</span></label>
