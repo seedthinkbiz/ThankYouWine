@@ -3,6 +3,17 @@
  "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 네이버 새 글은 tools/import_naver_new.py가 3시간마다 사이트 글로 옮겨요.",
  "posts": [
   {
+   "logNo": "224538362135",
+   "title": "무알콜 와인 추천 | 까사엠마 지로 로쏘·비앙코, 토스카나에서 온 레드와 화이트",
+   "path": "posts/n224538362135/",
+   "url": "https://thankyouwine.com/posts/n224538362135/",
+   "naver": "https://blog.naver.com/middaynight109/224538362135",
+   "date": "2027-01-01",
+   "category": "와인 소개",
+   "lead": "연말 모임이 많아지면 꼭 이런 분들이 계십니다.",
+   "image": "assets/posts/224538362135_1.jpg"
+  },
+  {
    "logNo": "tw20261228yearend",
    "title": "연말 마무리 와인 추천 5병 | 건배부터 디저트까지, 한 해를 닫는 순서대로 고른 와인",
    "path": "posts/year-end-closing-wine-5/",
