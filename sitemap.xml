@@ -417,6 +417,7 @@
   <url><loc>https://thankyouwine.com/wines/tasting-note-cabernet-sauvignon-2025/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w957fe6f5.jpg?v=a2621b33</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/domaine-thomas-morey-santenay-vieilles-vignes-2022-2023/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wba02b467.jpg?v=8801311f</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/domaine-thomas-morey-pommard-1er-cru-les-chanlins-2022-2023/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w02c18372.jpg?v=59dd7032</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/w0defc872/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w0defc872.jpg?v=c1102ce6</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/we9f5dea0/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/we9f5dea0.jpg?v=1209fd37</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/w9055e159/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w9055e159.jpg?v=ec74d48a</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/menicucci-appassimento-bianco-puglia-igt-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w585c18ef.jpg?v=47f36597</image:loc></image:image></url>
@@ -613,7 +614,6 @@
   <url><loc>https://thankyouwine.com/wines/domaine-follin-arbelet-corton-bressandes-grand-cru-2022-2023/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/domaine-follin-arbelet-pernand-vergelesses-1er-cru-les-fichots-2022-2023/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/francois-weck-pinot-noir-barrique-2023/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/w0defc872/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/w22e198bf/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/wcaa9d482/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/wf87e5913/</loc><lastmod>2026-11-30</lastmod></url>
@@ -818,7 +818,9 @@
   <url><loc>https://thankyouwine.com/wines/19-crimes-the-uprising-red/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w5aa19e36.jpg?v=138ea2ba</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/19-crimes-pinot-noir-2025/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wca31f396.jpg?v=dcac58f8</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/c-e-o-cabernet-sauvignon-special-reserve-2022/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w2aa744eb.jpg?v=33ac48dc</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/gagnepain-risoul-boomerang-2022/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w55e7c8fc.jpg?v=0f737317</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/l10-malbec-casa-bianchi-2022/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w20793692.jpg?v=e6730255</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/domaine-de-panisse-cotes-du-rhone-le-mazet-2022/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w7a10bad5.jpg?v=f164b730</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/duchesse-des-pastres-cabernet-sauvignon-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w336c5006.jpg?v=3cd4f051</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/duchesse-des-pastres-pinot-noir-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wa1485b06.jpg?v=3223d0b2</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/duo-des-mets-2022/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w1429fd5a.jpg?v=16b01660</image:loc></image:image></url>
@@ -837,13 +839,17 @@
   <url><loc>https://thankyouwine.com/wines/loveblock-central-otago-pinot-noir-2021/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w0058c57a.jpg?v=0fb6ac77</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/les-pres-verts-cabernet-sauvignon-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w88cc08a7.jpg?v=81a42ec0</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/les-pres-verts-pinot-noir-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w04dc1cc7.jpg?v=6e146a50</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/luis-felipe-edwards-gran-reserva-cabernet-sauvignon-2023/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w33b6ec60.jpg?v=9efdc629</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/luis-felipe-edwards-shiraz-2025/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w4d8b4c05.jpg?v=043506d1</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/marchigue-m-cabernet-sauvignon-private-collection/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w3df675db.jpg?v=a42b4bad</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/beaumes-de-venise-trium-des-balmes-2022/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/we8880865.jpg?v=c9c381ce</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/bulletin-place-shiraz-2021/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wc2c43113.jpg?v=5ae67194</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/w70c3b4cf/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w70c3b4cf.jpg?v=91cb9e36</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/sassicaia-2022/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wecb0dc31.jpg?v=80cd6425</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/sassicaia-2023/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wecb0dc31.jpg?v=80cd6425</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/w9cd63133/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w9cd63133.jpg?v=36de6ffc</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/chateau-chasse-spleen-2023/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w7ad31e21.jpg?v=a7062b85</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/cinquanta-collezione/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wa71524fe.jpg?v=b735f3ff</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/sir-talbot-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w157ce722.jpg?v=ec1f2451</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/argiolas-perdera-2020/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wb41150d2.jpg?v=f6c23176</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/argiolas-senes-2017/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w6d8f8e46.jpg?v=343b15de</image:loc></image:image></url>
@@ -882,17 +888,23 @@
   <url><loc>https://thankyouwine.com/wines/1879-sc-chardonnay-2021/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w82c8279b.jpg?v=9d3424ff</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/19-crimes-sauvignon-block-2022/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w380022da.jpg?v=2afed555</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/19-crimes-hard-chardonnay-2025/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wb167a4c3.jpg?v=6568bbbf</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/greywacke-sauvignon-blanc/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w7f67569f.jpg?v=e4fe4e6d</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/domaine-de-la-choupette-puligny-montrachet-vieilles-vignes-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w566e794c.jpg?v=5614ff25</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/domaine-carroy-pouilly-fume-2025/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w1b6c8728.jpg?v=655804e3</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/wee75ce30/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wee75ce30.jpg?v=edb88444</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/didier-amiot-bourgogne-aligote-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w83515768.jpg?v=de804f3a</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/labeuradou-les-terrasses-blanc-2023/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w1a992442.jpg?v=3b4454b9</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/larry-cherubino-uovo-chardonnay-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w3fb3dd1f.jpg?v=beca7e98</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/loveblock-tee-marlborough-sauvignon-blanc-2023/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w2b0df981.jpg?v=ffa80759</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/luis-felipe-edwards-gran-reserva-chardonnay-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wb113ac0d.jpg?v=d2fafb30</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/luis-felipe-edwards-chardonnay-2025/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w16ceae22.jpg?v=8f053a9e</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/ribbonwood-sauvignon-blanc-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wd371c233.jpg?v=95b700e7</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/marlborough-vines-sauvignon-blanc-2023/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wdf48d875.jpg?v=a4d637bc</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/vazisubani-estate-3-qvevri-2023/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w1a5bf2e5.jpg?v=e665b352</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/villabella-soave-classico-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wf7315cb5.jpg?v=18a917f2</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/villebois-sauvignon-blanc-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w12ab61c7.jpg?v=6303a778</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/villebois-chenin-blanc-2024/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w031a268c.jpg?v=b55d8e22</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/saint-clair-pioneer-block-sauvignon-blanc-2022/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w79b5ca61.jpg?v=e4a57617</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/chateau-peyrassol-blanc-2023/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/we3293dac.jpg?v=06e9f250</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/scotto-family-cellars-chardonnay-2020/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w7f1fa95b.jpg?v=5aa70511</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/argiolas-selegas-2021/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w6ac3b4a9.jpg?v=bb95da12</image:loc></image:image></url>
@@ -1407,6 +1419,7 @@
   <url><loc>https://thankyouwine.com/wines/w228ad1ae/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w228ad1ae.jpg?v=199a45ce</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/kaiken-ultra-malbec/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w5f22cea8.jpg?v=1480f9cf</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/caymus-napa-valley-cabernet-sauvignon-2023/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w48ff7660.jpg?v=33979dbf</image:loc></image:image></url>
+  <url><loc>https://thankyouwine.com/wines/cranswick-sarus-shiraz-2021/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w40dffe80.jpg?v=ce34bf0c</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/talbott-kali-hart-pinot-noir-2021/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/wf875b305.jpg?v=387a1fbd</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/textbook-cabernet-sauvignon/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w78cd239d.jpg?v=f07a58c3</image:loc></image:image></url>
   <url><loc>https://thankyouwine.com/wines/torres-sangre-de-toro/</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://thankyouwine.com/assets/wines/w1ba227ed.jpg?v=902f4d70</image:loc></image:image></url>
@@ -1505,7 +1518,6 @@
   <url><loc>https://thankyouwine.com/wines/indomita-gran-reserva-cabernet-sauvignon/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/jordan-alexander-valley-cabernet-sauvignon/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/concha-y-toro-casillero-del-diablo-cabernet-sauvignon/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://thankyouwine.com/wines/cranswick-sarus-shiraz-2021/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/pardon-fils-julienas-2021/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/failla-pinot-noir/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://thankyouwine.com/wines/penfolds-grange/</loc><lastmod>2026-11-30</lastmod></url>
