@@ -1589,7 +1589,7 @@
    "region": "",
    "grape": "",
    "style": "레드",
-   "now": false,
+   "now": true,
    "post": "https://blog.naver.com/middaynight109/224489148087",
    "img": "assets/wines/wcb8f899a.jpg",
    "tags": "f d M",
@@ -1600,8 +1600,7 @@
    },
    "order": true,
    "special": true,
-   "list_price": 91700,
-   "soldout": true
+   "list_price": 91700
   },
   {
    "ko": "카르페 디엠 페테아스카 네아그라",
