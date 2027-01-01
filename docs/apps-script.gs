@@ -10,7 +10,7 @@
  *
  * 시트는 종류별로 자동 생성됩니다: '모임·행사 와인 견적', '기업·명절 선물 문의', '일반 문의'
  */
-var NOTIFY_EMAIL = 'seedthink.biz@gmail.com';
+var NOTIFY_EMAIL = 'thankyouwine@gmail.com';
 
 function doPost(e) {
   var data = JSON.parse(e.postData.contents);
