@@ -435,7 +435,7 @@ def home_now_html(rel):
         if datetime.date.fromisoformat(x['until'])<t: continue
         out.append(f'<a class="hnow" href="{rel}{x["href"]}"><span class="hk">{esc(x["k"])}</span><b>{esc(x["t"])}</b><span class="hd">{esc(x["d"])}</span><span class="more">보기 →</span></a>')
     return ''.join(out)
-HOME_SHORTCUTS=[('연말 특가','연말 특가'),('스파클링·샴페인','스파클링'),('화이트','화이트'),('레드','레드'),('논알콜','논알콜')]
+HOME_SHORTCUTS=[('스파클링·샴페인','스파클링'),('화이트','화이트'),('레드','레드'),('논알콜','논알콜')]
 def home_cuts_html(rel):
     from urllib.parse import quote
     return ''.join(f'<a class="chip" href="{rel}wines/?q={quote(q)}">{esc(l)}</a>' for l,q in HOME_SHORTCUTS)+f'<a class="chip strong" href="{rel}wines/">와인 전체 보기 →</a>'
@@ -469,7 +469,7 @@ def page_index(rel):
     <div class="head">
       <span class="kicker">지금 매장에</span>
       <h2>요즘 땡큐와인이 권하는 와인</h2>
-      <p>요즘 가장 많이 찾으시는 와인과 땡큐와인 연말 특가 와인이에요. 담아 두고 한 번에 주문 요청하시면 돼요. 회원가입하면 회원 특가가 보이고, 그 가격으로 주문할 수 있어요.</p>
+      <p>요즘 가장 많이 찾으시는 와인이에요. 담아 두고 한 번에 주문 요청하시면 돼요. 회원가입하면 회원 특가가 보이고, 그 가격으로 주문할 수 있어요.</p>
     </div>
     <ul class="wines hpicks">{''.join(wine_card(rel,w) for w in picks)}</ul>
     <div class="hcuts" aria-label="와인 빠르게 찾기">{home_cuts_html(rel)}</div>

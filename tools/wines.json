@@ -322,7 +322,6 @@
     "url": "https://www.vivino.com/w/5575062"
    },
    "special": true,
-   "promo": "연말 특가",
    "order": true,
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "img": "assets/wines/w71390ebb.jpg"
@@ -837,7 +836,6 @@
    "rank": 3,
    "special": true,
    "list_price": 36000,
-   "promo": "연말 특가",
    "slug": "w11838321"
   },
   {
@@ -1004,7 +1002,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 40000,
    "supplier_note": "비노테크 자이엉스 신규 라벨 리스팅 프로모션(병당 20,000 VAT 별도, 12병 구매 시 쇼트즈위젤 아이벤토 플루트 12개 증정, 12/13 안내). 프랑스 유기농(BIO). 데일리샷 32,000(옛 라벨 '밀레짐' 표기) → 정가=공급가×2"
   },
@@ -1045,7 +1042,6 @@
     "url": "https://www.vivino.com/w/1158568"
    },
    "special": true,
-   "promo": "연말 특가",
    "order": true,
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
@@ -1538,7 +1534,6 @@
    "special": true,
    "list_price": 56000,
    "order": true,
-   "promo": "연말 특가",
    "supplier_note": "밀레짐와인 가성비 부르고뉴 4종 연말 프로모션(4종 6병 이상 발주 시 10% 할인, VAT 별도, 12/8 안내)"
   },
   {
@@ -1557,7 +1552,6 @@
    "special": true,
    "list_price": 58000,
    "order": true,
-   "promo": "연말 특가",
    "supplier_note": "밀레짐와인 가성비 부르고뉴 4종 연말 프로모션(4종 6병 이상 발주 시 10% 할인, VAT 별도, 12/8 안내)"
   },
   {
@@ -1622,7 +1616,6 @@
    "order": true,
    "special": true,
    "list_price": 42000,
-   "promo": "연말 특가",
    "img": "assets/wines/wd418d629.jpg"
   },
   {
@@ -1637,8 +1630,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 34000,
-   "promo": "연말 특가"
+   "list_price": 34000
   },
   {
    "ko": "카르페 디엠 팜므 파탈",
@@ -1652,8 +1644,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 34000,
-   "promo": "연말 특가"
+   "list_price": 34000
   },
   {
    "ko": "카르페 디엠 비오리카",
@@ -1667,8 +1658,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 34000,
-   "promo": "연말 특가"
+   "list_price": 34000
   },
   {
    "ko": "카르페 디엠 팜므 인크레더블",
@@ -1682,8 +1672,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 34000,
-   "promo": "연말 특가"
+   "list_price": 34000
   },
   {
    "ko": "카르페 디엠 소비뇽 블랑",
@@ -1697,8 +1686,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 40000,
-   "promo": "연말 특가"
+   "list_price": 40000
   },
   {
    "ko": "카르페 디엠 까베르네 소비뇽",
@@ -1713,7 +1701,6 @@
    "order": true,
    "special": true,
    "list_price": 55000,
-   "promo": "연말 특가",
    "img": "assets/wines/w458a305d.jpg"
   },
   {
@@ -1728,8 +1715,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 59000,
-   "promo": "연말 특가"
+   "list_price": 59000
   },
   {
    "ko": "캄피 데안테라 아레 피아노",
@@ -2138,7 +2124,6 @@
    "push": 1,
    "special": true,
    "list_price": 38200,
-   "promo": "연말 특가",
    "slug": "w265e50d8",
    "img": "assets/wines/w265e50d8.jpg"
   },
@@ -2155,7 +2140,6 @@
    "tags": "m s DC G",
    "special": true,
    "list_price": 75000,
-   "promo": "연말 특가",
    "slug": "weec8cc68",
    "img": "assets/wines/weec8cc68.jpg"
   },
@@ -2173,7 +2157,6 @@
    "rank": 33,
    "special": true,
    "list_price": 108000,
-   "promo": "연말 특가",
    "slug": "wdfcf4934",
    "img": "assets/wines/wdfcf4934.jpg"
   },
@@ -2313,7 +2296,6 @@
    "special": true,
    "list_price": 45000,
    "order": true,
-   "promo": "연말 특가",
    "supplier_note": "12월 와인 프로모션(12/1~12/31, 품목당 12병, 믹스 불가). 수입사 추정 트렌드인터내셔날. 정가 45,000 유지(기존 등록 정가)"
   },
   {
@@ -2329,7 +2311,6 @@
    "special": true,
    "list_price": 45000,
    "order": true,
-   "promo": "연말 특가",
    "supplier_note": "12월 와인 프로모션(12/1~12/31, 품목당 12병, 믹스 불가). 수입사 추정 트렌드인터내셔날. 정가 45,000 유지(기존 등록 정가)"
   },
   {
@@ -2466,8 +2447,7 @@
    "post": "posts/n224479436575/",
    "order": true,
    "special": true,
-   "list_price": 132000,
-   "promo": "연말 특가"
+   "list_price": 132000
   },
   {
    "ko": "마르케스 데 테나 레세르바",
@@ -2730,7 +2710,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 132000,
    "supplier_note": "밀레짐와인 램버트 에스테이트 2종 연말 프로모션(수량 제한 없이 20% 할인, 재고 소진 시 종료, VAT 별도, 12/15 안내). 정상 공급가 66,000 → 52,800. 5~30년 숙성 타우니 주정강화 와인에 다크 초콜릿 블렌딩. 데일리샷 80,000(혜택가 79,000)이 회원 특가 83,000보다 낮아 정가=정상 공급가×2",
    "img": "assets/wines/wc38d35f1.jpg"
@@ -2747,7 +2726,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 74000,
    "supplier_note": "밀레짐와인 램버트 에스테이트 2종 연말 프로모션(수량 제한 없이 20% 할인, 재고 소진 시 종료, VAT 별도, 12/15 안내). 정상 공급가 37,000 → 29,600. 프렌치·아메리칸 오크 14개월, 2021 시음 적기(7,680병 생산). 온라인가 없음 → 정가=정상 공급가×2"
   },
@@ -3082,8 +3060,7 @@
    "img": "assets/wines/wadcd6817.jpg",
    "order": true,
    "special": true,
-   "list_price": 35000,
-   "promo": "연말 특가"
+   "list_price": 35000
   },
   {
    "ko": "파이퍼 하이직 뀌베 브뤼",
@@ -3130,7 +3107,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 418000,
    "supplier_note": "에프엘코리아 채상환 부장 12/17 할인가 209,000(VAT 별도). 페라리 설립자 이름을 딴 플래그십, 트렌토 DOC 샤르도네 100% 최소 120개월 효모 숙성(2012). Decanter 96·James Suckling 96·Wine Spectator 94. 데일리샷 12/17 상품 없음 → 정가=공급가×2",
    "img": "assets/wines/wa6d534d5.jpg"
@@ -3254,7 +3230,6 @@
    "special": true,
    "list_price": 44000,
    "order": true,
-   "promo": "연말 특가",
    "supplier_note": "밀레짐와인 홀라쇼 쇼비뇽 블랑 특별 프로모션(12병 이상 발주 시 14,900, 정상 20,000, VAT 별도, 12/8 안내)",
    "slug": "w2bc963fe"
   },
@@ -3549,7 +3524,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 30000,
    "supplier_note": "더뱅csr(the vin csr) 12/21 단가표: 정상 공급가 15,000 → 할인 출고가 7,500(VAT 별도). 데일리샷 12/21 이 상품 없음 → 정가=정상 공급가×2. 스테인리스 탱크 저온 발효·리 숙성. 복숭아·배, 은은한 미네랄, 산뜻한 산도",
    "img": "assets/wines/w08715e65.jpg"
@@ -3566,7 +3540,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 30000,
    "supplier_note": "더뱅csr(the vin csr) 12/21 단가표: 정상 공급가 15,000 → 할인 출고가 7,500(VAT 별도). 데일리샷 12/21 이 상품 없음 → 정가=정상 공급가×2. 스테인리스 탱크 발효·숙성(26~28℃). 블랙커런트·블랙베리·블랙체리, 바닐라·스파이스, 부드러운 탄닌(병 사진 라벨은 2024)",
    "img": "assets/wines/w957fe6f5.jpg"
@@ -3606,8 +3579,7 @@
    "post": "posts/n224232732223/",
    "order": true,
    "special": true,
-   "list_price": 86000,
-   "promo": "연말 특가"
+   "list_price": 86000
   },
   {
    "ko": "루피노 리제르바 두칼레 키안티 클라시코 리제르바",
@@ -4526,8 +4498,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 79900,
-   "promo": "연말 특가"
+   "list_price": 79900
   },
   {
    "ko": "버메스터 20년 토니 포트",
@@ -4541,8 +4512,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 125000,
-   "promo": "연말 특가"
+   "list_price": 125000
   },
   {
    "ko": "버메스터 30년 토니 포트",
@@ -4556,8 +4526,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 248900,
-   "promo": "연말 특가"
+   "list_price": 248900
   },
   {
    "ko": "버메스터 40년 토니 포트",
@@ -4571,8 +4540,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 324000,
-   "promo": "연말 특가"
+   "list_price": 324000
   },
   {
    "ko": "버메스터 레이트 보틀드 빈티지 포트",
@@ -4587,7 +4555,6 @@
    "order": true,
    "special": true,
    "list_price": 65000,
-   "promo": "연말 특가",
    "img": "assets/wines/w85d7e99e.jpg"
   },
   {
@@ -4603,7 +4570,6 @@
    "order": true,
    "special": true,
    "list_price": 38000,
-   "promo": "연말 특가",
    "img": "assets/wines/wbbd16242.jpg"
   },
   {
@@ -4618,8 +4584,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 51000,
-   "promo": "연말 특가"
+   "list_price": 51000
   },
   {
    "ko": "버메스터 작키 클럽 리제르바 토니 포트",
@@ -4634,7 +4599,6 @@
    "order": true,
    "special": true,
    "list_price": 52000,
-   "promo": "연말 특가",
    "img": "assets/wines/w7e7fc41e.jpg"
   },
   {
@@ -4650,7 +4614,6 @@
    "order": true,
    "special": true,
    "list_price": 48000,
-   "promo": "연말 특가",
    "img": "assets/wines/wc799f188.jpg"
   },
   {
@@ -4666,7 +4629,6 @@
    "order": true,
    "special": true,
    "list_price": 39700,
-   "promo": "연말 특가",
    "img": "assets/wines/w844aff41.jpg"
   },
   {
@@ -4682,7 +4644,6 @@
    "order": true,
    "special": true,
    "list_price": 260400,
-   "promo": "연말 특가",
    "img": "assets/wines/w7df33454.jpg",
    "slug_en": "Pannier Egérie de Pannier Brut Blanc"
   },
@@ -4698,8 +4659,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 132000,
-   "promo": "연말 특가"
+   "list_price": 132000
   },
   {
    "ko": "파니에 빈티지 블랑 드 누아",
@@ -4714,7 +4674,6 @@
    "order": true,
    "special": true,
    "list_price": 174200,
-   "promo": "연말 특가",
    "img": "assets/wines/waee59a33.jpg"
   },
   {
@@ -4729,8 +4688,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 116000,
-   "promo": "연말 특가"
+   "list_price": 116000
   },
   {
    "ko": "파니에 클래식 브뤼 셀렉션",
@@ -4744,8 +4702,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 99000,
-   "promo": "연말 특가"
+   "list_price": 99000
   },
   {
    "ko": "파니에 클래식 엑스트라 브뤼",
@@ -4759,8 +4716,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 116000,
-   "promo": "연말 특가"
+   "list_price": 116000
   },
   {
    "ko": "롤랑 갈라레타 끌로 당 페랑 (프리오랏)",
@@ -4775,7 +4731,6 @@
    "order": true,
    "special": true,
    "list_price": 116000,
-   "promo": "연말 특가",
    "slug_en": "Roland Galarreta Clos d'en Ferran"
   },
   {
@@ -4791,7 +4746,6 @@
    "order": true,
    "special": true,
    "list_price": 60000,
-   "promo": "연말 특가",
    "slug_en": "Roland Galarreta Ribera del Duero"
   },
   {
@@ -4807,7 +4761,6 @@
    "order": true,
    "special": true,
    "list_price": 45000,
-   "promo": "연말 특가",
    "slug_en": "Roland Galarreta Rioja",
    "img": "assets/wines/w0b415610.jpg"
   },
@@ -4824,7 +4777,6 @@
    "order": true,
    "special": true,
    "list_price": 50000,
-   "promo": "연말 특가",
    "slug_en": "Roland Galarreta Rueda"
   },
   {
@@ -4840,7 +4792,6 @@
    "order": true,
    "special": true,
    "list_price": 800000,
-   "promo": "연말 특가",
    "slug_en": "Roland Galarreta Iconic"
   },
   {
@@ -4856,7 +4807,6 @@
    "order": true,
    "special": true,
    "list_price": 72000,
-   "promo": "연말 특가",
    "slug_en": "Roland Galarreta El Doce"
   },
   {
@@ -4871,8 +4821,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 32000,
-   "promo": "연말 특가"
+   "list_price": 32000
   },
   {
    "ko": "에스꼬리후엘라 가스콘 파밀리아 가스콘 샤르도네",
@@ -4886,8 +4835,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 32000,
-   "promo": "연말 특가"
+   "list_price": 32000
   },
   {
    "ko": "에스꼬리후엘라 가스콘 말벡",
@@ -4902,7 +4850,6 @@
    "order": true,
    "special": true,
    "list_price": 38000,
-   "promo": "연말 특가",
    "img": "assets/wines/wb92ac85a.jpg"
   },
   {
@@ -4917,8 +4864,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 38000,
-   "promo": "연말 특가"
+   "list_price": 38000
   },
   {
    "ko": "에스꼬리후엘라 가스콘 그랑 리제르바 말벡",
@@ -4933,7 +4879,6 @@
    "order": true,
    "special": true,
    "list_price": 56000,
-   "promo": "연말 특가",
    "img": "assets/wines/wb2f7ace7.jpg"
   },
   {
@@ -4948,8 +4893,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 83000,
-   "promo": "연말 특가"
+   "list_price": 83000
   },
   {
    "ko": "에스꼬리후엘라 가스콘 페퀘냐스 프로두시오네스 까베르네 소비뇽",
@@ -4963,8 +4907,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 83000,
-   "promo": "연말 특가"
+   "list_price": 83000
   },
   {
    "ko": "에스꼬리후엘라 가스콘 멕 말벡 까베르네 소비뇽",
@@ -4978,8 +4921,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 129000,
-   "promo": "연말 특가"
+   "list_price": 129000
   },
   {
    "ko": "에스꼬리후엘라 가스콘 록키 말벡",
@@ -4993,8 +4935,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 28000,
-   "promo": "연말 특가"
+   "list_price": 28000
   },
   {
    "ko": "에스꼬리후엘라 가스콘 서커스 레드 블렌드",
@@ -5008,8 +4949,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 21000,
-   "promo": "연말 특가"
+   "list_price": 21000
   },
   {
    "ko": "에스꼬리후엘라 가스콘 서커스 토론테스",
@@ -5024,7 +4964,6 @@
    "order": true,
    "special": true,
    "list_price": 23000,
-   "promo": "연말 특가",
    "img": "assets/wines/wde58edcf.jpg"
   },
   {
@@ -5982,7 +5921,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 20000,
    "supplier_note": "금양인터내셔날 12/22 연말 행사공급가 9,900(VAT 별도), 12병 발주·까베르네/메를로 혼합 가능, 재고 소진 시 종료. 데일리샷 12/22 이 상품 없음 → 정가=공급가×2(19,800→20,000). 생산자는 칠레 꽈사르 와인즈(Quasar, 쿠리코 밸리)로 보임(와인21 '꽈사르 큐 리제르바 메를로' 2022 32,000원), 확인 전이라 사이트엔 안 씀"
   },
@@ -5998,7 +5936,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 20000,
    "supplier_note": "금양인터내셔날 12/22 연말 행사공급가 9,900(VAT 별도), 12병 발주·까베르네/메를로 혼합 가능, 재고 소진 시 종료. 데일리샷 12/22 이 상품 없음 → 정가=공급가×2(19,800→20,000). 생산자는 칠레 꽈사르 와인즈(Quasar, 쿠리코 밸리)로 보임(와인21 '꽈사르 큐 리제르바 메를로' 2022 32,000원), 확인 전이라 사이트엔 안 씀"
   },
@@ -7348,7 +7285,6 @@
    "order": true,
    "special": true,
    "list_price": 119000,
-   "promo": "연말 특가",
    "slug": "w7ae0c49b"
   },
   {
@@ -7364,7 +7300,6 @@
    "order": true,
    "special": true,
    "list_price": 126000,
-   "promo": "연말 특가",
    "slug": "wc46a89f4"
   },
   {
@@ -7425,7 +7360,6 @@
    "order": true,
    "special": true,
    "list_price": 28000,
-   "promo": "연말 특가",
    "slug": "w99f9ef19"
   },
   {
@@ -7441,7 +7375,6 @@
    "order": true,
    "special": true,
    "list_price": 45900,
-   "promo": "연말 특가",
    "slug": "w15d70c7f",
    "img": "assets/wines/w15d70c7f.jpg"
   },
@@ -7458,7 +7391,6 @@
    "order": true,
    "special": true,
    "list_price": 33000,
-   "promo": "연말 특가",
    "slug": "webb2ee37"
   },
   {
@@ -7474,7 +7406,6 @@
    "order": true,
    "special": true,
    "list_price": 30000,
-   "promo": "연말 특가",
    "slug": "we9f5dea0",
    "img": "assets/wines/we9f5dea0.jpg"
   },
@@ -7491,7 +7422,6 @@
    "order": true,
    "special": true,
    "list_price": 31000,
-   "promo": "연말 특가",
    "slug": "wb881a002"
   },
   {
@@ -7507,7 +7437,6 @@
    "order": true,
    "special": true,
    "list_price": 42000,
-   "promo": "연말 특가",
    "slug": "w718c2daf",
    "img": "assets/wines/w718c2daf.jpg"
   },
@@ -7524,7 +7453,6 @@
    "order": true,
    "special": true,
    "list_price": 49000,
-   "promo": "연말 특가",
    "slug": "w9055e159",
    "img": "assets/wines/w9055e159.jpg"
   },
@@ -7637,7 +7565,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 3524, 예약 주문). 정상 공급가 35,000 / 당일가(Only Today) 28,000, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -7652,7 +7579,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 3520, 예약 주문). 정상 공급가 33,000 / 당일가(Only Today) 26,400, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -8325,7 +8251,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 66000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 33,000 → 할인가 26,400(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 500ml."
   },
@@ -8386,7 +8311,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 66000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 33,000 → 할인가 26,400(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 750ml."
   },
@@ -8402,7 +8326,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 110000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 55,000 → 할인가 42,000(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 싱글 빈야드, 2026 아시아와인트로피 골드. 750ml."
   },
@@ -8418,7 +8341,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 120000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 60,000 → 할인가 45,000(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 싱글 빈야드. 750ml."
   },
@@ -8434,7 +8356,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 130000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 65,000 → 할인가 49,000(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 싱글 빈야드, 2026 아시아와인트로피 골드. 750ml."
   },
@@ -8450,7 +8371,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 94000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 47,000 → 할인가 37,600(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 전통 방식. 750ml."
   },
@@ -8496,7 +8416,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 106000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 53,000 → 할인가 39,750(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 2026 아시아와인트로피 골드. 750ml."
   },
@@ -8512,7 +8431,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 98000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 49,000 → 할인가 44,100(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 750ml."
   },
@@ -8542,7 +8460,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 68000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 34,000 → 할인가 27,200(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 도매표엔 12월 초 입고 예정, 가격은 로드쇼 표. 500ml."
   },
@@ -8573,7 +8490,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 66000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 33,000 → 할인가 29,700(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 750ml."
   },
@@ -8589,7 +8505,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 98000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 49,000 → 할인가 44,100(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 2026 아시아와인트로피 그랑 골드. 도매표엔 12월 초 입고 예정, 가격은 로드쇼 표(메드베와 같은 값이라 확인 필요). 750ml."
   },
@@ -8605,7 +8520,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 398000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 199,000 → 할인가 149,000(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 로드쇼 표 할인가(도매표엔 할인 없음). 750ml."
   },
@@ -8634,7 +8548,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 52000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 26,000 → 할인가 23,400(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 750ml."
   },
@@ -8650,7 +8563,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 47000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 28,000 → 할인가 25,200(혼합 12병 이상 조건). 데일리샷 47,000원. 750ml.",
    "img": "assets/wines/w4ad15f1d.jpg"
@@ -8667,7 +8579,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 46000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 23,000 → 할인가 18,400(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 750ml."
   },
@@ -8683,7 +8594,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 74000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 37,000 → 할인가 29,600(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 750ml."
   },
@@ -8699,7 +8609,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 48000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 24,000 → 할인가 19,200(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 750ml."
   },
@@ -8715,7 +8624,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 68000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 34,000 → 할인가 23,800(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 내추럴 로제 펫낫. 750ml."
   },
@@ -8746,7 +8654,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 52000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 26,000 → 할인가 19,500(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 스페인. 750ml."
   },
@@ -8762,7 +8669,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 45000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 26,000 → 할인가 19,500(혼합 12병 이상 조건). 데일리샷 45,000원. 스페인. 750ml."
   },
@@ -8778,7 +8684,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 47000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 23,500 → 할인가 18,800(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 프랑스. 375ml."
   },
@@ -8794,7 +8699,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 74000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 37,000 → 할인가 25,900(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 프랑스. 750ml."
   },
@@ -8825,7 +8729,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 108000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 54,000 → 할인가 43,200(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 프랑스. 750ml."
   },
@@ -8841,7 +8744,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 80000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 40,000 → 할인가 36,000(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 프랑스. 750ml."
   },
@@ -8857,7 +8759,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 84000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 42,000 → 할인가 37,800(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 프랑스. 750ml."
   },
@@ -8873,7 +8774,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 170000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 85,000 → 할인가 76,500(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 프랑스, 2026 아시아와인트로피 골드. 750ml."
   },
@@ -8889,7 +8789,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 44000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 22,000 → 할인가 19,800(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 프랑스, 2026 아시아와인트로피 골드. 750ml."
   },
@@ -8905,7 +8804,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 44000,
    "supplier_note": "칠락와인(헝가리 와인 수입사) 2026.12 B2B 도매 단가표(VAT 별도, 12/21 도하 전달). 도매가 22,000 → 할인가 19,800(혼합 12병 이상 조건). 데일리샷 없음 → 정가=도매가×2. 프랑스. 750ml."
   },
@@ -9681,7 +9579,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 3521). 정상 공급가 34,000 / 당일가(Only Today) 27,200, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9696,7 +9593,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 3522). 정상 공급가 153,000 / 당일가(Only Today) 122,400, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)",
    "img": "assets/wines/wda95f0d8.jpg"
   },
@@ -9712,7 +9608,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 3523). 정상 공급가 67,000 / 당일가(Only Today) 53,600, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9727,7 +9622,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 3525). 정상 공급가 46,000 / 당일가(Only Today) 36,800, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9742,7 +9636,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 3526). 정상 공급가 45,000 / 당일가(Only Today) 36,000, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9757,7 +9650,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 3527). 정상 공급가 437,000 / 당일가(Only Today) 349,600, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9772,7 +9664,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 1516). 정상 공급가 63,000 / 당일가(Only Today) 50,400, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9787,7 +9678,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 1517). 정상 공급가 48,000 / 당일가(Only Today) 38,400, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9802,7 +9692,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 1518). 정상 공급가 104,000 / 당일가(Only Today) 83,200, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9817,7 +9706,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 1520). 정상 공급가 512,000 / 당일가(Only Today) 409,600, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9832,7 +9720,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 1521). 정상 공급가 129,000 / 당일가(Only Today) 103,200, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9847,7 +9734,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 1522). 정상 공급가 244,000 / 당일가(Only Today) 195,200, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9862,7 +9748,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센 부르고뉴 뉴 어라이벌(12/16 이지형 차장님 카톡, 코드 1523). 정상 공급가 281,000 / 당일가(Only Today) 224,800, VAT 별도. 회원 특가=정상 공급가×1.1÷0.7(당일가는 그날만이라 기준 X), 정가=정상 공급가×2. 비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -9934,7 +9819,6 @@
    "order": true,
    "special": true,
    "list_price": 53000,
-   "promo": "연말 특가",
    "supplier_note": "밀레짐와인 가성비 부르고뉴 4종 연말 프로모션(4종 6병 이상 발주 시 10% 할인, VAT 별도, 12/8 안내)",
    "slug": "w534ddcb3"
   },
@@ -10120,7 +10004,6 @@
    "special": true,
    "list_price": 24000,
    "slug": "w75920bb9",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10137,7 +10020,6 @@
    "special": true,
    "list_price": 29000,
    "slug": "w83893dc1",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10154,7 +10036,6 @@
    "special": true,
    "list_price": 29000,
    "slug": "wd72b962e",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10171,7 +10052,6 @@
    "special": true,
    "list_price": 29000,
    "slug": "w8dd8de5a",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10188,7 +10068,6 @@
    "special": true,
    "list_price": 30000,
    "slug": "w79626f82",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10205,7 +10084,6 @@
    "special": true,
    "list_price": 33000,
    "slug": "wbde95ee0",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10222,7 +10100,6 @@
    "special": true,
    "list_price": 35000,
    "slug": "wb30d91a1",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10239,7 +10116,6 @@
    "special": true,
    "list_price": 35000,
    "slug": "wefc25cad",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10256,7 +10132,6 @@
    "special": true,
    "list_price": 36000,
    "slug": "w6f7a27e5",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10273,7 +10148,6 @@
    "special": true,
    "list_price": 36000,
    "slug": "w3dfe2224",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10290,7 +10164,6 @@
    "special": true,
    "list_price": 36000,
    "slug": "w61d3666f",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10307,7 +10180,6 @@
    "special": true,
    "list_price": 39000,
    "slug": "w54fd2d6a",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10324,7 +10196,6 @@
    "special": true,
    "list_price": 39000,
    "slug": "w43ba3466",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10341,7 +10212,6 @@
    "special": true,
    "list_price": 44000,
    "slug": "wf47ed7a7",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10359,7 +10229,6 @@
    "list_price": 53000,
    "slug": "wbfcbc822",
    "img": "assets/wines/wbfcbc822.jpg",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10376,7 +10245,6 @@
    "special": true,
    "list_price": 54000,
    "slug": "wc8c63a00",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10394,7 +10262,6 @@
    "list_price": 66000,
    "slug": "wd8ff443f",
    "img": "assets/wines/wd8ff443f.jpg",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10411,7 +10278,6 @@
    "special": true,
    "list_price": 59000,
    "slug": "w9608b738",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10428,7 +10294,6 @@
    "special": true,
    "list_price": 50000,
    "slug": "w0dcc0b12",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10445,7 +10310,6 @@
    "special": true,
    "list_price": 51000,
    "slug": "w92b77e32",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10462,7 +10326,6 @@
    "special": true,
    "list_price": 51000,
    "slug": "w7174cc7a",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10479,7 +10342,6 @@
    "special": true,
    "list_price": 53000,
    "slug": "wac5cc3a9",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10496,7 +10358,6 @@
    "special": true,
    "list_price": 54000,
    "slug": "w043d87bd",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10513,7 +10374,6 @@
    "special": true,
    "list_price": 57000,
    "slug": "w983663a6",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10530,7 +10390,6 @@
    "special": true,
    "list_price": 59000,
    "slug": "w4e48730e",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10547,7 +10406,6 @@
    "special": true,
    "list_price": 66000,
    "slug": "wa0eb4f67",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10564,7 +10422,6 @@
    "special": true,
    "list_price": 66000,
    "slug": "wf87e5913",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10581,7 +10438,6 @@
    "special": true,
    "list_price": 68000,
    "slug": "wcaa9d482",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10598,7 +10454,6 @@
    "special": true,
    "list_price": 75000,
    "slug": "w68d24cc7",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10615,7 +10470,6 @@
    "special": true,
    "list_price": 75000,
    "slug": "wc861ec76",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10632,7 +10486,6 @@
    "special": true,
    "list_price": 26000,
    "slug": "wa77a7b9b",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10648,7 +10501,6 @@
    "order": true,
    "special": true,
    "list_price": 26000,
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10665,7 +10517,6 @@
    "special": true,
    "list_price": 27000,
    "slug": "wf6407787",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10682,7 +10533,6 @@
    "special": true,
    "list_price": 27000,
    "slug": "w71426657",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10699,7 +10549,6 @@
    "special": true,
    "list_price": 42000,
    "slug": "wc6acdaca",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10715,7 +10564,6 @@
    "order": true,
    "special": true,
    "list_price": 29000,
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10731,7 +10579,6 @@
    "order": true,
    "special": true,
    "list_price": 35000,
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10748,7 +10595,6 @@
    "special": true,
    "list_price": 17000,
    "slug": "wb00b1f2a",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -10765,7 +10611,6 @@
    "special": true,
    "list_price": 17000,
    "slug": "w1f3fb60c",
-   "promo": "연말 특가",
    "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
@@ -12349,8 +12194,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 87000,
-   "promo": "연말 특가"
+   "list_price": 87000
   },
   {
    "ko": "르네 르캥 콜랭 샤샤뉴 몽라쉐 1er '레 베제르'",
@@ -12364,8 +12208,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 283000,
-   "promo": "연말 특가"
+   "list_price": 283000
   },
   {
    "ko": "르네 르캥 콜랭 샤샤뉴 몽라쉐 1er '모르조'",
@@ -12379,8 +12222,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 283000,
-   "promo": "연말 특가"
+   "list_price": 283000
   },
   {
    "ko": "지아니 돌리아 모스카토 다스티 '회전목마'",
@@ -12394,8 +12236,7 @@
    "post": "",
    "order": true,
    "list_price": 46000,
-   "special": true,
-   "promo": "연말 특가"
+   "special": true
   },
   {
    "ko": "쎄로 아논 크리안자",
@@ -12409,8 +12250,7 @@
    "post": "",
    "order": true,
    "list_price": 38000,
-   "special": true,
-   "promo": "연말 특가"
+   "special": true
   },
   {
    "ko": "쎄로 아논 리제르바",
@@ -12424,8 +12264,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 57000,
-   "promo": "연말 특가"
+   "list_price": 57000
   },
   {
    "ko": "쎄로 아논 그랑 리제르바",
@@ -12439,8 +12278,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 79000,
-   "promo": "연말 특가"
+   "list_price": 79000
   },
   {
    "ko": "이스트 인디아 마데이라 파인 미디엄 드라이 3년",
@@ -12454,8 +12292,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 43000,
-   "promo": "연말 특가"
+   "list_price": 43000
   },
   {
    "ko": "이스트 인디아 마데이라 파인 미디엄 드라이 리저브 5년",
@@ -12469,8 +12306,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 60000,
-   "promo": "연말 특가"
+   "list_price": 60000
   },
   {
    "ko": "슬로 사데 발 솔레이 브뤼 블랑 드 블랑",
@@ -13308,7 +13144,6 @@
    "order": true,
    "special": true,
    "list_price": 33000,
-   "promo": "연말 특가",
    "img": "assets/wines/w754d3d66.jpg"
   },
   {
@@ -13323,8 +13158,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 72000,
-   "promo": "연말 특가"
+   "list_price": 72000
   },
   {
    "ko": "샤또 오 뜨로쇼",
@@ -13338,8 +13172,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 238000,
-   "promo": "연말 특가"
+   "list_price": 238000
   },
   {
    "ko": "디스코 주스 프라골리노 로사토",
@@ -13353,8 +13186,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 40000,
-   "promo": "연말 특가"
+   "list_price": 40000
   },
   {
    "ko": "볼리치나 프로세코 엑스트라 드라이",
@@ -13368,8 +13200,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 50000,
-   "promo": "연말 특가"
+   "list_price": 50000
   },
   {
    "ko": "마르타스 헤리티지 토니 포트",
@@ -13383,8 +13214,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 50000,
-   "promo": "연말 특가"
+   "list_price": 50000
   },
   {
    "ko": "하인츠 아이펠 QD 드라이 리슬링",
@@ -13398,8 +13228,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 44000,
-   "promo": "연말 특가"
+   "list_price": 44000
   },
   {
    "ko": "하인츠 아이펠 Q 게뷔르츠트라미너",
@@ -13413,8 +13242,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 44000,
-   "promo": "연말 특가"
+   "list_price": 44000
   },
   {
    "ko": "락클린 랜치 피노 누아",
@@ -13429,7 +13257,6 @@
    "order": true,
    "special": true,
    "list_price": 84000,
-   "promo": "연말 특가",
    "img": "assets/wines/wad92aee0.jpg"
   },
   {
@@ -13445,7 +13272,6 @@
    "order": true,
    "special": true,
    "list_price": 49000,
-   "promo": "연말 특가",
    "img": "assets/wines/w52cb9e96.jpg"
   },
   {
@@ -13460,8 +13286,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 50000,
-   "promo": "연말 특가"
+   "list_price": 50000
   },
   {
    "ko": "크레마시 퍼로티 그랑 리제르바 까베르네 소비뇽",
@@ -13475,8 +13300,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 50000,
-   "promo": "연말 특가"
+   "list_price": 50000
   },
   {
    "ko": "부 샤르무아 까베르네 소비뇽",
@@ -13490,8 +13314,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 50000,
-   "promo": "연말 특가"
+   "list_price": 50000
   },
   {
    "ko": "부 샤르무아 쉬라",
@@ -13505,8 +13328,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 50000,
-   "promo": "연말 특가"
+   "list_price": 50000
   },
   {
    "ko": "메니쿠치 아파씨멘토 비앙코 풀리아",
@@ -13521,7 +13343,6 @@
    "order": true,
    "special": true,
    "list_price": 30000,
-   "promo": "연말 특가",
    "img": "assets/wines/w585c18ef.jpg"
   },
   {
@@ -13537,7 +13358,6 @@
    "order": true,
    "special": true,
    "list_price": 30000,
-   "promo": "연말 특가",
    "img": "assets/wines/wfacd0bf7.jpg"
   },
   {
@@ -13552,8 +13372,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 160000,
-   "promo": "연말 특가"
+   "list_price": 160000
   },
   {
    "ko": "베쉐 드 브뢰 프리미에 크뤼 뀌베 누아",
@@ -13567,8 +13386,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 280000,
-   "promo": "연말 특가"
+   "list_price": 280000
   },
   {
    "ko": "베쉐 드 브뢰 프리미에 크뤼 밀레짐 2015",
@@ -13582,8 +13400,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 370000,
-   "promo": "연말 특가"
+   "list_price": 370000
   },
   {
    "ko": "그로 프레르 에 쇠르 리슈부르 그랑 크뤼",
@@ -13598,7 +13415,6 @@
    "order": true,
    "special": true,
    "list_price": 3214000,
-   "promo": "연말 특가",
    "slug_en": "Domaine Gros Frere & Sœur Richebourg Grand Cru"
   },
   {
@@ -13614,7 +13430,6 @@
    "order": true,
    "special": true,
    "list_price": 402000,
-   "promo": "연말 특가",
    "slug_en": "Domaine Gros Frere & Sœur Vosne-Romanee",
    "img": "assets/wines/w468b2997.jpg"
   },
@@ -13631,7 +13446,6 @@
    "order": true,
    "special": true,
    "list_price": 168000,
-   "promo": "연말 특가",
    "slug_en": "Domaine Gros Frere & Sœur Bourgogne Hautes Cotes de Nuits Rouge"
   },
   {
@@ -13647,7 +13461,6 @@
    "order": true,
    "special": true,
    "list_price": 330000,
-   "promo": "연말 특가",
    "slug_en": "SCEA Gros Frere & Sœur Chemin des Moines de Vergy"
   },
   {
@@ -13663,7 +13476,6 @@
    "order": true,
    "special": true,
    "list_price": 1156000,
-   "promo": "연말 특가",
    "slug_en": "Domaine Gros Frere & Sœur Echezeaux Grand Cru"
   },
   {
@@ -13679,7 +13491,6 @@
    "order": true,
    "special": true,
    "list_price": 1156000,
-   "promo": "연말 특가",
    "slug_en": "Domaine Gros Frere & Sœur Clos de Vougeot Grand Cru"
   },
   {
@@ -13694,8 +13505,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 352000,
-   "promo": "연말 특가"
+   "list_price": 352000
   },
   {
    "ko": "도멘 데 몽뤼상 모레 생 드니 1er 레 몽뤼상",
@@ -13709,8 +13519,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 484000,
-   "promo": "연말 특가"
+   "list_price": 484000
   },
   {
    "ko": "도멘 데 몽뤼상 모레 생 드니 1er 레 몽뤼상 라 바즈롤",
@@ -13724,8 +13533,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 420000,
-   "promo": "연말 특가"
+   "list_price": 420000
   },
   {
    "ko": "도멘 데 몽뤼상 모레 생 드니 1er 레 쥬나브리에르",
@@ -13739,8 +13547,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 484000,
-   "promo": "연말 특가"
+   "list_price": 484000
   },
   {
    "ko": "도멘 드 몽티유 뉘 생 조르주 오 생 줄리앙",
@@ -13754,8 +13561,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 322000,
-   "promo": "연말 특가"
+   "list_price": 322000
   },
   {
    "ko": "도멘 드 몽티유 뫼르소 생 크리스토프",
@@ -13769,8 +13575,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 442000,
-   "promo": "연말 특가"
+   "list_price": 442000
   },
   {
    "ko": "도멘 드 몽티유 뫼르소 1er 레 포뤼조",
@@ -13784,8 +13589,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 608000,
-   "promo": "연말 특가"
+   "list_price": 608000
   },
   {
    "ko": "도멘 드 몽티유 본 로마네 1er 레 말콩소 매그넘(1.5L)",
@@ -13800,7 +13604,6 @@
    "order": true,
    "special": true,
    "list_price": 5644000,
-   "promo": "연말 특가",
    "slug_en": "Domaine de Montille Vosne-Romanee 1er Cru Les Malconsorts Magnum"
   },
   {
@@ -13815,8 +13618,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 5644000,
-   "promo": "연말 특가"
+   "list_price": 5644000
   },
   {
    "ko": "도멘 드 몽티유 본 로마네 1er 오 말콩소",
@@ -13830,8 +13632,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 2214000,
-   "promo": "연말 특가"
+   "list_price": 2214000
   },
   {
    "ko": "도멘 드 몽티유 본 1er 레 그레브 매그넘(1.5L)",
@@ -13845,8 +13646,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1286000,
-   "promo": "연말 특가"
+   "list_price": 1286000
   },
   {
    "ko": "도멘 드 몽티유 본 1er 레 그레브",
@@ -13860,8 +13660,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 452000,
-   "promo": "연말 특가"
+   "list_price": 452000
   },
   {
    "ko": "도멘 드 몽티유 볼네 1er 레 따이유피에 매그넘(1.5L)",
@@ -13875,8 +13674,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 2486000,
-   "promo": "연말 특가"
+   "list_price": 2486000
   },
   {
    "ko": "도멘 드 몽티유 볼네 1er 레 따이유피에",
@@ -13890,8 +13688,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 892000,
-   "promo": "연말 특가"
+   "list_price": 892000
   },
   {
    "ko": "도멘 드 몽티유 볼네 1er 앙 샹팡",
@@ -13906,7 +13703,6 @@
    "order": true,
    "special": true,
    "list_price": 612000,
-   "promo": "연말 특가",
    "img": "assets/wines/w3d95ba7f.jpg"
   },
   {
@@ -13921,8 +13717,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 4172000,
-   "promo": "연말 특가"
+   "list_price": 4172000
   },
   {
    "ko": "도멘 드 몽티유 클로 드 부조 그랑 크뤼 매그넘(1.5L)",
@@ -13936,8 +13731,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 3710000,
-   "promo": "연말 특가"
+   "list_price": 3710000
   },
   {
    "ko": "도멘 드 몽티유 클로 드 부조 그랑 크뤼",
@@ -13951,8 +13745,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1570000,
-   "promo": "연말 특가"
+   "list_price": 1570000
   },
   {
    "ko": "도멘 드 몽티유 포마르 1er 레 그랑제프노 매그넘(1.5L)",
@@ -13966,8 +13759,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 2300000,
-   "promo": "연말 특가"
+   "list_price": 2300000
   },
   {
    "ko": "도멘 드 몽티유 포마르 1er 레 그랑제프노",
@@ -13981,8 +13773,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1822000,
-   "promo": "연말 특가"
+   "list_price": 1822000
   },
   {
    "ko": "도멘 드 몽티유 포마르 1er 레 뤼지엥바 매그넘(1.5L)",
@@ -13996,8 +13787,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1964000,
-   "promo": "연말 특가"
+   "list_price": 1964000
   },
   {
    "ko": "도멘 드 몽티유 포마르 1er 레 뤼지엥바",
@@ -14011,8 +13801,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 978000,
-   "promo": "연말 특가"
+   "list_price": 978000
   },
   {
    "ko": "도멘 드 몽티유 퓔리니 몽라쉐",
@@ -14026,8 +13815,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 460000,
-   "promo": "연말 특가"
+   "list_price": 460000
   },
   {
    "ko": "도멘 드 몽티유 퓔리니 몽라쉐 1er 르 카이에레 매그넘(1.5L)",
@@ -14041,8 +13829,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 2486000,
-   "promo": "연말 특가"
+   "list_price": 2486000
   },
   {
    "ko": "도멘 드 몽티유 퓔리니 몽라쉐 1er 르 카이에레",
@@ -14056,8 +13843,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1102000,
-   "promo": "연말 특가"
+   "list_price": 1102000
   },
   {
    "ko": "드루앙 라로즈 라 로즈 드 드루앙 부르고뉴 코트 도르 샤르도네",
@@ -14071,8 +13857,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 142000,
-   "promo": "연말 특가"
+   "list_price": 142000
   },
   {
    "ko": "드루앙 라로즈 라 로즈 드 드루앙 부르고뉴 코트 도르 피노 누아",
@@ -14087,7 +13872,6 @@
    "order": true,
    "special": true,
    "list_price": 142000,
-   "promo": "연말 특가",
    "img": "assets/wines/wa229199a.jpg"
   },
   {
@@ -14102,8 +13886,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1096000,
-   "promo": "연말 특가"
+   "list_price": 1096000
   },
   {
    "ko": "드루앙 라로즈 모레 생 드니 트레지라르",
@@ -14117,8 +13900,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 350000,
-   "promo": "연말 특가"
+   "list_price": 350000
   },
   {
    "ko": "드루앙 라로즈 본 마르 그랑 크뤼",
@@ -14133,7 +13915,6 @@
    "order": true,
    "special": true,
    "list_price": 1382000,
-   "promo": "연말 특가",
    "img": "assets/wines/w4e98986a.jpg"
   },
   {
@@ -14148,8 +13929,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1096000,
-   "promo": "연말 특가"
+   "list_price": 1096000
   },
   {
    "ko": "드루앙 라로즈 샹베르탱 클로 드 베즈 그랑 크뤼",
@@ -14163,8 +13943,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1372000,
-   "promo": "연말 특가"
+   "list_price": 1372000
   },
   {
    "ko": "드루앙 라로즈 쥬브레 샹베르탱 디 클리마",
@@ -14178,8 +13957,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 328000,
-   "promo": "연말 특가"
+   "list_price": 328000
   },
   {
    "ko": "드루앙 라로즈 쥬브레 샹베르탱 앙샹",
@@ -14193,8 +13971,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 422000,
-   "promo": "연말 특가"
+   "list_price": 422000
   },
   {
    "ko": "드루앙 라로즈 쥬브레 샹베르탱 1er 라보 생 자크",
@@ -14209,7 +13986,6 @@
    "order": true,
    "special": true,
    "list_price": 646000,
-   "promo": "연말 특가",
    "img": "assets/wines/w4bbce146.jpg"
   },
   {
@@ -14224,8 +14000,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 544000,
-   "promo": "연말 특가"
+   "list_price": 544000
   },
   {
    "ko": "드루앙 라로즈 쥬브레 샹베르탱 1er 크레피요",
@@ -14239,8 +14014,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 544000,
-   "promo": "연말 특가"
+   "list_price": 544000
   },
   {
    "ko": "드루앙 라로즈 클로 드 부조 그랑 크뤼",
@@ -14254,8 +14028,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1226000,
-   "promo": "연말 특가"
+   "list_price": 1226000
   },
   {
    "ko": "르네 르클레르 그리오트 샹베르탱 그랑 크뤼",
@@ -14269,8 +14042,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 2112000,
-   "promo": "연말 특가"
+   "list_price": 2112000
   },
   {
    "ko": "르네 르캥 콜랭 바타르 몽라쉐 그랑 크뤼",
@@ -14284,8 +14056,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 2524000,
-   "promo": "연말 특가"
+   "list_price": 2524000
   },
   {
    "ko": "르네 르캥 콜랭 부르고뉴 샤르도네 백 투 더 루츠",
@@ -14299,8 +14070,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 114000,
-   "promo": "연말 특가"
+   "list_price": 114000
   },
   {
    "ko": "르네 르캥 콜랭 부르고뉴 알리고테",
@@ -14314,8 +14084,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 64000,
-   "promo": "연말 특가"
+   "list_price": 64000
   },
   {
    "ko": "르네 르캥 콜랭 부르고뉴 피노 누아",
@@ -14329,8 +14098,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 94000,
-   "promo": "연말 특가"
+   "list_price": 94000
   },
   {
    "ko": "르네 르캥 콜랭 상뜨네 레 샤름",
@@ -14344,8 +14112,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 128000,
-   "promo": "연말 특가"
+   "list_price": 128000
   },
   {
    "ko": "르네 르캥 콜랭 상뜨네 레 아트",
@@ -14359,8 +14126,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 134000,
-   "promo": "연말 특가"
+   "list_price": 134000
   },
   {
    "ko": "르네 르캥 콜랭 상뜨네 비에이 비뉴",
@@ -14375,7 +14141,6 @@
    "order": true,
    "special": true,
    "list_price": 128000,
-   "promo": "연말 특가",
    "slug_en": "Rene Lequin-Colin Santenay Vieille Vignes"
   },
   {
@@ -14390,8 +14155,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 174000,
-   "promo": "연말 특가"
+   "list_price": 174000
   },
   {
    "ko": "르네 르캥 콜랭 상뜨네 1er 르 빠스텅",
@@ -14405,8 +14169,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 174000,
-   "promo": "연말 특가"
+   "list_price": 174000
   },
   {
    "ko": "르네 르캥 콜랭 샤르도네 레 그랑 떼루아",
@@ -14420,8 +14183,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 62000,
-   "promo": "연말 특가"
+   "list_price": 62000
   },
   {
    "ko": "르네 르캥 콜랭 코르통 샤를마뉴 그랑 크뤼",
@@ -14435,8 +14197,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 1120000,
-   "promo": "연말 특가"
+   "list_price": 1120000
   },
   {
    "ko": "르네 르캥 콜랭 포마르 레 누아종",
@@ -14450,8 +14211,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 246000,
-   "promo": "연말 특가"
+   "list_price": 246000
   },
   {
    "ko": "메종 드 몽티유 몽타니 1er 레 코에르",
@@ -14465,8 +14225,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 216000,
-   "promo": "연말 특가"
+   "list_price": 216000
   },
   {
    "ko": "메종 드 몽티유 생 로망",
@@ -14480,8 +14239,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 246000,
-   "promo": "연말 특가"
+   "list_price": 246000
   },
   {
    "ko": "메종 드 몽티유 샤블리 1er 푸르숌므",
@@ -14495,8 +14253,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 358000,
-   "promo": "연말 특가"
+   "list_price": 358000
   },
   {
    "ko": "메종 드 몽티유 푸이 퓌세",
@@ -14510,8 +14267,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 208000,
-   "promo": "연말 특가"
+   "list_price": 208000
   },
   {
    "ko": "메종 드 몽티유 푸이 퓌세 엉 베르지송",
@@ -14525,8 +14281,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 228000,
-   "promo": "연말 특가"
+   "list_price": 228000
   },
   {
    "ko": "미쉘 그로 리슈부르 그랑 크뤼",
@@ -14540,8 +14295,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 3674000,
-   "promo": "연말 특가"
+   "list_price": 3674000
   },
   {
    "ko": "미쉘 그로 본 로마네 1er 모노폴 클로 데 레아",
@@ -14555,8 +14309,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 708000,
-   "promo": "연말 특가"
+   "list_price": 708000
   },
   {
    "ko": "미쉘 그로 부르고뉴 오트 코트 드 뉘 루즈 모노폴 퐁텐 생 마르탱",
@@ -14570,8 +14323,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 146000,
-   "promo": "연말 특가"
+   "list_price": 146000
   },
   {
    "ko": "미쉘 그로 부르고뉴 오트 코트 드 뉘 블랑 모노폴 퐁텐 생 마르탱",
@@ -14585,8 +14337,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 152000,
-   "promo": "연말 특가"
+   "list_price": 152000
   },
   {
    "ko": "바셰 르그로 상뜨네 레 샤름 비에이 비뉴",
@@ -14600,8 +14351,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 176000,
-   "promo": "연말 특가"
+   "list_price": 176000
   },
   {
    "ko": "바셰 르그로 상뜨네 레 샹 클로드 비에이 비뉴",
@@ -14615,8 +14365,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 180000,
-   "promo": "연말 특가"
+   "list_price": 180000
   },
   {
    "ko": "바셰 르그로 상뜨네 클로 데 아트 비에이 비뉴",
@@ -14630,8 +14379,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 176000,
-   "promo": "연말 특가"
+   "list_price": 176000
   },
   {
    "ko": "바셰 르그로 상뜨네 1er 클로 루소 비에이 비뉴",
@@ -14645,8 +14393,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 238000,
-   "promo": "연말 특가"
+   "list_price": 238000
   },
   {
    "ko": "베르토 제르베 부르고뉴 오트 코트 드 뉘",
@@ -14660,8 +14407,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 118000,
-   "promo": "연말 특가"
+   "list_price": 118000
   },
   {
    "ko": "베르토 제르베 쥬브레 샹베르탱",
@@ -14675,8 +14421,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 296000,
-   "promo": "연말 특가"
+   "list_price": 296000
   },
   {
    "ko": "베르토 제르베 코트 드 뉘 빌라주",
@@ -14690,8 +14435,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 162000,
-   "promo": "연말 특가"
+   "list_price": 162000
   },
   {
    "ko": "베르토 제르베 클로 드 부조 그랑 크뤼",
@@ -14705,8 +14449,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 998000,
-   "promo": "연말 특가"
+   "list_price": 998000
   },
   {
    "ko": "베르토 제르베 픽생",
@@ -14720,8 +14463,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 180000,
-   "promo": "연말 특가"
+   "list_price": 180000
   },
   {
    "ko": "알랭 코르시아 부르고뉴 피노 누아",
@@ -14736,7 +14478,6 @@
    "order": true,
    "special": true,
    "list_price": 80000,
-   "promo": "연말 특가",
    "img": "assets/wines/w45374e66.jpg"
   },
   {
@@ -14751,8 +14492,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 138000,
-   "promo": "연말 특가"
+   "list_price": 138000
   },
   {
    "ko": "알랭 코르시아 지브리 블랑",
@@ -14767,7 +14507,6 @@
    "order": true,
    "special": true,
    "list_price": 138000,
-   "promo": "연말 특가",
    "img": "assets/wines/w9a6e6976.jpg"
   },
   {
@@ -14782,8 +14521,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 176000,
-   "promo": "연말 특가"
+   "list_price": 176000
   },
   {
    "ko": "알랭 코르시아 지브리 1er 크로죠",
@@ -14797,8 +14535,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 174000,
-   "promo": "연말 특가"
+   "list_price": 174000
   },
   {
    "ko": "장 모니에 에 피스 포마르 1er 그랑 제프노 클로 데 시토",
@@ -14812,8 +14549,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 406000,
-   "promo": "연말 특가"
+   "list_price": 406000
   },
   {
    "ko": "타트호 장 에 피스 지브리 1er 라 그랑드 베르주",
@@ -14827,8 +14563,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 186000,
-   "promo": "연말 특가"
+   "list_price": 186000
   },
   {
    "ko": "타트호 장 에 피스 지브리 1er 비에이 비뉴",
@@ -14842,8 +14577,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 174000,
-   "promo": "연말 특가"
+   "list_price": 174000
   },
   {
    "ko": "토마스 모레 본 1er 그레브",
@@ -14858,7 +14592,6 @@
    "order": true,
    "special": true,
    "list_price": 254000,
-   "promo": "연말 특가",
    "slug_en": "Domaine Thomas Morey Beaune-Greves 1er Cru"
   },
   {
@@ -14873,8 +14606,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 158000,
-   "promo": "연말 특가"
+   "list_price": 158000
   },
   {
    "ko": "토마스 모레 상뜨네 비에이 비뉴",
@@ -14889,7 +14621,6 @@
    "order": true,
    "special": true,
    "list_price": 202000,
-   "promo": "연말 특가",
    "img": "assets/wines/wba02b467.jpg"
   },
   {
@@ -14904,8 +14635,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 248000,
-   "promo": "연말 특가"
+   "list_price": 248000
   },
   {
    "ko": "토마스 모레 샤샤뉴 몽라쉐 비에이 비뉴",
@@ -14919,8 +14649,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 212000,
-   "promo": "연말 특가"
+   "list_price": 212000
   },
   {
    "ko": "토마스 모레 샤샤뉴 몽라쉐 1er 클로 생 장 루즈",
@@ -14934,8 +14663,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 248000,
-   "promo": "연말 특가"
+   "list_price": 248000
   },
   {
    "ko": "토마스 모레 포마르 1er 레 샹랑",
@@ -14950,7 +14678,6 @@
    "order": true,
    "special": true,
    "list_price": 256000,
-   "promo": "연말 특가",
    "img": "assets/wines/w02c18372.jpg"
   },
   {
@@ -14965,8 +14692,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 112000,
-   "promo": "연말 특가"
+   "list_price": 112000
   },
   {
    "ko": "트라페 로샬랑데 부르고뉴 코트 도르",
@@ -14980,8 +14706,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 98000,
-   "promo": "연말 특가"
+   "list_price": 98000
   },
   {
    "ko": "트라페 로샬랑데 부르고뉴 코트 도르 비에이 비뉴",
@@ -14995,8 +14720,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 108000,
-   "promo": "연말 특가"
+   "list_price": 108000
   },
   {
    "ko": "폴랭 아르벨레 로마네 생 비방 그랑 크뤼",
@@ -15010,8 +14734,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 3004000,
-   "promo": "연말 특가"
+   "list_price": 3004000
   },
   {
    "ko": "폴랭 아르벨레 알록스 코르통",
@@ -15025,8 +14748,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 304000,
-   "promo": "연말 특가"
+   "list_price": 304000
   },
   {
    "ko": "폴랭 아르벨레 알록스 코르통 블랑",
@@ -15040,8 +14762,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 304000,
-   "promo": "연말 특가"
+   "list_price": 304000
   },
   {
    "ko": "폴랭 아르벨레 알록스 코르통 1er 레 베르코",
@@ -15055,8 +14776,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 360000,
-   "promo": "연말 특가"
+   "list_price": 360000
   },
   {
    "ko": "폴랭 아르벨레 알록스 코르통 1er 클로 뒤 샤피트르",
@@ -15070,8 +14790,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 360000,
-   "promo": "연말 특가"
+   "list_price": 360000
   },
   {
    "ko": "폴랭 아르벨레 코르통 그랑 크뤼",
@@ -15085,8 +14804,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 658000,
-   "promo": "연말 특가"
+   "list_price": 658000
   },
   {
    "ko": "폴랭 아르벨레 코르통 브레상드 그랑 크뤼",
@@ -15100,8 +14818,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 658000,
-   "promo": "연말 특가"
+   "list_price": 658000
   },
   {
    "ko": "폴랭 아르벨레 코르통 샤를마뉴 그랑 크뤼",
@@ -15115,8 +14832,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 938000,
-   "promo": "연말 특가"
+   "list_price": 938000
   },
   {
    "ko": "폴랭 아르벨레 페르낭 베르쥘레스 1er 레 피쇼",
@@ -15130,8 +14846,7 @@
    "post": "",
    "order": true,
    "special": true,
-   "list_price": 266000,
-   "promo": "연말 특가"
+   "list_price": 266000
   },
   {
    "ko": "프레스티지 르 세르",
@@ -15145,7 +14860,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "w0defc872",
    "img": "assets/wines/w0defc872.jpg"
@@ -15162,7 +14876,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "w22e198bf"
   },
@@ -15178,7 +14891,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -15193,7 +14905,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -15208,7 +14919,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -15223,7 +14933,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "w9ec31ea4"
   },
@@ -15239,7 +14948,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -15254,7 +14962,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -15269,7 +14976,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -15284,7 +14990,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -15299,7 +15004,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -15314,7 +15018,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "img": "assets/wines/wb5b2c329.jpg"
   },
@@ -15330,7 +15033,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -15345,7 +15047,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "wa39c9dc8"
   },
@@ -15361,7 +15062,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "wb4cb1981"
   },
@@ -15377,7 +15077,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "wbff02f45"
   },
@@ -15393,7 +15092,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)"
   },
   {
@@ -15422,7 +15120,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "w614def11"
   },
@@ -15438,7 +15135,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "waa451034"
   },
@@ -15454,7 +15150,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "w56fe7772"
   },
@@ -15470,7 +15165,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "w8cd09b15",
    "img": "assets/wines/w8cd09b15.jpg"
@@ -15487,7 +15181,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "w8e8b013c"
   },
@@ -15503,7 +15196,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "wae51352a"
   },
@@ -15519,7 +15211,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "w019d1b75"
   },
@@ -15535,7 +15226,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "wd18a6330"
   },
@@ -15551,7 +15241,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "w4c371127"
   },
@@ -15567,7 +15256,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "supplier_note": "비네센: 공개 정가 숨김(12/2 도하)",
    "slug": "wde7a7180"
   },
@@ -15583,7 +15271,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 28000,
    "supplier_note": "오비노 12월 연말 프로모션(레드·화이트 믹스 36병 12,500, 정상 20,000 VAT 별도). 정가=데일리샷 28,000(12/5)"
   },
@@ -15599,7 +15286,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 28000,
    "supplier_note": "오비노 12월 연말 프로모션(레드·화이트 믹스 36병 12,500, 정상 20,000 VAT 별도). 정가=데일리샷 28,000(12/5)"
   },
@@ -15627,7 +15313,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 148000,
    "supplier_note": "로맹 트리보 12월 프로모션(12/4~12/18, 상품당 6병, 믹스 불가). 수입사 미상. 온라인가 없음(데일리샷·웹 12/5) → 정가=정상 공급가×2"
   },
@@ -15643,7 +15328,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 260000,
    "supplier_note": "로맹 트리보 12월 프로모션(12/4~12/18, 상품당 6병, 믹스 불가). 수입사 미상. 온라인가 없음(데일리샷·웹 12/5) → 정가=정상 공급가×2. 전용 케이스 포함"
   },
@@ -15659,7 +15343,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 290000,
    "supplier_note": "로맹 트리보 12월 프로모션(12/4~12/18, 상품당 6병, 믹스 불가). 수입사 미상. 온라인가 없음(데일리샷·웹 12/5) → 정가=정상 공급가×2. 전용 케이스 포함"
   },
@@ -15675,7 +15358,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 40000,
    "supplier_note": "12월 와인 프로모션(12/1~12/31, 품목당 12병, 믹스 불가). 수입사 추정 트렌드인터내셔날"
   },
@@ -15691,7 +15373,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 48000,
    "supplier_note": "12월 와인 프로모션(12/1~12/31, 품목당 12병, 믹스 불가). 수입사 추정 트렌드인터내셔날"
   },
@@ -15707,7 +15388,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 40000,
    "supplier_note": "12월 와인 프로모션(12/1~12/31, 품목당 12병, 믹스 불가). 수입사 추정 트렌드인터내셔날"
   },
@@ -15723,7 +15403,6 @@
    "post": "",
    "order": true,
    "special": true,
-   "promo": "연말 특가",
    "list_price": 66000,
    "supplier_note": "밀레짐와인 가성비 부르고뉴 4종 연말 프로모션(4종 6병 이상 발주 시 10% 할인, VAT 별도, 12/8 안내). 온라인가 없음 → 정가=정상 공급가×2"
   },
@@ -17099,8 +16778,7 @@
    "order": true,
    "special": true,
    "list_price": 39000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "콘세르바 비뉴베르드 DOC",
@@ -17115,8 +16793,7 @@
    "order": true,
    "special": true,
    "list_price": 41000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "빌라 노바 비뉴베르드 블렌드",
@@ -17131,8 +16808,7 @@
    "order": true,
    "special": true,
    "list_price": 41000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "토레 드 빌라 노바 비뉴베르드",
@@ -17147,8 +16823,7 @@
    "order": true,
    "special": true,
    "list_price": 36000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "카스카스 비뉴베르드",
@@ -17163,8 +16838,7 @@
    "order": true,
    "special": true,
    "list_price": 39000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "데스탈로 비뉴베르드",
@@ -17179,8 +16853,7 @@
    "order": true,
    "special": true,
    "list_price": 36000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "파레코 비뉴베르드",
@@ -17195,8 +16868,7 @@
    "order": true,
    "special": true,
    "list_price": 36000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "빌라 노바 비뉴베르드 소비뇽 블랑",
@@ -17211,8 +16883,7 @@
    "order": true,
    "special": true,
    "list_price": 50000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "빌라 노바 비뉴베르드 샤도네이",
@@ -17227,8 +16898,7 @@
    "order": true,
    "special": true,
    "list_price": 50000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "빌라 노바 비뉴베르드 아베소",
@@ -17243,8 +16913,7 @@
    "order": true,
    "special": true,
    "list_price": 51000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "빌라 노바 비뉴베르드 루레이로",
@@ -17259,8 +16928,7 @@
    "order": true,
    "special": true,
    "list_price": 51000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "빌라 노바 비뉴베르드 아잘",
@@ -17275,8 +16943,7 @@
    "order": true,
    "special": true,
    "list_price": 51000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "빌라 노바 비뉴베르드 아린투",
@@ -17291,8 +16958,7 @@
    "order": true,
    "special": true,
    "list_price": 51000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "데스탈로 비뉴베르드 알바리뉴",
@@ -17307,8 +16973,7 @@
    "order": true,
    "special": true,
    "list_price": 63000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "데스탈로 비뉴베르드 레드",
@@ -17323,8 +16988,7 @@
    "order": true,
    "special": true,
    "list_price": 24000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "세스테이라 비뉴베르드 로제",
@@ -17339,8 +17003,7 @@
    "order": true,
    "special": true,
    "list_price": 39000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "데스탈로 비뉴베르드 로제",
@@ -17355,8 +17018,7 @@
    "order": true,
    "special": true,
    "list_price": 32000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "파레코 비뉴베르드 로제",
@@ -17371,8 +17033,7 @@
    "order": true,
    "special": true,
    "list_price": 32000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "비스 와인메이커 셀렉션 비뉴베르드 로제",
@@ -17387,8 +17048,7 @@
    "order": true,
    "special": true,
    "list_price": 39000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "플루트 브뤼 에스푸만테",
@@ -17403,8 +17063,7 @@
    "order": true,
    "special": true,
    "list_price": 51000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "플루트 브뤼 로제 에스푸만테",
@@ -17419,8 +17078,7 @@
    "order": true,
    "special": true,
    "list_price": 56000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "오리지날 리제르바 브뤼 에스푸만테 바가",
@@ -17435,8 +17093,7 @@
    "order": true,
    "special": true,
    "list_price": 78000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "펫낫 마노카스",
@@ -17451,8 +17108,7 @@
    "order": true,
    "special": true,
    "list_price": 56000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "불라스 타우니 리제르바 포트",
@@ -17467,8 +17123,7 @@
    "order": true,
    "special": true,
    "list_price": 71000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "불라스 루비 리제르바 포트",
@@ -17483,8 +17138,7 @@
    "order": true,
    "special": true,
    "list_price": 71000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "불라스 화이트 리제르바 포트",
@@ -17499,8 +17153,7 @@
    "order": true,
    "special": true,
    "list_price": 71000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "불라스 10년 포트",
@@ -17515,8 +17168,7 @@
    "order": true,
    "special": true,
    "list_price": 117000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "불라스 20년 포트",
@@ -17531,8 +17183,7 @@
    "order": true,
    "special": true,
    "list_price": 207000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "불라스 30년 포트",
@@ -17547,8 +17198,7 @@
    "order": true,
    "special": true,
    "list_price": 417000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "불라스 40년 포트",
@@ -17563,8 +17213,7 @@
    "order": true,
    "special": true,
    "list_price": 660000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "세그라도 핑크 포트",
@@ -17594,8 +17243,7 @@
    "order": true,
    "special": true,
    "list_price": 126000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "마젤란 스페셜 리제르바 포트",
@@ -17610,8 +17258,7 @@
    "order": true,
    "special": true,
    "list_price": 78000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "포티 타우니 파인 포트",
@@ -17626,8 +17273,7 @@
    "order": true,
    "special": true,
    "list_price": 50000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "포티 루비 리제르바 포트",
@@ -17642,8 +17288,7 @@
    "order": true,
    "special": true,
    "list_price": 90000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "포티 화이트 리제르바 포트",
@@ -17658,8 +17303,7 @@
    "order": true,
    "special": true,
    "list_price": 90000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "포티 타우니 10년 포트",
@@ -17674,8 +17318,7 @@
    "order": true,
    "special": true,
    "list_price": 120000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "마젤란 타우니 파인 포트",
@@ -17690,8 +17333,7 @@
    "order": true,
    "special": true,
    "list_price": 45000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "세그라도 레이트 보틀드 빈티지 포트",
@@ -17706,8 +17348,7 @@
    "order": true,
    "special": true,
    "list_price": 129000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "세그라도 타우니 10년 포트",
@@ -17722,8 +17363,7 @@
    "order": true,
    "special": true,
    "list_price": 117000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "퀸타 도 세그라도 빈티지 포트 2019",
@@ -17738,8 +17378,7 @@
    "order": true,
    "special": true,
    "list_price": 315000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "세그라도 타우니 리제르바 포트",
@@ -17754,8 +17393,7 @@
    "order": true,
    "special": true,
    "list_price": 66000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "세그라도 루비 리제르바 포트(변경전 디자인)",
@@ -17770,8 +17408,7 @@
    "order": true,
    "special": true,
    "list_price": 57000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "마젤란 레이트 보틀드 빈티지 포트 375ml",
@@ -17786,8 +17423,7 @@
    "order": true,
    "special": true,
    "list_price": 72000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "바도사 루비 리제르바 포트",
@@ -17802,8 +17438,7 @@
    "order": true,
    "special": true,
    "list_price": 65000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "바도사 타우니 리제르바 포트",
@@ -17818,8 +17453,7 @@
    "order": true,
    "special": true,
    "list_price": 65000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "바도사 화이트 리제르바 포트",
@@ -17834,8 +17468,7 @@
    "order": true,
    "special": true,
    "list_price": 65000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "카보다로카 리스보아 레드",
@@ -17850,8 +17483,7 @@
    "order": true,
    "special": true,
    "list_price": 36000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "카스카스 리스보아 레드 375ml",
@@ -17866,8 +17498,7 @@
    "order": true,
    "special": true,
    "list_price": 21000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "카보다로카 페닌슐라 세투발 레드",
@@ -17897,8 +17528,7 @@
    "order": true,
    "special": true,
    "list_price": 36000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "비스 리스보아 레드",
@@ -17913,8 +17543,7 @@
    "order": true,
    "special": true,
    "list_price": 33000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "보트 리스보아 레드",
@@ -17959,8 +17588,7 @@
    "order": true,
    "special": true,
    "list_price": 33000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "세스테이라 도루 레드",
@@ -17975,8 +17603,7 @@
    "order": true,
    "special": true,
    "list_price": 41000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "오싸 프라이빗 셀렉션 알렌테주 레드",
@@ -17991,8 +17618,7 @@
    "order": true,
    "special": true,
    "list_price": 36000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "오싸 비냐스 벨랴스 알렌테주 레드",
@@ -18007,8 +17633,7 @@
    "order": true,
    "special": true,
    "list_price": 48000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "오싸 투리가 나시오날 레드",
@@ -18023,8 +17648,7 @@
    "order": true,
    "special": true,
    "list_price": 54000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "1808 콜헤이타 베이라 오가닉 레드",
@@ -18039,8 +17663,7 @@
    "order": true,
    "special": true,
    "list_price": 45000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "몬테카스카스 콜헤이타 알렌테주 레드",
@@ -18055,8 +17678,7 @@
    "order": true,
    "special": true,
    "list_price": 45000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "몬테카스카스 콜헤이타 베이라 오가닉 레드",
@@ -18101,8 +17723,7 @@
    "order": true,
    "special": true,
    "list_price": 72000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "비뉴 다 탈랴 알리칸테부셰 레드",
@@ -18117,8 +17738,7 @@
    "order": true,
    "special": true,
    "list_price": 57000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "비뉴 다 탈랴 모레토 레드",
@@ -18148,8 +17768,7 @@
    "order": true,
    "special": true,
    "list_price": 41000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "폴고로사 투리가 나시오날 2019",
@@ -18164,8 +17783,7 @@
    "order": true,
    "special": true,
    "list_price": 47000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "폴고로사 카베르네소비뇽 2015",
@@ -18180,8 +17798,7 @@
    "order": true,
    "special": true,
    "list_price": 66000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "스칼랍 리제르바 카베르네소비뇽",
@@ -18196,8 +17813,7 @@
    "order": true,
    "special": true,
    "list_price": 72000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "에스트레모즈 리제르바 알렌테주 레드",
@@ -18212,8 +17828,7 @@
    "order": true,
    "special": true,
    "list_price": 87000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "알리바스 콜헤이타 도루 레드",
@@ -18228,8 +17843,7 @@
    "order": true,
    "special": true,
    "list_price": 41000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "알리바스 리제르바 도루 레드",
@@ -18244,8 +17858,7 @@
    "order": true,
    "special": true,
    "list_price": 75000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "카보다로카 리제르바 리스보아 쉬라 레드",
@@ -18260,8 +17873,7 @@
    "order": true,
    "special": true,
    "list_price": 75000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "카보다로카 리제르바 바이하다 바가 레드",
@@ -18291,8 +17903,7 @@
    "order": true,
    "special": true,
    "list_price": 72000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "1808 리제르바 피노누아 레드",
@@ -18307,8 +17918,7 @@
    "order": true,
    "special": true,
    "list_price": 72000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "스칼랍 리제르바 쉬라",
@@ -18338,8 +17948,7 @@
    "order": true,
    "special": true,
    "list_price": 114000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "몬테카스카스 그랑 리제르바 도루 레드",
@@ -18354,8 +17963,7 @@
    "order": true,
    "special": true,
    "list_price": 114000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "몬테카스카스 카르도사스 바이하다 레드",
@@ -18400,8 +18008,7 @@
    "order": true,
    "special": true,
    "list_price": 180000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "1808 필드블렌드 도루 레드",
@@ -18416,8 +18023,7 @@
    "order": true,
    "special": true,
    "list_price": 255000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "몬테카스카스 올드바인 라미스코 콜라레스 레드",
@@ -18447,8 +18053,7 @@
    "order": true,
    "special": true,
    "list_price": 32000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "1808 콜헤이타 오가닉 베이라 로제",
@@ -18463,8 +18068,7 @@
    "order": true,
    "special": true,
    "list_price": 33000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "세그라도 도루 로제",
@@ -18479,8 +18083,7 @@
    "order": true,
    "special": true,
    "list_price": 42000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "오싸 리제르바 아린투 로제",
@@ -18495,8 +18098,7 @@
    "order": true,
    "special": true,
    "list_price": 42000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "스칼랍 그랑 리제르바 쉬라 로제",
@@ -18511,8 +18113,7 @@
    "order": true,
    "special": true,
    "list_price": 63000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "퓨로 화이트",
@@ -18527,8 +18128,7 @@
    "order": true,
    "special": true,
    "list_price": 35000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "카보다로카 페닌슐라 드 세투발 화이트",
@@ -18543,8 +18143,7 @@
    "order": true,
    "special": true,
    "list_price": 33000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "에스트레모즈 아르길라 아마렐라 화이트",
@@ -18559,8 +18158,7 @@
    "order": true,
    "special": true,
    "list_price": 33000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "세스테이라 도루 화이트",
@@ -18575,8 +18173,7 @@
    "order": true,
    "special": true,
    "list_price": 39000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "몬테카스카스 콜헤이타 도루 화이트",
@@ -18591,8 +18188,7 @@
    "order": true,
    "special": true,
    "list_price": 41000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "알리바스 리제르바 도루 화이트",
@@ -18607,8 +18203,7 @@
    "order": true,
    "special": true,
    "list_price": 72000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "로크베일 컬티멘타 오렌지",
@@ -18638,8 +18233,7 @@
    "order": true,
    "special": true,
    "list_price": 72000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "스칼랍 리제르바 비오니에 화이트",
@@ -18669,8 +18263,7 @@
    "order": true,
    "special": true,
    "list_price": 72000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "몬테카스카스 리제르바 도루 화이트",
@@ -18700,8 +18293,7 @@
    "order": true,
    "special": true,
    "list_price": 168000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "1808 필드블렌드 도루 화이트",
@@ -18716,8 +18308,7 @@
    "order": true,
    "special": true,
    "list_price": 204000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "몬테카스카스 올드바인 말바시아 콜라레스 화이트",
@@ -18747,8 +18338,7 @@
    "order": true,
    "special": true,
    "list_price": 126000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "카스케일 T 내추럴 레드",
@@ -18763,8 +18353,7 @@
    "order": true,
    "special": true,
    "list_price": 105000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "카스케일 페트롤레이로 내추럴",
@@ -18779,8 +18368,7 @@
    "order": true,
    "special": true,
    "list_price": 105000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "오싸 올드바인 오렌지",
@@ -18795,8 +18383,7 @@
    "order": true,
    "special": true,
    "list_price": 51000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "에스페란사 오렌지",
@@ -18811,8 +18398,7 @@
    "order": true,
    "special": true,
    "list_price": 75000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "에스페란사 팔레트",
@@ -18827,8 +18413,7 @@
    "order": true,
    "special": true,
    "list_price": 51000,
-   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록.",
-   "promo": "연말 특가"
+   "supplier_note": "(주)한빛(포르투갈 와인 전문 수입사) 2026년 11·12월 행사 리스트(12/28 메일)로 등록."
   },
   {
    "ko": "카보다로카 레잇 하비스트 화이트 375ml",
