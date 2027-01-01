@@ -1406,11 +1406,11 @@
    "region": "까리녜나",
    "grape": "가르나차",
    "style": "레드",
-   "now": true,
+   "now": false,
+   "soldout": true,
    "post": "posts/n224258721975/",
    "img": "assets/wines/w4944de21.jpg",
    "tags": "m d MC",
-   "push": 2,
    "rank": 5,
    "vivino": {
     "r": 3.8,
