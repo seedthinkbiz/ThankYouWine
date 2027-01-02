@@ -3,6 +3,17 @@
  "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 네이버 새 글은 tools/import_naver_new.py가 3시간마다 사이트 글로 옮겨요.",
  "posts": [
   {
+   "logNo": "tw20270102penfolds389",
+   "title": "'베이비 그랜지'라 불리는 와인 | 펜폴즈 빈 389 까베르네 쉬라즈",
+   "path": "posts/penfolds-bin-389-baby-grange/",
+   "url": "https://thankyouwine.com/posts/penfolds-bin-389-baby-grange/",
+   "naver": "",
+   "date": "2027-01-02",
+   "category": "와인 소개",
+   "lead": "펜폴즈 빈 389는 까베르네 소비뇽과 쉬라즈를 섞은 호주 대표 레드로, 1960년 맥스 슈버트가 처음 만들었어요. 그랜지를 숙성한 오크통에서 숙성해 '베이비 그랜지'라 불리는 이유, 맛과 즐기는 법, 갈비·스테이크 같은 음식 궁합, 함께 보면 좋은 땡",
+   "image": "assets/posts/tw20270102penfolds389_0.jpg"
+  },
+  {
    "logNo": "tw20270102cabernet",
    "title": "까베르네 소비뇽 품종 총정리 | 맛·향·나라별 차이와 어울리는 음식, 입문 와인 추천",
    "path": "posts/cabernet-sauvignon-grape-guide/",
