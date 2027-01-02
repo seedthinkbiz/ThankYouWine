@@ -3,6 +3,17 @@
  "note": "사이트에 올린 블로그 글 목록(build.py가 만들어요). 네이버 새 글은 tools/import_naver_new.py가 3시간마다 사이트 글로 옮겨요.",
  "posts": [
   {
+   "logNo": "tw20270102cabernet",
+   "title": "까베르네 소비뇽 품종 총정리 | 맛·향·나라별 차이와 어울리는 음식, 입문 와인 추천",
+   "path": "posts/cabernet-sauvignon-grape-guide/",
+   "url": "https://thankyouwine.com/posts/cabernet-sauvignon-grape-guide/",
+   "naver": "",
+   "date": "2027-01-02",
+   "category": "와인 이야기",
+   "lead": "까베르네 소비뇽은 프랑스 보르도가 고향인 껍질 두꺼운 레드 품종으로, 진한 색과 단단한 타닌, 블랙커런트 향이 특징이에요. 까베르네 프랑과 소비뇽 블랑 사이에서 태어난 이야기, 보르도·나파·칠레·호주 나라별 맛 차이, 스테이크·갈비 같은 음식 궁합과 ",
+   "image": "assets/posts/tw20270102cabernet_0.jpg"
+  },
+  {
    "logNo": "tw20270101pinotnoir",
    "title": "피노 누아 품종 총정리 | 맛·향·산지별 차이와 어울리는 음식, 입문 와인 추천",
    "path": "posts/pinot-noir-grape-guide/",
