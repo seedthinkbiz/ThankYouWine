@@ -71,7 +71,7 @@
       '이름(회사)':v('gs-name'),'휴대폰':v('gs-phone'),
       '예약 세트':p.map(x=>`${x.name} × ${x.n}`).join('\n'),
       '세트 수':sets+'세트','소비자가 합계':won(total),
-      '받으실 날':v('gs-date'),'받는 방법':v('gs-how'),'세금계산서':v('gs-tax'),'쇼핑백':v('gs-bag'),'남기실 말':v('gs-note')
+      '받으실 날':v('gs-date'),'받는 방법':v('gs-how'),'세금계산서':v('gs-tax'),'포장':v('gs-bag'),'남기실 말':v('gs-note')
     };
     Object.keys(fields).forEach(k=>{if(!fields[k]) delete fields[k]});
     const btn=f.querySelector('[type="submit"]'), old=btn.textContent; btn.disabled=true; btn.textContent='보내는 중…';
